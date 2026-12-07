@@ -306,6 +306,139 @@ em { font-style: normal; }
   cursor: pointer;
 }
 
+/* 全站通用自定义毛玻璃下拉组件（彻底替代 Windows 原生蓝条菜单） */
+.native-select-hidden {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  overflow: hidden !important;
+}
+
+.cselect {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+}
+
+.cselect-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background: var(--bg-glass);
+  backdrop-filter: blur(16px);
+  color: var(--text-primary);
+  border: 1px solid var(--border-subtle);
+  border-radius: 99px;
+  padding: 6px 12px 6px 14px;
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  max-width: 210px;
+  transition: border-color 0.16s ease, background 0.16s ease, color 0.16s ease;
+}
+
+.cselect-trigger:hover,
+.cselect.open .cselect-trigger {
+  border-color: var(--border-strong);
+  color: var(--accent-gold);
+}
+
+.cselect-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cselect-chevron {
+  width: 13px;
+  height: 13px;
+  flex-shrink: 0;
+  opacity: 0.72;
+  transition: transform 0.18s ease;
+}
+
+.cselect.open .cselect-chevron {
+  transform: rotate(180deg);
+  opacity: 1;
+}
+
+.cselect-menu {
+  position: absolute;
+  top: calc(100% + 7px);
+  right: 0;
+  min-width: max(100%, 152px);
+  max-width: 260px;
+  max-height: 280px;
+  overflow-y: auto;
+  z-index: 120;
+  padding: 5px;
+  border-radius: 12px;
+  background: var(--bg-surface-solid);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-float);
+  display: none;
+}
+
+.cselect.align-left .cselect-menu {
+  right: auto;
+  left: 0;
+}
+
+.cselect.open .cselect-menu {
+  display: block;
+}
+
+.cselect-option {
+  width: 100%;
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 500;
+  padding: 7px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  text-align: left;
+  transition: background 0.12s ease, color 0.12s ease;
+}
+
+.cselect-option-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cselect-option:hover {
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+}
+
+.cselect-option.selected {
+  background: var(--accent-gold-soft);
+  color: var(--accent-gold);
+  font-weight: 600;
+}
+
+.cselect-check {
+  font-size: 11px;
+  flex-shrink: 0;
+  opacity: 0;
+}
+
+.cselect-option.selected .cselect-check {
+  opacity: 1;
+}
+
 .icon-btn {
   width: 34px;
   height: 34px;

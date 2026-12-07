@@ -433,6 +433,7 @@
         sel.appendChild(opt);
       });
       sel.value = prev;
+      if (window.ModelEpochSyncSelects) window.ModelEpochSyncSelects();
     }
 
     function updateTopStatsLine() {
@@ -1339,6 +1340,7 @@
         uiState.selectedKey = null;
         uiState.orgFilter = "ALL";
         document.getElementById("uniOrgSelect").value = "ALL";
+        if (window.ModelEpochSyncSelects) window.ModelEpochSyncSelects();
         renderInspector();
         fitViewport(true);
       });

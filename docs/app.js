@@ -473,6 +473,93 @@
     return ui("tier_badge_B");
   }
 
+  const CHEVRON_SVG = `<svg class="cselect-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg>`;
+
+  function closeAllCustomSelects(exceptWrap) {
+    document.querySelectorAll(".cselect.open").forEach((el) => {
+      if (el !== exceptWrap) {
+        el.classList.remove("open");
+        const trig = el.querySelector(".cselect-trigger");
+        if (trig) trig.setAttribute("aria-expanded", "false");
+      }
+    });
+  }
+
+  function syncCustomSelect(selectEl) {
+    if (!selectEl) return;
+    let wrap = selectEl._cselectWrap;
+    if (!wrap) {
+      wrap = document.createElement("div");
+      wrap.className = "cselect";
+      if (selectEl.id === "orgFilterSelect" || selectEl.id === "categoryFilterSelect") {
+        wrap.classList.add("align-left");
+      }
+      selectEl.classList.add("native-select-hidden");
+      selectEl.parentNode.insertBefore(wrap, selectEl);
+      wrap.appendChild(selectEl);
+
+      const trigger = document.createElement("button");
+      trigger.type = "button";
+      trigger.className = "cselect-trigger";
+      trigger.setAttribute("aria-haspopup", "listbox");
+      trigger.setAttribute("aria-expanded", "false");
+      trigger.innerHTML = `<span class="cselect-label"></span>${CHEVRON_SVG}`;
+
+      const menu = document.createElement("div");
+      menu.className = "cselect-menu";
+      menu.setAttribute("role", "listbox");
+
+      trigger.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const willOpen = !wrap.classList.contains("open");
+        closeAllCustomSelects(wrap);
+        wrap.classList.toggle("open", willOpen);
+        trigger.setAttribute("aria-expanded", String(willOpen));
+      });
+
+      menu.addEventListener("click", (e) => {
+        const optBtn = e.target.closest(".cselect-option");
+        if (!optBtn) return;
+        const val = optBtn.dataset.value;
+        wrap.classList.remove("open");
+        trigger.setAttribute("aria-expanded", "false");
+        if (selectEl.value !== val) {
+          selectEl.value = val;
+          selectEl.dispatchEvent(new Event("change", { bubbles: true }));
+        }
+        syncCustomSelect(selectEl);
+      });
+
+      wrap.appendChild(trigger);
+      wrap.appendChild(menu);
+      selectEl._cselectWrap = wrap;
+    }
+
+    const labelEl = wrap.querySelector(".cselect-label");
+    const menuEl = wrap.querySelector(".cselect-menu");
+    const options = Array.from(selectEl.options);
+    const activeOpt = options.find((o) => o.value === selectEl.value) || options[0];
+    if (labelEl) labelEl.textContent = activeOpt ? activeOpt.textContent : "";
+
+    menuEl.innerHTML = options
+      .map((o) => {
+        const isSel = o.value === selectEl.value;
+        return `
+          <button type="button" class="cselect-option ${isSel ? "selected" : ""}" role="option" aria-selected="${isSel}" data-value="${escapeHtml(o.value)}">
+            <span class="cselect-option-text">${escapeHtml(o.textContent)}</span>
+            <span class="cselect-check">✓</span>
+          </button>
+        `;
+      })
+      .join("");
+  }
+
+  function syncAllCustomSelects() {
+    document.querySelectorAll("select.locale-select, select.filter-select, select.glass-select").forEach(syncCustomSelect);
+  }
+
+  window.ModelEpochSyncSelects = syncAllCustomSelects;
+
   function statusDot(status) {
     if (status === "active") return "🟢";
     if (status === "deprecated") return "🟡";
@@ -600,6 +687,7 @@
       <option value="closed">${escapeHtml(getOpennessLabel("closed"))}</option>
     `;
     lcOpen.value = state.lcOpenness;
+    syncAllCustomSelects();
   }
 
   function renderHeroStats() {
@@ -1942,6 +2030,7 @@
       document.getElementById("eventSearchInput").value = "";
       document.getElementById("orgFilterSelect").value = "ALL";
       document.getElementById("categoryFilterSelect").value = "ALL";
+      syncAllCustomSelects();
       document.querySelectorAll("#tierGroup .seg-btn").forEach((b) => b.classList.toggle("active", b.dataset.tier === "ALL"));
       renderChronicle();
     });
@@ -2000,8 +2089,12 @@
 
     document.getElementById("drawerCloseBtn").addEventListener("click", closeDrawer);
     document.getElementById("drawerBackdrop").addEventListener("click", closeDrawer);
+    document.addEventListener("click", () => closeAllCustomSelects(null));
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") closeDrawer();
+      if (e.key === "Escape") {
+        closeDrawer();
+        closeAllCustomSelects(null);
+      }
     });
   }
 
