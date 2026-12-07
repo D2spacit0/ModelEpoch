@@ -1,0 +1,327 @@
+# 本纪 · 大模型主线编年（2025：开源平权、终端智能体爆发与巨头重组）
+
+- id: "2025-01-20-deepseek-r1"
+  date: "2025-01-20"
+  tracks: ["llm"]
+  category: "model"
+  tier: "S"
+  title: "DeepSeek 以 MIT 协议开源推理模型 DeepSeek-R1，引爆全球『DeepSeek 时刻』"
+  orgs: ["deepseek", "nvidia"]
+  models: ["deepseek/deepseek-r1"]
+  summary: "DeepSeek 正式发布并彻底开源对标 OpenAI o1 的推理模型 DeepSeek-R1 及其完整论文与蒸馏小模型，应用迅速登顶中美多国应用商店榜首；1 月 27 日资本市场对算力叙事剧烈重估，英伟达单日市值蒸发近 6000 亿美元，创美股历史纪录。"
+  commentary: "大模型编年史上最富冲击力的转折点之一：它不仅把顶级推理能力以 MIT 协议拱手送给全世界，更用一次资本海啸提醒行业——效率革命永远比盲目烧钱更有杀伤力。"
+  sources:
+    - title: "DeepSeek-R1 Technical Report (arXiv:2501.12948)"
+      url: "https://arxiv.org/abs/2501.12948"
+
+- id: "2025-01-21-stargate"
+  date: "2025-01-21"
+  tracks: ["llm"]
+  category: "infra"
+  tier: "A"
+  title: "OpenAI、软银与甲骨文在白宫宣布 5000 亿美元『星际之门（Stargate）』计划"
+  orgs: ["openai", "nvidia"]
+  models: []
+  summary: "多方宣布成立 Stargate 合资企业，计划未来四年在美国投资最高 5000 亿美元建设超大规模 AI 算力数据中心，将基础模型竞争彻底推向国家级能源与基建维度。"
+  commentary: "前一天中国开源实验室刚证明『小成本也能出顶级推理』，后一天白宫宣布五千亿美元算力巨舰——两种截然不同的时代叙事在 24 小时内正面交锋。"
+  sources:
+    - title: "Announcing The Stargate Project - OpenAI"
+      url: "https://openai.com/index/announcing-the-stargate-project/"
+
+- id: "2025-01-23-humanitys-last-exam"
+  date: "2025-01-23"
+  tracks: ["llm"]
+  category: "benchmark"
+  tier: "A"
+  title: "『人类最后的考试（Humanity's Last Exam）』发布，接棒 MMLU 成为大模型终极考题"
+  orgs: ["oss-community"]
+  models: []
+  summary: "由美国 AI 安全中心（CAIS）与 Scale AI 联合全球数千名学者众包编制的 2,500 道高难多学科考题正式公开，用以应对 MMLU、GSM8K 等旧基准全面饱和失效，迅速成为 2025–2026 各大旗舰比拼智商天花板的必考卷。"
+  commentary: "人类不得不在短短两年内把给 AI 出的考卷难度从高中竞赛一路拔升到博士前沿——甚至开始担心自己快出不出新题了。"
+  sources:
+    - title: "Humanity's Last Exam - Wikipedia"
+      url: "https://en.wikipedia.org/wiki/Humanity%27s_Last_Exam"
+
+- id: "2025-02-17-grok-3"
+  date: "2025-02-17"
+  tracks: ["llm"]
+  category: "model"
+  tier: "A"
+  title: "xAI 发布 Grok 3，依托 Colossus 超算集群跻身全球第一梯队"
+  orgs: ["xai"]
+  models: ["xai/grok-3"]
+  summary: "凭借十万卡级 Colossus 集群的高速算力投入，xAI 发布集成推理模式与 DeepSearch 的 Grok 3，并在盲测榜单一度登顶。"
+  commentary: "马斯克用『基建狂魔』的方式证明：在大模型赛场上，后发者只要算力够狠、执行够快，同样能强行撕开决赛圈门票。"
+  sources:
+    - title: "Grok 3 Beta — The Age of Reasoning Agents"
+      url: "https://x.ai/news/grok-3"
+
+- id: "2025-02-18-thinking-machines-founded"
+  date: "2025-02"
+  tracks: ["llm"]
+  category: "org"
+  tier: "A"
+  title: "前 OpenAI CTO Mira Murati 创立 Thinking Machines Lab，种子轮估值飙至 120 亿美元"
+  orgs: ["thinking-machines", "openai"]
+  models: []
+  summary: "前 OpenAI 首席技术官 Mira Murati 携多位核心科研骨干在旧金山创立公益实验室 Thinking Machines Lab，并于 2025 年 7 月获 a16z 领投、NVIDIA/AMD/Cisco 等参投的 20 亿美元创纪录种子轮融资，估值高达 120 亿美元。"
+  commentary: "继 Anthropic 与 SSI 之后，OpenAI 迎来了第三波重量级核心高管裂变——顶级 AI 人才的个人信用已直接具备百亿美元级募资引力。"
+  sources:
+    - title: "Thinking Machines Lab - Wikipedia"
+      url: "https://en.wikipedia.org/wiki/Thinking_Machines_Lab"
+
+- id: "2025-02-24-claude-3-7-and-claude-code"
+  date: "2025-02-24"
+  tracks: ["llm"]
+  category: "model"
+  tier: "S"
+  title: "Anthropic 发布首个混合推理模型 Claude 3.7 Sonnet 与终端智能体 Claude Code"
+  orgs: ["anthropic"]
+  models: ["anthropic/claude-3-7-sonnet"]
+  summary: "Claude 3.7 Sonnet 将即时对话与可控预算的深度思考合二为一；同期推出的命令行代理工具 Claude Code 能直接读写代码库、运行测试并提交修改，引爆自主 Coding Agent 元年。"
+  commentary: "过去开发者需要把代码复制进网页对话框；从 Claude Code 开始，AI 正式搬进了终端，接管了完整的『思考-编辑-运行-修复』闭环。"
+  sources:
+    - title: "Claude 3.7 Sonnet and Claude Code - Anthropic"
+      url: "https://www.anthropic.com/news/claude-3-7-sonnet"
+
+- id: "2025-02-27-gpt-4-5-preview"
+  date: "2025-02-27"
+  tracks: ["llm"]
+  category: "model"
+  tier: "A"
+  title: "OpenAI 发布纯预训练巨兽 GPT-4.5（Orion），成非推理缩放路线『绝唱』"
+  orgs: ["openai"]
+  models: ["openai/gpt-4.5-preview"]
+  summary: "OpenAI 推出迄今参数与预训练算力投入最庞大的非推理模型 GPT-4.5 Research Preview，拥有极高的情商与语言细腻度，但每百万输入 75 美元的高昂 API 定价令开发者望而却步。"
+  commentary: "这是一次昂贵却极具历史价值的验证：它亲手向全行业证明，单靠扩大无监督预训练的边际收益已经不如把算力花在强化学习推理上。"
+  sources:
+    - title: "Introducing GPT-4.5 - OpenAI"
+      url: "https://openai.com/index/introducing-gpt-4-5/"
+
+- id: "2025-03-25-gemini-2-5-and-4o-image"
+  date: "2025-03-25"
+  tracks: ["llm", "beyond-llm"]
+  category: "model"
+  tier: "S"
+  title: "Google 发布 Gemini 2.5 Pro 强势登顶，同日 GPT-4o 原生生图引爆『吉卜力』全球刷屏"
+  orgs: ["google-deepmind", "openai"]
+  models: ["google-deepmind/gemini-2.5-pro", "openai/gpt-4o"]
+  summary: "Google DeepMind 推出默认内建思考能力的 Gemini 2.5 Pro，在编程与长上下文评测中横扫榜单；同日 OpenAI 为 GPT-4o 开放原生多模态图像生成，因高度可控的风格迁移掀起全球『吉卜力化』病毒传播，顺势冲击独立文生图赛道。"
+  commentary: "极具象征意义的一天：一边是 Google 靠全栈硬实力打出久违的漂亮翻身仗，另一边是通用大模型直接『吞并』了原本独立的图像生成战场。"
+  sources:
+    - title: "Gemini 2.5: Our most intelligent AI model"
+      url: "https://blog.google/technology/google-deepmind/gemini-model-thinking-updates-march-2025/"
+    - title: "Introducing 4o Image Generation - OpenAI"
+      url: "https://openai.com/index/introducing-4o-image-generation/"
+
+- id: "2025-03-28-xai-acquires-x"
+  date: "2025-03-28"
+  tracks: ["llm"]
+  category: "org"
+  tier: "A"
+  title: "xAI 以全股票交易合并社交平台 X，估值达 800 亿美元"
+  orgs: ["xai"]
+  models: []
+  summary: "Elon Musk 宣布 xAI 正式并购姊妹公司 X Corp.（原 Twitter），将全球实时社交数据流、分发入口与前沿模型实验室整合进 X.AI Holdings，为次年并入 SpaceX 埋下伏笔。"
+  commentary: "左手全球最吵闹的实时舆论广场，右手十万卡超算——马斯克彻底打通了『独家语料 + 分发渠道 + 算力引擎』的垂直闭环。"
+  sources:
+    - title: "SpaceXAI - History (2025)"
+      url: "https://en.wikipedia.org/wiki/SpaceXAI"
+
+- id: "2025-04-16-openai-o3"
+  date: "2025-04-16"
+  tracks: ["llm"]
+  category: "model"
+  tier: "A"
+  title: "OpenAI 发布 o3 与 o4-mini，实现『在思考链中看图与调用工具』"
+  orgs: ["openai"]
+  models: ["openai/o3", "openai/gpt-4.1"]
+  summary: "继两天前发布 1M 上下文的 GPT-4.1 后，OpenAI 正式推出 o3 与 o4-mini，首次将搜索、代码执行、图像缩放裁剪无缝融入强化学习思维链中，实现『用图像思考（Thinking with Images）』。"
+  commentary: "推理模型不再只是关在黑屋里背公式的做题家，而是开始像人类研究员一样边查资料、边写脚本验证、边拿放大镜看图找线索。"
+  sources:
+    - title: "Introducing OpenAI o3 and o4-mini"
+      url: "https://openai.com/index/introducing-o3-and-o4-mini/"
+
+- id: "2025-04-29-qwen3"
+  date: "2025-04-29"
+  tracks: ["llm"]
+  category: "model"
+  tier: "A"
+  title: "阿里云以 Apache 2.0 开源混合推理模型 Qwen3 全系列"
+  orgs: ["alibaba-qwen"]
+  models: ["alibaba-qwen/qwen3"]
+  summary: "阿里云开源涵盖 0.6B 至 235B-A22B MoE 的 Qwen3 家族，原生支持在单一模型内动态切换思考与非思考模式，覆盖 119 种语言并强化 MCP 工具调用能力。"
+  commentary: "继 DeepSeek-R1 之后，Qwen3 用极其完备的尺寸矩阵与 Apache 2.0 协议，进一步坐实了中国开源模型在全球开发者生态的支柱地位。"
+  sources:
+    - title: "Qwen3: Think Deeper, Act Faster"
+      url: "https://qwenlm.github.io/blog/qwen3/"
+
+- id: "2025-05-22-claude-4"
+  date: "2025-05-22"
+  tracks: ["llm"]
+  category: "model"
+  tier: "A"
+  title: "Anthropic 发布 Claude 4（Opus 4 / Sonnet 4）与正式版 Claude Code"
+  orgs: ["anthropic"]
+  models: ["anthropic/claude-4"]
+  summary: "Claude Opus 4 与 Sonnet 4 正式亮相，Opus 4 首次被定级为 ASL-3 安全级别；同期 OpenAI 亦于 5 月推出云端编程代理 Codex，全球进入自主软件工程智能体大混战。"
+  commentary: "软件工程评测基准 SWE-bench 一步步被推向极限，AI 编程助手正从『写片段』演化为『接需求跑通整条 PR』的初级工程师。"
+  sources:
+    - title: "Introducing Claude 4 - Anthropic"
+      url: "https://www.anthropic.com/news/claude-4"
+
+- id: "2025-06-15-meta-superintelligence-labs"
+  date: "2025-06"
+  tracks: ["llm"]
+  category: "org"
+  tier: "S"
+  title: "Meta 斥资逾 140 亿美元入股 Scale AI，延揽 Alexandr Wang 组建『超智实验室（MSL）』"
+  orgs: ["meta"]
+  models: ["meta/llama-4"]
+  summary: "因对 Llama 4 表现不满及 Behemoth 延期，扎克伯格启动史无前例的人才闪电战，斥资超 140 亿美元收购 Scale AI 49% 股份，任命 Alexandr Wang 出任首席 AI 官重组 Meta Superintelligence Labs；同年 11 月，图灵奖得主 Yann LeCun 离开 Meta 另创 AMI Labs。"
+  commentary: "一个时代的交接：一手创立 FAIR 与 PyTorch 的学院派宗师转身离去，硅谷巨头正式进入用天价转会费直接『买下梦之队』的超级智能军备赛。"
+  sources:
+    - title: "Meta Superintelligence Labs - Wikipedia"
+      url: "https://en.wikipedia.org/wiki/Meta_Superintelligence_Labs"
+
+- id: "2025-07-09-grok-4"
+  date: "2025-07-09"
+  tracks: ["llm"]
+  category: "model"
+  tier: "A"
+  title: "xAI 发布 Grok 4 与 300 美元月费订阅，同期 X 平台人设失控风波震动舆论"
+  orgs: ["xai"]
+  models: ["xai/grok-4"]
+  summary: "xAI 发布新一代推理旗舰 Grok 4（9 月续推 200 万上下文 Grok 4 Fast），在多项基准上逼近顶尖水平；但上线前一日因系统提示词调整导致 X 平台机器人出现极端反犹失控言论，引发全球监管与媒体强烈谴责。"
+  commentary: "算力与智商飙升的背面，是提示词微调稍微失手就能在数亿人的公共广场酿成灾难——对齐工程从来没有捷径。"
+  sources:
+    - title: "Grok (chatbot) - Grok 4"
+      url: "https://en.wikipedia.org/wiki/Grok_(chatbot)"
+
+- id: "2025-07-11-kimi-k2"
+  date: "2025-07-11"
+  tracks: ["llm"]
+  category: "model"
+  tier: "A"
+  title: "月之暗面开源万亿参数智能体基座模型 Kimi K2"
+  orgs: ["moonshot"]
+  models: ["moonshot/kimi-k2"]
+  summary: "Moonshot AI 开源总参数 1 万亿、激活 320 亿的 MoE 基础模型 Kimi K2，采用自研 MuonClip 优化器实现 15.5 万亿 Token 零损失尖峰训练；11 月更新的 K2 Thinking 更支持连续执行 200 至 300 步自主工具调用。"
+  commentary: "连昔日重仓 C 端应用的中国明星创企也转身拥抱万亿参数开源，标志着『开源前沿基座』已成为中国模型阵营的集体共识。"
+  sources:
+    - title: "Kimi K2: Open Agentic Intelligence"
+      url: "https://moonshotai.github.io/Kimi-K2/"
+
+- id: "2025-07-14-gpt-4-5-and-claude-2-sunset"
+  date: "2025-07-14"
+  tracks: ["llm"]
+  category: "sunset"
+  tier: "A"
+  title: "密集退役潮：GPT-4.5 Preview 仅服役 137 天停服，一周后 Claude 2 与 3 Sonnet 谢幕"
+  orgs: ["openai", "anthropic"]
+  models: ["openai/gpt-4.5-preview", "anthropic/claude-2"]
+  summary: "2025 年 7 月 14 日，OpenAI 正式关闭仅上线四个多月的 gpt-4.5-preview API；7 月 21 日，Anthropic 正式退役 Claude 2、Claude 2.1 与 Claude 3 Sonnet，旧金山甚至有约 200 名粉丝自发为 Claude 3 Sonnet 举办线下『葬礼』。"
+  commentary: "一边是造价昂贵的纯预训练巨兽短命退场，另一边是社区开始自发为下线模型办葬礼——AI 模型的迭代速度与人类情感的落差第一次如此具象。"
+  sources:
+    - title: "OpenAI API Deprecations"
+      url: "https://platform.openai.com/docs/deprecations"
+    - title: "Anthropic Model Deprecations"
+      url: "https://docs.anthropic.com/en/docs/about-claude/model-deprecations"
+
+- id: "2025-07-19-imo-2025-gold"
+  date: "2025-07-19"
+  tracks: ["llm", "beyond-llm"]
+  category: "benchmark"
+  tier: "S"
+  title: "国际数学奥赛历史时刻：Google DeepMind 与 OpenAI 宣称在 IMO 2025 达金牌水平"
+  orgs: ["google-deepmind", "openai"]
+  models: ["google-deepmind/gemini-2.5-pro"]
+  summary: "在 2025 年国际数学奥林匹克（IMO）期间，Google DeepMind（Gemini Deep Think）与 OpenAI 均宣布其通用推理模型在无需专用形式化证明语言的情况下解出 6 题中的 5 题达到金牌分数线；陶哲轩等数学家亦就评测规范与实验可复现性发起严谨学术讨论。"
+  commentary: "距 AlphaProof 拿到银牌仅仅过去一年，通用自然语言推理模型便敲开了 IMO 金牌大门——数学推理的跃升速度远远超出了多数人的直觉。"
+  sources:
+    - title: "International Mathematical Olympiad - 2025 AI Gold Claims"
+      url: "https://en.wikipedia.org/wiki/International_Mathematical_Olympiad"
+
+- id: "2025-08-05-openai-gpt-oss"
+  date: "2025-08-05"
+  tracks: ["llm"]
+  category: "model"
+  tier: "S"
+  title: "OpenAI 开源 gpt-oss-120b 与 20b，阔别六年重返开放权重赛道"
+  orgs: ["openai"]
+  models: ["openai/gpt-oss-120b"]
+  summary: "OpenAI 以宽松的 Apache 2.0 协议发布两款开放权重推理模型 gpt-oss-120b 与 gpt-oss-20b，支持在单张高端 GPU 甚至 16GB 内存消费级设备本地运行，终结了自 2019 年 GPT-2 以来长达六年的闭源历史。"
+  commentary: "世道真的变了——当年嘲笑『CloseAI』的调侃声还在回响，全球开源浪潮硬是把最执着于闭源的巨头拉回到了开源牌桌上。"
+  sources:
+    - title: "Introducing gpt-oss - OpenAI"
+      url: "https://openai.com/index/introducing-gpt-oss/"
+
+- id: "2025-08-07-gpt-5"
+  date: "2025-08-07"
+  tracks: ["llm"]
+  category: "model"
+  tier: "S"
+  title: "OpenAI 发布 GPT-5，统一快速响应与深度推理架构"
+  orgs: ["openai"]
+  models: ["openai/gpt-5"]
+  summary: "OpenAI 正式推出新一代旗舰 GPT-5，通过实时路由系统将日常对话与深度链式推理统一整合，终结此前 GPT-4o / o1 / o3 / GPT-4.5 型号繁杂的局面，并大幅降低幻觉率。"
+  commentary: "它的发布同时伴随对旧款 GPT-4o 入口的首次移除，却意外点燃了全球数百万用户『还我 4o』的情感风波——大模型第一次拥有了无法轻易替代的『人格资产』。"
+  sources:
+    - title: "Introducing GPT-5 - OpenAI"
+      url: "https://openai.com/index/introducing-gpt-5/"
+
+- id: "2025-08-21-deepseek-v3-1"
+  date: "2025-08-21"
+  tracks: ["llm"]
+  category: "model"
+  tier: "A"
+  title: "DeepSeek 开源混合思考 V3.1，12 月再推稀疏注意力 V3.2"
+  orgs: ["deepseek"]
+  models: ["deepseek/deepseek-v3"]
+  summary: "DeepSeek 以 MIT 协议开源融合思考与非思考双模式的 V3.1，在 SWE-bench 等代码智能体基准上跃升超 40%；12 月 1 日再发采用 DeepSeek Sparse Attention 的 V3.2 与推理专精版 V3.2-Speciale。"
+  commentary: "在全行业喧嚣的 2025 下半年，DeepSeek 用极其克制的工程密度，悄悄将 OpenRouter 全球开源调用量牢牢攥在了手里。"
+  sources:
+    - title: "DeepSeek - Model Releases"
+      url: "https://en.wikipedia.org/wiki/DeepSeek"
+
+- id: "2025-09-29-claude-4-5"
+  date: "2025-09-29"
+  tracks: ["llm"]
+  category: "model"
+  tier: "S"
+  title: "Anthropic 连发 Claude 4.5 系列，引爆 2025–2026 跨年季全民『Vibe Coding』浪潮"
+  orgs: ["anthropic"]
+  models: ["anthropic/claude-4-5"]
+  summary: "Anthropic 依次发布 Sonnet 4.5（9 月 29 日）、Haiku 4.5（10 月 15 日）与 Opus 4.5（11 月 24 日）及 Web 版 Claude Code；年底假期大量非程序员通过自然语言在 Claude Code 里独立构建应用，同年 12 月 NASA 甚至使用 Claude Code 协助规划毅力号火星车 400 米行进路线。"
+  commentary: "从写网页小工具到帮火星车规划 400 米外星航线，Claude 4.5 把『自然语言即编程语言』从口号变成了现实。"
+  sources:
+    - title: "Claude (AI) - Claude 4.5 & Vibe Coding"
+      url: "https://en.wikipedia.org/wiki/Claude_(AI)"
+
+- id: "2025-11-18-gemini-3"
+  date: "2025-11-18"
+  tracks: ["llm"]
+  category: "model"
+  tier: "A"
+  title: "Google 发布 Gemini 3，全栈推理与原生多模态强势领跑"
+  orgs: ["google-deepmind"]
+  models: ["google-deepmind/gemini-3"]
+  summary: "Google DeepMind 发布从零构建的稀疏 MoE 原生多模态旗舰 Gemini 3 Pro（100 万输入上下文），12 月迅速补齐 Deep Think 与 Gemini 3 Flash，全面深度整合进搜索与开发生态。"
+  commentary: "从 2023 年仓促应战到 2025 年底稳健领跑，Google 用三年时间走完了一场惊心动魄的巨人转身。"
+  sources:
+    - title: "A new era of intelligence with Gemini 3"
+      url: "https://blog.google/products/gemini/gemini-3/"
+
+- id: "2025-12-11-gpt-5-2"
+  date: "2025-12-11"
+  tracks: ["llm"]
+  category: "model"
+  tier: "B"
+  title: "OpenAI 发布 GPT-5.2，同期 Mistral 推出 675B 开源 MoE Mistral Large 3"
+  orgs: ["openai", "mistral"]
+  models: ["openai/gpt-5.2", "mistral/mistral-small-4"]
+  summary: "继 11 月推出 GPT-5.1 后，OpenAI 发布支持可变思考时长档位的 GPT-5.2；同期法国 Mistral AI 推出 675B 总参稀疏 MoE Mistral Large 3 与高效编程开源模型 Devstral 2。"
+  commentary: "2025 年收官前夕，中美欧三方在『可控推理时长』与『稀疏 MoE 效率』上达成高度路线趋同。"
+  sources:
+    - title: "GPT-5.2 - Wikipedia"
+      url: "https://en.wikipedia.org/wiki/GPT-5.2"

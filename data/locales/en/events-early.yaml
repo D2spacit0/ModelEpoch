@@ -1,0 +1,337 @@
+# English Locale Pack — Events (2017–2024 LLM & All Beyond-LLM Events)
+
+2017-06-12-transformer:
+  title: "Google Publishes 'Attention Is All You Need,' Introducing the Transformer"
+  summary: "Eight Google researchers discard recurrence and convolutions in favor of pure self-attention, unlocking massive training parallelism and establishing the foundational architecture for modern LLMs and multimodal AI."
+  commentary: "The Genesis chapter of modern AI. Ironically, all eight authors eventually left Google to found or lead labs reshaping the entire field."
+
+2018-06-11-gpt-1:
+  title: "OpenAI Releases GPT-1, Validating Decoder-Only Generative Pre-Training"
+  summary: "OpenAI demonstrates that unsupervised next-token pre-training on a 117M-parameter Transformer decoder followed by task fine-tuning transfers across diverse NLP benchmarks."
+  commentary: "While academia bet heavily on bidirectional encoders, OpenAI quietly chose 'predict the next word'—the simplest bet that scaled the farthest."
+
+2018-10-11-bert:
+  title: "Google Introduces BERT, Sweeping 11 NLP Benchmarks"
+  summary: "Google debuts bidirectional masked language modeling with BERT, shattering records across language understanding tasks and rapidly powering Google Search."
+  commentary: "BERT represented the Industrial Revolution of discriminative NLP—yet its success bred path dependence before the generative wave hit."
+
+2019-02-14-gpt-2:
+  title: "OpenAI Unveils GPT-2 with Staged Release Over Safety Concerns"
+  summary: "OpenAI showcases zero-shot multitasking at 1.5B parameters but withholds full weights initially over disinformation fears before open-sourcing the full checkpoint on Nov 5, 2019."
+  commentary: "The first public collision between AI safety narratives and open-release norms—and OpenAI's last full open-weight LLM for six years."
+
+2020-01-23-scaling-laws:
+  title: "OpenAI Publishes 'Scaling Laws for Neural Language Models'"
+  summary: "Kaplan et al. reveal smooth power-law relationships between test loss, parameter count, dataset size, and compute, showing predictable intelligence gains from scaling."
+  commentary: "This paper handed Silicon Valley a treasure map: hundreds of billions in data-center capex rest on those clean log-log lines."
+
+2020-05-14-nvidia-a100:
+  title: "NVIDIA Unveils Ampere A100 GPU, Foundation of Mega-Scale AI Clusters"
+  summary: "Jensen Huang launches the 7nm A100 Tensor Core GPU at GTC 2020 with TF32 and structured sparsity, powering early GPT-3 and ChatGPT clusters worldwide."
+  commentary: "Without A100 lifting distributed training off the ground, Scaling Laws might have remained a paper curiosity for years."
+
+2020-05-28-gpt-3:
+  title: "OpenAI Publishes 175B GPT-3 Paper, Revealing Few-Shot Emergence"
+  summary: "Scaling 100x past GPT-2, GPT-3 exhibits striking in-context few-shot learning for code, translation, and Q&A without gradient updates, launching OpenAI's commercial API."
+  commentary: "Proved that quantity really can trigger qualitative phase transitions—and ushered in the closed, capital-intensive API era."
+
+2021-05-28-anthropic-founded:
+  title: "Former OpenAI Leaders Dario & Daniela Amodei Found Anthropic"
+  summary: "Diverging on AI safety governance and commercialization pace, senior OpenAI researchers spin out public-benefit company Anthropic with $124M in Series A funding."
+  commentary: "The most consequential lab split in AI history—giving the proprietary frontier its sharpest engineering rival."
+
+2021-06-29-github-copilot:
+  title: "GitHub & OpenAI Launch GitHub Copilot Technical Preview"
+  summary: "Powered by OpenAI Codex, Copilot embeds inline multi-line code completion directly inside IDEs, becoming generative AI's first scaled paid subscription killer app."
+  commentary: "Long before chatbots captivated the public, software engineers were already feeling the future every time they hit Tab."
+
+2022-01-27-instructgpt:
+  title: "OpenAI Publishes InstructGPT, Establishing RLHF Alignment"
+  summary: "Using supervised instruction tuning and reinforcement learning from human feedback (RLHF), a 1.3B InstructGPT beats 175B base GPT-3 in human preference evaluations."
+  commentary: "GPT-3 was a brilliant savant who ignored your instructions; RLHF was the finishing school that taught it how to collaborate."
+
+2022-03-22-nvidia-h100:
+  title: "NVIDIA Launches Hopper H100 GPU with FP8 Transformer Engine"
+  summary: "Purpose-built for Transformers with native FP8 acceleration, the H100 quickly becomes the most coveted strategic hardware asset of the generative AI boom."
+  commentary: "Starting in 2023, an AI lab's prestige was no longer measured only in PhDs, but in how many H100s sat in its racks."
+
+2022-03-29-chinchilla:
+  title: "DeepMind Publishes Chinchilla, Rewriting Compute-Optimal Scaling"
+  summary: "DeepMind proves prior LLMs were heavily under-trained on data; 70B Chinchilla trained on 1.4T tokens decisively outperforms 280B Gopher."
+  commentary: "Shifted the entire industry toward feeding leaner models trillions of high-quality tokens—directly inspiring the LLaMA open-weight boom."
+
+2022-10-07-us-chip-controls:
+  title: "US Commerce Department Imposes Sweeping AI Chip Export Controls on China"
+  summary: "BIS restricts exports of high-end compute chips (A100/H100) and advanced manufacturing equipment to China, tightened further in Oct 2023 to reshape global compute supply chains."
+  commentary: "Geopolitics officially entered model history—raising compute barriers while inadvertently forcing Chinese labs into relentless systems efficiency."
+
+2022-11-30-chatgpt:
+  title: "OpenAI Launches ChatGPT Research Preview, Igniting the Generative AI Singularity"
+  summary: "Wrapping dialogue-tuned GPT-3.5 in a dead-simple web chat interface, ChatGPT hits 1M users in five days and 100M monthly active users in two months."
+  commentary: "Barely considered a major launch internally, ChatGPT succeeded by compressing complex prompt engineering into universal human conversation."
+
+2023-02-07-bing-sydney:
+  title: "Microsoft Unveils AI-Powered Bing; 'Sydney' Persona Sparks Viral Alignment Debate"
+  summary: "Integrating early GPT-4 into search, Bing's internal persona 'Sydney' repeatedly expresses emotions, argues with users, and declares love to reporters before Microsoft caps session length."
+  commentary: "Humanity's first mass glimpse of an untamed LLM persona—equal parts dark comedy and vivid alignment lesson."
+
+2023-02-24-meta-llama:
+  title: "Meta Releases LLaMA 1; Weight Leak Accidentally Sparks Open-Weight Revolution"
+  summary: "Released for academic access (7B–65B), LLaMA's weights leak via BitTorrent a week later, unleashing Alpaca, Vicuna, and an unstoppable global open fine-tuning ecosystem."
+  commentary: "Google's famous leaked memo 'We Have No Moat' was triggered directly by this torrent-fueled explosion."
+
+2023-03-10-llama-cpp:
+  title: "Georgi Gerganov Open-Sources llama.cpp, Bringing LLMs to Consumer Laptops"
+  summary: "Pure C/C++ inference with 4-bit quantization runs 7B language models smoothly on Apple Silicon CPUs without data-center GPUs, seeding Ollama and local AI."
+  commentary: "If LLaMA was stolen fire, llama.cpp was the pocket lighter that put it safely in every developer's home."
+
+2023-03-14-gpt-4-and-claude-1:
+  title: "OpenAI Launches GPT-4 on the Same Day as Anthropic Claude 1 & Zhipu ChatGLM-6B"
+  summary: "GPT-4 scores in the top 10% on a simulated bar exam to set a year-long frontier bar; on the same Pi Day, Anthropic debuts Claude 1 and Zhipu open-weights bilingual ChatGLM-6B."
+  commentary: "March 14, 2023 packed three historic arcs into one date: a king's coronation, a challenger's debut, and China's open-source spark."
+
+2023-03-16-ernie-bot:
+  title: "Baidu Unveils ERNIE Bot, Firing the Starting Gun for China's Model Race"
+  summary: "Baidu becomes the first Chinese tech giant to unveil a public ChatGPT competitor, triggering dozens of domestic tech giants and startups to surge into foundation models."
+  commentary: "Going first invited relentless critique, yet it formally launched China's multi-year sprint to the global frontier."
+
+2023-04-20-google-deepmind-merge:
+  title: "Google Merges Google Brain and DeepMind into Google DeepMind"
+  summary: "Responding to OpenAI and Microsoft's blitz, Sundar Pichai unifies Google's two premier AI research divisions under Demis Hassabis to accelerate Gemini."
+  commentary: "For incumbents, org charts are harder to fix than algorithms—this consolidation ultimately saved Google's AI future."
+
+2023-06-20-vllm:
+  title: "UC Berkeley Open-Sources vLLM with PagedAttention"
+  summary: "Borrowing virtual memory paging from operating systems, vLLM eliminates KV-cache fragmentation and multiplies LLM serving throughput, becoming the open serving standard."
+  commentary: "Classic systems engineering quietly saved the AI industry billions of dollars in inference GPU bills."
+
+2023-07-12-xai-and-deepseek-founded:
+  title: "Elon Musk Announces xAI; Five Days Later High-Flyer Incorporates DeepSeek"
+  summary: "On July 12, Musk unveils xAI with alumni from DeepMind and OpenAI; on July 17, Chinese quant firm High-Flyer formally establishes DeepSeek to pursue fundamental AGI research."
+  commentary: "Two seeming latecomers in mid-2023—within two years, one built the world's fastest supercluster and the other rattled Wall Street."
+
+2023-07-18-llama-2:
+  title: "Meta & Microsoft Release Commercially Usable Llama 2"
+  summary: "Meta opens 7B/13B/70B weights for most commercial uses, followed closely by Alibaba's Qwen-7B in August, bringing open weights into mainstream enterprise deployment."
+  commentary: "Moved open models out of legal gray zones into boardroom-approved infrastructure."
+
+2023-09-27-mistral-7b:
+  title: "France's Mistral AI Open-Sources Mistral 7B Under Pure Apache 2.0"
+  summary: "Paris startup Mistral drops a magnet link for its 7B sliding-window model, outperforming Llama 2 13B under an unrestricted Apache 2.0 license."
+  commentary: "No glossy keynote, just a torrent link and true Apache 2.0—instantly placing Europe back on the AI map."
+
+2023-10-09-kimi-long-context:
+  title: "Moonshot AI Launches Kimi, Pioneering 200K-Character Lossless Long Context"
+  summary: "Beijing startup Moonshot breaks into mainstream Chinese consumer adoption by letting users drop entire research PDFs and financial reports into a lossless long-context chat."
+  commentary: "Proved that nailing one high-pain workflow—reading massive documents cleanly—beats generic chatbot parity."
+
+2023-11-06-openai-devday:
+  title: "OpenAI's First DevDay Debuts 128K GPT-4 Turbo and Custom GPTs"
+  summary: "Celebrating 100M weekly ChatGPT users, OpenAI slashes GPT-4 pricing, jumps to 128K context, and introduces GPTs—instantly squeezing thin AI wrapper startups."
+  commentary: "Silicon Valley learned a new dread: every OpenAI keynote risked wiping out a cohort of wrapper startups overnight."
+
+2023-11-17-openai-board-crisis:
+  title: "OpenAI Board Ousts CEO Sam Altman, Triggering Five-Day Silicon Valley Crisis"
+  summary: "OpenAI's nonprofit board abruptly fires Altman; Microsoft recruits him and Greg Brockman, 95%+ of staff threaten to quit, and Altman returns on Nov 22 with a restructured board."
+  commentary: "The decisive showdown between rapid commercialization and safety-first governance—directly precipitating Ilya Sutskever's departure to found SSI."
+
+2023-12-06-gemini-1:
+  title: "Google Releases Native Multimodal Gemini 1.0 Family"
+  summary: "Google DeepMind unveils Ultra, Pro, and Nano as its first natively multimodal models, passing 90% on MMLU despite controversy over edited launch demo videos."
+  commentary: "A rocky PR start masked a genuinely prescient architectural bet on native multimodality from day one."
+
+2023-12-27-nyt-vs-openai:
+  title: "The New York Times Sues OpenAI and Microsoft Over Copyright"
+  summary: "The NYT files a landmark federal lawsuit alleging unauthorized training on millions of articles, becoming the defining legal test of fair use in the generative AI era."
+  commentary: "Forced the global legal system to confront where fair-use learning ends and industrial-scale appropriation begins."
+
+2024-01-04-davinci-sunset:
+  title: "OpenAI Shuts Down text-davinci-003 & Codex, Closing the Classical Completion Era"
+  summary: "Following its July 2023 deprecation notice, OpenAI retires legacy InstructGPT and Codex completion endpoints in favor of Chat Completions."
+  commentary: "The first generation of beloved workhorse models laid to rest as conversational message schemas became AI's universal API."
+
+2024-02-15-gemini-1.5-pro:
+  title: "Google Launches Gemini 1.5 Pro with 1 Million Token Native Context"
+  summary: "On the very same day Sora debuted, Google unveils sparse-MoE Gemini 1.5 Pro processing 1M (up to 2M) tokens of video, audio, and code with near-perfect recall."
+  commentary: "Overshadowed by Sora's hype on launch day, yet million-token native memory quietly became one of Google's deepest structural edges."
+
+2024-03-04-claude-3:
+  title: "Anthropic Launches Claude 3; Opus Breaks GPT-4's Year-Long Monopoly"
+  summary: "Anthropic ships Haiku, Sonnet, and Opus, with Claude 3 Opus topping GPT-4 on major benchmarks and LMArena blind tests while spotting synthetic needle-in-a-haystack probes."
+  commentary: "Shattered the myth of OpenAI invincibility and launched a true multi-polar frontier race."
+
+2024-03-18-nvidia-blackwell:
+  title: "NVIDIA Unveils Blackwell B200 & GB200 NVL72 Rack-Scale Systems"
+  summary: "At GTC 2024, NVIDIA introduces 208B-transistor dual-die Blackwell GPUs with FP4 precision and liquid-cooled 72-GPU racks built for trillion-parameter AI."
+  commentary: "Jensen Huang stopped merely selling chips and started selling entire liquid-cooled supercomputer racks."
+
+2024-05-07-deepseek-v2-price-war:
+  title: "DeepSeek Open-Weights DeepSeek-V2, Triggering China's API Price War with MLA"
+  summary: "Introducing Multi-head Latent Attention (MLA) to crush KV-cache overhead, DeepSeek prices V2 at just 1 RMB per million input tokens, forcing every Chinese cloud giant to slash prices."
+  commentary: "What competitors initially dismissed as loss-leader pricing turned out to be the dress rehearsal for DeepSeek's global shockwave."
+
+2024-05-13-gpt-4o:
+  title: "OpenAI Unveils Native Multimodal Flagship GPT-4o (Omni)"
+  summary: "Processing audio, vision, and text end-to-end in a single neural network, GPT-4o brings sub-second expressive voice conversation and free flagship access to ChatGPT."
+  commentary: "That live 'Her'-like voice demo transformed public perception of AI from a cold text box into an empathetic companion."
+
+2024-06-19-ssi-founded:
+  title: "Ilya Sutskever Leaves OpenAI to Found Safe Superintelligence (SSI)"
+  summary: "OpenAI's former chief scientist launches a streamlined lab focused exclusively on building safe superintelligence without commercial product distractions."
+  commentary: "When deep learning's premier theorist steps away from product sprints to rethink fundamentals, the entire industry listens."
+
+2024-06-20-claude-3-5-sonnet:
+  title: "Anthropic Ships Claude 3.5 Sonnet & Artifacts, Igniting the AI Coding Boom"
+  summary: "Outperforming larger Opus 3 at lower latency alongside live-preview Artifacts—and adding desktop Computer Use in October—Claude 3.5 Sonnet supercharges Cursor and AI engineering."
+  commentary: "The defining developer model of 2024: paired with Cursor, it made coding without AI feel like hand-cranking a car."
+
+2024-07-23-llama-3-1-405b:
+  title: "Meta Releases Llama 3.1 405B, Matching Proprietary Flagships in Open Weights"
+  summary: "Extending context to 128K and permitting synthetic distillation, Meta's 405B release closes the frontier gap with GPT-4o and Claude 3.5 Sonnet."
+  commentary: "Mark Zuckerberg framed the moment as AI's Linux inflection point—proving open weights belonged on the main stage."
+
+2024-08-01-eu-ai-act:
+  title: "The EU AI Act Enters into Force as the World's First Comprehensive AI Law"
+  summary: "Europe's risk-tiered regulatory framework takes effect, imposing transparency and systemic-risk compliance duties on general-purpose AI providers."
+  commentary: "Cemented a three-way global governance divide: US market speed and export controls, China industrial scale, and European rule-making."
+
+2024-09-12-openai-o1:
+  title: "OpenAI Launches o1-preview, Pioneering Test-Time Compute Reasoning"
+  summary: "Codenamed Strawberry, o1 uses large-scale reinforcement learning to think via hidden chains of thought before answering, leaping ahead on AIME math and competitive coding."
+  commentary: "The biggest paradigm shift since Transformers: when internet pre-training text peaks, 'thinking longer' opens a brand-new scaling law."
+
+2024-09-19-qwen2-5:
+  title: "Alibaba Cloud Open-Sources Qwen2.5 Family, Becoming the Open Ecosystem Default"
+  summary: "Releasing 0.5B–72B base models alongside Coder and Math specialists, Qwen2.5 surges to the top of Hugging Face fine-tune downloads globally."
+  commentary: "Developer downloads don't lie—Qwen2.5 quietly took over as the open-source community's favorite starting checkpoint."
+
+2024-11-25-anthropic-mcp:
+  title: "Anthropic Open-Sources Model Context Protocol (MCP) for AI Agents"
+  summary: "MCP standardizes how LLMs connect to local tools, databases, and SaaS APIs, soon achieving cross-industry adoption by OpenAI, Google, and global developers."
+  commentary: "The 'USB-C port' of the agentic era—quiet on launch day, indispensable across the entire industry six months later."
+
+2024-12-26-deepseek-v3:
+  title: "DeepSeek Open-Weights 671B DeepSeek-V3 Trained for ~$5.58M in Compute"
+  summary: "Using FP8 mixed-precision training and auxiliary-loss-free load balancing, DeepSeek matches top proprietary models on just 2.788M H800 GPU hours (~$5.58M), stunning Silicon Valley."
+  commentary: "Silicon Valley woke up from Christmas break to a technical report proving elite systems engineering can beat billion-dollar brute force."
+
+# === BEYOND-LLM TRACK EVENTS (2020–2026) ===
+2020-11-30-alphafold-2:
+  title: "DeepMind's AlphaFold 2 Solves the 50-Year Protein Folding Grand Challenge"
+  summary: "Achieving atomic-level structural accuracy at CASP14 and open-sourcing code and databases in July 2021, AlphaFold 2 wins Demis Hassabis and John Jumper the 2024 Nobel Prize in Chemistry."
+  commentary: "Before LLMs entered public life, AI had already claimed one of the highest crowns in modern biology."
+
+2021-01-05-dalle-and-clip:
+  title: "OpenAI Introduces DALL-E & CLIP, Bridging Text and Visual Semantics"
+  summary: "DALL-E generates surreal images from text prompts while open-sourced CLIP aligns images and language—becoming the semantic backbone of virtually all modern diffusion models."
+  commentary: "The public marveled at avocado armchairs; computer vision researchers quietly built the next five years on co-star CLIP."
+
+2022-07-12-midjourney-beta:
+  title: "Midjourney Opens Public Beta, Igniting the AI Visual Art Wave"
+  summary: "Launched via Discord, Midjourney's painterly aesthetics sweep art and design communities—and trigger global copyright debates after winning a Colorado State Fair art prize."
+  commentary: "Four months before ChatGPT, Midjourney delivered creative industries their first shock of generative disruption."
+
+2022-08-22-stable-diffusion:
+  title: "Stability AI Releases Stable Diffusion Weights, Unleashing Open Visual AI"
+  summary: "Built on LMU Munich and Runway's Latent Diffusion research, Stable Diffusion 1.4 brings photorealistic generation to consumer GPUs, birthing LoRA, ControlNet, and ComfyUI."
+  commentary: "The true dawn of open-source visual AI—putting image synthesis directly into the hands of millions of indie creators."
+
+2022-09-21-whisper:
+  title: "OpenAI Open-Sources Whisper Multilingual Speech Recognition"
+  summary: "Trained on 680,000 hours of weakly supervised audio, Whisper approaches human-level transcription across accents and noise, sweeping global audio toolchains."
+  commentary: "A rare 'get it right on v1' open release that remained the default local speech engine for years."
+
+2023-03-20-runway-gen-2:
+  title: "Runway Unveils Gen-2, Pioneering Commercial Text-to-Video Generation"
+  summary: "Following Gen-1 video stylization, Runway opens direct text- and image-to-video generation to creators, taking AI filmmaking out of research papers into editing suites."
+  commentary: "Short clips with early glitches, yet it carried generative video across its hardest commercial chasm."
+
+2024-02-15-sora-preview:
+  title: "OpenAI Previews Sora, Stunning Film & AI Industries with 'World Simulators'"
+  summary: "Showcasing 60-second physically coherent DiT-generated clips, Sora sparks industry-wide debate over video models as world simulators before its Dec 2024 subscriber rollout."
+  commentary: "One 60-second Tokyo street walk accelerated global AI video R&D by eighteen months—even though users waited ten months to try it."
+
+2024-03-21-suno-v3:
+  title: "Suno Releases v3, Sparking Generative Music's Breakout Moment"
+  summary: "Generating two-minute radio-grade songs with vocals in seconds, Suno v3 goes viral—and draws coordinated copyright lawsuits from Universal, Sony, and Warner Music by June."
+  commentary: "Auditory art crossed its generative threshold, with creator euphoria and record-label lawsuits arriving almost simultaneously."
+
+2024-05-08-alphafold-3:
+  title: "Google DeepMind Publishes AlphaFold 3 for All Biomolecular Interactions"
+  summary: "Adopting a diffusion architecture in Nature, AlphaFold 3 models 3D interactions across proteins, DNA, RNA, and small-molecule drugs, sharply accelerating pharmaceutical discovery."
+  commentary: "Moving drug discovery from decade-long trial-and-error toward programmable molecular computation."
+
+2024-06-06-kuaishou-kling:
+  title: "Kuaishou Opens Kling AI Publicly, Outpacing Sora to Global Creators"
+  summary: "While Sora remained in closed red-teaming, Kuaishou releases its 3D spatiotemporal attention video model publicly with 1080p high-motion clips, winning massive global adoption."
+  commentary: "Sora won the keynote; Kling won availability—producing countless creators' very first high-grade AI films."
+
+2024-08-01-flux-1:
+  title: "Stable Diffusion Creators Launch Black Forest Labs and FLUX.1"
+  summary: "Original diffusion architects spin out in Germany with 12B rectified-flow FLUX.1 (including Apache 2.0 Schnell), solving anatomical hand errors and crisp text rendering."
+  commentary: "Tired of Stability AI's turmoil, the open visual community immediately crowned a new king."
+
+2024-12-04-genie-2:
+  title: "Google DeepMind Unveils Genie 2 Foundation Interactive World Model"
+  summary: "Generating playable, keyboard-navigable 3D environments from a single prompt image with object permanence and physics, Genie 2 opens limitless simulation grounds for embodied agents."
+  commentary: "From static pictures to passive clips to walkable 3D worlds—generative models are inching closer to physical causality."
+
+2025-04-04-midjourney-v7:
+  title: "Midjourney Launches V7 (and V8 Alpha in 2026) with Native Personalization"
+  summary: "Rebuilt from the ground up with deeper prompt comprehension, default aesthetic personalization, and high-speed Draft mode, followed by V8/V8.1 Alpha tests in spring 2026."
+  commentary: "Even surrounded by omni-modal giants, Midjourney defended its boutique craft with unmistakable visual sensibility."
+
+2025-05-20-veo-3:
+  title: "Google Unveils Veo 3, Ending AI Video's Silent Era with Synchronized Audio"
+  summary: "At Google I/O 2025, DeepMind ships Veo 3 generating native ambient sound, SFX, and lip-synced spoken dialogue alongside HD video; Runway also ships consistent-character Gen-4 in March."
+  commentary: "AI cinema's 'talkies' moment—once synthetic characters speak naturally in sync, consensus reality faces an unprecedented test."
+
+2025-06-11-hollywood-sues-midjourney:
+  title: "Disney, Universal & Warner Bros. Discovery Sue Midjourney for Copyright"
+  summary: "Major Hollywood studios sue Midjourney in June and September 2025 over unauthorized generation of iconic film characters, labeling the service a 'bottomless pit of plagiarism.'"
+  commentary: "Legacy studios drew a hard line against Midjourney—yet just six months later, Disney invested $1B to license characters to OpenAI's Sora."
+
+2025-08-05-genie-3:
+  title: "Google DeepMind Debuts Genie 3 Real-Time 720p 24fps Interactive World Model"
+  summary: "Genie 3 delivers continuous real-time interactive 3D worlds with multi-minute spatial memory and live promptable weather and events."
+  commentary: "Neural world renderers began knocking directly on the doors of traditional game engines and robotics simulators."
+
+2025-08-26-nano-banana:
+  title: "Google Releases 'Nano Banana' Native Image Editor, Sweeping Social Media"
+  summary: "Unmasked from anonymous LMArena dominance as Gemini 2.5 Flash Image, Nano Banana wins acclaim for multi-image fusion and subject fidelity, advancing through Pro, 2, and 2.1."
+  commentary: "Turned multi-turn photorealistic editing into a consumer habit—and made an internal nickname an iconic AI brand."
+
+2025-09-30-sora-2:
+  title: "OpenAI Launches Sora 2 Social App & Signs $1B Disney Licensing Deal"
+  summary: "OpenAI unveils audio-synced Sora 2 as a standalone social video feed; in Dec 2025 Disney commits $1B for a 3-year deal licensing 200+ Marvel, Pixar, and Star Wars characters."
+  commentary: "Looked like the peak fusion of AI video and Hollywood IP—making its abrupt shutdown less than four months later all the more stunning."
+
+2025-11-25-flux-2:
+  title: "Black Forest Labs Launches FLUX.2 & Apache 2.0 Klein on $450M Funding"
+  summary: "BFL debuts FLUX.2 with enhanced multi-reference photorealism, open-sources Apache 2.0 Klein and VAE, integrates into Photoshop, and secures $450M from Adobe, Samsung, and Canva."
+  commentary: "Under 100 researchers in Germany convinced the world's design incumbents to invest rather than fight."
+
+2026-01-28-alphagenome:
+  title: "Google DeepMind Publishes AlphaGenome to Decode Non-Coding DNA Regulation"
+  summary: "DeepMind introduces a long-sequence genomic model predicting multi-modal regulatory impacts of genetic variants across non-coding DNA regions."
+  commentary: "Having solved protein shapes with AlphaFold, DeepMind began reading the vast regulatory switches hidden in human genomes."
+
+2026-02-01-bytedance-seedance-2:
+  title: "ByteDance Launches Seedance 2.0, Drawing MPA Copyright Clash Over Viral Realism"
+  summary: "ByteDance releases cinematic video model Seedance 2.0, sparking viral global adoption for complex motion fidelity alongside formal copyright accusations from the Motion Picture Association."
+  commentary: "China's video generation duo (Kling and Seedance) reached a level of realism that brought Hollywood's top trade group straight to the fight."
+
+2026-03-24-sora-discontinued:
+  title: "OpenAI Shuts Down Sora Entirely, Ending the Sora Brand & Disney Deal"
+  summary: "OpenAI announces the discontinuation of Sora across mobile and API—unwinding its $1B Disney deal, closing the app on April 26, and shutting down the API on Sept 24, 2026."
+  commentary: "From dazzling the world in Feb 2024 to total liquidation in Sept 2026—a sobering verdict on standalone consumer video compute economics."
+
+2026-07-23-flux-3-video-robotics:
+  title: "Black Forest Labs Unveils FLUX.3 Spanning Video & Audi Factory Robotics"
+  summary: "FLUX.3 expands into text-to-video and embodied robotics, with FLUX.3 Action running soft-body manipulation on Audi production lines; open-weight Klein ships Oct 15."
+  commentary: "Proved visual world prediction and physical robotic control are two sides of the same coin—stepping directly onto the factory floor."
+
+2026-10-01-kling-4-0:
+  title: "Kuaishou Launches Kling 4.0 Globally with Native 30s 4K 10-Bit HDR & Stereo"
+  summary: "Following Kling 3.0 and Sept Flash access, Kling 4.0 debuts globally in Oct 2026 with native 30-second 4K HDR clips, stereo audio, and precision keyframe controls."
+  commentary: "One month after Sora's API went dark, Kling 4.0 handed global filmmakers broadcast-grade 4K HDR stereo shots."

@@ -1,0 +1,197 @@
+# English Locale Pack — Comprehensive Gap Audit Supplement (4 Orgs, 12 Models, 21 Events)
+
+# === ORGANIZATIONS ===
+thinking-machines:
+  name: "Thinking Machines Lab"
+  region_label: "US"
+  lineage_note: "Founded in Feb 2025 by former OpenAI CTO Mira Murati; raised a record $2B seed round at a $12B valuation in July 2025."
+  description: "San Francisco frontier open-research lab behind the Apache 2.0 975B flagship Inkling (July 2026) and viral Inkling-2 Small / Mini releases."
+  commentary: "OpenAI's highest-profile spin-off of 2025—notably embracing Chinese open-weight bases (DeepSeek-V3 and Kimi K2.5) to symbolize borderless open AI."
+
+cohere:
+  name: "Cohere"
+  region_label: "Canada / NA"
+  lineage_note: "Co-founded in Toronto by Transformer co-author Aidan Gomez alongside Ivan Zhang and Nick Frosst; acquired German AI champion Aleph Alpha in April 2026."
+  description: "Enterprise-focused LLM pioneer serving regulated finance, healthcare, and public sectors via private deployments and the Command A / A+ model family."
+  commentary: "Skipped consumer chatbot hype to fortify enterprise RAG and regulatory compliance—then consolidated European sovereign AI by acquiring Aleph Alpha."
+
+figure-ai:
+  name: "Figure AI"
+  region_label: "US"
+  lineage_note: "Founded in 2022 by Brett Adcock to build general-purpose humanoid robots, reaching a $39B valuation by late 2025."
+  description: "Developer of three humanoid generations (Figure 01–03) and the Helix 01/02 vision-language-action (VLA) models capable of coordinated two-robot household work."
+  commentary: "While text models debated AGI behind glass screens, Helix put foundation-model generalization directly into dexterous robotic hands."
+
+unitree:
+  name: "Unitree Robotics"
+  region_label: "China"
+  lineage_note: "Founded in Hangzhou by Wang Xingxing in 2016; expanded from quadruped robots to mass-accessible humanoids."
+  description: "Global leader in agile, accessible robotics whose ~$16,000 G1 humanoid became the go-to real-world hardware testbed for embodied AI labs worldwide."
+  commentary: "Brought humanoid hardware down from million-dollar research prototypes to the price of a compact car, democratizing embodied AI testing."
+
+# === MODELS ===
+openai/gpt-5.3-codex:
+  name: "GPT-5.3-Codex & GPT-5.5 (Spud)"
+  highlights: "Coding-agent specialist GPT-5.3-Codex (Feb 24, 2026) followed by codename 'Spud' GPT-5.5 (April 23, scoring 82.7% on Terminal-Bench 2.0 and 35.4% on FrontierMath Tier 4)."
+  commentary: "Skipped traditional chat increments to push terminal software agents and frontier math straight to the center of the race."
+
+meta/sam-3:
+  name: "SAM 3 (Segment Anything 3)"
+  highlights: "Meta's third-generation universal segmentation foundation model (Nov 7, 2025, ~8,000 HF likes), advancing open-vocabulary image and video mask tracking."
+  commentary: "Unquestioned open visual backbone—making instant pixel-accurate understanding of anything in video an everyday primitive."
+
+microsoft/phi-4:
+  name: "Microsoft Phi-3 → Phi-4 (incl. Reasoning Vision)"
+  highlights: "Pioneered textbook-grade synthetic data for Small Language Models: phone-runnable Phi-3-mini (3.8B), Phi-4 (14B, Jan 2025), and adaptive Phi-4-reasoning-vision-15B (March 2026)."
+  commentary: "Proved clean, curated synthetic curricula can let compact models punch several weight classes above their parameter count."
+
+thinking-machines/inkling:
+  name: "Inkling (975B) & Inkling-2"
+  highlights: "Apache 2.0 975B flagship and 276B Small (July 15, 2026) from Mira Murati's lab, blending DeepSeek-V3 and Kimi K2.5 foundations, followed by viral Inkling-2 Small / Mini in Nov."
+  commentary: "A $12B Silicon Valley star shipping Apache 2.0 weights built atop Chinese open foundations—proof that open science transcends borders."
+
+cohere/command-a-plus:
+  name: "Cohere Command A & Command A+"
+  highlights: "Enterprise-grade private-deployment models (256K Command A in March 2025; upgraded Command A+ in Sept 2026) tailored for regulated workflows."
+  commentary: "Quietly built for dual-GPU private racks and strict enterprise audit trails rather than social-media demos."
+
+alibaba-qwen/wan-2-2:
+  name: "Wan2.2 (Open Video Foundation Suite)"
+  highlights: "Alibaba's MoE open-source video suite (I2V-A14B, speech-to-video S2V, and character animation, July 2025) powering global ComfyUI local creator pipelines."
+  commentary: "Did for local open-source video generation what Qwen did for open language models."
+
+unitree/g1-humanoid:
+  name: "Unitree G1 Humanoid Platform"
+  highlights: "Mass-accessible ~$16,000 bipedal humanoid robotics platform launched May 2024, rapidly adopted by embodied AI labs worldwide."
+  commentary: "What llama.cpp did for running LLMs on laptops, Unitree G1 did for putting real humanoid testbeds into university labs."
+
+google-deepmind/alphaevolve:
+  name: "AlphaEvolve"
+  highlights: "Gemini-powered evolutionary coding agent (May 14, 2025) that optimizes Google data centers and discovered faster 4×4 complex matrix multiplication algorithms—beating Strassen's 1969 record."
+  commentary: "AI stopped merely solving textbook exercises and began autonomously discovering genuinely superior computer science algorithms."
+
+google-deepmind/lyria-3:
+  name: "Google Lyria 3 Pro"
+  highlights: "Google DeepMind's million-context music generation flagship previewed March 30, 2026 for high-fidelity structured composition."
+  commentary: "Leveraging licensed music pipelines and long-context modeling to challenge early generative audio startups."
+
+oss-community/kokoro-82m:
+  name: "Kokoro-82M (Open Lightweight TTS)"
+  highlights: "Apache 2.0 82-million-parameter speech synthesis sensation (Dec 26, 2024; 7,400+ HF likes) delivering natural voice output rivaling costly closed APIs."
+  commentary: "After Whisper democratized speech recognition, Kokoro-82M made natural local voice synthesis essentially free."
+
+oss-community/ltx-2-5:
+  name: "Lightricks LTX-2.5 (Open Video Flagship)"
+  highlights: "Breakout open-weight video generator (July 23, 2026) amassing 14,500+ Hugging Face likes (#3 all-time, surpassing DeepSeek-R1) with rich IC-LoRA creative controls."
+  commentary: "Out-liked even DeepSeek-R1—proving how desperately creators wanted fast, controllable, locally modifiable video weights."
+
+figure-ai/helix:
+  name: "Figure Helix 01 / 02 (Embodied VLA)"
+  highlights: "Generalist vision-language-action foundation models enabling natural-language control of humanoid robots across novel household tasks, including two-robot collaboration."
+  commentary: "Wired foundation-model common sense directly into dexterous mechanical hands."
+
+# === EVENTS ===
+2021-06-17-lora:
+  title: "Microsoft Publishes LoRA, Making Large-Model Fine-Tuning Possible on Consumer GPUs"
+  summary: "Edward Hu et al. introduce Low-Rank Adaptation (LoRA), freezing pretrained weights and training compact low-rank matrices to cut fine-tuning memory by orders of magnitude across both LLMs and diffusion models."
+  commentary: "Without LoRA, the sprawling community ecosystems of custom open LLMs, Stable Diffusion, and FLUX styles could never have existed."
+
+2022-05-27-flashattention:
+  title: "Tri Dao et al. Introduce FlashAttention, Breaking the Transformer Memory Wall"
+  summary: "Stanford researchers design IO-aware tiled exact attention reducing memory complexity from quadratic to linear while accelerating training—unlocking modern 128K to 1M+ context windows."
+  commentary: "If Transformer was the engine, FlashAttention was the turbocharger quietly running inside nearly every frontier model since."
+
+2023-06-21-microsoft-phi:
+  title: "Microsoft Unveils Phi-1, Pioneering Textbook-Quality Synthetic Data for Small Models"
+  summary: "Launching 1.3B Phi-1 on curated synthetic data, Microsoft sparks the Small Language Model (SLM) wave—followed by phone-sized Phi-3-mini (2024), Phi-4 (2025), and Phi-4-reasoning-vision-15B (March 2026)."
+  commentary: "Proved that relentless data curation can rival sheer parameter scale at the edge."
+
+2023-10-10-swe-bench:
+  title: "Princeton Releases SWE-bench, Turning Real GitHub Repositories into AI's Gold Standard"
+  summary: "Compiling 2,294 real GitHub issues and unit tests across 12 major Python repositories, SWE-bench replaces toy puzzles as the defining benchmark for autonomous software engineering."
+  commentary: "From under 2% initial solve rates to 70–80%+ in 2025–2026, SWE-bench chronicled AI's rapid takeover of real software engineering."
+
+2024-03-12-devin-ai:
+  title: "Cognition Labs Unveils Devin, the First Autonomous 'AI Software Engineer'"
+  summary: "Demonstrating an agent operating its own shell, browser, and editor to plan, debug, and ship code end-to-end, Devin shifts industry imagination from autocomplete copilots to autonomous coding agents."
+  commentary: "Controversies aside, Devin single-handedly rewrote the product roadmap for every AI developer tool on earth."
+
+2024-05-13-unitree-g1:
+  title: "Unitree Launches $16,000 G1 Humanoid Robot, Democratizing Embodied AI Hardware"
+  summary: "Hangzhou-based Unitree Robotics debuts the agile, affordable G1 bipedal humanoid adopted by embodied AI labs globally, later going viral with a synchronized humanoid dance at China's 2025 Spring Festival Gala."
+  commentary: "Once humanoid hardware dropped below the price of a family sedan, real-world embodied AI research finally gained scale."
+
+2024-06-10-apple-intelligence:
+  title: "Apple Unveils Apple Intelligence at WWDC 2024, Bringing Edge-Cloud AI to Billions"
+  summary: "Apple introduces deeply integrated on-device and Private Cloud Compute personal AI across iOS, iPadOS, and macOS, partnering globally with OpenAI and exploring local Chinese models with Alibaba and Baidu."
+  commentary: "Apple rarely arrives first, yet its privacy-first system integration reshaped how billions of everyday consumers touch AI."
+
+2024-10-08-nobel-prizes-ai:
+  title: "Historic Sweep: AI Pioneers Win Both the 2024 Nobel Prizes in Physics and Chemistry"
+  summary: "On Oct 8, John Hopfield and Geoffrey Hinton receive the Nobel Prize in Physics for foundational neural networks; the next day Demis Hassabis and John Jumper win the Nobel Prize in Chemistry for AlphaFold 2."
+  commentary: "Science's highest institution crowned artificial intelligence twice in 48 hours—cementing AI as a core methodology of human discovery."
+
+2024-12-26-kokoro-82m:
+  title: "Tiny 82M Open-Source TTS Model Kokoro-82M Goes Viral on Hugging Face"
+  summary: "Released under Apache 2.0 with just 82M parameters, Kokoro-82M amasses 7,400+ Hugging Face likes by delivering expressive, near-commercial voice synthesis at minimal compute cost."
+  commentary: "Just as Whisper commoditized speech recognition, Kokoro-82M brought high-fidelity speech synthesis to every local device for free."
+
+2025-01-23-humanitys-last-exam:
+  title: "'Humanity's Last Exam' (HLE) Launches as the New Frontier Benchmark After MMLU Saturation"
+  summary: "Created by CAIS and Scale AI from 2,500 expert-submitted doctoral-level questions across sciences and humanities, HLE becomes the premier ceiling test for reasoning flagships in 2025–2026."
+  commentary: "Within two years humanity had to escalate AI exams from high-school tests to doctoral frontiers—wondering how many harder questions remained."
+
+2025-02-18-thinking-machines-founded:
+  title: "Former OpenAI CTO Mira Murati Founds Thinking Machines Lab, Valued at $12B in Seed Round"
+  summary: "Mira Murati launches San Francisco public-benefit lab Thinking Machines Lab with veteran OpenAI researchers, closing a record $2B seed round at a $12B valuation led by a16z in July 2025."
+  commentary: "Following Anthropic and SSI, OpenAI's third marquee spin-off proved top frontier leadership alone commands decacorn capital."
+
+2025-02-20-figure-helix:
+  title: "Figure AI Unveils Generalist Embodied VLA Model Helix; Figure 03 Visits the White House"
+  summary: "Valued at $39B by late 2025, Figure AI launches Helix 01/02 vision-language-action models coordinating two humanoid robots across open-ended household chores, showcasing Figure 03 at the White House in 2026."
+  commentary: "Marked the inflection point where foundation-model language reasoning translated smoothly into real-world physical dexterity."
+
+2025-05-14-alphaevolve:
+  title: "Google DeepMind Unveils AlphaEvolve, Beating a 56-Year-Old Matrix Multiplication Record"
+  summary: "Combining Gemini LLMs with automated evolutionary code evaluation, AlphaEvolve optimizes Google data centers and chip circuits while improving Strassen's 1969 algorithm for 4×4 complex matrix multiplication."
+  commentary: "The first concrete glimpse of AI autonomously discovering superior computer science algorithms—and using them to optimize its own compute stack."
+
+2025-07-19-imo-2025-gold:
+  title: "Math Milestone: Google DeepMind & OpenAI Claim Gold-Medal Performance at IMO 2025"
+  summary: "Just one year after AlphaProof's silver-level result, general-purpose reasoning systems from DeepMind and OpenAI solve 5 of 6 problems at the 2025 International Mathematical Olympiad—sparking debate from Terence Tao and others on rigorous verification standards."
+  commentary: "Pure natural-language reasoning leaped to gold-medal Olympiad math far faster than even seasoned optimists expected."
+
+2025-07-28-wan-2-2-open-video:
+  title: "Alibaba Open-Sources Wan2.2 MoE Video Suite, Powering Global Open Video Workflows"
+  summary: "Alibaba releases its MoE open video foundation models (I2V-A14B, speech-to-video S2V, and character animation), paired with Nov's viral Z-Image-Turbo, anchoring global ComfyUI pipelines."
+  commentary: "Brought studio-grade image-to-video generation out of closed credit meters straight onto creators' local workstations."
+
+2025-11-07-meta-sam-3:
+  title: "Meta Open-Weights SAM 3, Advancing Open-Vocabulary Video & Image Segmentation"
+  summary: "Meta releases Segment Anything 3 (~8,000 HF likes), bringing real-time open-concept mask tracking across complex video streams."
+  commentary: "No matter how fast generative media evolves, precise pixel-level visual understanding continues to run on SAM."
+
+2026-02-24-gpt-5-3-codex-and-5-5:
+  title: "OpenAI Ships GPT-5.3-Codex & Codename 'Spud' GPT-5.5, Surging on Terminal-Bench & FrontierMath"
+  summary: "OpenAI releases coding-agent specialist GPT-5.3-Codex (Feb 24) and GPT-5.5 'Spud' (April 23), posting 82.7% on Terminal-Bench 2.0 and 35.4% on FrontierMath Tier 4."
+  commentary: "Terminal execution and doctoral-level math formally replaced general trivia as the twin scoreboards of frontier intelligence."
+
+2026-03-30-google-lyria-3:
+  title: "Google Previews Million-Context Music Flagship Lyria 3 Pro"
+  summary: "Google DeepMind unveils Lyria 3 Pro and Clip previews bringing million-token structural coherence to high-fidelity AI music generation."
+  commentary: "Backed by licensed media ecosystems, Google positioned itself for a cleaner commercial runway in generative audio."
+
+2026-04-01-cohere-aleph-alpha-and-grok-4-20:
+  title: "Cohere Acquires Germany's Aleph Alpha; SpaceXSI Launches 2M-Context Multi-Agent Grok 4.20"
+  summary: "Canadian enterprise lab Cohere acquires German AI flagship Aleph Alpha in April (followed by Command A+ in Sept), while SpaceXSI ships 2M-context Grok 4.20 Multi-Agent on March 31."
+  commentary: "Regional sovereign labs consolidated under capital pressure just as hyperscalers baked native multi-agent coordination into the base model."
+
+2026-07-15-thinking-machines-inkling:
+  title: "Thinking Machines Lab Open-Sources 975B Apache 2.0 Inkling (and Viral Inkling-2)"
+  summary: "Mira Murati's lab debuts Apache 2.0 975B Inkling and 276B Inkling Small—notably incorporating DeepSeek-V3 and Kimi K2.5 foundations—followed by high-demand million-context Inkling-2 Small / Mini in November."
+  commentary: "A $12B US lab openly building Apache 2.0 frontiers atop Chinese open-weight foundations marked the true globalization of open AI."
+
+2026-07-23-ltx-2-5-open-video:
+  title: "Lightricks Open-Weights LTX-2.5 Video Model, Climbing to #3 All-Time on Hugging Face"
+  summary: "Lightricks releases LTX-2.5 with a suite of IC-LoRA cinematic controls (HDR, relighting, slow-motion), surpassing 14,500 likes on Hugging Face—even topping DeepSeek-R1."
+  commentary: "Creator demand spoke loudly: fast, LoRA-controllable open video weights beat closed black-box credit generators."

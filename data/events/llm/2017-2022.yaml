@@ -1,0 +1,225 @@
+# 本纪 · 大模型主线编年（2017–2022：架构奠基与涌现前夜）
+
+- id: "2017-06-12-transformer"
+  date: "2017-06-12"
+  tracks: ["llm", "beyond-llm"]
+  category: "paper"
+  tier: "S"
+  title: "Google 发表《Attention Is All You Need》，提出 Transformer 架构"
+  orgs: ["google-deepmind"]
+  models: []
+  summary: "Google Brain 与 Google Research 的八位研究者发表论文，摒弃循环神经网络（RNN）与卷积结构，完全依靠自注意力机制实现高度并行化序列建模，成为后续几乎全部大语言模型与现代多模态模型的共同地基。"
+  commentary: "现代 AI 的『创世纪』。讽刺又充满宿命感的是，论文的八位作者后来陆续离开 Google，亲手创办或主导了多家颠覆行业的新实验室。"
+  sources:
+    - title: "Attention Is All You Need (arXiv:1706.03762)"
+      url: "https://arxiv.org/abs/1706.03762"
+
+- id: "2018-06-11-gpt-1"
+  date: "2018-06-11"
+  tracks: ["llm"]
+  category: "model"
+  tier: "A"
+  title: "OpenAI 发布 GPT-1，确立生成式预训练 Decoder 路线"
+  orgs: ["openai"]
+  models: ["openai/gpt-1"]
+  summary: "OpenAI 发表《Improving Language Understanding by Generative Pre-Training》，使用 1.17 亿参数 Transformer Decoder 验证了『海量无标注文本预训练 + 下游任务微调』范式。"
+  commentary: "在当时学界几乎一边倒押注双向编码器的时候，OpenAI 默默选了『预测下一个词』这条看似最笨拙、后来却走得最远的路。"
+  sources:
+    - title: "Improving Language Understanding by Generative Pre-Training"
+      url: "https://openai.com/index/language-unsupervised/"
+
+- id: "2018-10-11-bert"
+  date: "2018-10-11"
+  tracks: ["llm"]
+  category: "model"
+  tier: "A"
+  title: "Google 发布 BERT，横扫 11 项自然语言处理基准"
+  orgs: ["google-deepmind"]
+  models: ["google-deepmind/bert"]
+  summary: "Google 提出双向编码器表征模型 BERT，通过掩码语言建模刷新多项 NLP 评测纪录，迅速被部署至 Google 搜索核心系统并引领了数年的预训练微调浪潮。"
+  commentary: "BERT 是上一代 NLP 工业化的终极高峰，但它专精『理解与分类』而非『生成与对话』，也为后来巨头错判生成式浪潮埋下路径依赖。"
+  sources:
+    - title: "BERT: Pre-training of Deep Bidirectional Transformers (arXiv:1810.04805)"
+      url: "https://arxiv.org/abs/1810.04805"
+
+- id: "2019-02-14-gpt-2"
+  date: "2019-02-14"
+  tracks: ["llm"]
+  category: "model"
+  tier: "A"
+  title: "OpenAI 公布 GPT-2 并以『安全风险』为由首创分阶段发布"
+  orgs: ["openai"]
+  models: ["openai/gpt-2"]
+  summary: "OpenAI 展示 15 亿参数的 GPT-2，展现初步零样本多任务能力；团队以担忧生成虚假新闻为由暂缓放出完整权重，直至 2019 年 11 月 5 日才完全开源。"
+  commentary: "这是『AI 安全叙事』与『模型闭源争议』第一次正面碰撞。也是 OpenAI 在随后长达六年闭源长征前，留给开源社区的最后一份厚礼。"
+  sources:
+    - title: "Better language models and their implications - OpenAI"
+      url: "https://openai.com/index/better-language-models/"
+
+- id: "2020-01-23-scaling-laws"
+  date: "2020-01-23"
+  tracks: ["llm"]
+  category: "paper"
+  tier: "S"
+  title: "OpenAI 发表《Scaling Laws》，揭示模型性能的幂律缩放法则"
+  orgs: ["openai"]
+  models: []
+  summary: "Jared Kaplan、Sam McCandlish 等人发现语言模型的测试损失与模型参数量、数据集大小和计算量之间存在平滑的幂律关系，证明持续投入算力与数据能够可预测地提升智能。"
+  commentary: "这篇论文相当于给整个硅谷画了一张『大力出奇迹』的藏宝图——此后数千亿美元的数据中心投资，底层信仰全部源于那几条光滑的对数直线。"
+  sources:
+    - title: "Scaling Laws for Neural Language Models (arXiv:2001.08361)"
+      url: "https://arxiv.org/abs/2001.08361"
+
+- id: "2020-05-14-nvidia-a100"
+  date: "2020-05-14"
+  tracks: ["llm"]
+  category: "infra"
+  tier: "A"
+  title: "NVIDIA 发布 Ampere 架构 A100 GPU，奠定万卡大模型算力基石"
+  orgs: ["nvidia"]
+  models: []
+  summary: "黄仁勋在 GTC 2020 推出 7nm 制程的 A100 Tensor Core GPU，引入 TF32 与稀疏加速特性，成为早期 GPT-3/ChatGPT 训练与全球 AI 集群的核心算力卡。"
+  commentary: "没有 A100 扛起第一波大规模分布式训练的底座，Scaling Laws 可能还要在论文里多躺好几年。"
+  sources:
+    - title: "NVIDIA Ampere Architecture In-Depth"
+      url: "https://developer.nvidia.com/blog/nvidia-ampere-architecture-in-depth/"
+
+- id: "2020-05-28-gpt-3"
+  date: "2020-05-28"
+  tracks: ["llm"]
+  category: "model"
+  tier: "S"
+  title: "OpenAI 发布 1750 亿参数 GPT-3 论文，『涌现』与上下文学习震撼学界"
+  orgs: ["openai"]
+  models: ["openai/gpt-3"]
+  summary: "GPT-3 将参数量扩大至 GPT-2 的百倍以上，首次展示无需更新梯度权重、仅凭提示词中的几个示例（Few-Shot）即可完成翻译、编程与问答，并于同年 6 月开启闭源 API 商业化。"
+  commentary: "GPT-3 证明了量变真的能引爆质变，同时也宣告了『大语言模型正式迈入重资本、高算力门槛的闭源 API 时代』。"
+  sources:
+    - title: "Language Models are Few-Shot Learners (arXiv:2005.14165)"
+      url: "https://arxiv.org/abs/2005.14165"
+
+- id: "2021-05-28-anthropic-founded"
+  date: "2021-05-28"
+  tracks: ["llm"]
+  category: "org"
+  tier: "A"
+  title: "Dario Amodei 等前 OpenAI 核心高管创立 Anthropic"
+  orgs: ["anthropic", "openai"]
+  models: []
+  summary: "因在 AI 安全治理与商业化节奏上存在路线分歧，原 OpenAI 研发副总裁 Dario Amodei 携 Daniela Amodei 及多位核心研究员宣布创立公益公司 Anthropic，获 1.24 亿美元 A 轮融资。"
+  commentary: "大模型史上最具分量的一次『宗门裂变』：如果 OpenAI 没有失去这批班底，今天的顶级闭源格局恐怕会少掉一半精彩。"
+  sources:
+    - title: "Anthropic Official"
+      url: "https://www.anthropic.com/company"
+
+- id: "2021-06-17-lora"
+  date: "2021-06-17"
+  tracks: ["llm", "beyond-llm"]
+  category: "paper"
+  tier: "A"
+  title: "微软发表 LoRA 论文，用『低秩适配』让消费级显卡也能微调百亿大模型"
+  orgs: ["microsoft"]
+  models: []
+  summary: "Edward Hu 等微软研究者提出低秩自适应（Low-Rank Adaptation），冻结原模型权重、仅训练极小规模低秩矩阵即可逼近全参微调效果，将微调显存占用削减数倍至上万倍，日后成为开源大模型与扩散视觉微调的通用标准。"
+  commentary: "没有 LoRA，开源大语言模型与 Stable Diffusion / FLUX 社区就不会有今天百花齐放的百万定制衍生生态。"
+  sources:
+    - title: "LoRA: Low-Rank Adaptation of Large Language Models (arXiv:2106.09685)"
+      url: "https://arxiv.org/abs/2106.09685"
+
+- id: "2021-06-29-github-copilot"
+  date: "2021-06-29"
+  tracks: ["llm"]
+  category: "infra"
+  tier: "A"
+  title: "GitHub 与 OpenAI 联合推出 GitHub Copilot 技术预览"
+  orgs: ["microsoft", "openai"]
+  models: []
+  summary: "基于 OpenAI Codex 模型，GitHub Copilot 直接集成进 IDE 为开发者提供整行与整函数自动补全，成为大模型最早跑通规模化付费订阅的杀手级应用。"
+  commentary: "在聊天机器人火遍全球之前，程序员就已经最早通过按 Tab 键摸到了通用人工智能的脉搏。"
+  sources:
+    - title: "Introducing GitHub Copilot: your AI pair programmer"
+      url: "https://github.blog/news-insights/product-news/introducing-github-copilot-its-like-having-a-pair-programmer-with-you/"
+
+- id: "2022-01-27-instructgpt"
+  date: "2022-01-27"
+  tracks: ["llm"]
+  category: "paper"
+  tier: "S"
+  title: "OpenAI 发表 InstructGPT，确立 RLHF（人类反馈强化学习）对齐范式"
+  orgs: ["openai"]
+  models: ["openai/gpt-3"]
+  summary: "通过有监督指令微调（SFT）与基于人类偏好的强化学习（RLHF），仅 13 亿参数的 InstructGPT 在人类评估中击败了 1750 亿参数的原生 GPT-3，让模型从『续写文本』蜕变为『遵循指令』。"
+  commentary: "如果说 GPT-3 是满腹经纶却听不懂人话的怪才，RLHF 就是教会它礼貌待人、直奔主题的那堂启蒙课。"
+  sources:
+    - title: "Aligning language models to follow instructions - OpenAI"
+      url: "https://openai.com/index/instruction-following/"
+
+- id: "2022-03-22-nvidia-h100"
+  date: "2022-03-22"
+  tracks: ["llm"]
+  category: "infra"
+  tier: "A"
+  title: "NVIDIA 发布 Hopper 架构 H100 GPU，引入 FP8 Transformer 引擎"
+  orgs: ["nvidia"]
+  models: []
+  summary: "专为 Transformer 大模型定制的 H100 正式亮相，原生引入 FP8 精度与 Transformer Engine，在此后两年成为全球科技巨头疯狂囤积的战略硬通货。"
+  commentary: "从 2023 年开始，衡量一家 AI 公司实力的单位不再只是博士数量，而是『手头有多少张 H100』。"
+  sources:
+    - title: "NVIDIA Hopper Architecture In-Depth"
+      url: "https://developer.nvidia.com/blog/nvidia-hopper-architecture-in-depth/"
+
+- id: "2022-03-29-chinchilla"
+  date: "2022-03-29"
+  tracks: ["llm"]
+  category: "paper"
+  tier: "A"
+  title: "DeepMind 发表 Chinchilla 论文，修正大模型参数与数据配比法则"
+  orgs: ["google-deepmind"]
+  models: []
+  summary: "研究表明此前大模型普遍『参数过大、训练数据严重不足』；仅 700 亿参数但用 1.4 万亿 Token 充分训练的 Chinchilla 全面击败 2800 亿参数的 Gopher。"
+  commentary: "它让全行业意识到高质量数据比盲目堆参数更珍贵，直接开启了『把小模型喂饱海量 Token』的 LLaMA 与开源小模型繁荣时代。"
+  sources:
+    - title: "Training Compute-Optimal Large Language Models (arXiv:2203.15556)"
+      url: "https://arxiv.org/abs/2203.15556"
+
+- id: "2022-05-27-flashattention"
+  date: "2022-05-27"
+  tracks: ["llm"]
+  category: "paper"
+  tier: "A"
+  title: "Tri Dao 等发表 FlashAttention，通过 IO 感知算法突破 Transformer 长上下文显存墙"
+  orgs: ["oss-community"]
+  models: []
+  summary: "斯坦福大学 Tri Dao 等人提出面向 GPU 显存层级优化的精确注意力算法 FlashAttention，将显存复杂度由平方级降至线性级并大幅提速训练与推理，为后来 128K 直至 1M 超长上下文模型扫清硬件瓶颈。"
+  commentary: "如果说 Transformer 是发动机，FlashAttention 就是替全人类重新布线的涡轮增压器——几乎每一代现代大模型里都跳动着它的代码。"
+  sources:
+    - title: "FlashAttention: Fast and Memory-Efficient Exact Attention (arXiv:2205.14135)"
+      url: "https://arxiv.org/abs/2205.14135"
+
+- id: "2022-10-07-us-chip-controls"
+  date: "2022-10-07"
+  tracks: ["llm"]
+  category: "society"
+  tier: "A"
+  title: "美国商务部出台重磅半导体出口管制新规，高端 AI 芯片对华受限"
+  orgs: ["nvidia"]
+  models: []
+  summary: "美国工业与安全局（BIS）限制 A100/H100 等高性能计算芯片及先进制造设备对华出口，并在 2023 年 10 月进一步收紧至特供版芯片，深刻改写全球 AI 算力供应链格局。"
+  commentary: "地缘政治正式走入大模型编年史——外部算力枷锁一方面抬高了训练成本，另一方面也倒逼中国实验室走上极致算法与系统效率优化的险峰。"
+  sources:
+    - title: "Commerce Implements New Export Controls on Advanced Computing and Semiconductor Manufacturing Items (BIS)"
+      url: "https://www.bis.gov/"
+
+- id: "2022-11-30-chatgpt"
+  date: "2022-11-30"
+  tracks: ["llm"]
+  category: "model"
+  tier: "S"
+  title: "OpenAI 发布 ChatGPT 研究预览版，引爆全球生成式 AI 奇点"
+  orgs: ["openai"]
+  models: ["openai/gpt-3.5-turbo"]
+  summary: "OpenAI 将经过对话微调的 GPT-3.5 封装进极简聊天框并免费向公众开放，上线 5 天突破百万用户，两个月内月活破亿，创下消费级互联网产品最快增长纪录。"
+  commentary: "技术上这只是『随手放出的研究预览』，甚至 OpenAI 自己都没料到会炸穿全球——真正的核爆在于把高深的大模型门槛降维成了『谁都会用的聊天框』。"
+  sources:
+    - title: "Introducing ChatGPT - OpenAI"
+      url: "https://openai.com/index/chatgpt/"

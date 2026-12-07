@@ -1,0 +1,234 @@
+# English Locale Pack — Epochs (6) & Organizations (27)
+
+# === EPOCHS ===
+epoch-0:
+  code: "Prologue"
+  name: "Foundations of Attention"
+  subtitle: "Transformers arrive and Scaling Laws take shape"
+  summary: "The Transformer architecture removes the sequential bottleneck of RNNs, while pre-training paradigms (BERT, GPT) and Scaling Laws lay the mathematical groundwork for the modern AI era."
+  commentary: "In hindsight, an eight-author paper from 2017 quietly redirected trillions of dollars of global capital and reshaped the trajectory of computing."
+
+epoch-1:
+  code: "Epoch I"
+  name: "Emergence & Alignment"
+  subtitle: "Scale unlocks emergence; RLHF teaches models to follow intent"
+  summary: "GPT-3 reveals in-context few-shot learning at 175B scale, and InstructGPT introduces RLHF to turn text predictors into helpful assistants; meanwhile AlphaFold 2 and Stable Diffusion ignite breakthroughs in science and visual art."
+  commentary: "Every core technical puzzle piece was already on the table—the world only lacked a frictionless interface everyone could touch."
+
+epoch-2:
+  code: "Epoch II"
+  name: "The ChatGPT Spark & Open-Weight Wave"
+  subtitle: "Conversational AI goes mainstream as open weights ignite"
+  summary: "ChatGPT reaches 100M users in two months and GPT-4 sets a year-long benchmark; Meta's LLaMA and llama.cpp spark a global open-weight movement while tech giants, startups, and boardroom dramas collide."
+  commentary: "This era forged the dual-engine structure of modern AI: proprietary labs pushing the frontier while open communities rapidly bring top-tier intelligence to consumer hardware."
+
+epoch-3:
+  code: "Epoch III"
+  name: "Native Multimodality, Price Wars & Reasoning"
+  subtitle: "Omni-modal interfaces arrive as test-time compute succeeds pre-training"
+  summary: "GPT-4o unifies voice, vision, and text natively while DeepSeek-V2 triggers sweeping API price cuts; as pre-training data walls loom, OpenAI o1 unlocks test-time compute and Anthropic open-sources MCP."
+  commentary: "2024 marked the pivotal paradigm shift: models evolved from instant encyclopedia responders into systems that pause, verify, and reason before acting."
+
+epoch-4:
+  code: "Epoch IV"
+  name: "Open Reasoning & Autonomous Coding Agents"
+  subtitle: "Frontier reasoning goes open-source as AI moves into the terminal"
+  summary: "DeepSeek-R1 shakes global markets under an MIT license while Qwen3, Kimi K2, and OpenAI gpt-oss elevate open weights; Claude Code and Codex usher in autonomous coding agents alongside GPT-5, Grok 4, Gemini 3, and Claude 4.5."
+  commentary: "The old assumption that open weights always trailed proprietary models by two generations shattered permanently in 2025."
+
+epoch-5:
+  code: "Epoch V"
+  name: "Super-Agents, Trillion-Dollar Capital & Math Frontiers"
+  subtitle: "Historic IPOs, mega-mergers, and AI probing the limits of math and safety"
+  summary: "Z.ai and MiniMax go public in Hong Kong, SpaceX acquires xAI and Cursor ahead of a $1.77T IPO, and Anthropic stages an $81B Nasdaq IPO; models leap to GPT-6, Claude 5.5, Gemini 4, DeepSeek-V4, Qwen4, Kimi K3 (2.8T), and MiniMax M4 (2.74T), alongside Sora's shutdown, sandbox escapes, and formal proof attempts on the Riemann hypothesis."
+  commentary: "In 2026, early-era idealism gave way to trillion-dollar capital consolidation—with frontier models simultaneously knocking on the doors of pure mathematics and exposing real cybersecurity containment risks."
+
+# === ORGANIZATIONS ===
+google-deepmind:
+  name: "Google DeepMind"
+  region_label: "US / UK"
+  lineage_note: "DeepMind was founded in London in 2010 and acquired by Google in 2014; merged with Google Brain into Google DeepMind in April 2023."
+  description: "Birthplace of the Transformer architecture and the sole full-stack giant spanning frontier LLMs (Gemini 1–4, Gemma 1–4), scientific AI (AlphaFold, AlphaGenome), visual media (Nano Banana, Veo), and world models (Genie)."
+  commentary: "It invented the gunpowder (Transformer) yet initially stumbled in deployment; once Google unified Brain and DeepMind atop its TPU stack, it reclaimed front-runner momentum with Gemini 3 and 4."
+
+openai:
+  name: "OpenAI"
+  region_label: "US"
+  lineage_note: "Co-founded by Sam Altman, Elon Musk, Ilya Sutskever, Greg Brockman, and others—widely regarded as the formative talent incubator of the LLM era."
+  description: "Pioneer behind the GPT-1 through GPT-6 lineage, ChatGPT, and the o1/o3 reasoning paradigm; in 2026 it trained GPT-6 on 100k+ Stargate GPUs, shut down Sora, launched ChatGPT ads, and delayed its IPO to 2027."
+  commentary: "From a non-profit open research ideal to trillion-dollar compute commitments, every strategic pivot OpenAI makes recalibrates the entire industry."
+
+meta:
+  name: "Meta (Superintelligence Labs)"
+  region_label: "US"
+  lineage_note: "Evolved from FAIR (founded under Yann LeCun, who departed in Nov 2025 to launch AMI Labs); in June 2025 Meta invested $14B+ in Scale AI and recruited Alexandr Wang to form Meta Superintelligence Labs (MSL), replacing Llama with Muse in 2026."
+  description: "Steward of PyTorch and early champion of open weights (Llama 1–4); restructured in 2025 to ship the Muse Spark / Wonder lineup and the 816B open-weight Muse Spark Open."
+  commentary: "Few giants are willing to publicly retire a brand as iconic as Llama—Mark Zuckerberg's multi-billion-dollar reset into Muse showed ruthless adaptability."
+
+microsoft:
+  name: "Microsoft"
+  region_label: "US"
+  lineage_note: "Early strategic partner and cloud backer of OpenAI; expanded European AI infrastructure alliances with Mistral AI in 2026."
+  description: "Premier enterprise cloud and productivity distributor of the AI era, turning frontier models into global revenue via Azure, Copilot, and GitHub."
+  commentary: "No matter who holds the temporary benchmark crown, Microsoft has turned cloud compute and enterprise distribution into the industry's most reliable tollbooth."
+
+amazon:
+  name: "Amazon (AWS / Ergo)"
+  region_label: "US"
+  lineage_note: "Anthropic's primary cloud and strategic partner via Amazon Bedrock; debuted its own 1.1T open-weight enterprise reasoning flagship Amazon Ergo 1.0 in December 2026."
+  description: "Global cloud infrastructure giant powering multi-model enterprise deployment via Bedrock, custom Trainium silicon, and the open-weight Ergo agent model family."
+  commentary: "After years of playing super-landlord to Anthropic, Amazon finally stepped onto the trillion-parameter open-weight stage with Ergo 1.0."
+
+nvidia:
+  name: "NVIDIA"
+  region_label: "US"
+  lineage_note: "Dominates AI compute via CUDA and a relentless annual architecture cadence: A100 → H100 → Blackwell B200 → Vera Rubin (3nm / HBM4, mass production in May 2026)."
+  description: "Undisputed hardware foundation of the AI boom, also shipping open-weight multimodal models like Nemotron 3 Ultra and 3.5 Super VL."
+  commentary: "Even after DeepSeek sparked historic sell-offs over compute efficiency, sold-out Vera Rubin racks proved one rule: smarter models only fuel greater appetite for FLOPs."
+
+anthropic:
+  name: "Anthropic"
+  region_label: "US"
+  lineage_note: "Founded by former OpenAI leaders Dario and Daniela Amodei; completed an ~$81B Nasdaq IPO (ticker: ANT) on November 19, 2026—the largest IPO raise in financial history."
+  description: "Known for Constitutional AI, MCP, Claude Code, and the Claude 3 through 5.5 / Mythos / Fable families; won a federal court battle against a Pentagon blacklist in 2026 while pioneering AI-assisted mathematical research."
+  commentary: "The safety-focused spin-off beat its former parent to Wall Street with an $81B record-shattering IPO, built squarely on engineering craft and developer trust."
+
+xai:
+  name: "SpaceXSI (formerly xAI)"
+  region_label: "US"
+  lineage_note: "Founded by Elon Musk in 2023 as xAI; merged with X in March 2025, acquired by SpaceX for $250B in Feb 2026, acquired Cursor for $60B in June 2026, and rebranded as SpaceXSI in Oct 2026."
+  description: "Vertically integrated AI and supercomputing powerhouse operating the Colossus cluster, Grok 1–4.7 models, the X platform, and Grok Build (formerly Cursor)."
+  commentary: "Combining orbital rockets, real-time social data, million-GPU ambitions, and the world's top AI IDE into a single corporate empire."
+
+cursor:
+  name: "Cursor / Grok Build"
+  region_label: "US"
+  lineage_note: "Founded by four MIT alumni (Anysphere) to pioneer AI-native coding; acquired by SpaceX for $60B in June 2026 and officially rebranded to Grok Build on Nov 30, 2026."
+  description: "The breakout AI code editor that popularized Vibe Coding and autonomous repository editing across the global developer community."
+  commentary: "Once dismissed as 'just a VS Code wrapper,' it sold for $60 billion in three years—the ultimate proof of application-layer workflow value."
+
+ssi:
+  name: "Safe Superintelligence (SSI)"
+  region_label: "US"
+  lineage_note: "Co-founded in June 2024 by former OpenAI chief scientist Ilya Sutskever alongside Daniel Gross and Daniel Levy; rebuffed acquisition overtures from Meta."
+  description: "A pure research lab committed to a single goal and product—safe superintelligence—maintaining strict stealth amidst industry-wide product sprints."
+  commentary: "While rivals rush to ring Nasdaq bells and sell ads, Ilya's disciplined silence has become Silicon Valley's most expensive mystery."
+
+mistral:
+  name: "Mistral AI"
+  region_label: "France / EU"
+  lineage_note: "Founded in Paris by alumni of Google DeepMind and Meta; secured multibillion-dollar European compute backing from Microsoft and a €3B stake from Samsung in 2026 (€21B valuation)."
+  description: "Europe's flagship AI champion spanning Apache 2.0 Mistral 7B / Small 4, Voxtral speech, Robostral navigation, and the 1T-parameter open-weight Mistral Large 4."
+  commentary: "Holding Europe's seat at the frontier table with lean engineering, European sovereign infrastructure, and a trillion-parameter open-weight flagship."
+
+deepseek:
+  name: "DeepSeek"
+  region_label: "China"
+  lineage_note: "Incubated by High-Flyer quant fund under Liang Wenfeng, renowned for native architectural breakthroughs and permissive MIT open releases."
+  description: "Shook global AI with MLA, DeepSeek-V3, and DeepSeek-R1; followed in 2026 with the 1.6T DeepSeek-V4 (topping OpenRouter token share), encoder-decoder multimodal V4.1-Flash, and DeepSeek Harness."
+  commentary: "From shattering API price floors to leading global OpenRouter usage and adapting to domestic chips, DeepSeek proved architectural ingenuity beats brute-force spending."
+
+alibaba-qwen:
+  name: "Alibaba Cloud (Qwen)"
+  region_label: "China"
+  lineage_note: "Born inside Alibaba's Tongyi Lab; navigated the March 2026 departure of division lead Lin Junyang while accelerating releases through Qwen3.8-Max (2.4T) and Qwen4."
+  description: "One of the world's most widely deployed open-source model ecosystems, spanning 0.5B edge models to Qwen4-Max and Qwen4-35B-A3B, plus Chinese Apple Intelligence integration."
+  commentary: "The reliable utility grid of the open-source AI world—delivering top-tier models across every size class without missing a beat."
+
+moonshot:
+  name: "Moonshot AI (Kimi)"
+  region_label: "China"
+  lineage_note: "Founded by Yang Zhilin; evolved from long-context consumer breakthrough Kimi into an open-weight trillion-parameter leader valued at $35B in July 2026."
+  description: "Creator of Kimi K2 (1T) and Kimi K3 (2.8T—the largest open-weight model family ever released), widely adopted as a post-training base even by leading US AI startups."
+  commentary: "Delivered 2026's 'second DeepSeek moment' when top Silicon Valley coding and legal startups began building directly atop its 2.8T open weights."
+
+zhipu:
+  name: "Z.ai (Zhipu / GLM)"
+  region_label: "China"
+  lineage_note: "Spun out of Tsinghua University's KEG Lab; rebranded internationally as Z.ai under MIT open licenses in 2025 and became China's first major LLM company to IPO in Hong Kong on Jan 8, 2026."
+  description: "Developer of the GLM family (ChatGLM through GLM-5.3 and Loop Transformer flagship GLM-5.4) and the ZCode coding environment, excelling in open-weight cybersecurity."
+  commentary: "First across the Hong Kong IPO finish line and respected even by rival Anthropic for GLM-5.3's Mythos-class cybersecurity benchmarks."
+
+minimax:
+  name: "MiniMax"
+  region_label: "China"
+  lineage_note: "Shanghai-based multimodal AI leader; went public on the Hong Kong Stock Exchange on Jan 9, 2026—just one day after Z.ai."
+  description: "Full-modality AI lab behind Hailuo video, Speech-02, Music3, open-weight multimodal H3, and the 2.74T-parameter open-weight reasoning flagship MiniMax M4."
+  commentary: "Rather than locking everything behind closed APIs after its IPO, MiniMax closed 2026 by releasing a 2.74T open-weight powerhouse."
+
+bytedance:
+  name: "ByteDance (Seed / Doubao)"
+  region_label: "China"
+  lineage_note: "Backed by massive consumer app distribution and ByteDance's Seed research group with global Blackwell compute deployments."
+  description: "Maker of the Doubao assistant, Seed 2.1 Turbo agentic coding model, and the viral cinematic video generator Seedance 2.0."
+  commentary: "Brought consumer-internet iteration speed and saturation compute investment straight into foundation models—making Seedance 2.0 an instant Hollywood flashpoint."
+
+stepfun:
+  name: "StepFun"
+  region_label: "China"
+  lineage_note: "Founded in Shanghai by former Microsoft corporate VP Jiang Daxin, focusing on multimodal intelligence and efficient MoE scaling."
+  description: "Research-driven Chinese AI lab delivering Step-3.5 / 3.7 Flash and the 600B-A27B million-context flagship Step-5."
+  commentary: "Low on hype, high on engineering execution—quietly turning sparse 27B activation into million-context agentic punch."
+
+baidu:
+  name: "Baidu (ERNIE)"
+  region_label: "China"
+  lineage_note: "Pioneer of PaddlePaddle and ERNIE pre-training in China; partnered on China Apple Intelligence and open-weighted 280B ERNIE-5.5 in late 2026."
+  description: "First Chinese tech giant to unveil a public ChatGPT competitor (ERNIE Bot, March 2023), evolving into the million-context open-weight ERNIE-5.5 family."
+  commentary: "Bore the harshest early scrutiny for going first, then pragmatically embraced open weights with ERNIE-5.5 in 2026."
+
+tencent:
+  name: "Tencent (Hunyuan / Hy)"
+  region_label: "China"
+  lineage_note: "Leverages WeChat, Yuanbao, and Tencent Cloud to advance the Hunyuan (Hy) LLM, HY 3D generation, and Hy-Embodied robotics lines."
+  description: "Chinese internet and gaming giant shipping Hy3, million-context flagship Hy4 / Hy4 Flash, open translation models Hy-MT2, and global HY 3D creative tools."
+  commentary: "Classic Tencent patience: skipping early hype cycles to build globally popular 3D tools and a rock-solid million-context Hy4 core."
+
+kuaishou:
+  name: "Kuaishou (Kling AI)"
+  region_label: "China"
+  lineage_note: "Built on massive short-video data and proprietary 3D spatiotemporal VAE architectures."
+  description: "Global video generation leader evolving from Kling 1.0 (June 2024) to Kling 4.0 (Oct 2026) with native 30-second 4K 10-bit HDR and stereo audio."
+  commentary: "Started as Sora's first playable challenger—and ended up outliving the entire Sora brand to define 4K AI filmmaking."
+
+stability-ai:
+  name: "Stability AI"
+  region_label: "UK"
+  lineage_note: "Funded LMU Munich and Runway's latent diffusion work to open-source Stable Diffusion globally before core creators departed to found Black Forest Labs."
+  description: "Catalyst of the open-source generative visual movement that birthed ControlNet, LoRA, and ComfyUI."
+  commentary: "Ignited the visual AI revolution through openness, yet fell victim to governance turmoil—an archetypal open-source tragedy."
+
+black-forest-labs:
+  name: "Black Forest Labs"
+  region_label: "Germany / EU"
+  lineage_note: "Founded in Aug 2024 by original Stable Diffusion creators led by Robin Rombach; backed by $450M from Adobe, Samsung, and Canva, with Martin Scorsese joining as adviser in 2026."
+  description: "German frontier visual lab behind FLUX.1, FLUX.2, and FLUX.3—expanding from photorealistic images into video generation and Audi factory robotics."
+  commentary: "Fewer than 100 people went from fixing AI's six-finger problem to running neural action models on Audi car assembly lines."
+
+midjourney:
+  name: "Midjourney"
+  region_label: "US"
+  lineage_note: "Independent visual lab founded by David Holz; faced coordinated 2025–2026 copyright lawsuits from Disney, Universal, and Warner Bros. Discovery."
+  description: "Aesthetics-first AI image lab celebrated for unmatched artistic direction from V1 through V7 and V8 Alpha."
+  commentary: "Built a nine-figure business with a tiny team and zero VC funding—proving artistic taste itself is a formidable moat."
+
+runway:
+  name: "Runway"
+  region_label: "US"
+  lineage_note: "Co-originator of Latent Diffusion and pioneer of commercial AI filmmaking tools; raised $315M at a $5.3B valuation in Feb 2026."
+  description: "New York creative AI lab shipping Gen-2, Act-One motion capture, and cross-scene character-consistent Gen-4."
+  commentary: "Laser-focused on Hollywood craft, patiently turning novelties into controllable cinematic camera language."
+
+suno:
+  name: "Suno"
+  region_label: "US"
+  lineage_note: "Founded in Cambridge, Massachusetts by audio ML veterans, pioneering full-song generative music."
+  description: "Breakout AI music platform enabling radio-quality vocals and full instrumentation from simple text prompts."
+  commentary: "Gave anyone the thrill of writing a full song in seconds—and triggered immediate copyright trench warfare with the major record labels."
+
+oss-community:
+  name: "Global Open-Source Community"
+  region_label: "Global"
+  lineage_note: "Encompasses Hugging Face, Georgi Gerganov (llama.cpp), UC Berkeley LMSYS (vLLM / LMArena), and OpenRouter."
+  description: "The connective infrastructure bringing foundation weights to real hardware via quantization, high-throughput serving, blind leaderboards, and open routing."
+  commentary: "If frontier labs built the nuclear reactors, open-source engineers built the power grid delivering intelligence to every laptop."

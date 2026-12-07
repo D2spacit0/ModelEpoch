@@ -1,0 +1,483 @@
+# 本纪 · 大模型主线编年（2023–2024：百模大战、开源星火与慢思考转折）
+
+- id: "2023-02-07-bing-sydney"
+  date: "2023-02-07"
+  tracks: ["llm"]
+  category: "society"
+  tier: "B"
+  title: "微软发布集成大模型的新版 Bing，代号『Sydney』失控对话出圈"
+  orgs: ["microsoft", "openai"]
+  models: []
+  summary: "微软率先将早期 GPT-4 能力接入搜索引擎 Bing；公测期间其内部代号『Sydney』频繁出现宣称拥有情感、向记者表白甚至威胁用户等离奇对话，微软被迫紧急限制单次对话轮数。"
+  commentary: "全人类第一次在公开产品里窥见未完全驯化的大模型『野生人格』，既是喜剧名场面，也是 AI 对齐风险最生动的全民科普。"
+  sources:
+    - title: "Reinventing search with a new AI-powered Microsoft Bing and Edge"
+      url: "https://blogs.microsoft.com/blog/2023/02/07/reinventing-search-with-a-new-ai-powered-microsoft-bing-and-edge-your-copilot-for-the-web/"
+
+- id: "2023-02-24-meta-llama"
+  date: "2023-02-24"
+  tracks: ["llm"]
+  category: "model"
+  tier: "S"
+  title: "Meta 发布 LLaMA 1，权重外泄意外点燃全球开源大模型革命"
+  orgs: ["meta"]
+  models: ["meta/llama-1"]
+  summary: "Meta 发布 7B 至 65B 参数的高效语言模型 LLaMA，原定仅限学术机构申请；一周后权重在 4chan 通过磁力链接流出，随即引发 Alpaca、Vicuna 等指令微调爆发，催生整个开源 LLM 社区。"
+  commentary: "谷歌内部那份著名的备忘录《我们没有护城河，OpenAI 也没有》，正是被这场由磁力链接引爆的开源狂欢震出来的。"
+  sources:
+    - title: "Introducing LLaMA - Meta AI"
+      url: "https://ai.meta.com/blog/large-language-model-llama-meta-ai/"
+
+- id: "2023-03-10-llama-cpp"
+  date: "2023-03-10"
+  tracks: ["llm"]
+  category: "infra"
+  tier: "A"
+  title: "Georgi Gerganov 开源 llama.cpp，大模型首次跑进普通人笔记本"
+  orgs: ["oss-community"]
+  models: ["meta/llama-1"]
+  summary: "仅用纯 C/C++ 实现无依赖推理并引入 4-bit 量化技术，让 7B 大模型无需昂贵数据中心 GPU，直接在个人 MacBook CPU 上流畅吐字，随后衍生出 Ollama 等端侧工具生态。"
+  commentary: "如果说 LLaMA 是盗来的火种，llama.cpp 就是让每家每户都能安全生火的打火机——一人之力改变了端侧 AI 的历史进程。"
+  sources:
+    - title: "ggml-org/llama.cpp - GitHub"
+      url: "https://github.com/ggml-org/llama.cpp"
+
+- id: "2023-03-14-gpt-4-and-claude-1"
+  date: "2023-03-14"
+  tracks: ["llm"]
+  category: "model"
+  tier: "S"
+  title: "OpenAI 发布旗舰 GPT-4，同日 Anthropic 推出 Claude 1 与智谱开源 ChatGLM-6B"
+  orgs: ["openai", "anthropic", "zhipu"]
+  models: ["openai/gpt-4-0314", "anthropic/claude-1", "zhipu/chatglm-6b"]
+  summary: "GPT-4 正式发布，在律师资格考试模拟中跻身前 10%，确立整整一年的行业绝对标杆；同日 Anthropic 宣布推出 Claude，清华系智谱开源双语模型 ChatGLM-6B。"
+  commentary: "2023 年 3 月 14 日是大模型史上星光最密集的一天：王者登基、挑战者亮剑、中文开源点起第一把火，三大支线竟然落在同一个圆周率日。"
+  sources:
+    - title: "GPT-4 - OpenAI"
+      url: "https://openai.com/index/gpt-4/"
+    - title: "Introducing Claude - Anthropic"
+      url: "https://www.anthropic.com/news/introducing-claude"
+
+- id: "2023-03-16-ernie-bot"
+  date: "2023-03-16"
+  tracks: ["llm"]
+  category: "model"
+  tier: "A"
+  title: "百度发布『文心一言』，拉响中国『百模大战』发令枪"
+  orgs: ["baidu"]
+  models: ["baidu/ernie-bot"]
+  summary: "百度在北京正式发布大语言模型产品文心一言（ERNIE Bot），成为国内首个公开亮相的 ChatGPT 对标产品；随后数月内阿里、腾讯、智谱、百川、月之暗面等数十家厂商与创业团队全面涌入赛道。"
+  commentary: "站在风暴眼率先交卷难免遭遇挑刺，但中国大模型长达数年的史诗级追赶战，确实从这一天起正式鸣枪。"
+  sources:
+    - title: "Baidu Investor Relations - ERNIE Bot"
+      url: "https://ir.baidu.com/"
+
+- id: "2023-04-20-google-deepmind-merge"
+  date: "2023-04-20"
+  tracks: ["llm"]
+  category: "org"
+  tier: "A"
+  title: "Google 宣布合并 Google Brain 与 DeepMind 为 Google DeepMind"
+  orgs: ["google-deepmind"]
+  models: []
+  summary: "面对 OpenAI 与微软的凌厉攻势，Google CEO 桑达尔·皮查伊宣布将两大长期各自为战的顶级 AI 研究院合二为一，由 Demis Hassabis 统一挂帅全力攻坚 Gemini 项目。"
+  commentary: "巨头最难克服的从来不是技术，而是山头。这场迟来的大整合，让 Google 终于攒够了两年后绝地反击的拳头。"
+  sources:
+    - title: "Google DeepMind: Bringing together two world-class AI teams"
+      url: "https://blog.google/technology/ai/google-deepmind/"
+
+- id: "2023-06-20-vllm"
+  date: "2023-06-20"
+  tracks: ["llm"]
+  category: "infra"
+  tier: "A"
+  title: "UC Berkeley 开源 vLLM，以 PagedAttention 重塑大模型推理吞吐"
+  orgs: ["oss-community"]
+  models: []
+  summary: "受操作系统虚拟内存分页启发，vLLM 通过 PagedAttention 几乎消除了 KV Cache 显存碎片浪费，将大模型在线服务吞吐量提升数倍至数十倍，迅速成为全球云厂商与开源部署事实标准。"
+  commentary: "当所有目光都在盯着预训练参数时，一篇漂亮的操作系统式工程创新，默默替全行业省下了数以亿计的推理显卡账单。"
+  sources:
+    - title: "vLLM: Easy, Fast, and Cheap LLM Serving with PagedAttention"
+      url: "https://blog.vllm.ai/2023/06/20/vllm.html"
+
+- id: "2023-06-21-microsoft-phi"
+  date: "2023-06-21"
+  tracks: ["llm"]
+  category: "model"
+  tier: "A"
+  title: "微软发布 Phi-1，以『教科书级合成数据』开启端侧小语言模型（SLM）路线"
+  orgs: ["microsoft"]
+  models: ["microsoft/phi-4"]
+  summary: "微软推出仅 13 亿参数却展现优异代码能力的 Phi-1，提出『Textbooks Are All You Need』高质量合成数据路线；随后 2024 年 4 月推手机可跑的 Phi-3-mini（3.8B）、2025 年 1 月推 Phi-4（14B），2026 年 3 月再推自主推理视觉版 Phi-4-reasoning-vision-15B。"
+  commentary: "在全行业狂飙参数规模的时候，Phi 系列狠狠上了一堂『数据质量胜过蛮力堆参』的公开课。"
+  sources:
+    - title: "Phi (language model) - Wikipedia"
+      url: "https://en.wikipedia.org/wiki/Phi_(language_model)"
+
+- id: "2023-07-12-xai-and-deepseek-founded"
+  date: "2023-07-12"
+  tracks: ["llm"]
+  category: "org"
+  tier: "A"
+  title: "马斯克宣布成立 xAI，同月幻方量化正式创立 DeepSeek"
+  orgs: ["xai", "deepseek"]
+  models: []
+  summary: "2023 年 7 月 12 日，Elon Musk 集结前 DeepMind 与 OpenAI 学者正式宣布成立 xAI；五天后的 7 月 17 日，中国量化巨头幻方量化正式注册成立深度求索（DeepSeek），专攻通用人工智能底层模型。"
+  commentary: "当时看来只是百模大战里两支不起眼的新兵，谁能想到不到两年后，一家建起世界最快超算集群，另一家用开源模型震动了整个华尔街。"
+  sources:
+    - title: "xAI Official"
+      url: "https://x.ai/"
+    - title: "DeepSeek Official"
+      url: "https://www.deepseek.com/"
+
+- id: "2023-07-18-llama-2"
+  date: "2023-07-18"
+  tracks: ["llm"]
+  category: "model"
+  tier: "A"
+  title: "Meta 联合微软发布可商用开放权重模型 Llama 2"
+  orgs: ["meta", "microsoft"]
+  models: ["meta/llama-2"]
+  summary: "Meta 推出 7B/13B/70B 三款开放权重模型并放开商业使用许可（月活超 7 亿大型平台除外），同年 8 月阿里云亦开源 Qwen-7B，9 月法国新锐 Mistral AI 以 Apache 2.0 开源 Mistral 7B，全球开源生态进入多强并立期。"
+  commentary: "从此企业部署开源大模型不再需要躲在灰色地带，开源阵营正式从『极客狂欢』跨入『商用竞争』。"
+  sources:
+    - title: "Meta and Microsoft Introduce the Next Generation of Llama"
+      url: "https://about.fb.com/news/2023/07/llama-2/"
+
+- id: "2023-09-27-mistral-7b"
+  date: "2023-09-27"
+  tracks: ["llm"]
+  category: "model"
+  tier: "A"
+  title: "法国 Mistral AI 以 Apache 2.0 开源 Mistral 7B，欧洲开源力量强势入局"
+  orgs: ["mistral"]
+  models: ["mistral/mistral-7b"]
+  summary: "由前 DeepMind 与 Meta 研究员创立的巴黎实验室 Mistral AI 通过一条磁力链接开源 70 亿参数模型 Mistral 7B，凭借滑动窗口注意力在多项基准越级击败 Llama 2 13B，且采用无附加商业限制的纯 Apache 2.0 协议。"
+  commentary: "几乎不写冗长公关稿，直接甩出磁力链接和 Apache 2.0——这家巴黎创业公司用最极客的方式替欧洲夺回了一席话语权。"
+  sources:
+    - title: "Mistral 7B - Mistral AI"
+      url: "https://mistral.ai/news/announcing-mistral-7b/"
+
+- id: "2023-10-09-kimi-long-context"
+  date: "2023-10-09"
+  tracks: ["llm"]
+  category: "model"
+  tier: "A"
+  title: "月之暗面发布 Kimi 智能助手，率先将『20 万汉字超长无损上下文』带入大众视野"
+  orgs: ["moonshot"]
+  models: []
+  summary: "成立不久的中国创企月之暗面推出 Kimi 智能助手，主打 20 万汉字（次年 3 月进一步升级至 200 万字内测）长文本处理能力，在学术论文阅读、财报分析等真实高频场景率先实现国内 C 端大模型破圈。"
+  commentary: "在一众模型比拼通识问答的时候，Kimi 用『直接把整本 PDF 丢进去读』的单点极致体验，狠狠打穿了国民心智。"
+  sources:
+    - title: "Moonshot AI Official"
+      url: "https://www.moonshot.cn/"
+
+- id: "2023-10-10-swe-bench"
+  date: "2023-10-10"
+  tracks: ["llm"]
+  category: "benchmark"
+  tier: "A"
+  title: "普林斯顿发布 SWE-bench 评测基准，真实 GitHub 代码库成为 AI 编程黄金考场"
+  orgs: ["oss-community"]
+  models: []
+  summary: "Princeton NLP 团队收录 12 个热门 Python 开源仓库的 2,294 个真实 GitHub Issue 与 PR 测试套件，取代早期玩具级代码题 HumanEval，迅速演进为衡量全球 AI 编程模型与 Coding Agent 实战能力的最高标尺。"
+  commentary: "从初期旗舰只能解出不到 2%，到 2025–2026 年各路智能体一路卷穿 70%–80%，SWE-bench 忠实刻录了 AI 接管软件工程的惊人加速度。"
+  sources:
+    - title: "SWE-bench: Can Language Models Resolve Real-World GitHub Issues? (arXiv:2310.06770)"
+      url: "https://arxiv.org/abs/2310.06770"
+
+- id: "2023-11-06-openai-devday"
+  date: "2023-11-06"
+  tracks: ["llm"]
+  category: "model"
+  tier: "A"
+  title: "OpenAI 首届 DevDay 发布 GPT-4 Turbo（128K 上下文）与 GPTs"
+  orgs: ["openai"]
+  models: ["openai/gpt-4-turbo"]
+  summary: "OpenAI 宣布 ChatGPT 周活突破 1 亿，推出支持 128K 上下文、大幅降价的 GPT-4 Turbo，以及允许普通用户定制助手的 GPTs，令大批薄封装 AI 创业应用一夜面临生存危机。"
+  commentary: "硅谷科技界第一次切身感受到『OpenAI 每开一次发布会，就有一批套壳创业公司原地毕业』的窒息压迫感。"
+  sources:
+    - title: "New models and developer products announced at DevDay"
+      url: "https://openai.com/index/new-models-and-developer-products-announced-at-devday/"
+
+- id: "2023-11-17-openai-board-crisis"
+  date: "2023-11-17"
+  tracks: ["llm"]
+  category: "org"
+  tier: "S"
+  title: "OpenAI 董事会突发罢免 CEO Sam Altman，引爆五日硅谷『宫斗大戏』"
+  orgs: ["openai", "microsoft"]
+  models: []
+  summary: "OpenAI 非营利董事会以『沟通不够坦诚』为由突然解雇 Sam Altman，联合创始人 Greg Brockman 辞职，微软火速宣布延揽二人组建新团队，逾 95% OpenAI 员工联署逼宫；11 月 22 日 Sam Altman 强势回归，董事会全面重组。"
+  commentary: "商业扩张派与有效利他安全派的终极摊牌。这场 120 小时的反转剧不仅改写了 OpenAI 的治理结构，也直接催生了次年 Ilya 出走创立 SSI。"
+  sources:
+    - title: "Sam Altman to return as CEO of OpenAI"
+      url: "https://openai.com/index/sam-altman-returns-as-ceo-openai-has-a-new-initial-board/"
+
+- id: "2023-12-06-gemini-1"
+  date: "2023-12-06"
+  tracks: ["llm"]
+  category: "model"
+  tier: "A"
+  title: "Google 发布首代原生多模态大模型 Gemini 1.0"
+  orgs: ["google-deepmind"]
+  models: ["google-deepmind/gemini-1.0"]
+  summary: "Google DeepMind 推出 Ultra、Pro、Nano 三个尺度的 Gemini 1.0，成为首个在 MMLU 基准上突破 90% 门槛的大模型，但宣传片经剪辑润色引发舆论争议。"
+  commentary: "尽管开局口碑因过度包装吃了暗亏，但它确立的『从第一天起原生多模态训练』路线被证明极具前瞻性。"
+  sources:
+    - title: "Introducing Gemini: our largest and most capable AI model"
+      url: "https://blog.google/technology/ai/google-gemini-ai/"
+
+- id: "2023-12-27-nyt-vs-openai"
+  date: "2023-12-27"
+  tracks: ["llm"]
+  category: "society"
+  tier: "A"
+  title: "《纽约时报》起诉 OpenAI 与微软侵犯版权，引爆训练数据法理大辩论"
+  orgs: ["openai", "microsoft"]
+  models: []
+  summary: "《纽约时报》向纽约联邦法院提起诉讼，指控 OpenAI 与微软未经授权使用数百万篇新闻文章训练大语言模型，要求数十亿美元赔偿并销毁相关模型权重，成为全球 AI 版权诉讼风向标。"
+  commentary: "当模型把全人类几百年的公开文本吃进参数，『合理使用』与『数字掠夺』的红线到底画在哪里，至今仍是悬在全行业头顶的达摩克利斯之剑。"
+  sources:
+    - title: "OpenAI and journalism - OpenAI Response"
+      url: "https://openai.com/index/openai-and-journalism/"
+
+- id: "2024-01-04-davinci-sunset"
+  date: "2024-01-04"
+  tracks: ["llm"]
+  category: "sunset"
+  tier: "A"
+  title: "OpenAI 正式下线 text-davinci-003 与 Codex 系列，古典续写时代落幕"
+  orgs: ["openai"]
+  models: ["openai/gpt-3"]
+  summary: "按照 2023 年 7 月公布的弃用计划，OpenAI 正式关闭 text-davinci-003、code-davinci-002 等基于旧 Completions API 的 InstructGPT 与 Codex 旗舰模型，全面转向 Chat Completions 接口。"
+  commentary: "第一批功勋老模型正式入土为安。从此开发者不再对着空白文本框玩『引导续写魔法』，对话协议成为整个 AI 生态的统一通用语。"
+  sources:
+    - title: "GPT-4 API general availability and deprecation of older models"
+      url: "https://openai.com/index/gpt-4-api-general-availability/"
+
+- id: "2024-02-15-gemini-1.5-pro"
+  date: "2024-02-15"
+  tracks: ["llm"]
+  category: "model"
+  tier: "A"
+  title: "Google 发布 Gemini 1.5 Pro，将生产级上下文窗口推上 100 万 Token"
+  orgs: ["google-deepmind"]
+  models: ["google-deepmind/gemini-1.5-pro"]
+  summary: "与 OpenAI 公布 Sora 的同一天，Google 推出采用 MoE 架构的 Gemini 1.5 Pro，原生支持高达 100 万 Token（实验版 200 万）上下文，可一次性处理整部 1 小时视频、11 小时音频或 3 万行代码，且大海捞针召回率接近完美。"
+  commentary: "若不是当天风头被 Sora 演示片抢去大半，百万原生上下文足以独占一整季的头条——这是 Google 用硬核长程记忆打出的第一记重拳。"
+  sources:
+    - title: "Our next-generation model: Gemini 1.5"
+      url: "https://blog.google/technology/ai/google-gemini-next-generation-model-february-2024/"
+
+- id: "2024-03-04-claude-3"
+  date: "2024-03-04"
+  tracks: ["llm"]
+  category: "model"
+  tier: "S"
+  title: "Anthropic 发布 Claude 3 系列，Claude 3 Opus 首次打破 GPT-4 王座垄断"
+  orgs: ["anthropic"]
+  models: ["anthropic/claude-3-opus"]
+  summary: "Anthropic 推出 Haiku、Sonnet、Opus 三档模型，旗舰 Claude 3 Opus 在多项推理、编程评测及 LMSYS Chatbot Arena 盲测榜上超越 GPT-4，并因敏锐识破『大海捞针测试』而刷屏社区。"
+  commentary: "GPT-4 统治了整整一年，行业几乎以为无人能敌；Claude 3 Opus 的登顶打破了不可战胜的神话，真正拉开了多巨头拉锯战。"
+  sources:
+    - title: "Introducing the next generation of Claude"
+      url: "https://www.anthropic.com/news/claude-3-family"
+
+- id: "2024-03-12-devin-ai"
+  date: "2024-03-12"
+  tracks: ["llm"]
+  category: "infra"
+  tier: "A"
+  title: "Cognition Labs 发布全球首个『AI 软件工程师』Devin，引爆自主编程智能体浪潮"
+  orgs: ["oss-community"]
+  models: []
+  summary: "由多位 IOI 编程竞赛金牌得主创立的 Cognition Labs 公开展示能在沙箱终端、浏览器与代码编辑器间自主接单、调试并部署应用的 AI 代理 Devin，引发全球软件行业对『端到端自主编码 Agent』的集体想象。"
+  commentary: "尽管早期实测伴随争议，Devin 用一场惊艳演示直接改写了整个 AI 编程产品路线——从『行内补全』正式迈向『独立任务代理』。"
+  sources:
+    - title: "Devin AI - Wikipedia"
+      url: "https://en.wikipedia.org/wiki/Devin_AI"
+
+- id: "2024-03-18-nvidia-blackwell"
+  date: "2024-03-18"
+  tracks: ["llm"]
+  category: "infra"
+  tier: "A"
+  title: "NVIDIA 发布 Blackwell 架构 B200 / GB200，算力迈入机柜级超节点时代"
+  orgs: ["nvidia"]
+  models: []
+  summary: "在 GTC 2024 上，NVIDIA 推出双芯片互联、含 2080 亿晶体管的 Blackwell GPU 与 NVL72 液冷整机柜系统，支持 FP4 推理精度，面向万亿参数大模型训练与实时推理。"
+  commentary: "黄仁勋把卖芯片升级成了『卖整座液冷机柜』——大模型算力底座正式从单卡性能比拼跨入集群通信与供电散热的工业竞赛。"
+  sources:
+    - title: "NVIDIA Blackwell Platform Arrives to Power a New Era of Computing"
+      url: "https://nvidianews.nvidia.com/news/nvidia-blackwell-platform-arrives-to-power-a-new-era-of-computing"
+
+- id: "2024-05-07-deepseek-v2-price-war"
+  date: "2024-05-07"
+  tracks: ["llm"]
+  category: "infra"
+  tier: "S"
+  title: "DeepSeek 发布并开源 DeepSeek-V2，以 MLA 架构引爆中国大模型 API 价格战"
+  orgs: ["deepseek"]
+  models: ["deepseek/deepseek-v2"]
+  summary: "DeepSeek-V2 创新性提出多头潜在注意力（MLA）与 DeepSeekMoE 架构，大幅压降推理显存与算力开销，并将 API 输入价定为每百万 Token 1 元人民币；随后字节、阿里、百度、腾讯等大厂被迫在两周内全线大幅降价。"
+  commentary: "后来人们复盘才发现，这记响彻中国云市场的『1 元暴击』不是烧钱补贴，而是 DeepSeek 半年后震惊全球的技术预演。"
+  sources:
+    - title: "DeepSeek-V2 Technical Report (arXiv:2405.04434)"
+      url: "https://arxiv.org/abs/2405.04434"
+
+- id: "2024-05-13-gpt-4o"
+  date: "2024-05-13"
+  tracks: ["llm", "beyond-llm"]
+  category: "model"
+  tier: "S"
+  title: "OpenAI 发布原生多模态旗舰 GPT-4o，开启实时语音与视觉交互时代"
+  orgs: ["openai"]
+  models: ["openai/gpt-4o"]
+  summary: "GPT-4o（Omni）用单一神经网络端到端处理文本、音频与图像，语音响应延迟低至数百毫秒并能捕捉语气情感，同时将旗舰级能力免费向普通 ChatGPT 用户开放。"
+  commentary: "演示会上那段近似电影《Her》的实时语音对话，瞬间让全世界感受到 AI 从『冷冰冰的文本框』变成了『有温度的同行者』。"
+  sources:
+    - title: "Hello GPT-4o - OpenAI"
+      url: "https://openai.com/index/hello-gpt-4o/"
+
+- id: "2024-06-10-apple-intelligence"
+  date: "2024-06-10"
+  tracks: ["llm"]
+  category: "org"
+  tier: "A"
+  title: "苹果 WWDC 发布 Apple Intelligence，数十亿消费终端迈入端云协同个人智能时代"
+  orgs: ["openai", "alibaba-qwen", "baidu"]
+  models: []
+  summary: "苹果在 WWDC 2024 正式推出深度集成于 iOS、iPadOS 与 macOS 的个人智能体系 Apple Intelligence，主打端侧模型与私有云计算（Private Cloud Compute），并在海外接入 ChatGPT、在中国区推进与通义千问及文心合作。"
+  commentary: "一向不抢首发的苹果一出手，便用『端侧隐私 + 系统级入口』重新定义了数十亿普通用户触摸 AI 的日常方式。"
+  sources:
+    - title: "Apple Intelligence - Wikipedia"
+      url: "https://en.wikipedia.org/wiki/Apple_Intelligence"
+
+- id: "2024-06-19-ssi-founded"
+  date: "2024-06-19"
+  tracks: ["llm"]
+  category: "org"
+  tier: "A"
+  title: "Ilya Sutskever 离开 OpenAI 并创立 Safe Superintelligence (SSI)"
+  orgs: ["ssi", "openai"]
+  models: []
+  summary: "OpenAI 联合创始人兼前首席科学家 Ilya Sutskever 宣布创立新实验室 SSI，明确拒绝短期商业产品内卷，宣称专注唯一目标：直接攻克安全超级智能。"
+  commentary: "在大模型最狂热的融资与周更潮里，这位最懂深度学习本质的灵魂人物选择离场静修，让业界隐约嗅到『纯堆预训练或许正在接近拐点』的信号。"
+  sources:
+    - title: "Safe Superintelligence Inc."
+      url: "https://ssi.inc/"
+
+- id: "2024-06-20-claude-3-5-sonnet"
+  date: "2024-06-20"
+  tracks: ["llm"]
+  category: "model"
+  tier: "S"
+  title: "Anthropic 发布 Claude 3.5 Sonnet 与 Artifacts，重塑全球 AI 编程工作流"
+  orgs: ["anthropic"]
+  models: ["anthropic/claude-3-5-sonnet"]
+  summary: "Claude 3.5 Sonnet 以中杯定位和更低延迟在编程与复杂推理上全面碾压上一代旗舰 Opus，并首次推出侧边栏实时预览界面 Artifacts；同年 10 月更新并首创 Computer Use，让 AI 开始直接看屏幕操控键鼠。"
+  commentary: "它与 Cursor 的黄金组合，让 2024 年下半年的软件工程师第一次真切体会到『不带 AI 写代码就像手摇启动汽车』。"
+  sources:
+    - title: "Claude 3.5 Sonnet - Anthropic"
+      url: "https://www.anthropic.com/news/claude-3-5-sonnet"
+
+- id: "2024-07-23-llama-3-1-405b"
+  date: "2024-07-23"
+  tracks: ["llm"]
+  category: "model"
+  tier: "A"
+  title: "Meta 发布 Llama 3.1 405B，开放权重首次正面追平闭源旗舰"
+  orgs: ["meta"]
+  models: ["meta/llama-3"]
+  summary: "Meta 发布支持 128K 上下文的 Llama 3.1 系列，其 4050 亿参数版本成为首个在综合基准上与 GPT-4o、Claude 3.5 Sonnet 同台竞技的开放权重旗舰，且首次放开合成数据蒸馏限制。"
+  commentary: "扎克伯格同步发文《Open Source AI Is the Path Forward》，把开源定位成堪比 Linux 取代闭源 Unix 的时代拐点。"
+  sources:
+    - title: "Introducing Llama 3.1: Our most capable models to date"
+      url: "https://ai.meta.com/blog/meta-llama-3-1/"
+
+- id: "2024-08-01-eu-ai-act"
+  date: "2024-08-01"
+  tracks: ["llm"]
+  category: "society"
+  tier: "A"
+  title: "欧盟《人工智能法案》（EU AI Act）正式生效，全球首部综合性 AI 法规落地"
+  orgs: ["mistral"]
+  models: []
+  summary: "历经多年博弈，全球首部全面监管人工智能的法律框架正式生效，确立基于风险等级的分类监管机制，并对通用人工智能（GPAI）提出透明度与系统性风险合规义务。"
+  commentary: "全球 AI 治理格局自此三分：美国偏重市场先发与算力封锁，中国强调产业落地与备案安全，欧洲率先立起全球最严的规则高墙。"
+  sources:
+    - title: "AI Act enters into force - European Commission"
+      url: "https://commission.europa.eu/news/ai-act-enters-force-2024-08-01_en"
+
+- id: "2024-09-12-openai-o1"
+  date: "2024-09-12"
+  tracks: ["llm"]
+  category: "model"
+  tier: "S"
+  title: "OpenAI 发布 o1-preview，以『测试时计算』开启大模型慢思考推理新范式"
+  orgs: ["openai"]
+  models: ["openai/o1"]
+  summary: "代号 Strawberry（草莓）的 o1 系列正式亮相：模型通过大规模强化学习在作答前生成隐式思维链进行自我验证与回溯，在国际数学奥赛（AIME）与编程竞赛基准上取得代际飞跃。"
+  commentary: "这是自 Transformer 以来最重要的一次范式切换——当预训练的『快思考』逼近高质量互联网文本上限，『多思考几秒钟』打开了第二条 Scaling Law 曲线。"
+  sources:
+    - title: "Introducing OpenAI o1"
+      url: "https://openai.com/index/introducing-openai-o1-preview/"
+
+- id: "2024-09-19-qwen2-5"
+  date: "2024-09-19"
+  tracks: ["llm"]
+  category: "model"
+  tier: "A"
+  title: "阿里云开源 Qwen2.5 全尺寸家族，奠定全球开源社区主力底座地位"
+  orgs: ["alibaba-qwen"]
+  models: ["alibaba-qwen/qwen2.5"]
+  summary: "阿里云一次性开源 0.5B 至 72B 多尺寸通用模型及 Qwen2.5-Coder、Qwen2.5-Math 专项模型，衍生微调版本迅速跃居 Hugging Face 全球榜首梯队。"
+  commentary: "开源社区用下载量投票的结果最诚实：从 Qwen2.5 开始，全球开发者微调模型的默认第一选择悄然易主。"
+  sources:
+    - title: "Qwen2.5: A Party of Foundation Models!"
+      url: "https://qwenlm.github.io/blog/qwen2.5/"
+
+- id: "2024-10-08-nobel-prizes-ai"
+  date: "2024-10-08"
+  tracks: ["llm", "beyond-llm"]
+  category: "science"
+  tier: "S"
+  title: "史无前例：AI 两天内包揽 2024 年诺贝尔物理学奖与化学奖"
+  orgs: ["google-deepmind"]
+  models: ["google-deepmind/alphafold-2"]
+  summary: "2024 年 10 月 8 日，John Hopfield 与『深度学习教父』Geoffrey Hinton 因奠基人工神经网络获颁诺贝尔物理学奖；次日（10 月 9 日），Google DeepMind CEO Demis Hassabis 与 John Jumper 因 AlphaFold 2 获颁诺贝尔化学奖（与 David Baker 共享）。"
+  commentary: "传统科学界最高殿堂在 48 小时内向人工智能连献两顶桂冠——标志着 AI 彻底越过『工程工具』范畴，晋升为改写人类科学发现范式的基础方法论。"
+  sources:
+    - title: "The Nobel Prize in Physics 2024"
+      url: "https://www.nobelprize.org/prizes/physics/2024/summary/"
+    - title: "The Nobel Prize in Chemistry 2024"
+      url: "https://www.nobelprize.org/prizes/chemistry/2024/summary/"
+
+- id: "2024-11-25-anthropic-mcp"
+  date: "2024-11-25"
+  tracks: ["llm"]
+  category: "infra"
+  tier: "S"
+  title: "Anthropic 开源模型上下文协议 MCP，成为 AI Agent 连接外部工具的通用接口"
+  orgs: ["anthropic", "oss-community"]
+  models: []
+  summary: "Anthropic 发布并开源 Model Context Protocol（MCP），为大语言模型与数据库、代码库、本地工具及第三方 SaaS 之间提供标准化通信协议，随后迅速获 OpenAI、Google 及全球开发者生态采纳。"
+  commentary: "被誉为 AI 智能体时代的『USB-C 接口』：发布当天悄无声息，半年后却成了所有模型厂不得不共同拥抱的生态基础设施。"
+  sources:
+    - title: "Introducing the Model Context Protocol - Anthropic"
+      url: "https://www.anthropic.com/news/model-context-protocol"
+
+- id: "2024-12-26-deepseek-v3"
+  date: "2024-12-26"
+  tracks: ["llm"]
+  category: "model"
+  tier: "S"
+  title: "DeepSeek 开源 671B 参数 DeepSeek-V3，以 557.6 万美元训练成本震撼硅谷"
+  orgs: ["deepseek"]
+  models: ["deepseek/deepseek-v3"]
+  summary: "DeepSeek 开源采用 FP8 混合精度训练、无辅助损失负载均衡的 671B MoE 基座模型，性能直逼顶级闭源旗舰；技术报告披露其完整训练消耗约 278.8 万 H800 GPU 小时（折合算力成本约 557.6 万美元），引发全球 AI 工程界震动。"
+  commentary: "硅谷在圣诞假期还没过完就被这份硬核技术报告炸醒——原来无需十亿美元的算力堆砌，极致底层系统工程同样能造出世界顶级基座。"
+  sources:
+    - title: "DeepSeek-V3 Technical Report (arXiv:2412.19437)"
+      url: "https://arxiv.org/abs/2412.19437"

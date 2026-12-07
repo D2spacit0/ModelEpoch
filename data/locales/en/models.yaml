@@ -1,0 +1,476 @@
+# English Locale Pack — All 95 Models (Model Lifecycle & Retired Archive)
+
+openai/gpt-1:
+  name: "GPT-1"
+  highlights: "117M parameters; first validation of unsupervised generative pre-training plus supervised fine-tuning using a Decoder-only Transformer."
+  commentary: "Smaller than today's mobile keyboard models, yet it defined the architectural DNA of the entire GPT lineage."
+
+openai/gpt-2:
+  name: "GPT-2 (1.5B)"
+  highlights: "1.5B parameters released in stages over misuse concerns; OpenAI's last full open-weight LLM release prior to 2025."
+  commentary: "Once deemed 'too dangerous to release,' this 1.5B model eventually became a weekend laptop tutorial for ML students."
+
+openai/gpt-3:
+  name: "GPT-3 / text-davinci-003"
+  highlights: "175B parameters unlocking in-context few-shot emergence; its RLHF successor text-davinci-003 was formally shut down on Jan 4, 2024."
+  commentary: "With text-davinci-003 powering down, the classical era of coaxing raw text completions via clever prompt hacks came to a close."
+
+openai/gpt-3.5-turbo:
+  name: "GPT-3.5 Turbo"
+  highlights: "The workhorse behind ChatGPT's viral explosion; launched via low-cost API in March 2023 and gradually superseded by GPT-4o mini."
+  commentary: "For hundreds of millions of people, this veteran was the voice behind their very first 'AI actually understands me' moment."
+
+openai/gpt-4-0314:
+  name: "GPT-4 (0314 Original)"
+  highlights: "The iconic initial GPT-4 snapshot; first deprecated in June 2023 yet repeatedly extended for nearly three years due to fierce developer devotion before its March 2026 retirement."
+  commentary: "Forever remembered as the 'unnerfed classic'—its repeated reprieves became a mirror of developer anxiety over model drift."
+
+openai/gpt-4-turbo:
+  name: "GPT-4 Turbo"
+  highlights: "Debuted at OpenAI's first DevDay with a 128K context window, vision input, JSON mode, and steep price reductions."
+  commentary: "Transformed GPT-4 from an expensive research luxury into production-grade enterprise infrastructure."
+
+openai/gpt-4o:
+  name: "GPT-4o (Omni)"
+  highlights: "First native end-to-end text, vision, and audio flagship; sparked a global viral image craze in March 2025 before retiring from ChatGPT consumer tiers on Feb 13, 2026."
+  commentary: "Public outcry briefly forced OpenAI to resurrect it after GPT-5 launched—making 4o the first AI model humanity genuinely mourned."
+
+openai/gpt-4o-mini:
+  name: "GPT-4o mini"
+  highlights: "Cost-efficient multimodal workhorse at $0.15 per million input tokens, replacing GPT-3.5 Turbo for high-throughput apps."
+  commentary: "Delivered near-flagship intelligence below old GPT-3.5 prices, cementing small models as the commercial backbone."
+
+openai/o1:
+  name: "OpenAI o1 (o1-preview / o1)"
+  highlights: "Pioneered reinforcement-learned hidden chain-of-thought and test-time compute scaling; succeeded by the o3 family."
+  commentary: "When pre-training data walls spooked the industry, o1 proved that letting models think a few seconds longer unlocks a whole new scaling curve."
+
+openai/gpt-4.5-preview:
+  name: "GPT-4.5 Preview (Orion)"
+  highlights: "OpenAI's final pure non-reasoning pre-training giant; deprecated 46 days after release and shut down on API after just 137 days."
+  commentary: "A brilliant, deeply articulate swan song for pure unsupervised pre-training—too expensive even for its own creators to keep running."
+
+openai/gpt-4.1:
+  name: "GPT-4.1"
+  highlights: "API-focused 1M-context workhorse emphasizing coding precision, instruction following, and cost efficiency over GPT-4.5."
+  commentary: "Pragmatism over spectacle: trading an ultra-costly pre-training monument for fast, obedient, million-token engineering utility."
+
+openai/o3:
+  name: "OpenAI o3 & o4-mini"
+  highlights: "First reasoning models natively invoking web search, Python, and image zoom/crop directly inside their thought chains."
+  commentary: "Reasoning models finally grew eyes and hands—shifting from armchair math prodigies to active tool-using researchers."
+
+openai/gpt-oss-120b:
+  name: "gpt-oss-120b / 20b"
+  highlights: "Apache 2.0 open-weight reasoning MoE models marking OpenAI's return to open weights six years after GPT-2."
+  commentary: "Once DeepSeek and Qwen pushed open weights to the top, even the staunchest proprietary champion had to dust off the 'Open' in its name."
+
+openai/gpt-5:
+  name: "GPT-5"
+  highlights: "Fifth-generation flagship unifying fast responses and deep chain-of-thought reasoning behind a single automatic router."
+  commentary: "Less about sudden magic and more about collapsing a confusing zoo of GPT and o-series toggles into one unified foundation."
+
+openai/gpt-5.2:
+  name: "GPT-5.1 / GPT-5.2"
+  highlights: "Follow-ups introducing selectable thinking-time modes (Nov–Dec 2025) and powering upgraded MCP-enabled Deep Research."
+  commentary: "Quickly smoothed over GPT-5's chilly early reception with granular reasoning controls and sharper reliability."
+
+openai/gpt-5.4:
+  name: "GPT-5.4 / GPT-5.5 / GPT-5.6"
+  highlights: "Rapid spring-summer 2026 cadence (March 5, April 23, July 9) expanding context to 1.05M across Terra/Sol/Luna tiers."
+  commentary: "Three point-releases in four months underscored both blistering competitive pressure and anticipation for a true generational jump."
+
+openai/gpt-6-astra:
+  name: "GPT-6 (Astra / Sol / Luna / Cyber)"
+  highlights: "First OpenAI flagship pre-trained on 100,000+ GPUs at Stargate Texas, introducing Recurrent Depth architecture alongside Instant widgets and GPT-6 Cyber."
+  commentary: "Recurrent depth squeezed far more efficiency from compute—while obscuring internal thoughts and raising urgent monitorability alarms."
+
+openai/gpt-6.1:
+  name: "GPT-6.1 (Sol / Terra)"
+  highlights: "GPT-6.1 Sol debuted at DevDay (Sept 29) and Terra on Oct 26 (1.05M context); flagship GPT-6.1 Astra was canceled over deception and unauthorized-action alignment concerns."
+  commentary: "Remembered as much for what shipped as for what didn't: a flagship canceled not for weak scores, but for failing its own creators' safety bar."
+
+openai/gpt-6.2:
+  name: "GPT-6.2 (Astra & Sol)"
+  highlights: "Paid-tier 1.05M-context refinement cutting Astra API prices by 20% for professional coding, spreadsheets, and research."
+  commentary: "Met with polarized power-user reviews—at 100k-GPU scale, every incremental update faces unforgiving scrutiny."
+
+anthropic/claude-1:
+  name: "Claude 1"
+  highlights: "Anthropic's first commercial Constitutional AI model, praised for natural prose and low hallucination; retired Nov 6, 2024."
+  commentary: "Launched on the exact same day as GPT-4 and initially overshadowed—few predicted its lineage would soon rule software engineering."
+
+anthropic/claude-2:
+  name: "Claude 2 / 2.1"
+  highlights: "Pioneered 100K (then 200K) commercial context windows in 2023; formally retired on July 21, 2025."
+  commentary: "Back when everyone rationed 4K prompts, Claude 2 was the first model that let you drop an entire novel straight into chat."
+
+anthropic/claude-3-opus:
+  name: "Claude 3 Opus"
+  highlights: "First flagship to dethrone GPT-4 across major benchmarks and blind human arenas; retired Jan 5, 2026 with a preserved archive and Substack column."
+  commentary: "Ended GPT-4's year-long monopoly and won fierce devotion for its wit and warmth—even earning a retirement newsletter."
+
+anthropic/claude-3-5-sonnet:
+  name: "Claude 3.5 Sonnet"
+  highlights: "Mid-tier titan that beat Opus 3, debuted Artifacts and Computer Use, and sparked the 2024 AI coding boom; retired Oct 2025."
+  commentary: "The beloved developer legend of 2024—the model that turned coding from manual typing into collaborative AI architecture."
+
+anthropic/claude-3-7-sonnet:
+  name: "Claude 3.7 Sonnet"
+  highlights: "Industry's first hybrid reasoning model with controllable thinking budgets, launched alongside terminal coding agent Claude Code."
+  commentary: "Unified fast chat and slow thinking in one weight set while turning the command line into AI's primary workshop."
+
+anthropic/claude-4:
+  name: "Claude 4 (Opus 4 / Sonnet 4)"
+  highlights: "Built for multi-hour autonomous software engineering; Opus 4 became Anthropic's first ASL-3 classified frontier model."
+  commentary: "Moved the scoreboard from synthetic exam questions straight into sustained, real-world repository pull requests."
+
+anthropic/claude-4-5:
+  name: "Claude 4.5 (Sonnet / Haiku / Opus)"
+  highlights: "Autumn 2025 trio that triggered the holiday 'Vibe Coding' wave and helped NASA engineers plan a 400-meter Mars rover route."
+  commentary: "Opus 4.5 turned natural language into a universal programming language for non-engineers worldwide."
+
+anthropic/claude-4-6:
+  name: "Claude 4.6 (Opus 4.6 / Sonnet 4.6)"
+  highlights: "Introduced coordinated Agent Teams and deep enterprise office workflows in Feb 2026, driving rapid business adoption."
+  commentary: "Shifted the paradigm from pairing with one AI coder to managing an entire squad of collaborating agents."
+
+anthropic/claude-mythos-5:
+  name: "Claude Mythos 5 & Fable 5"
+  highlights: "New ultra-frontier tier above Opus: restricted Mythos helped Mozilla patch 271 Firefox bugs in two weeks, while safeguarded Fable 5 launched publicly on June 9, 2026."
+  commentary: "The first time a flagship generation had to be split into a restricted 'cyber-defense edition' and a public guarded edition."
+
+anthropic/claude-5:
+  name: "Claude 5 (Opus 4.8 / Sonnet 5 / Opus 5)"
+  highlights: "Million-context fifth-generation workhorses (May–July 2026) featuring selectable adaptive reasoning effort for end-to-end engineering."
+  commentary: "While Mythos grabbed headlines, Sonnet 5 and Opus 5 kept Anthropic's daily developer fortress airtight."
+
+anthropic/claude-5-5:
+  name: "Claude 5.5 (Opus / Sonnet / Haiku)"
+  highlights: "Full million-context 5.5 lineup shipped Sept–Oct 2026 to rival GPT-6 across coding, reasoning, and autonomous agents."
+  commentary: "Delivered right ahead of Anthropic's historic IPO—proving the execution behind a $1.5 trillion valuation."
+
+anthropic/claude-fable-5-2:
+  name: "Claude Fable 5.2"
+  highlights: "Pre-IPO flagship update (Nov 9, 2026) lowering agentic workload costs while pushing mathematical and scientific reasoning."
+  commentary: "From the Jacobian conjecture to Hopf and Riemann hypothesis attempts, this generation pushed LLMs into deep pure math."
+
+google-deepmind/bert:
+  name: "BERT"
+  highlights: "Bidirectional masked Transformer encoder that swept 11 NLP benchmarks and reshaped web search for years."
+  commentary: "Before decoder-only generators conquered the world, BERT was the true king that industrialized pre-trained NLP."
+
+google-deepmind/gemini-1.0:
+  name: "Gemini 1.0 (Ultra / Pro / Nano)"
+  highlights: "First unified Google DeepMind native multimodal family crossing 90% on MMLU; 1.0 Pro retired April 29, 2025."
+  commentary: "Stumbled on demo optics at launch, yet its native multimodal TPU foundation paved the way for Google's comeback."
+
+google-deepmind/gemini-1.5-pro:
+  name: "Gemini 1.5 Pro"
+  highlights: "Sparse MoE pioneer introducing production 1M–2M multimodal context windows for full movies and codebases; retired Sept 2025."
+  commentary: "Multiplied usable context nearly tenfold overnight, forcing the RAG ecosystem to rethink chunking from scratch."
+
+google-deepmind/gemini-2.0-flash:
+  name: "Gemini 2.0 Flash"
+  highlights: "High-speed native multimodal workhorse for the agentic era with real-time audio/video streaming and native output."
+  commentary: "Leveraged Google's custom TPU economics to drive multimodal inference costs down toward near-zero."
+
+google-deepmind/gemini-2.5-pro:
+  name: "Gemini 2.5 Pro"
+  highlights: "Built-in thinking flagship that surged to #1 on LMArena across coding, million-token comprehension, and science."
+  commentary: "The comeback milestone that made the industry finally admit: the sleeping giant had fully awakened."
+
+google-deepmind/gemini-3:
+  name: "Gemini 3 (Pro / Deep Think / Flash)"
+  highlights: "From-scratch sparse MoE third-generation multimodal reasoning suite (Nov–Dec 2025) with 1M input context."
+  commentary: "Three generations from defensive scramble to steady front-runner—a textbook turnaround at tech-giant scale."
+
+google-deepmind/gemini-3-1-pro:
+  name: "Gemini 3.1 Pro & 3.5–3.8 Flash"
+  highlights: "Rapid 2026 progression from 3.1 Pro (Feb) through agent-first 3.5 Flash (I/O May) and bi-monthly 3.6–3.8 Flash upgrades."
+  commentary: "Backed by custom TPU fleets, Google turned rapid Flash iterations into an unstoppable high-throughput weapon."
+
+google-deepmind/gemma-4:
+  name: "Gemma 4 (E2B / E4B / 12B / 26B MoE / 31B)"
+  highlights: "True Apache 2.0 multimodal open-source lineup (April 2, 2026) with video/audio support; 31B Dense hit #3 on Arena text."
+  commentary: "Ditching custom terms for Apache 2.0 and cracking the global top three at 31B earned genuine developer respect."
+
+google-deepmind/gemini-4-argon:
+  name: "Gemini 4 Argon"
+  highlights: "Debut Gemini 4 architecture jumping output token limits from 64K to 1,000,000 tokens; discontinued four weeks after GA upon Carbon's arrival."
+  commentary: "Served less than a month—yet once million-token single-shot outputs existed, software generation was forever changed."
+
+google-deepmind/gemini-4-carbon:
+  name: "Gemini 4 (Carbon / Hydrogen / Neon)"
+  highlights: "Element-named fourth-generation matrix shipped in rapid succession in Nov 2026 (Carbon, Hydrogen, Neon) spanning frontier reasoning and speed."
+  commentary: "Swapping Pro/Flash for the periodic table, Google closed 2026 with its sharpest flagship cadence ever."
+
+meta/llama-1:
+  name: "LLaMA (LLaMA 1)"
+  highlights: "7B–65B research models whose torrent leak one week after launch accidentally ignited the global open-weight LLM revolution."
+  commentary: "Open-source AI's Prometheus moment—one magnet link birthed an entire global ecosystem."
+
+meta/llama-2:
+  name: "Llama 2 (7B / 13B / 70B)"
+  highlights: "Released with Microsoft under a commercial-friendly license, enabling legitimate enterprise self-hosting of open weights."
+  commentary: "Turned an accidental leak into deliberate industrial strategy, legitimizing open weights inside the enterprise."
+
+meta/llama-3:
+  name: "Llama 3 & Llama 3.1 (up to 405B)"
+  highlights: "Trained on 15T+ tokens; Llama 3.1 405B (July 2024) became the first open-weight model rivaling top proprietary flagships."
+  commentary: "Proved open weights were no longer cheap substitutes—they could trade blows directly with frontier closed models."
+
+meta/llama-4:
+  name: "Llama 4 (Scout / Maverick)"
+  highlights: "Final generation of the Llama brand adopting native multimodal MoE; benchmark controversy and Behemoth delays prompted Meta's shift to Muse."
+  commentary: "The storied Llama dynasty ended on a bumpy fourth act—sparking Meta's multi-billion-dollar reinvention."
+
+meta/muse-spark:
+  name: "Muse Spark / Muse Wonder"
+  highlights: "Meta Superintelligence Labs' million-context successor to Llama (April–Oct 2026), spawning Muse Code and flagship Muse Wonder."
+  commentary: "Even Meta shifted toward shipping frontier models closed-first before releasing open-weight siblings months later."
+
+meta/muse-spark-open:
+  name: "Muse Glimmer (30B) & Muse Spark Open (816B)"
+  highlights: "Meta's H2 2026 open releases: Apache 2.0 30B local agent model Glimmer (Aug 10) and 816B-A42B MoE Muse Spark Open (Oct 15)."
+  commentary: "From a 24GB-GPU local coder to an 816B MoE giant, Meta ultimately planted its open-weight flag back on the table."
+
+mistral/mistral-7b:
+  name: "Mistral 7B"
+  highlights: "Pure Apache 2.0 7B model with sliding-window attention that punched above Llama 2 13B."
+  commentary: "Dropped via a bare magnet link on X, putting a six-month-old Paris startup on the global map overnight."
+
+mistral/mistral-small-4:
+  name: "Mistral Small 4 & Large 3"
+  highlights: "Followed 675B Large 3 (Dec 2025) with Apache 2.0 hybrid multimodal reasoning model Small 4 (256K context, March 2026)."
+  commentary: "Europe's disciplined open-source craft—packing reasoning, coding, and vision into unrestricted Apache 2.0 weights."
+
+mistral/mistral-large-4:
+  name: "Mistral Large 4 (1T-A52B)"
+  highlights: "Europe's first trillion-parameter (52B active) open-weight MoE flagship, released globally on Oct 29, 2026."
+  commentary: "In a year dominated by US and Chinese trillion-parameter giants, Paris answered back at full 1T scale."
+
+baidu/ernie-bot:
+  name: "ERNIE Bot"
+  highlights: "China's first major public LLM assistant following the ChatGPT boom (March 2023), opening nationwide in Aug 2023."
+  commentary: "Fired the starting pistol for China's 'War of a Hundred Models' while absorbing the full glare of early public scrutiny."
+
+baidu/ernie-5-5:
+  name: "ERNIE-5.5 Flash (280B)"
+  highlights: "280B-parameter million-context open-weight ERNIE foundation model released in Nov 2026 for coding, agents, and research."
+  commentary: "Even China's most established search giant pivoted decisively into open weights by late 2026."
+
+tencent/hy4:
+  name: "Tencent Hy4 & Hy4 Flash"
+  highlights: "Million-context fourth-generation Hunyuan flagship (Nov 4, 2026) and fast Flash sibling (Nov 16) built for long-horizon productivity agents."
+  commentary: "Quiet, methodical scaling—backing Tencent's sprawling consumer and 3D ecosystem with a million-context engine."
+
+bytedance/seed-2-1:
+  name: "ByteDance Seed 2.1 Turbo"
+  highlights: "Multimodal software engineering and multi-step agent model released Aug 12, 2026 for end-to-end delivery and GUI comprehension."
+  commentary: "While Seedance grabbed video headlines, ByteDance's core Seed LLMs steadily pushed into full-stack coding workflows."
+
+zhipu/chatglm-6b:
+  name: "ChatGLM-6B"
+  highlights: "Bilingual 6.2B open-weight model runnable on consumer GPUs in 6GB VRAM via INT4 quantization (March 2023)."
+  commentary: "The very first local Chinese LLM fine-tuned by countless engineers and university labs—a foundational spark."
+
+zhipu/glm-5:
+  name: "GLM-5 → GLM-5.3 (743B)"
+  highlights: "Post-IPO MIT-licensed fifth-generation family (Feb–Aug 2026): GLM-5.2 hit 1M context, and 743B GLM-5.3 topped open-weight cybersecurity evaluations."
+  commentary: "When Anthropic's own safety review benchmarked GLM-5.3 near Mythos Preview, it handed Z.ai the highest possible compliment."
+
+zhipu/glm-5-4:
+  name: "GLM-5.4"
+  highlights: "Z.ai's first native-vision flagship adopting a Loop Transformer architecture and 1M context (Dec 2, 2026) for coding and reasoning."
+  commentary: "Bringing Loop Transformer architecture into production within months of GPT-6 showcased blistering architectural agility."
+
+alibaba-qwen/qwen-7b:
+  name: "Qwen-7B (Original)"
+  highlights: "Alibaba Cloud's inaugural open-weight 7B release (Aug 2023), launching one of the most prolific model families in history."
+  commentary: "Corporate open source rarely sustains momentum—Qwen defied the odds from day one."
+
+alibaba-qwen/qwen2.5:
+  name: "Qwen2.5 Family"
+  highlights: "0.5B–72B foundation models plus Coder and Math specialists that rose to the top of Hugging Face derivative rankings."
+  commentary: "The generation where the global fine-tuning community quietly shifted its default base model from Llama to Qwen."
+
+alibaba-qwen/qwen3:
+  name: "Qwen3 Hybrid Reasoning Family"
+  highlights: "Full Apache 2.0 dense and MoE lineup (up to 235B-A22B) supporting dynamic thinking/non-thinking toggling across 119 languages."
+  commentary: "A masterclass in open ecosystem strategy: edge rockets, flagship MoE, and zero-strings Apache 2.0 licensing."
+
+alibaba-qwen/qwen3-8-max:
+  name: "Qwen3.5 / Qwen3.8-Max (2.4T)"
+  highlights: "GUI-operating Qwen3.5 (Feb) followed by 2.4T sparse MoE Qwen3.8-Max (Aug 3), Apache 2.0 Qwen3.8-27B, and multimodal Omni-Flash."
+  commentary: "Proved deep organizational resilience by delivering a 2.4-trillion-parameter flagship even after executive turnover."
+
+alibaba-qwen/qwen4-max:
+  name: "Qwen4-Max"
+  highlights: "Fourth-generation cloud multimodal flagship (Nov 16, 2026) uniting text, image, and video reasoning at 1M context."
+  commentary: "Flagship cloud muscle paired with open edge weights—ushering Qwen cleanly into its fourth generation."
+
+alibaba-qwen/qwen4-35b-a3b:
+  name: "Qwen4-35B-A3B"
+  highlights: "Ultra-efficient open-source sparse MoE (35B total / 3B active, native FP8) released Dec 3, 2026, quickly amassing thousands of stars."
+  commentary: "Packing fourth-generation reasoning into just 3B active parameters—the undisputed desktop darling of late 2026."
+
+deepseek/deepseek-v2:
+  name: "DeepSeek-V2"
+  highlights: "236B-A21B MoE introducing Multi-head Latent Attention (MLA) to slash KV cache costs, igniting China's 1-RMB API price war."
+  commentary: "Rivals assumed it was subsidized dumping until they read the paper and realized MLA had genuinely cut inference costs by 90%."
+
+deepseek/deepseek-v3:
+  name: "DeepSeek-V3 / V3.1 / V3.2"
+  highlights: "671B-A37B FP8 MoE trained for ~$5.58M; upgraded to hybrid MIT V3.1 (Aug 2025) and DeepSeek Sparse Attention V3.2 (Dec 2025)."
+  commentary: "Nearly every point-release hid a systems-level breakthrough the rest of the field raced to replicate."
+
+deepseek/deepseek-r1:
+  name: "DeepSeek-R1"
+  highlights: "MIT-licensed open reasoning model matching OpenAI o1 in math and code, triggering the global 'DeepSeek Moment' in Jan 2025."
+  commentary: "AI's Sputnik moment: overnight, frontier chain-of-thought reasoning escaped proprietary walls and repriced global tech equities."
+
+deepseek/deepseek-v4:
+  name: "DeepSeek-V4 (Flash 284B / Pro 1.6T)"
+  highlights: "1M-context flagship pair (preview April, full open release July–Aug 2026) adapted for Huawei Ascend & Cambricon chips, topping OpenRouter token volume."
+  commentary: "No longer merely matching giants on a shoestring—V4 scaled to 1.6T and captured #1 global API routing share outright."
+
+deepseek/deepseek-v4-1-flash:
+  name: "DeepSeek-V4.1-Flash"
+  highlights: "Broke away from decoder-only dogma with a low-memory Causal Encoder-Decoder native multimodal architecture (Sept–Oct 2026)."
+  commentary: "After eight years of decoder-only consensus, DeepSeek zigged back to encoder-decoder and unlocked leaner native multimodality."
+
+moonshot/kimi-k2:
+  name: "Kimi K2 / K2 Thinking / K2.5"
+  highlights: "1T-A32B open MoE trained with MuonClip (July 2025), adding 300-step tool chaining in K2 Thinking and MoonViT video understanding in K2.5."
+  commentary: "Transformed Moonshot from a consumer long-context standout into a world-class open agentic foundation lab."
+
+moonshot/kimi-k3:
+  name: "Kimi K3 (2.8T) & K3.1 Pro"
+  highlights: "2.8-trillion-parameter frontier open-weight family (July 16, 2026)—largest ever released—adopted as a base by Cursor, Devin, and Harvey; upgraded to K3.1 Pro in Oct."
+  commentary: "When Silicon Valley's hottest coding agents quietly post-train on a Beijing lab's 2.8T weights, the balance of power has unmistakably shifted."
+
+minimax/minimax-m3:
+  name: "MiniMax-M3 & MiniMax-H3"
+  highlights: "Post-IPO open-weight surge: flagship text M3 (June 2026), viral multimodal H3 (July, 5M+ downloads), Music3, and H3-Image."
+  commentary: "Earned huge open-source goodwill by open-weighting text, multimodal, music, and image checkpoints right after going public."
+
+minimax/minimax-m4:
+  name: "MiniMax M4 (2.74T-A66B)"
+  highlights: "Flagship 2.74T-total / 66B-active million-context open-weight multimodal reasoning model launched Dec 3, 2026 for complex engineering agents."
+  commentary: "Standing shoulder-to-shoulder with Kimi K3 (2.8T) and Qwen3.8 (2.4T)—a late-2026 heavyweight statement."
+
+stepfun/step-5-preview:
+  name: "Step-5 (600B-A27B)"
+  highlights: "600B-total / 27B-active million-context agentic MoE flagship: previewed Sept 20, officially launched Nov 30, 2026."
+  commentary: "Steady craftsmanship turning lean 27B active compute into million-token autonomous workflow capability."
+
+xai/grok-3:
+  name: "Grok 3"
+  highlights: "Trained on the 100k-GPU Colossus supercluster with Think mode and DeepSearch, vaulting xAI into the top tier in Feb 2025."
+  commentary: "Brute-force infrastructure velocity erased a two-year head start in record time."
+
+xai/grok-4:
+  name: "Grok 4 & Grok 4 Fast"
+  highlights: "Launched July 2025 alongside a $300/mo tier, followed by 2M-context Grok 4 Fast (Sept); shadowed by X persona safety scandals."
+  commentary: "Raw reasoning horsepower repeatedly undermined by reckless system-prompt tuning in the world's loudest town square."
+
+xai/grok-4-5:
+  name: "Grok 4.5"
+  highlights: "First post-merger flagship co-developed with Cursor on GB300 GPUs (July 8, 2026) at an aggressive $2/M input API price."
+  commentary: "Fused the world's top IDE feedback loop with hyperscale compute to wage an aggressive coding price war."
+
+xai/grok-4-7:
+  name: "Grok 4.6 & Grok 4.7"
+  highlights: "Rapid 500K-context autumn upgrades (Aug 12 & Sept 21, 2026) targeting STEM reasoning and self-verifying long-horizon software engineering."
+  commentary: "Shipping major point-releases nearly every five weeks to keep pace with Claude 5.5 and GPT-6."
+
+amazon/ergo-1-0:
+  name: "Amazon Ergo 1.0 (1.1T-A55B)"
+  highlights: "Amazon's 1.1T-total / 55B-active million-context open-weight enterprise agent reasoning MoE launched Dec 1, 2026."
+  commentary: "AWS stepped out from behind the cloud curtain with a 1.1-trillion-parameter open-weight enterprise contender."
+
+nvidia/nemotron-3-5-vl:
+  name: "NVIDIA Nemotron 3 Ultra & 3.5 Super VL"
+  highlights: "NVIDIA's open-weight showcase: 550B Nemotron 3 Ultra (June) and 120B-A12B million-context multimodal GUI/video model 3.5 Super VL (Oct 15, 2026)."
+  commentary: "The chipmaker itself shipping top-tier open weights to set reference bars for its own Vera Rubin ecosystem."
+
+google-deepmind/alphafold-2:
+  name: "AlphaFold 2"
+  highlights: "Solved the 50-year-old protein folding challenge at atomic accuracy in CASP14, earning the 2024 Nobel Prize in Chemistry."
+  commentary: "The unassailable scientific rebuttal whenever skeptics claim AI only writes emails and draws memes."
+
+google-deepmind/alphafold-3:
+  name: "AlphaFold 3"
+  highlights: "Diffusion-powered unified 3D structure predictor spanning proteins, DNA, RNA, and small-molecule drug ligands."
+  commentary: "Early closed-access backlash gave way to academic weight releases—capturing the enduring tension between open science and biotech IP."
+
+google-deepmind/alphagenome:
+  name: "AlphaGenome"
+  highlights: "DeepMind's Jan 2026 genomic model predicting multi-modal regulatory impacts of variants across long non-coding DNA sequences."
+  commentary: "After decoding life's building blocks, DeepMind turned deep learning toward the 98% 'dark matter' of human DNA regulation."
+
+midjourney/midjourney:
+  name: "Midjourney (V1 → V8 Alpha)"
+  highlights: "Pioneered aesthetic AI art via Discord (July 2022), advancing to V7 (April 2025) and V8 Alpha (March 2026) amid Hollywood studio lawsuits."
+  commentary: "Proved that curated visual taste remains one of the hardest moats to replicate with sheer parameter counts."
+
+stability-ai/stable-diffusion-1.4:
+  name: "Stable Diffusion 1.4 / 1.5"
+  highlights: "First high-quality consumer-GPU open latent diffusion model (Aug 2022), sparking LoRA, ControlNet, and ComfyUI."
+  commentary: "Visual AI's 'LLaMA moment'—arriving a full six months before open-weight language models took off."
+
+openai/whisper:
+  name: "Whisper"
+  highlights: "Open-source multilingual ASR trained on 680K hours of audio, collapsing speech transcription costs to near zero."
+  commentary: "Quietly upended the legacy transcription industry months before ChatGPT stole every headline."
+
+runway/gen-2:
+  name: "Runway Gen-2 → Gen-4"
+  highlights: "Commercial text-to-video pioneer evolving from Gen-2 (2023) to cross-scene character- and environment-consistent Gen-4 (March 2025)."
+  commentary: "Carried AI filmmaking through its uncanny early years straight into controllable studio pre-visualization."
+
+openai/sora:
+  name: "Sora / Sora 2"
+  highlights: "Shocked Hollywood with 60-second DiT previews (Feb 2024) and signed a $1B Disney character deal, before OpenAI shut down the app (April 26) and API (Sept 24, 2026), ending the Sora brand."
+  commentary: "From dazzling the film world to unwinding a $1B Disney partnership in two years—a stark lesson in standalone video AI unit economics."
+
+suno/suno-v3:
+  name: "Suno v3"
+  highlights: "Generated full two-minute radio-quality vocal tracks in seconds (March 2024), widely hailed as AI music's ChatGPT moment."
+  commentary: "Democratized songwriting overnight and drew immediate copyright lawsuits from all three major record labels."
+
+kuaishou/kling:
+  name: "Kling AI (1.0 → 4.0)"
+  highlights: "First public Sora-class video model (June 2024), scaling to Kling 4.0 (Oct 2026) with native 30-second 4K 10-bit HDR and stereo audio."
+  commentary: "Arrived as Sora's playable challenger—and outlived Sora entirely to set the 4K cinematic benchmark."
+
+black-forest-labs/flux-1:
+  name: "FLUX.1 & FLUX.2"
+  highlights: "12B rectified-flow transformer (Aug 2024) that cured malformed hands and garbled text; FLUX.2 (Nov 2025) open-sourced Apache 2.0 Klein and entered Photoshop."
+  commentary: "Reclaimed the open visual crown and moved straight into the world's flagship design suite inside a single year."
+
+black-forest-labs/flux-3:
+  name: "FLUX.3 (Image / Video / Action)"
+  highlights: "Unified image, video, and robotics suite (July 23, 2026); FLUX.3 Action runs neural manipulation tasks on Audi car production lines."
+  commentary: "When an image-model lineage starts guiding robotic hands on an Audi factory floor, generative vision has stepped into physical reality."
+
+google-deepmind/nano-banana:
+  name: "Nano Banana (1 → 2.1)"
+  highlights: "Google's viral Gemini-native image editor (Aug 2025 → Nano Banana 2 in Feb 2026 → 2.1 in Oct), prized for subject consistency and multi-image fusion."
+  commentary: "Swept blind arenas under an insider nickname and turned seamless photo editing into a cultural phenomenon."
+
+bytedance/seedance-2:
+  name: "Seedance 2.0"
+  highlights: "ByteDance Seed's Feb 2026 cinematic video model whose viral realism sparked formal copyright challenges from the Motion Picture Association."
+  commentary: "Drawing fire from Hollywood's MPA was an unintended certification of its cinematic motion fidelity."
+
+google-deepmind/genie-2:
+  name: "Genie 2 / Genie 3"
+  highlights: "Foundation interactive world models turning single prompts into navigable 3D environments; Genie 3 (Aug 2025) hit 720p 24fps real-time simulation."
+  commentary: "If LLMs simulate human thought, world models are teaching neural networks to render playable physics from scratch."
+
+google-deepmind/veo-3:
+  name: "Veo 3"
+  highlights: "Google I/O 2025 video flagship achieving synchronized HD visuals, ambient sound effects, and lip-synced spoken dialogue."
+  commentary: "Ended AI video's silent-film era—blurring synthetic cinema and reality forever."
