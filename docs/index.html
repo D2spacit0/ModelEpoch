@@ -11,49 +11,45 @@
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body data-active-view="universe">
-  <!-- 极简深空微光底纹（无杂乱网格与花哨扫描线） -->
   <div class="ambient-bg" aria-hidden="true"></div>
 
-  <!-- 极简高雅顶部导航栏 -->
+  <!-- 极简纤薄顶部导航栏 -->
   <header class="site-header">
     <div class="header-inner">
-      <div class="brand-group">
+      <div class="brand-group" id="brandHomeTrigger" role="button" tabindex="0" title="ModelEpoch">
         <div class="brand-seal" aria-hidden="true">
           <span id="brandSealChar">纪</span>
         </div>
-        <div>
-          <div class="brand-title-row">
-            <h1 class="brand-title">Model<span>Epoch</span></h1>
-            <span class="brand-cn" data-i18n="brand_sub">模型纪元</span>
-          </div>
-          <p class="brand-tagline" data-i18n="tagline">全球大模型与生成式 AI 时代编年史</p>
+        <div class="brand-title-row">
+          <h1 class="brand-title">Model<span>Epoch</span></h1>
+          <span class="brand-cn" data-i18n="brand_sub">模型纪元</span>
         </div>
       </div>
 
       <nav class="main-tabs" role="tablist" aria-label="Navigation">
         <button class="tab-btn active" role="tab" aria-selected="true" data-view="universe">
-          <span class="tab-code">00</span>
           <span data-i18n="nav_universe">全景星环</span>
         </button>
         <button class="tab-btn" role="tab" aria-selected="false" data-view="chronicle">
-          <span class="tab-code">01</span>
           <span data-i18n="nav_chronicle">编年时间线</span>
         </button>
         <button class="tab-btn" role="tab" aria-selected="false" data-view="lifecycle">
-          <span class="tab-code">02</span>
           <span data-i18n="nav_lifecycle">模型生命周期</span>
         </button>
         <button class="tab-btn" role="tab" aria-selected="false" data-view="orgs">
-          <span class="tab-code">03</span>
           <span data-i18n="nav_orgs">厂商与谱系</span>
         </button>
         <button class="tab-btn" role="tab" aria-selected="false" data-view="insights">
-          <span class="tab-code">04</span>
           <span data-i18n="nav_insights">演进洞察</span>
         </button>
       </nav>
 
       <div class="header-actions">
+        <button id="globalSearchBtn" class="search-trigger-btn" type="button" aria-label="Search">
+          <span class="st-icon" aria-hidden="true">⌕</span>
+          <span class="st-text" data-i18n="cmd_trigger">搜索模型或事件</span>
+          <kbd class="st-kbd">/</kbd>
+        </button>
         <select id="localeSelect" class="locale-select" aria-label="Language">
           <option value="zh-CN">简体中文</option>
           <option value="en">English</option>
@@ -70,9 +66,9 @@
     <div class="uni-canvas-stage" id="uniCanvasStage">
       <canvas id="universeCanvas"></canvas>
 
-      <!-- 左上极简典籍标题浮层（无边框，直接呼吸于宇宙之上） -->
+      <!-- 左上极简典籍标题浮层 -->
       <div class="uni-corner-title">
-        <div class="uni-eyebrow" data-i18n="uni_kicker">CELESTIAL CHRONICLE · 2017 — 2026</div>
+        <div class="uni-eyebrow" id="uniEyebrow">CELESTIAL CHRONICLE · 2017 — 2026</div>
         <h2 class="uni-display-title" data-i18n="uni_display_title">大模型十年星盘</h2>
         <div class="uni-subline" id="uniStatsLine"></div>
       </div>
@@ -102,7 +98,10 @@
       <aside id="uniInspector" class="uni-inspector hidden" aria-hidden="true">
         <div class="uni-inspector-head">
           <span id="uniInspectorBadge" class="drawer-kicker">NODE</span>
-          <button id="uniInspectorClose" type="button" class="glass-icon-btn" aria-label="Close">✕</button>
+          <div class="inspector-head-actions">
+            <button id="uniShareBtn" type="button" class="glass-icon-btn share-mini-btn" data-i18n="copy_link" title="复制直达链接">分享</button>
+            <button id="uniInspectorClose" type="button" class="glass-icon-btn" aria-label="Close">✕</button>
+          </div>
         </div>
         <div id="uniInspectorBody" class="uni-inspector-body"></div>
       </aside>
@@ -125,73 +124,54 @@
         </div>
       </div>
 
-      <!-- 左下角极简静默图例 -->
+      <!-- 左下角单行极简图例 -->
       <div class="uni-micro-legend">
-        <span><i class="u-dot u-s"></i><em data-i18n="uni_leg_s">重大拐点</em></span>
-        <span><i class="u-dot u-llm"></i><em data-i18n="uni_leg_llm">模型与事件</em></span>
-        <span><i class="u-dot u-beyond"></i><em data-i18n="uni_leg_beyond">跨模态与科学</em></span>
-        <span><i class="u-dot u-retired"></i><em data-i18n="uni_leg_retired">退役星碑</em></span>
+        <span><i class="u-dot u-s"></i><em data-i18n="uni_leg_s">拐点</em></span>
+        <span><i class="u-dot u-llm"></i><em data-i18n="uni_leg_llm">大模型</em></span>
+        <span><i class="u-dot u-beyond"></i><em data-i18n="uni_leg_beyond">跨模态</em></span>
+        <span><i class="u-dot u-retired"></i><em data-i18n="uni_leg_retired">退役</em></span>
       </div>
     </div>
   </section>
 
-  <!-- 顶部卷首语与指标卡（在 01–04 深度查阅视图展示） -->
-  <section id="heroBanner" class="hero-banner hidden">
-    <div class="container hero-inner">
-      <div class="hero-copy">
-        <div class="hero-kicker" data-i18n="hero_kicker">AI CHRONICLE ARCHIVE · 2017.06 — 2026.12</div>
-        <h2 class="hero-heading" data-i18n="hero_heading">记录大模型时代的每次跃迁、交锋与谢幕</h2>
-        <p class="hero-desc" id="heroDesc"></p>
-      </div>
-      <div class="hero-stats" id="heroStats"></div>
-    </div>
-  </section>
-
-  <!-- 深度查阅主舞台（01–04 视图） -->
+  <!-- 深度查阅主舞台（01–04 视图，去掉臃肿大横幅，打开即见核心内容） -->
   <main id="archiveMain" class="container main-stage hidden">
+    <!-- 极简单行全局史料状态条 -->
+    <div class="compact-status-strip" id="compactStatusStrip"></div>
+
     <!-- 视图 1：编年时间线 -->
     <section id="view-chronicle" class="view-panel" role="tabpanel">
-      <div class="section-header-bar">
-        <div>
-          <div class="section-eyebrow" data-i18n="epochs_kicker">HISTORICAL EPOCHS · 00 — 05</div>
-          <h3 class="section-title" data-i18n="epochs_title">时代断代</h3>
-          <p class="section-sub" data-i18n="epochs_sub">点击任意时代卡片可聚焦该阶段总评与事件，再次点击恢复全卷</p>
-        </div>
-        <button id="resetEpochBtn" class="ghost-btn hidden" type="button" data-i18n="reset_epoch">显示全部时代</button>
-      </div>
-      <div id="epochRibbon" class="epoch-ribbon"></div>
+      <!-- 单行横向时代断代胶囊条（选中才展开断代导言） -->
+      <div id="epochRibbon" class="epoch-strip"></div>
       <div id="activeEpochDetail" class="epoch-detail-card hidden"></div>
 
-      <div class="control-console">
-        <div class="console-row top-row">
-          <div class="segmented-group" id="trackModeGroup" role="group">
-            <button type="button" class="seg-btn active" data-track="all" data-i18n="track_all">全部事件</button>
-            <button type="button" class="seg-btn" data-track="llm" data-i18n="track_llm">通用大模型</button>
-            <button type="button" class="seg-btn" data-track="beyond-llm" data-i18n="track_beyond">跨模态与科学</button>
-            <button type="button" class="seg-btn" data-track="split" data-i18n="track_split">双轨对照</button>
-          </div>
-
-          <div class="segmented-group" id="tierGroup" role="group">
-            <button type="button" class="seg-btn active" data-tier="ALL" data-i18n="tier_all">全部节点</button>
-            <button type="button" class="seg-btn" data-tier="S" data-i18n="tier_s">重大拐点 (S)</button>
-            <button type="button" class="seg-btn" data-tier="SA" data-i18n="tier_sa">核心里程碑 (S+A)</button>
-          </div>
+      <!-- 极简紧凑单行筛选控制台 -->
+      <div class="compact-toolbar">
+        <div class="segmented-group" id="trackModeGroup" role="group">
+          <button type="button" class="seg-btn active" data-track="all" data-i18n="track_all">全部</button>
+          <button type="button" class="seg-btn" data-track="llm" data-i18n="track_llm">大模型</button>
+          <button type="button" class="seg-btn" data-track="beyond-llm" data-i18n="track_beyond">跨模态</button>
+          <button type="button" class="seg-btn" data-track="split" data-i18n="track_split">双轨</button>
         </div>
 
-        <div class="console-row filter-row">
-          <div class="search-box">
-            <span class="search-icon" aria-hidden="true">⌕</span>
-            <input id="eventSearchInput" type="search" placeholder="搜索模型（如 GPT-6.1、MiniMax M4）、机构、论文或点评…" />
-          </div>
-
-          <select id="orgFilterSelect" class="filter-select" aria-label="Organization Filter"></select>
-          <select id="categoryFilterSelect" class="filter-select" aria-label="Category Filter"></select>
-          <button id="sortOrderBtn" type="button" class="ghost-btn" data-order="asc"></button>
+        <div class="segmented-group" id="tierGroup" role="group">
+          <button type="button" class="seg-btn active" data-tier="ALL" data-i18n="tier_all">全量</button>
+          <button type="button" class="seg-btn" data-tier="S" data-i18n="tier_s">S 级</button>
+          <button type="button" class="seg-btn" data-tier="SA" data-i18n="tier_sa">S+A</button>
         </div>
 
-        <div class="result-summary-bar">
+        <div class="search-box compact-search">
+          <span class="search-icon" aria-hidden="true">⌕</span>
+          <input id="eventSearchInput" type="search" placeholder="过滤当前时间线…" />
+        </div>
+
+        <select id="orgFilterSelect" class="filter-select" aria-label="Organization Filter"></select>
+        <select id="categoryFilterSelect" class="filter-select" aria-label="Category Filter"></select>
+        <button id="sortOrderBtn" type="button" class="ghost-btn" data-order="asc"></button>
+
+        <div class="toolbar-meta">
           <span id="chronicleResultCount"></span>
-          <button id="clearFiltersBtn" type="button" class="text-link-btn hidden" data-i18n="clear_filters">重置全部筛选</button>
+          <button id="clearFiltersBtn" type="button" class="text-link-btn hidden" data-i18n="clear_filters">重置</button>
         </div>
       </div>
 
@@ -199,8 +179,8 @@
         <aside id="chronoSidebar" class="chrono-sidebar" aria-label="Timeline Navigator">
           <div class="sidebar-hud-head">
             <div class="sidebar-title-wrap">
-              <span class="sidebar-kicker" data-i18n="sb_kicker">NAVIGATOR</span>
               <strong class="sidebar-title" data-i18n="sb_title">时间线导览</strong>
+              <span id="sidebarProgressText" class="sidebar-progress-txt">2017</span>
             </div>
             <div class="sidebar-head-actions">
               <button id="sidebarDockBtn" type="button" class="mini-hud-btn"></button>
@@ -210,32 +190,22 @@
 
           <div class="sidebar-Controls">
             <div class="sidebar-mode-switch" id="sidebarModeGroup" role="group">
-              <button type="button" class="smode-btn active" data-smode="list" data-i18n="sb_mode_list">目录视图</button>
-              <button type="button" class="smode-btn" data-smode="radar" data-i18n="sb_mode_radar">比例时间轴</button>
+              <button type="button" class="smode-btn active" data-smode="list" data-i18n="sb_mode_list">目录</button>
+              <button type="button" class="smode-btn" data-smode="radar" data-i18n="sb_mode_radar">比例轴</button>
             </div>
-            <div class="sidebar-subbar">
-              <button id="sidebarTierToggle" type="button" class="tiny-pill-btn" data-stier="ALL"></button>
-              <span id="sidebarProgressText" class="sidebar-progress-txt">2017</span>
-            </div>
-          </div>
-
-          <div class="sidebar-legend">
-            <span><i class="s-dot s-tier-s"></i><em data-i18n="leg_s">拐点</em></span>
-            <span><i class="s-dot s-llm"></i><em data-i18n="leg_llm">大模型</em></span>
-            <span><i class="s-dot s-beyond"></i><em data-i18n="leg_beyond">跨模态</em></span>
-            <span><i class="s-dot s-sunset"></i><em data-i18n="leg_sunset">退役</em></span>
+            <button id="sidebarTierToggle" type="button" class="tiny-pill-btn" data-stier="ALL"></button>
           </div>
 
           <div id="chronoSidebarBody" class="chrono-sidebar-body"></div>
 
           <div class="sidebar-quick-footer">
-            <button id="jumpGenesisBtn" type="button" class="mini-hud-btn" data-i18n="jump_start">↑ 2017 起点</button>
-            <button id="jumpLatestBtn" type="button" class="mini-hud-btn" data-i18n="jump_latest">↓ 2026.12 最新</button>
+            <button id="jumpGenesisBtn" type="button" class="mini-hud-btn" data-i18n="jump_start">↑ 2017</button>
+            <button id="jumpLatestBtn" type="button" class="mini-hud-btn" data-i18n="jump_latest">↓ 最新</button>
           </div>
         </aside>
 
         <button id="sidebarExpandStrip" type="button" class="sidebar-expand-strip hidden">
-          <span data-i18n="sb_expand">展开时间线导览</span>
+          <span data-i18n="sb_expand">展开导览</span>
         </button>
 
         <div id="timelineContainer" class="timeline-stage"></div>
@@ -246,8 +216,7 @@
     <section id="view-lifecycle" class="view-panel" role="tabpanel">
       <div class="lifecycle-subnav">
         <div>
-          <div class="section-eyebrow" data-i18n="lc_kicker">MODEL LIFECYCLE · LAUNCH TO SUNSET</div>
-          <h3 class="section-title" data-i18n="lc_title">模型生命周期时间轴</h3>
+          <h3 class="section-title" data-i18n="lc_title">模型生命周期</h3>
           <p class="section-sub" data-i18n="lc_sub">追踪全球代表性模型从发布、弃用过渡到正式退役的完整服役跨度</p>
         </div>
         <div class="lifecycle-controls">
@@ -260,10 +229,10 @@
       <div class="gantt-card">
         <div class="gantt-legend">
           <span class="legend-item"><i class="dot dot-active"></i><em data-i18n="st_active">现役</em></span>
-          <span class="legend-item"><i class="dot dot-deprecated"></i><em data-i18n="st_deprecated">已弃用（过渡期）</em></span>
-          <span class="legend-item"><i class="dot dot-sunset"></i><em data-i18n="st_sunset">已退役 / 历史封存</em></span>
-          <span class="legend-item"><i class="dot dot-preview"></i><em data-i18n="st_preview">研究预览</em></span>
-          <span class="legend-hint" data-i18n="lc_hint">点击任意模型行查看详细档案、继任路线与一手公告</span>
+          <span class="legend-item"><i class="dot dot-deprecated"></i><em data-i18n="st_deprecated">已弃用</em></span>
+          <span class="legend-item"><i class="dot dot-sunset"></i><em data-i18n="st_sunset">已退役 / 封存</em></span>
+          <span class="legend-item"><i class="dot dot-preview"></i><em data-i18n="st_preview">预览</em></span>
+          <span class="legend-hint" data-i18n="lc_hint">点击任意行查看详细档案与一手公告</span>
         </div>
         <div id="ganttChartContainer" class="gantt-scroll-wrap"></div>
       </div>
@@ -271,7 +240,6 @@
       <div class="cemetery-section">
         <div class="section-header-bar">
           <div>
-            <div class="section-eyebrow" data-i18n="ret_kicker">RETIRED MODELS ARCHIVE</div>
             <h3 class="section-title"><span class="title-monolith-icon" aria-hidden="true"></span><span data-i18n="ret_title">退役模型档案</span></h3>
             <p class="section-sub" data-i18n="ret_sub">铭记已完成历史使命、正式下线或代际封存的前代旗舰与基石模型</p>
           </div>
@@ -284,9 +252,8 @@
     <section id="view-orgs" class="view-panel" role="tabpanel">
       <div class="section-header-bar">
         <div>
-          <div class="section-eyebrow" data-i18n="orgs_kicker">GLOBAL LABS &amp; LINEAGE</div>
           <h3 class="section-title" data-i18n="orgs_title">全球实验室与派系谱系</h3>
-          <p class="section-sub" data-i18n="orgs_sub">箭头标示核心创始团队的裂变渊源，点击任意机构节点或列表查阅全史与模型矩阵</p>
+          <p class="section-sub" data-i18n="orgs_sub">箭头标示核心创始团队的裂变渊源，点击节点查阅全史与模型矩阵</p>
         </div>
         <div class="segmented-group" id="regionFilterGroup">
           <button type="button" class="seg-btn active" data-region="ALL" data-i18n="reg_all">全球</button>
@@ -310,21 +277,37 @@
     <section id="view-insights" class="view-panel" role="tabpanel">
       <div class="section-header-bar">
         <div>
-          <div class="section-eyebrow" data-i18n="ins_kicker">EVOLUTION &amp; TELEMETRY INSIGHTS</div>
           <h3 class="section-title" data-i18n="ins_title">演进趋势与统计洞察</h3>
-          <p class="section-sub" data-i18n="ins_sub">基于结构化史料库实时聚合计算的年度爆发密度、开放度结构与模型寿命分布</p>
+          <p class="section-sub" data-i18n="ins_sub">基于结构化史料库实时聚合的年度爆发密度、开放度结构与模型寿命</p>
         </div>
       </div>
       <div id="insightsGrid" class="insights-grid"></div>
     </section>
   </main>
 
+  <!-- 全局快捷搜索指令面板（/ 或 Ctrl/⌘ + K） -->
+  <div id="cmdPaletteBackdrop" class="cmd-backdrop hidden"></div>
+  <div id="cmdPaletteModal" class="cmd-modal hidden" role="dialog" aria-modal="true" aria-label="Global Search">
+    <div class="cmd-input-row">
+      <span class="cmd-icon" aria-hidden="true">⌕</span>
+      <input id="cmdSearchInput" type="search" autocomplete="off" spellcheck="false" placeholder="搜索模型、编年事件、实验室或关键词…" />
+      <kbd class="cmd-esc">ESC</kbd>
+    </div>
+    <div id="cmdResultsList" class="cmd-results"></div>
+    <div class="cmd-footer">
+      <span data-i18n="cmd_hint">↑↓ 选择 · Enter 直达 · 支持中英文与模型代号</span>
+    </div>
+  </div>
+
   <!-- 侧滑详情抽屉 -->
   <div id="drawerBackdrop" class="drawer-backdrop hidden"></div>
   <aside id="detailDrawer" class="detail-drawer hidden" aria-hidden="true">
     <div class="drawer-header">
       <span id="drawerKicker" class="drawer-kicker">ARCHIVE</span>
-      <button id="drawerCloseBtn" type="button" class="icon-btn" aria-label="Close">✕</button>
+      <div class="inspector-head-actions">
+        <button id="drawerShareBtn" type="button" class="mini-hud-btn" data-i18n="copy_link">分享</button>
+        <button id="drawerCloseBtn" type="button" class="icon-btn" aria-label="Close">✕</button>
+      </div>
     </div>
     <div id="drawerBody" class="drawer-body"></div>
   </aside>
@@ -336,8 +319,9 @@
     </div>
   </footer>
 
-  <!-- 比例时间轴悬停提示浮层 -->
+  <!-- 比例时间轴悬停提示浮层 & 复制提示 -->
   <div id="radarTooltip" class="radar-tooltip hidden" role="tooltip"></div>
+  <div id="copyToast" class="copy-toast hidden" role="status" aria-live="polite"></div>
 
   <script src="./data.js"></script>
   <script src="./universe.js"></script>

@@ -1,0 +1,58 @@
+name: "投稿 · 编年史重要事件"
+description: "提交大模型或跨模态 AI 领域的重大发布、厂商并购、IPO、政策法规或行业事件"
+title: "[Event] "
+labels: ["submission", "event"]
+body:
+  - type: input
+    id: date
+    attributes:
+      label: 事件日期
+      placeholder: "例如：2026-12-10（或精确到月 2026-12）"
+    validations:
+      required: true
+  - type: dropdown
+    id: track
+    attributes:
+      label: 所属轨道
+      options:
+        - "通用大模型 (llm)"
+        - "跨模态与科学 (beyond-llm)"
+        - "双轨合流 (llm + beyond-llm)"
+    validations:
+      required: true
+  - type: dropdown
+    id: tier
+    attributes:
+      label: 建议级别
+      options:
+        - "S级 · 重大拐点"
+        - "A级 · 核心里程碑"
+        - "B级 · 重要记录"
+    validations:
+      required: true
+  - type: input
+    id: title
+    attributes:
+      label: 事件标题
+      placeholder: "简明扼要概括发生了什么"
+    validations:
+      required: true
+  - type: textarea
+    id: summary
+    attributes:
+      label: 客观史实摘要
+      description: "仅陈述可验证的客观事实，不夹杂主观评价。"
+    validations:
+      required: true
+  - type: textarea
+    id: commentary
+    attributes:
+      label: 编者点评（可选）
+      description: "一句话犀利剖析其技术意义或行业影响。"
+  - type: input
+    id: source
+    attributes:
+      label: 一手权威信源链接
+      placeholder: "https://..."
+    validations:
+      required: true

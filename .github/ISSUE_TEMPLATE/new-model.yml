@@ -1,0 +1,44 @@
+name: "投稿 · 新模型上线或退役"
+description: "提交全球主流基础模型的发布、开源、宣布弃用或正式退役下线记录"
+title: "[Model] "
+labels: ["submission", "model"]
+body:
+  - type: input
+    id: name
+    attributes:
+      label: 模型名称与所属厂商
+      placeholder: "例如：MiniMax M4（MiniMax）"
+    validations:
+      required: true
+  - type: dropdown
+    id: status
+    attributes:
+      label: 当前生命周期状态
+      options:
+        - "现役 (active)"
+        - "研究预览 (preview)"
+        - "已弃用过渡 (deprecated)"
+        - "已正式退役下线 (sunset)"
+    validations:
+      required: true
+  - type: input
+    id: dates
+    attributes:
+      label: 关键生卒日期
+      placeholder: "发布日：YYYY-MM-DD ｜ 弃用/退役日（如有）：YYYY-MM-DD"
+    validations:
+      required: true
+  - type: textarea
+    id: highlights
+    attributes:
+      label: 核心规格与历史定位
+      placeholder: "参数规模、上下文、开放协议、核心能力或继任模型"
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: 官方公告或模型卡链接
+      placeholder: "https://..."
+    validations:
+      required: true

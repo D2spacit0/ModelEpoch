@@ -284,6 +284,19 @@
 
     function buildGraph() {
       const DATA = hooks.getData();
+      // 动态更新最外圈时间锚点与年份标尺，避免跨年硬编码老化
+      const latestMs = parseMs(DATA.meta?.latest_date || "2026-12-10");
+      if (latestMs > RADIAL_ANCHORS[RADIAL_ANCHORS.length - 2].ms) {
+        RADIAL_ANCHORS[RADIAL_ANCHORS.length - 1].ms = latestMs;
+      }
+      const latestYm = (DATA.meta?.latest_ym || "2026-12").replace("-", ".");
+      RING_MARKS[RING_MARKS.length - 1].year = latestYm;
+      const eyebrowEl = document.getElementById("uniEyebrow");
+      if (eyebrowEl) {
+        eyebrowEl.textContent = `CELESTIAL CHRONICLE · ${DATA.meta?.min_year || 2017} — ${DATA.meta?.max_year || 2026}`;
+      }
+      prevPlayheadMs = sliderToMs(1);
+
       nodes = [];
       nodesMap = new Map();
       edges = [];
@@ -1244,6 +1257,7 @@
         focusNodeSoftly(node);
       }
       renderInspector();
+      if (hooks.onSelectNode) hooks.onSelectNode(key);
     }
 
     function syncPlayBtnText() {
@@ -1348,7 +1362,17 @@
       document.getElementById("uniInspectorClose").addEventListener("click", () => {
         uiState.selectedKey = null;
         renderInspector();
+        if (hooks.onSelectNode) hooks.onSelectNode(null);
       });
+
+      const shareBtn = document.getElementById("uniShareBtn");
+      if (shareBtn) {
+        shareBtn.addEventListener("click", () => {
+          if (uiState.selectedKey && hooks.onShareNode) {
+            hooks.onShareNode(uiState.selectedKey);
+          }
+        });
+      }
 
       document.getElementById("uniInspector").addEventListener("click", (e) => {
         const focusBtn = e.target.closest("[data-uni-focus]");

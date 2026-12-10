@@ -13,6 +13,17 @@
       nav_lifecycle: "模型生命周期",
       nav_orgs: "厂商与谱系",
       nav_insights: "演进洞察",
+      cmd_trigger: "搜索模型或事件",
+      cmd_placeholder: "搜索模型（如 GPT-6.1、MiniMax M4）、编年事件、实验室…",
+      cmd_hint: "↑↓ 选择 · Enter 直达 · 支持中英文与模型代号",
+      cmd_group_models: "代表模型",
+      cmd_group_events: "编年事件",
+      cmd_group_orgs: "全球机构",
+      cmd_group_featured: "快捷推荐",
+      cmd_empty: "未找到匹配条目，请尝试其他关键词",
+      copy_link: "分享",
+      copied_toast: "直达链接已复制",
+      epoch_all: "全部时代",
       uni_kicker: "CELESTIAL CHRONICLE · 2017 — 2026",
       uni_display_title: "大模型十年星盘",
       uni_stats_line: (ev, md, ret, org) => `${ev} 条编年事件 · ${md} 款代表模型 · ${ret} 座退役星碑 · ${org} 家全球机构`,
@@ -202,6 +213,17 @@
       nav_lifecycle: "Model Lifecycle",
       nav_orgs: "Labs & Lineage",
       nav_insights: "Data Insights",
+      cmd_trigger: "Search models & events",
+      cmd_placeholder: "Search models (e.g. GPT-6.1, MiniMax M4), events, labs…",
+      cmd_hint: "↑↓ Navigate · Enter to jump · Bilingual search",
+      cmd_group_models: "MODELS",
+      cmd_group_events: "EVENTS",
+      cmd_group_orgs: "LABS & ORGS",
+      cmd_group_featured: "QUICK JUMP",
+      cmd_empty: "No matching entries found",
+      copy_link: "Share",
+      copied_toast: "Direct link copied",
+      epoch_all: "All Epochs",
       uni_kicker: "CELESTIAL CHRONICLE · 2017 — 2026",
       uni_display_title: "A Decade of Foundation Models",
       uni_stats_line: (ev, md, ret, org) => `${ev} Events · ${md} Models · ${ret} Retired · ${org} Global Labs`,
@@ -405,8 +427,8 @@
     selectedOrgId: "openai",
   };
 
-  const MIN_ARCHIVE_MS = Date.UTC(2017, 0, 1);
-  const MAX_ARCHIVE_MS = Date.UTC(2026, 11, 31);
+  let MIN_ARCHIVE_MS = Date.UTC(2017, 0, 1);
+  let MAX_ARCHIVE_MS = Date.UTC(2026, 11, 31);
 
   const MONOLITH_SVG = `<svg class="monolith-svg" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 13.5V6.5a4 4 0 0 1 8 0v7h1.5V15h-11v-1.5H4zm2.2-7h3.6v1.2H6.2V6.5zm0 2.5h3.6v1.1H6.2V9z"/></svg>`;
 
@@ -418,6 +440,10 @@
   let currentFilteredEvents = [];
   let scrollRafPending = false;
   let universeCtrl = null;
+  let activeDrawerHash = null;
+  let cmdActiveIndex = 0;
+  let cmdFlatItems = [];
+  let toastTimer = null;
 
   function ui(key, ...args) {
     const dict = I18N[state.locale] || I18N["zh-CN"];
@@ -621,9 +647,12 @@
       }
     });
 
-    document.getElementById("heroDesc").innerHTML = ui("hero_desc_html");
-    document.getElementById("footerRight").innerHTML = ui("footer_right_html");
-    document.getElementById("eventSearchInput").placeholder = ui("search_placeholder");
+    const footerRightEl = document.getElementById("footerRight");
+    if (footerRightEl) footerRightEl.innerHTML = ui("footer_right_html");
+    const evSearchEl = document.getElementById("eventSearchInput");
+    if (evSearchEl) evSearchEl.placeholder = ui("search_placeholder");
+    const cmdInputEl = document.getElementById("cmdSearchInput");
+    if (cmdInputEl) cmdInputEl.placeholder = ui("cmd_placeholder");
 
     const sortBtn = document.getElementById("sortOrderBtn");
     sortBtn.textContent = state.sortOrder === "asc" ? ui("sort_asc") : ui("sort_desc");
@@ -635,7 +664,7 @@
     dockBtn.textContent = state.sidebarDock === "left" ? `⇄ ${ui("sb_dock_right")}` : `⇄ ${ui("sb_dock_left")}`;
 
     populateFilterSelects();
-    renderHeroStats();
+    renderCompactStatusStrip();
   }
 
   function populateFilterSelects() {
@@ -690,28 +719,46 @@
     syncAllCustomSelects();
   }
 
-  function renderHeroStats() {
+  function renderCompactStatusStrip() {
+    const el = document.getElementById("compactStatusStrip");
+    if (!el || !DATA) return;
     const c = DATA.meta.counts;
-    const sCount = DATA.events.filter((e) => e.tier === "S").length;
-    const el = document.getElementById("heroStats");
+    const latestYm = (DATA.meta.latest_ym || "2026-12").replace("-", ".");
     el.innerHTML = `
-      <div class="stat-tile" style="--tile-color: var(--accent-gold)">
-        <div class="stat-num gold">${c.events}</div>
-        <div class="stat-label">${escapeHtml(ui("stat_events"))} (${sCount} ${escapeHtml(ui("stat_s_suffix"))})</div>
-      </div>
-      <div class="stat-tile" style="--tile-color: var(--accent-blue)">
-        <div class="stat-num blue">${c.models}</div>
-        <div class="stat-label">${escapeHtml(ui("stat_models"))}</div>
-      </div>
-      <div class="stat-tile" style="--tile-color: var(--accent-rose)">
-        <div class="stat-num rose">${c.sunset_models}</div>
-        <div class="stat-label">${escapeHtml(ui("stat_retired"))}</div>
-      </div>
-      <div class="stat-tile" style="--tile-color: var(--accent-emerald)">
-        <div class="stat-num emerald">${c.orgs}</div>
-        <div class="stat-label">${escapeHtml(ui("stat_orgs"))}</div>
+      <span>CHRONICLE · <strong>${DATA.meta.min_year || 2017}.06 — ${escapeHtml(latestYm)}</strong></span>
+      <div class="compact-status-metrics">
+        <span><strong>${c.events}</strong> ${escapeHtml(ui("stat_events"))}</span>
+        <span><strong>${c.models}</strong> ${escapeHtml(ui("stat_models"))}</span>
+        <span><strong>${c.sunset_models}</strong> ${escapeHtml(ui("stat_retired"))}</span>
+        <span><strong>${c.orgs}</strong> ${escapeHtml(ui("stat_orgs"))}</span>
       </div>
     `;
+  }
+
+  function showCopyToast(msg) {
+    const el = document.getElementById("copyToast");
+    if (!el) return;
+    el.textContent = msg || ui("copied_toast");
+    el.classList.remove("hidden");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.add("hidden"), 2000);
+  }
+
+  function updateUrlHash(hashStr) {
+    try {
+      const target = hashStr ? `#${hashStr}` : window.location.pathname + window.location.search;
+      history.replaceState(null, "", target);
+    } catch (_) {}
+  }
+
+  function copyDirectLink(hashStr) {
+    const base = `${window.location.origin}${window.location.pathname}${window.location.search}`;
+    const full = hashStr ? `${base}#${hashStr}` : base;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(full).then(() => showCopyToast()).catch(() => showCopyToast(full));
+    } else {
+      showCopyToast(full);
+    }
   }
 
   /* ================= 侧边时间线导览 ================= */
@@ -727,7 +774,10 @@
     const innerH = h - padTop - padBot;
     const centerX = Math.round(w * 0.54);
 
-    const years = [2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026];
+    const minY = DATA.meta?.min_year || 2017;
+    const maxY = DATA.meta?.max_year || 2026;
+    const years = [];
+    for (let yr = minY; yr <= maxY; yr++) years.push(yr);
     let gridSvg = "";
     years.forEach((yr) => {
       const yPos = (padTop + timeToRatio(Date.UTC(yr, 0, 1)) * innerH).toFixed(1);
@@ -885,29 +935,32 @@
   function renderEpochRibbon() {
     const wrap = document.getElementById("epochRibbon");
     const detailEl = document.getElementById("activeEpochDetail");
-    const resetBtn = document.getElementById("resetEpochBtn");
 
-    wrap.innerHTML = DATA.epochs
-      .map((ep) => {
-        const cnt = DATA.events.filter((e) => e.epoch_id === ep.id).length;
-        const selected = state.selectedEpoch === ep.id ? "selected" : "";
-        return `
-          <button type="button" class="epoch-card ${selected}" data-epoch-id="${escapeHtml(ep.id)}" style="--ep-color: ${escapeHtml(ep.theme_color)}">
-            <div class="epoch-top">
-              <span class="epoch-code">${escapeHtml(tField(ep, "code"))}</span>
-              <span>${escapeHtml(ep.start)} ~ ${escapeHtml(ep.end)}</span>
-            </div>
-            <div class="epoch-name">${escapeHtml(tField(ep, "name"))}</div>
-            <div class="epoch-sub">${escapeHtml(tField(ep, "subtitle"))}</div>
-            <span class="epoch-count-pill">${escapeHtml(ui("epoch_nodes", cnt))}</span>
-          </button>
-        `;
-      })
-      .join("");
+    const allBtn = `
+      <button type="button" class="epoch-pill-btn ${state.selectedEpoch === null ? "selected" : ""}" data-epoch-id="__ALL__">
+        <span>${escapeHtml(ui("epoch_all"))}</span>
+        <span class="epoch-pill-cnt">${DATA.events.length}</span>
+      </button>
+    `;
+
+    wrap.innerHTML =
+      allBtn +
+      DATA.epochs
+        .map((ep) => {
+          const cnt = DATA.events.filter((e) => e.epoch_id === ep.id).length;
+          const selected = state.selectedEpoch === ep.id ? "selected" : "";
+          return `
+            <button type="button" class="epoch-pill-btn ${selected}" data-epoch-id="${escapeHtml(ep.id)}">
+              <span class="epoch-pill-code">${escapeHtml(tField(ep, "code"))}</span>
+              <span>${escapeHtml(tField(ep, "name"))}</span>
+              <span class="epoch-pill-cnt">${cnt}</span>
+            </button>
+          `;
+        })
+        .join("");
 
     if (state.selectedEpoch && EPOCHS_MAP[state.selectedEpoch]) {
       const ep = EPOCHS_MAP[state.selectedEpoch];
-      resetBtn.classList.remove("hidden");
       detailEl.classList.remove("hidden");
       detailEl.innerHTML = `
         <h4>${escapeHtml(tField(ep, "code"))} · ${escapeHtml(tField(ep, "name"))} (${escapeHtml(ep.start)} — ${escapeHtml(ep.end)})</h4>
@@ -915,7 +968,6 @@
         <div class="ev-commentary"><strong>${escapeHtml(ui("epoch_commentary_prefix"))}</strong>${escapeHtml(tField(ep, "commentary"))}</div>
       `;
     } else {
-      resetBtn.classList.add("hidden");
       detailEl.classList.add("hidden");
     }
   }
@@ -1252,10 +1304,12 @@
     });
 
     const minMs = Date.UTC(2018, 0, 1);
-    const maxMs = Date.UTC(2026, 11, 31);
+    const maxY = DATA.meta?.max_year || 2026;
+    const maxMs = Date.UTC(maxY, 11, 31);
     const spanMs = maxMs - minMs;
 
-    const years = [2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026];
+    const years = [];
+    for (let y = 2018; y <= maxY; y++) years.push(y);
     const ticksHtml = years
       .map((y, idx) => {
         const pct = ((Date.UTC(y, 0, 1) - minMs) / spanMs) * 100;
@@ -1264,6 +1318,7 @@
       })
       .join("");
 
+    const todayStr = DATA.meta?.build_date || DATA.meta?.latest_date || "2026-12-10";
     const rowsHtml = filteredModels
       .map((m) => {
         const relStr = m.lifecycle.released;
@@ -1279,7 +1334,7 @@
           endMs = Math.min(maxMs, startMs + 86400000 * 300);
           barNote = `${relStr} · ${ui("gantt_archived")}`;
         } else {
-          endMs = Math.min(maxMs, Math.max(startMs + 86400000 * 25, parseDateMs("2026-12-07")));
+          endMs = Math.min(maxMs, Math.max(startMs + 86400000 * 25, parseDateMs(todayStr)));
           barNote = `${relStr} → ${ui("gantt_active")}`;
         }
 
@@ -1623,7 +1678,10 @@
   function renderInsights() {
     const grid = document.getElementById("insightsGrid");
 
-    const years = ["2017", "2018", "2019", "2020", "2021", "2022", "2023", "2024", "2025", "2026"];
+    const minY = DATA.meta?.min_year || 2017;
+    const maxY = DATA.meta?.max_year || 2026;
+    const years = [];
+    for (let y = minY; y <= maxY; y++) years.push(String(y));
     const yearStats = years.map((y) => {
       const evs = DATA.events.filter((e) => e.date.startsWith(y));
       const llmCnt = evs.filter((e) => e.tracks.includes("llm")).length;
@@ -1763,6 +1821,8 @@
           : ""
       }
     `;
+    activeDrawerHash = `model=${encodeURIComponent(m.id)}`;
+    updateUrlHash(activeDrawerHash);
     showDrawer();
   }
 
@@ -1771,6 +1831,8 @@
     if (!org) return;
     document.getElementById("drawerKicker").textContent = ui("drawer_org_kicker");
     document.getElementById("drawerBody").innerHTML = renderOrgDetailHtml(org);
+    activeDrawerHash = `org=${encodeURIComponent(org.id)}`;
+    updateUrlHash(activeDrawerHash);
     showDrawer();
   }
 
@@ -1786,6 +1848,195 @@
     const drawer = document.getElementById("detailDrawer");
     drawer.classList.add("hidden");
     drawer.setAttribute("aria-hidden", "true");
+    activeDrawerHash = null;
+  }
+
+  /* ================= 全局快捷搜索指令面板（/ 或 Ctrl/⌘+K） ================= */
+
+  function openCmdPalette() {
+    const bd = document.getElementById("cmdPaletteBackdrop");
+    const modal = document.getElementById("cmdPaletteModal");
+    const input = document.getElementById("cmdSearchInput");
+    if (!bd || !modal || !input) return;
+    bd.classList.remove("hidden");
+    modal.classList.remove("hidden");
+    input.value = "";
+    cmdActiveIndex = 0;
+    renderCmdResults("");
+    requestAnimationFrame(() => input.focus());
+  }
+
+  function closeCmdPalette() {
+    const bd = document.getElementById("cmdPaletteBackdrop");
+    const modal = document.getElementById("cmdPaletteModal");
+    if (bd) bd.classList.add("hidden");
+    if (modal) modal.classList.add("hidden");
+  }
+
+  function executeCmdItem(item) {
+    if (!item) return;
+    closeCmdPalette();
+    if (item.kind === "model") {
+      if (state.view === "universe" && universeCtrl) {
+        universeCtrl.selectNode(`md:${item.id}`);
+      } else {
+        openModelDrawer(item.id);
+      }
+    } else if (item.kind === "event") {
+      if (state.view === "universe" && universeCtrl) {
+        universeCtrl.selectNode(`ev:${item.id}`);
+      } else {
+        jumpFromUniverseToChronicle(item.id);
+      }
+    } else if (item.kind === "org") {
+      openOrgDrawer(item.id);
+    }
+  }
+
+  function renderCmdResults(query) {
+    const listEl = document.getElementById("cmdResultsList");
+    if (!listEl || !DATA) return;
+    const q = query.trim().toLowerCase();
+    const groups = [];
+
+    if (!q) {
+      const quickIds = [
+        { kind: "model", id: "minimax/minimax-m4" },
+        { kind: "model", id: "openai/gpt-6.1" },
+        { kind: "model", id: "deepseek/deepseek-r1" },
+        { kind: "model", id: "openai/sora" },
+        { kind: "event", id: "2026-11-19-anthropic-historic-ipo" },
+        { kind: "event", id: "2024-10-08-nobel-prizes-ai" },
+      ];
+      const featured = quickIds
+        .map((x) => {
+          if (x.kind === "model" && MODELS_MAP[x.id]) {
+            const m = MODELS_MAP[x.id];
+            return {
+              kind: "model",
+              id: m.id,
+              title: tField(m, "name"),
+              sub: `${m.lifecycle.released} · ${tField(ORGS_MAP[m.org], "name")}`,
+              tag: ui("uni_kind_model"),
+            };
+          }
+          if (x.kind === "event" && EVENTS_MAP[x.id]) {
+            const e = EVENTS_MAP[x.id];
+            return {
+              kind: "event",
+              id: e.id,
+              title: tField(e, "title"),
+              sub: e.date,
+              tag: ui("uni_kind_event"),
+            };
+          }
+          return null;
+        })
+        .filter(Boolean);
+      groups.push({ label: ui("cmd_group_featured"), items: featured });
+    } else {
+      const mHits = DATA.models
+        .filter((m) => {
+          const enM = DATA.locales?.en?.[m.id] || {};
+          const hay = `${m.id} ${m.name} ${m.highlights} ${enM.name || ""} ${enM.highlights || ""}`.toLowerCase();
+          return hay.includes(q);
+        })
+        .slice(0, 6)
+        .map((m) => ({
+          kind: "model",
+          id: m.id,
+          title: tField(m, "name"),
+          sub: `${m.lifecycle.released} · ${tField(ORGS_MAP[m.org], "name")}`,
+          tag: ui("st_" + m.status),
+        }));
+
+      const eHits = DATA.events
+        .filter((e) => {
+          const enE = DATA.locales?.en?.[e.id] || {};
+          const hay = `${e.id} ${e.date} ${e.title} ${e.summary} ${enE.title || ""} ${enE.summary || ""}`.toLowerCase();
+          return hay.includes(q);
+        })
+        .slice(0, 6)
+        .map((e) => ({
+          kind: "event",
+          id: e.id,
+          title: tField(e, "title"),
+          sub: e.date,
+          tag: `Tier ${e.tier}`,
+        }));
+
+      const oHits = DATA.orgs
+        .filter((o) => {
+          const enO = DATA.locales?.en?.[o.id] || {};
+          const hay = `${o.id} ${o.name} ${enO.name || ""}`.toLowerCase();
+          return hay.includes(q);
+        })
+        .slice(0, 4)
+        .map((o) => ({
+          kind: "org",
+          id: o.id,
+          title: tField(o, "name"),
+          sub: `${tField(o, "region_label")} · ${o.founded}`,
+          tag: ui("cmd_group_orgs"),
+        }));
+
+      if (mHits.length) groups.push({ label: ui("cmd_group_models"), items: mHits });
+      if (eHits.length) groups.push({ label: ui("cmd_group_events"), items: eHits });
+      if (oHits.length) groups.push({ label: ui("cmd_group_orgs"), items: oHits });
+    }
+
+    cmdFlatItems = [];
+    if (!groups.length) {
+      listEl.innerHTML = `<div class="cmd-empty">${escapeHtml(ui("cmd_empty"))}</div>`;
+      return;
+    }
+
+    let html = "";
+    groups.forEach((g) => {
+      html += `<div class="cmd-group-label">${escapeHtml(g.label)}</div>`;
+      g.items.forEach((it) => {
+        const idx = cmdFlatItems.length;
+        cmdFlatItems.push(it);
+        html += `
+          <button type="button" class="cmd-item ${idx === cmdActiveIndex ? "active" : ""}" data-cmd-idx="${idx}">
+            <div class="cmd-item-main">
+              <div class="cmd-item-title">${escapeHtml(it.title)}</div>
+              <div class="cmd-item-sub">${escapeHtml(it.sub)}</div>
+            </div>
+            <span class="cmd-item-tag">${escapeHtml(it.tag)}</span>
+          </button>
+        `;
+      });
+    });
+    listEl.innerHTML = html;
+  }
+
+  function applyInitialHashRoute() {
+    const rawHash = (window.location.hash || "").replace(/^#/, "");
+    if (!rawHash) {
+      switchView("universe");
+      return;
+    }
+    const [kind, ...rest] = rawHash.split("=");
+    const val = decodeURIComponent(rest.join("="));
+    if (kind === "view" && ["universe", "chronicle", "lifecycle", "orgs", "insights"].includes(val)) {
+      switchView(val);
+    } else if (kind === "model" && MODELS_MAP[val]) {
+      switchView("universe");
+      requestAnimationFrame(() => {
+        if (universeCtrl) universeCtrl.selectNode(`md:${val}`);
+      });
+    } else if (kind === "event" && EVENTS_MAP[val]) {
+      switchView("universe");
+      requestAnimationFrame(() => {
+        if (universeCtrl) universeCtrl.selectNode(`ev:${val}`);
+      });
+    } else if (kind === "org" && ORGS_MAP[val]) {
+      state.selectedOrgId = val;
+      switchView("orgs");
+    } else {
+      switchView("universe");
+    }
   }
 
   /* ================= 视图切换与全局事件绑定 ================= */
@@ -1795,10 +2046,8 @@
     const isUni = viewName === "universe";
     document.body.setAttribute("data-active-view", viewName);
 
-    const heroEl = document.getElementById("heroBanner");
     const mainEl = document.getElementById("archiveMain");
     const footEl = document.getElementById("siteFooter");
-    if (heroEl) heroEl.classList.toggle("hidden", isUni);
     if (mainEl) mainEl.classList.toggle("hidden", isUni);
     if (footEl) footEl.classList.toggle("hidden", isUni);
 
@@ -1975,14 +2224,51 @@
       const card = e.target.closest("[data-epoch-id]");
       if (!card) return;
       const eid = card.dataset.epochId;
-      state.selectedEpoch = state.selectedEpoch === eid ? null : eid;
+      state.selectedEpoch = eid === "__ALL__" || state.selectedEpoch === eid ? null : eid;
       renderChronicle();
     });
 
-    document.getElementById("resetEpochBtn").addEventListener("click", () => {
-      state.selectedEpoch = null;
-      renderChronicle();
+    const brandHome = document.getElementById("brandHomeTrigger");
+    if (brandHome) {
+      brandHome.addEventListener("click", () => switchView("universe"));
+    }
+
+    document.getElementById("globalSearchBtn").addEventListener("click", openCmdPalette);
+    document.getElementById("cmdPaletteBackdrop").addEventListener("click", closeCmdPalette);
+    document.getElementById("cmdSearchInput").addEventListener("input", (e) => {
+      cmdActiveIndex = 0;
+      renderCmdResults(e.target.value);
     });
+    document.getElementById("cmdSearchInput").addEventListener("keydown", (e) => {
+      if (e.key === "ArrowDown") {
+        e.preventDefault();
+        if (cmdFlatItems.length) {
+          cmdActiveIndex = (cmdActiveIndex + 1) % cmdFlatItems.length;
+          renderCmdResults(e.target.value);
+        }
+      } else if (e.key === "ArrowUp") {
+        e.preventDefault();
+        if (cmdFlatItems.length) {
+          cmdActiveIndex = (cmdActiveIndex - 1 + cmdFlatItems.length) % cmdFlatItems.length;
+          renderCmdResults(e.target.value);
+        }
+      } else if (e.key === "Enter") {
+        e.preventDefault();
+        if (cmdFlatItems[cmdActiveIndex]) executeCmdItem(cmdFlatItems[cmdActiveIndex]);
+      }
+    });
+    document.getElementById("cmdResultsList").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-cmd-idx]");
+      if (!btn) return;
+      executeCmdItem(cmdFlatItems[Number(btn.dataset.cmdIdx)]);
+    });
+
+    const drawerShareBtn = document.getElementById("drawerShareBtn");
+    if (drawerShareBtn) {
+      drawerShareBtn.addEventListener("click", () => {
+        if (activeDrawerHash) copyDirectLink(activeDrawerHash);
+      });
+    }
 
     document.getElementById("trackModeGroup").addEventListener("click", (e) => {
       const btn = e.target.closest("[data-track]");
@@ -2091,7 +2377,20 @@
     document.getElementById("drawerBackdrop").addEventListener("click", closeDrawer);
     document.addEventListener("click", () => closeAllCustomSelects(null));
     document.addEventListener("keydown", (e) => {
+      const tag = (e.target && e.target.tagName) || "";
+      const isTyping = tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT";
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        openCmdPalette();
+        return;
+      }
+      if (!isTyping && e.key === "/") {
+        e.preventDefault();
+        openCmdPalette();
+        return;
+      }
       if (e.key === "Escape") {
+        closeCmdPalette();
         closeDrawer();
         closeAllCustomSelects(null);
       }
@@ -2102,6 +2401,8 @@
     try {
       DATA = await loadData();
       indexMaps();
+      MIN_ARCHIVE_MS = Date.UTC(DATA.meta?.min_year || 2017, 0, 1);
+      MAX_ARCHIVE_MS = Date.UTC(DATA.meta?.max_year || 2026, 11, 31);
 
       const params = new URLSearchParams(window.location.search);
       const urlLang = params.get("lang");
@@ -2127,11 +2428,24 @@
           escapeHtml,
           statusDot,
           onJumpChronicle: jumpFromUniverseToChronicle,
+          onSelectNode: (key) => {
+            if (!key) {
+              updateUrlHash("");
+            } else if (key.startsWith("md:")) {
+              updateUrlHash(`model=${encodeURIComponent(key.slice(3))}`);
+            } else if (key.startsWith("ev:")) {
+              updateUrlHash(`event=${encodeURIComponent(key.slice(3))}`);
+            }
+          },
+          onShareNode: (key) => {
+            if (key.startsWith("md:")) copyDirectLink(`model=${encodeURIComponent(key.slice(3))}`);
+            else if (key.startsWith("ev:")) copyDirectLink(`event=${encodeURIComponent(key.slice(3))}`);
+          },
         });
         universeCtrl.init();
       }
 
-      switchView("universe");
+      applyInitialHashRoute();
     } catch (err) {
       console.error(err);
       document.getElementById("timelineContainer").innerHTML =

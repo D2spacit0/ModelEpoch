@@ -19,23 +19,23 @@ gantt
     GPT-4o （Omni） :done, 2024-05-13, 2026-02-13
     GPT-4.5 Preview （Orion） :done, 2025-02-27, 2025-07-14
     Sora / Sora 2 :done, 2024-12-09, 2026-09-24
-    GPT-5 :crit, 2025-08-07, 2026-12-07
-    GPT-6 （Astra / Sol / Luna / Cyber） :active, 2026-09-04, 2026-12-07
+    GPT-5 :crit, 2025-08-07, 2026-12-10
+    GPT-6 （Astra / Sol / Luna / Cyber） :active, 2026-09-04, 2026-12-10
     section Anthropic
     Claude 1 :done, 2023-03-14, 2024-11-06
     Claude 2 / 2.1 :done, 2023-07-11, 2025-07-21
     Claude 3 Opus :done, 2024-03-04, 2026-01-05
     Claude 3.5 Sonnet :done, 2024-06-20, 2025-10-22
-    Claude Mythos 5 & Fable 5 :active, 2026-06-09, 2026-12-07
-    Claude 5.5 （Opus / Sonnet / Haiku） :active, 2026-09-22, 2026-12-07
+    Claude Mythos 5 & Fable 5 :active, 2026-06-09, 2026-12-10
+    Claude 5.5 （Opus / Sonnet / Haiku） :active, 2026-09-22, 2026-12-10
     section Google & 开源旗舰
     Gemini 1.0 （Ultra / Pro / Nano） :done, 2023-12-06, 2025-04-29
     Gemini 1.5 Pro :done, 2024-04-09, 2025-09-29
     Gemini 4 Argon :done, 2026-10-13, 2026-11-10
-    Gemini 4 （Carbon / Hydrogen / Neon） :active, 2026-11-10, 2026-12-07
-    DeepSeek-V4 （Flash 284B / Pro 1.6T） :active, 2026-07-31, 2026-12-07
-    Kimi K3 （2.8T） & K3.1 Pro :active, 2026-07-16, 2026-12-07
-    Qwen4-35B-A3B :active, 2026-12-03, 2026-12-07
+    Gemini 4 （Carbon / Hydrogen / Neon） :active, 2026-11-10, 2026-12-10
+    DeepSeek-V4 （Flash 284B / Pro 1.6T） :active, 2026-07-31, 2026-12-10
+    Kimi K3 （2.8T） & K3.1 Pro :active, 2026-07-16, 2026-12-10
+    Qwen4-35B-A3B :active, 2026-12-03, 2026-12-10
 ```
 
 ---

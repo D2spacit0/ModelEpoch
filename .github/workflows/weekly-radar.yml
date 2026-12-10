@@ -1,0 +1,51 @@
+name: Weekly AI Chronicle Radar
+
+on:
+  schedule:
+    # 每周一北京时间 09:00（UTC 01:00）自动巡检全球新模型与 AI 大事件
+    - cron: "0 1 * * 1"
+  workflow_dispatch:
+    inputs:
+      days:
+        description: "回溯扫描天数（默认 10 天）"
+        required: false
+        default: "10"
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  radar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run 4-source AI radar
+        env:
+          RADAR_LLM_API_KEY: ${{ secrets.RADAR_LLM_API_KEY }}
+          RADAR_LLM_BASE_URL: ${{ secrets.RADAR_LLM_BASE_URL }}
+          RADAR_LLM_MODEL: ${{ secrets.RADAR_LLM_MODEL }}
+        run: |
+          DAYS="${{ github.event.inputs.days || '10' }}"
+          python scripts/radar.py --days "$DAYS" --ai-draft --out radar_report.md
+
+      - name: Publish Radar Issue
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TODAY=$(date -u +%Y-%m-%d)
+          gh label create "radar" --color "d9b872" --description "自动情报雷达周报" 2>/dev/null || true
+          gh issue create \
+            --title "📡 [Radar] ${TODAY} 全球大模型与 AI 大事件情报简报" \
+            --label "radar" \
+            --body-file radar_report.md

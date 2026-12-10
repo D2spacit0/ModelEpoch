@@ -409,7 +409,7 @@ def build_model_lifecycle(orgs_map: dict[str, dict], models: list[dict]) -> str:
         ("Anthropic", ["anthropic/claude-1", "anthropic/claude-2", "anthropic/claude-3-opus", "anthropic/claude-3-5-sonnet", "anthropic/claude-mythos-5", "anthropic/claude-5-5"]),
         ("Google & 开源旗舰", ["google-deepmind/gemini-1.0", "google-deepmind/gemini-1.5-pro", "google-deepmind/gemini-4-argon", "google-deepmind/gemini-4-carbon", "deepseek/deepseek-v4", "moonshot/kimi-k3", "alibaba-qwen/qwen4-35b-a3b"]),
     ]
-    today_end = "2026-12-07"
+    today_end = dt.date.today().isoformat()
     for sec_name, mids in gantt_Featured:
         out.append(f"    section {sec_name}")
         for mid in mids:
@@ -569,7 +569,7 @@ def build_readme(epochs: list[dict], orgs: list[dict], models: list[dict], event
         "",
         "---",
         "",
-        "## 📊 当前史料规模（2017.06 — 2026.12）",
+        f"## 📊 当前史料规模（2017.06 — {max(e['_sort_date'] for e in events)[:7].replace('-', '.')}）",
         "",
         "| 统计维度 | 数量 | 说明 |",
         "| :--- | :--- | :--- |",
@@ -640,7 +640,10 @@ def build_readme(epochs: list[dict], orgs: list[dict], models: list[dict], event
         "│   └── locales/           # （预留）多语言翻译覆盖包，按稳定 id 映射",
         "├── chronicle/             # 【自动生成】四册 GitHub 原生 Markdown 史书",
         "├── docs/                  # 【可视化站点】零依赖交互式前端 + 编译后的数据包",
-        "├── scripts/build.py       # 史料 Schema 校验 + 全量自动构建脚本",
+        "├── scripts/",
+        "│   ├── build.py           # 史料 Schema 校验 + 全量自动构建脚本",
+        "│   └── radar.py           # 四路全维度情报雷达（新模型 + 行业大事周报）",
+        "├── .github/workflows/     # 云端改 YAML 自动编译上线 & 每周情报雷达",
         "└── CONTRIBUTING.md        # 录史体例、分级标准与多语言扩展规范",
         "```",
         "",
@@ -675,11 +678,23 @@ def build_frontend_payload(
         item["sort_date"] = normalize_date_for_sort(m["lifecycle"]["released"])
         clean_models.append(item)
 
+    latest_ev_date = max((e["sort_date"] for e in clean_events), default=dt.date.today().isoformat())
+    latest_md_date = max((m["sort_date"] for m in clean_models), default=latest_ev_date)
+    latest_date = max(latest_ev_date, latest_md_date)
+    today_iso = dt.date.today().isoformat()
+    min_year = min(int(e["sort_date"][:4]) for e in clean_events) if clean_events else 2017
+    max_year = max(int(latest_date[:4]), dt.date.today().year)
+
     return {
         "meta": {
             "project": "ModelEpoch",
             "default_locale": "zh-CN",
             "available_locales": ["zh-CN"] + sorted(locales.keys()),
+            "latest_date": latest_date,
+            "latest_ym": latest_date[:7],
+            "build_date": today_iso,
+            "min_year": min_year,
+            "max_year": max_year,
             "counts": {
                 "epochs": len(epochs),
                 "orgs": len(orgs),

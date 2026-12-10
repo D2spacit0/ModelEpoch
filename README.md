@@ -93,7 +93,10 @@ ModelEpoch/
 │   └── locales/           # （预留）多语言翻译覆盖包，按稳定 id 映射
 ├── chronicle/             # 【自动生成】四册 GitHub 原生 Markdown 史书
 ├── docs/                  # 【可视化站点】零依赖交互式前端 + 编译后的数据包
-├── scripts/build.py       # 史料 Schema 校验 + 全量自动构建脚本
+├── scripts/
+│   ├── build.py           # 史料 Schema 校验 + 全量自动构建脚本
+│   └── radar.py           # 四路全维度情报雷达（新模型 + 行业大事周报）
+├── .github/workflows/     # 云端改 YAML 自动编译上线 & 每周情报雷达
 └── CONTRIBUTING.md        # 录史体例、分级标准与多语言扩展规范
 ```
 

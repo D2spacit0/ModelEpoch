@@ -7,6 +7,11 @@ window.MODEL_EPOCH_DATA = {
       "zh-CN",
       "en"
     ],
+    "latest_date": "2026-12-03",
+    "latest_ym": "2026-12",
+    "build_date": "2026-12-10",
+    "min_year": 2017,
+    "max_year": 2026,
     "counts": {
       "epochs": 6,
       "orgs": 31,
