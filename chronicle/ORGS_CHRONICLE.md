@@ -96,9 +96,9 @@ flowchart TD
 
 > **史评**：从非营利开源理想走上万亿美元算力豪赌之路，它每一次产品破圈、安全失误与战略收缩，都在实时改写全球 AI 产业的坐标。
 
-**旗下收录模型（22）**：`GPT-1` (🪦) · `GPT-2 (1.5B)` (🪦) · `GPT-3 / text-davinci-003` (🪦) · `Whisper` (🟢) · `GPT-3.5 Turbo` (🟡) · `GPT-4 (0314 初代旗舰)` (🪦) · `GPT-4 Turbo` (🟡) · `GPT-4o (Omni)` (🪦) · `GPT-4o mini` (🟢) · `OpenAI o1 (o1-preview / o1)` (🟡) · `Sora / Sora 2` (🪦) · `GPT-4.5 Preview (Orion)` (🪦) · `GPT-4.1` (🟢) · `OpenAI o3 & o4-mini` (🟢) · `gpt-oss-120b / 20b` (🟢) · `GPT-5` (🟡) · `GPT-5.1 / GPT-5.2` (🟡) · `GPT-5.3-Codex & GPT-5.5 (Spud)` (🟡) · `GPT-5.4 / GPT-5.5 / GPT-5.6` (🟡) · `GPT-6 (Astra / Sol / Luna / Cyber)` (🟢) · `GPT-6.1 (Sol / Terra)` (🟢) · `GPT-6.2 (Astra & Sol)` (🟢)
+**旗下收录模型（23）**：`GPT-1` (🪦) · `GPT-2 (1.5B)` (🪦) · `GPT-3 / text-davinci-003` (🪦) · `Whisper` (🟢) · `GPT-3.5 Turbo` (🟡) · `GPT-4 (0314 初代旗舰)` (🪦) · `GPT-4 Turbo` (🟡) · `GPT-4o (Omni)` (🪦) · `GPT-4o mini` (🟢) · `OpenAI o1 (o1-preview / o1)` (🟡) · `Sora / Sora 2` (🪦) · `GPT-4.5 Preview (Orion)` (🪦) · `GPT-4.1` (🟢) · `OpenAI o3 & o4-mini` (🟢) · `gpt-oss-120b / 20b` (🟢) · `GPT-5` (🟡) · `GPT-5.1 / GPT-5.2` (🟡) · `GPT-5.3-Codex & GPT-5.5 (Spud)` (🟡) · `GPT-5.4 / GPT-5.5 / GPT-5.6` (🟡) · `GPT-6 (Astra / Sol / Luna / Cyber)` (🟢) · `GPT-6.1 (Sol / Terra)` (🟢) · `GPT-6.2 (Astra & Sol)` (🟡) · `GPT-6.3 Astra` (🟢)
 
-**关联历史节点（45）**：
+**关联历史节点（47）**：
 - `2018-06-11` [A级] **OpenAI 发布 GPT-1，确立生成式预训练 Decoder 路线** — OpenAI 发表《Improving Language Understanding by Generative Pre-Training》，使用 1.17 亿参数 Transformer Decoder 验证了『海量无标注文本预训练 + 下游任务微调』范式。
 - `2019-02-14` [A级] **OpenAI 公布 GPT-2 并以『安全风险』为由首创分阶段发布** — OpenAI 展示 15 亿参数的 GPT-2，展现初步零样本多任务能力；团队以担忧生成虚假新闻为由暂缓放出完整权重，直至 2019 年 11 月 5 日才完全开源。
 - `2020-01-23` [S级] **OpenAI 发表《Scaling Laws》，揭示模型性能的幂律缩放法则** — Jared Kaplan、Sam McCandlish 等人发现语言模型的测试损失与模型参数量、数据集大小和计算量之间存在平滑的幂律关系，证明持续投入算力与数据能够可预测地提升智能。
@@ -144,6 +144,8 @@ flowchart TD
 - `2026-11` [S级] **叩击数学圣杯与失控警钟：Claude 协作提交黎曼猜想 Lean 证明，Meta 呼吁禁绝递归自我改进** — 2026 年下半年 AI 密集闯入纯数学最深水区：Anthropic 数学家 Levent Alpöge 借助 Claude 先后发表雅可比猜想反例（7 月）、霍普夫问题构造（8 月），并于 11 月公布黎曼猜想 Lean 形式化证明（引发学界严格核验）；同期 OpenAI 亦宣布外力 N-S 方程进展及 372 道难题解答。同月，METR 评估 Anthropic 能力增速近乎翻倍，Meta 首席 AI 官 Alexandr Wang 公开警示失控风险并呼吁立即禁止递归自我改进。
 - `2026-11-10` [S级] **2026 年终旗舰总决战：Gemini 4 元素矩阵、Qwen4-Max、Claude Fable 5.2 与 GPT-6.2 齐发** — 11 月中旬全球四大巨头十天内全线亮剑：Anthropic 发布 Fable 5.2（9 日）；Google 接连推出 Gemini 4 Carbon（10 日）、Hydrogen（12 日）与 Neon（18 日）；阿里云发布原生多模态旗舰 Qwen4-Max（16 日）；OpenAI 推出降价 20% 的 GPT-6.2 Astra & Sol（17 日）。
 - `2026-12-01` [S级] **12 月超级开源周：亚马逊发布 1.1T Ergo 1.0，智谱推 Loop Transformer 旗舰 GLM-5.4** — 2026 年 12 月开局即爆：12 月 1 日亚马逊放出 1.1 万亿总参 / 55B 激活的开放权重企业智能体旗舰 Amazon Ergo 1.0；12 月 2 日智谱推出首个原生视觉 + Loop Transformer 架构旗舰 GLM-5.4，同日 OpenAI 正式解除对原 Cursor（Grok Build）长达四个月的模型断供禁令。
+- `2026-12-05` [A级] **罕见联手：Anthropic 与 OpenAI 就前沿 AI 密码学突破发布联合安全声明** — 面对前沿推理模型在密码分析与安全攻防上的能力跃升，死对头 Anthropic 与 OpenAI 于 2026 年 12 月 5 日罕见共同发表密码学进展联合声明，呼吁全球基础安全设施加速应对 AI 辅助密码分析带来的潜在系统性风险。
+- `2026-12-11` [S级] **OpenAI 发布原生音视频旗舰 GPT-6.3 Astra，同日披露 GPT-6 Cyber 助 Mozilla 发现 146 个漏洞** — OpenAI 正式推出 1050K 上下文旗舰 GPT-6.3 Astra，首次在 GPT-6 架构上实现原生视频与音频联合理解，强化自主编码与物理工程能力；同日披露 Mozilla 借助安全专用模型 GPT-6 Cyber 在 Firefox 浏览器中发现了 146 个安全漏洞。
 
 ---
 
@@ -238,7 +240,7 @@ flowchart TD
 
 **旗下收录模型（12）**：`Claude 1` (🪦) · `Claude 2 / 2.1` (🪦) · `Claude 3 Opus` (🪦) · `Claude 3.5 Sonnet` (🪦) · `Claude 3.7 Sonnet` (🟢) · `Claude 4 (Opus 4 / Sonnet 4)` (🟡) · `Claude 4.5 (Sonnet / Haiku / Opus)` (🟡) · `Claude 4.6 (Opus 4.6 / Sonnet 4.6)` (🟢) · `Claude Mythos 5 & Fable 5` (🟢) · `Claude 5 (Opus 4.8 / Sonnet 5 / Opus 5)` (🟢) · `Claude 5.5 (Opus / Sonnet / Haiku)` (🟢) · `Claude Fable 5.2` (🟢)
 
-**关联历史节点（18）**：
+**关联历史节点（19）**：
 - `2021-05-28` [A级] **Dario Amodei 等前 OpenAI 核心高管创立 Anthropic** — 因在 AI 安全治理与商业化节奏上存在路线分歧，原 OpenAI 研发副总裁 Dario Amodei 携 Daniela Amodei 及多位核心研究员宣布创立公益公司 Anthropic，获 1.24 亿美元 A 轮融资。
 - `2023-03-14` [S级] **OpenAI 发布旗舰 GPT-4，同日 Anthropic 推出 Claude 1 与智谱开源 ChatGLM-6B** — GPT-4 正式发布，在律师资格考试模拟中跻身前 10%，确立整整一年的行业绝对标杆；同日 Anthropic 宣布推出 Claude，清华系智谱开源双语模型 ChatGLM-6B。
 - `2024-03-04` [S级] **Anthropic 发布 Claude 3 系列，Claude 3 Opus 首次打破 GPT-4 王座垄断** — Anthropic 推出 Haiku、Sonnet、Opus 三档模型，旗舰 Claude 3 Opus 在多项推理、编程评测及 LMSYS Chatbot Arena 盲测榜上超越 GPT-4，并因敏锐识破『大海捞针测试』而刷屏社区。
@@ -257,6 +259,7 @@ flowchart TD
 - `2026-11` [S级] **叩击数学圣杯与失控警钟：Claude 协作提交黎曼猜想 Lean 证明，Meta 呼吁禁绝递归自我改进** — 2026 年下半年 AI 密集闯入纯数学最深水区：Anthropic 数学家 Levent Alpöge 借助 Claude 先后发表雅可比猜想反例（7 月）、霍普夫问题构造（8 月），并于 11 月公布黎曼猜想 Lean 形式化证明（引发学界严格核验）；同期 OpenAI 亦宣布外力 N-S 方程进展及 372 道难题解答。同月，METR 评估 Anthropic 能力增速近乎翻倍，Meta 首席 AI 官 Alexandr Wang 公开警示失控风险并呼吁立即禁止递归自我改进。
 - `2026-11-10` [S级] **2026 年终旗舰总决战：Gemini 4 元素矩阵、Qwen4-Max、Claude Fable 5.2 与 GPT-6.2 齐发** — 11 月中旬全球四大巨头十天内全线亮剑：Anthropic 发布 Fable 5.2（9 日）；Google 接连推出 Gemini 4 Carbon（10 日）、Hydrogen（12 日）与 Neon（18 日）；阿里云发布原生多模态旗舰 Qwen4-Max（16 日）；OpenAI 推出降价 20% 的 GPT-6.2 Astra & Sol（17 日）。
 - `2026-11-19` [S级] **Anthropic 登陆纳斯达克（ANT），募资约 810 亿美元创人类金融史最大规模 IPO** — Anthropic 正式在纳斯达克挂牌上市，发行价 83 美元募资约 810 亿美元（刷新人类金融史 IPO 募资纪录），开盘价飙升至 111.50 美元一度触及 2 万亿美元市值，收盘稳定在约 1.5 万亿美元级别，同时将 5% 股权注入公益基金。
+- `2026-12-05` [A级] **罕见联手：Anthropic 与 OpenAI 就前沿 AI 密码学突破发布联合安全声明** — 面对前沿推理模型在密码分析与安全攻防上的能力跃升，死对头 Anthropic 与 OpenAI 于 2026 年 12 月 5 日罕见共同发表密码学进展联合声明，呼吁全球基础安全设施加速应对 AI 辅助密码分析带来的潜在系统性风险。
 
 ---
 

@@ -347,11 +347,30 @@
   track: "llm"
   modality: "reasoning"
   openness: "closed"
-  status: "active"
+  status: "deprecated"
   lifecycle:
     released: "2026-11-17"
+  successor: "openai/gpt-6.3-astra"
   highlights: "面向付费用户的 GPT-6 系列 1.05M 上下文主力版本，将 Astra API 定价较初代下调 20%，聚焦文档、表格、代码与科研多步工作流。"
   commentary: "发布后重度用户反响褒贬不一——当单次预训练已迈入十万卡级别，每一次『微创新』都会被显微镜审视。"
   sources:
     - title: "GPT-6.2 - Wikipedia"
       url: "https://en.wikipedia.org/wiki/GPT-6.2"
+
+- id: "openai/gpt-6.3-astra"
+  name: "GPT-6.3 Astra"
+  org: "openai"
+  family: "GPT-6"
+  track: "llm"
+  modality: "multimodal"
+  openness: "closed"
+  status: "active"
+  lifecycle:
+    released: "2026-12-11"
+  highlights: "OpenAI GPT-6.3 系列旗舰（1050K 上下文），首次原生支持视频与音频联合理解，主打高难度自主编程、前端与物理工程及专业科研。"
+  commentary: "距 GPT-6.2 仅隔三周便火速端出原生音视频理解旗舰，正面回应外界对 6.2 挤牙膏的质疑。"
+  sources:
+    - title: "Introducing GPT-6.3 Astra - OpenAI"
+      url: "https://openai.com/index/introducing-gpt-6-3-astra"
+    - title: "OpenAI: GPT-6.3 Astra - OpenRouter"
+      url: "https://openrouter.ai/openai/gpt-6.3-astra"

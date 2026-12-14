@@ -7,18 +7,18 @@ window.MODEL_EPOCH_DATA = {
       "zh-CN",
       "en"
     ],
-    "latest_date": "2026-12-03",
+    "latest_date": "2026-12-11",
     "latest_ym": "2026-12",
-    "build_date": "2026-12-10",
+    "build_date": "2026-12-14",
     "min_year": 2017,
     "max_year": 2026,
     "counts": {
       "epochs": 6,
       "orgs": 31,
-      "models": 107,
-      "events": 140,
-      "llm_events": 112,
-      "beyond_events": 39,
+      "models": 108,
+      "events": 142,
+      "llm_events": 114,
+      "beyond_events": 40,
       "sunset_models": 16
     }
   },
@@ -3015,10 +3015,11 @@ window.MODEL_EPOCH_DATA = {
       "track": "llm",
       "modality": "reasoning",
       "openness": "closed",
-      "status": "active",
+      "status": "deprecated",
       "lifecycle": {
         "released": "2026-11-17"
       },
+      "successor": "openai/gpt-6.3-astra",
       "highlights": "面向付费用户的 GPT-6 系列 1.05M 上下文主力版本，将 Astra API 定价较初代下调 20%，聚焦文档、表格、代码与科研多步工作流。",
       "commentary": "发布后重度用户反响褒贬不一——当单次预训练已迈入十万卡级别，每一次『微创新』都会被显微镜审视。",
       "sources": [
@@ -3149,6 +3150,33 @@ window.MODEL_EPOCH_DATA = {
       ],
       "lifespan_days": null,
       "sort_date": "2026-12-03"
+    },
+    {
+      "id": "openai/gpt-6.3-astra",
+      "name": "GPT-6.3 Astra",
+      "org": "openai",
+      "family": "GPT-6",
+      "track": "llm",
+      "modality": "multimodal",
+      "openness": "closed",
+      "status": "active",
+      "lifecycle": {
+        "released": "2026-12-11"
+      },
+      "highlights": "OpenAI GPT-6.3 系列旗舰（1050K 上下文），首次原生支持视频与音频联合理解，主打高难度自主编程、前端与物理工程及专业科研。",
+      "commentary": "距 GPT-6.2 仅隔三周便火速端出原生音视频理解旗舰，正面回应外界对 6.2 挤牙膏的质疑。",
+      "sources": [
+        {
+          "title": "Introducing GPT-6.3 Astra - OpenAI",
+          "url": "https://openai.com/index/introducing-gpt-6-3-astra"
+        },
+        {
+          "title": "OpenAI: GPT-6.3 Astra - OpenRouter",
+          "url": "https://openrouter.ai/openai/gpt-6.3-astra"
+        }
+      ],
+      "lifespan_days": null,
+      "sort_date": "2026-12-11"
     }
   ],
   "events": [
@@ -6925,6 +6953,62 @@ window.MODEL_EPOCH_DATA = {
       ],
       "epoch_id": "epoch-5",
       "sort_date": "2026-12-03"
+    },
+    {
+      "id": "2026-12-05-anthropic-openai-cryptography",
+      "date": "2026-12-05",
+      "tracks": [
+        "llm"
+      ],
+      "category": "society",
+      "tier": "A",
+      "title": "罕见联手：Anthropic 与 OpenAI 就前沿 AI 密码学突破发布联合安全声明",
+      "orgs": [
+        "anthropic",
+        "openai"
+      ],
+      "models": [],
+      "summary": "面对前沿推理模型在密码分析与安全攻防上的能力跃升，死对头 Anthropic 与 OpenAI 于 2026 年 12 月 5 日罕见共同发表密码学进展联合声明，呼吁全球基础安全设施加速应对 AI 辅助密码分析带来的潜在系统性风险。",
+      "commentary": "能让在商业与法庭上剑拔弩张的两大巨头坐到同一张桌前发联合声明，本身就说明前沿模型的密码学与安全能力已触及真正的高危红线。",
+      "sources": [
+        {
+          "title": "Joint statement from Anthropic and OpenAI on recent advances in cryptography",
+          "url": "https://www.anthropic.com/news/joint-statement-cryptography"
+        }
+      ],
+      "epoch_id": "epoch-5",
+      "sort_date": "2026-12-05"
+    },
+    {
+      "id": "2026-12-11-gpt-6-3-astra",
+      "date": "2026-12-11",
+      "tracks": [
+        "llm",
+        "beyond-llm"
+      ],
+      "category": "model",
+      "tier": "S",
+      "title": "OpenAI 发布原生音视频旗舰 GPT-6.3 Astra，同日披露 GPT-6 Cyber 助 Mozilla 发现 146 个漏洞",
+      "orgs": [
+        "openai"
+      ],
+      "models": [
+        "openai/gpt-6.3-astra"
+      ],
+      "summary": "OpenAI 正式推出 1050K 上下文旗舰 GPT-6.3 Astra，首次在 GPT-6 架构上实现原生视频与音频联合理解，强化自主编码与物理工程能力；同日披露 Mozilla 借助安全专用模型 GPT-6 Cyber 在 Firefox 浏览器中发现了 146 个安全漏洞。",
+      "commentary": "三周前 GPT-6.2 还被吐槽微调敷衍，三周后 OpenAI 便用原生音视频理解与 146 个真实浏览器漏洞战绩强势回击。",
+      "sources": [
+        {
+          "title": "Introducing GPT-6.3 Astra - OpenAI",
+          "url": "https://openai.com/index/introducing-gpt-6-3-astra"
+        },
+        {
+          "title": "How Mozilla used GPT-6 Cyber to find 146 Firefox bugs",
+          "url": "https://openai.com/business/customer-stories/mozilla-firefox-security"
+        }
+      ],
+      "epoch_id": "epoch-5",
+      "sort_date": "2026-12-11"
     }
   ],
   "locales": {
@@ -8422,6 +8506,21 @@ window.MODEL_EPOCH_DATA = {
         "title": "Lightricks Open-Weights LTX-2.5 Video Model, Climbing to #3 All-Time on Hugging Face",
         "summary": "Lightricks releases LTX-2.5 with a suite of IC-LoRA cinematic controls (HDR, relighting, slow-motion), surpassing 14,500 likes on Hugging Face—even topping DeepSeek-R1.",
         "commentary": "Creator demand spoke loudly: fast, LoRA-controllable open video weights beat closed black-box credit generators."
+      },
+      "openai/gpt-6.3-astra": {
+        "name": "GPT-6.3 Astra",
+        "highlights": "OpenAI's 1.05M-context GPT-6.3 flagship (Dec 11, 2026) introducing native video and audio understanding alongside frontier coding and physical engineering.",
+        "commentary": "Shipped just three weeks after GPT-6.2's mixed reception, answering critics with native omni-media comprehension."
+      },
+      "2026-12-05-anthropic-openai-cryptography": {
+        "title": "Rare Truce: Anthropic & OpenAI Issue Joint Statement on AI Cryptography Advances",
+        "summary": "Fierce commercial rivals Anthropic and OpenAI publish a rare joint statement on Dec 5, 2026 highlighting recent frontier AI advances in cryptanalysis and urging infrastructure defenders to prepare.",
+        "commentary": "When two labs locked in relentless competition sit at the same table to issue a joint warning, the underlying capability shift is impossible to ignore."
+      },
+      "2026-12-11-gpt-6-3-astra": {
+        "title": "OpenAI Launches Native Video-Audio Flagship GPT-6.3 Astra; GPT-6 Cyber Finds 146 Firefox Bugs",
+        "summary": "OpenAI debuts 1.05M-context GPT-6.3 Astra with native video and audio comprehension for hard coding and engineering tasks, while disclosing that Mozilla used GPT-6 Cyber to uncover 146 Firefox security vulnerabilities.",
+        "commentary": "Native video-audio understanding paired with 146 real-world browser vulnerabilities closed out 2026 on a commanding note."
       }
     }
   }

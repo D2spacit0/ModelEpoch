@@ -195,3 +195,18 @@ figure-ai/helix:
   title: "Lightricks Open-Weights LTX-2.5 Video Model, Climbing to #3 All-Time on Hugging Face"
   summary: "Lightricks releases LTX-2.5 with a suite of IC-LoRA cinematic controls (HDR, relighting, slow-motion), surpassing 14,500 likes on Hugging Face—even topping DeepSeek-R1."
   commentary: "Creator demand spoke loudly: fast, LoRA-controllable open video weights beat closed black-box credit generators."
+
+openai/gpt-6.3-astra:
+  name: "GPT-6.3 Astra"
+  highlights: "OpenAI's 1.05M-context GPT-6.3 flagship (Dec 11, 2026) introducing native video and audio understanding alongside frontier coding and physical engineering."
+  commentary: "Shipped just three weeks after GPT-6.2's mixed reception, answering critics with native omni-media comprehension."
+
+2026-12-05-anthropic-openai-cryptography:
+  title: "Rare Truce: Anthropic & OpenAI Issue Joint Statement on AI Cryptography Advances"
+  summary: "Fierce commercial rivals Anthropic and OpenAI publish a rare joint statement on Dec 5, 2026 highlighting recent frontier AI advances in cryptanalysis and urging infrastructure defenders to prepare."
+  commentary: "When two labs locked in relentless competition sit at the same table to issue a joint warning, the underlying capability shift is impossible to ignore."
+
+2026-12-11-gpt-6-3-astra:
+  title: "OpenAI Launches Native Video-Audio Flagship GPT-6.3 Astra; GPT-6 Cyber Finds 146 Firefox Bugs"
+  summary: "OpenAI debuts 1.05M-context GPT-6.3 Astra with native video and audio comprehension for hard coding and engineering tasks, while disclosing that Mozilla used GPT-6 Cyber to uncover 146 Firefox security vulnerabilities."
+  commentary: "Native video-audio understanding paired with 146 real-world browser vulnerabilities closed out 2026 on a commanding note."

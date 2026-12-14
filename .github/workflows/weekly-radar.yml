@@ -1,19 +1,20 @@
-name: Weekly AI Chronicle Radar
+name: Scheduled AI Chronicle Radar
 
 on:
   schedule:
-    # 每周一北京时间 09:00（UTC 01:00）自动巡检全球新模型与 AI 大事件
-    - cron: "0 1 * * 1"
+    # 每周一、周四北京时间 09:00（UTC 01:00）自动巡检全球新模型与 AI 大事件
+    - cron: "0 1 * * 1,4"
   workflow_dispatch:
     inputs:
       days:
-        description: "回溯扫描天数（默认 10 天）"
+        description: "回溯扫描天数（默认 7 天）"
         required: false
-        default: "10"
+        default: "7"
 
 permissions:
-  contents: read
+  contents: write
   issues: write
+  pull-requests: write
 
 jobs:
   radar:
@@ -21,6 +22,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -30,22 +33,49 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
 
-      - name: Run 4-source AI radar
+      - name: Run 4-source radar (auto-curate & apply if RADAR_LLM_API_KEY is set)
         env:
           RADAR_LLM_API_KEY: ${{ secrets.RADAR_LLM_API_KEY }}
           RADAR_LLM_BASE_URL: ${{ secrets.RADAR_LLM_BASE_URL }}
           RADAR_LLM_MODEL: ${{ secrets.RADAR_LLM_MODEL }}
         run: |
-          DAYS="${{ github.event.inputs.days || '10' }}"
-          python scripts/radar.py --days "$DAYS" --ai-draft --out radar_report.md
+          DAYS="${{ github.event.inputs.days || '7' }}"
+          python scripts/radar.py --days "$DAYS" --ai-draft --apply --out radar_report.md
 
-      - name: Publish Radar Issue
+      - name: Validate & create PR (or fallback to Radar Issue)
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          AUTO_MERGE: ${{ vars.RADAR_AUTO_MERGE }}
         run: |
           TODAY=$(date -u +%Y-%m-%d)
-          gh label create "radar" --color "d9b872" --description "自动情报雷达周报" 2>/dev/null || true
+          if ! git diff --quiet data/ || [ -n "$(git ls-files --others --exclude-standard data/)" ]; then
+            if python scripts/build.py; then
+              BRANCH="radar/auto-${TODAY}"
+              git config user.name "github-actions[bot]"
+              git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+              git checkout -B "$BRANCH"
+              git add data/ README.md chronicle/ docs/index.html docs/data.json docs/data.js
+              git commit -m "feat(radar): auto-add curated AI chronicle updates (${TODAY})"
+              git push -f origin "$BRANCH"
+              PR_URL=$(gh pr create \
+                --base main \
+                --head "$BRANCH" \
+                --title "📡 [Auto-Update] ${TODAY} 模型纪元自动更新" \
+                --body-file radar_report.md 2>&1 || true)
+              echo "PR created: $PR_URL"
+              if [ "$AUTO_MERGE" = "true" ]; then
+                gh pr merge "$BRANCH" --squash --auto || true
+              fi
+              exit 0
+            else
+              echo "[WARN] AI 自动写入的 YAML 未通过 build.py 校验，已自动回滚并降级发布情报 Issue。"
+              git checkout -- .
+              git clean -fd data/
+            fi
+          fi
+
+          gh label create "radar" --color "d9b872" --description "自动情报雷达简报" 2>/dev/null || true
           gh issue create \
-            --title "📡 [Radar] ${TODAY} 全球大模型与 AI 大事件情报简报" \
+            --title "📡 [Radar] ${TODAY} 全球大模型与 AI 大事件高精简报" \
             --label "radar" \
             --body-file radar_report.md

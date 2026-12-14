@@ -3,7 +3,7 @@
 > 收录通用大语言模型、原生多模态、深度推理模型、底层范式论文、算力基建、开源运动与全球行业博弈的核心历史节点。
 > 返回导航：[README 总序](../README.md) ｜ [外篇 · 跨模态与科学编年](./BEYOND_LLM.md) ｜ [生死簿 · 模型生命周期](./MODEL_LIFECYCLE.md) ｜ [世家 · 全球厂商志](./ORGS_CHRONICLE.md)
 
-**当前收录**：共 **112** 条主线节点（其中纪元拐点 S 级 **47** 条），横跨 **6** 大纪元。
+**当前收录**：共 **114** 条主线节点（其中纪元拐点 S 级 **48** 条），横跨 **6** 大纪元。
 
 ## 纪元断代总脉络
 
@@ -14,7 +14,7 @@ flowchart LR
     E2["第二纪·对话破圈与百模大战纪\n(2022-11 ~ 2024-04 · 24节点)"]
     E3["第三纪·多模态、价格战与慢思考纪\n(2024-05 ~ 2024-12 · 12节点)"]
     E4["第四纪·开源平权与智能体纪\n(2025-01 ~ 2025-12 · 25节点)"]
-    E5["第五纪·超级智能体与万亿资本纪\n(2026-01 ~ 2026-12 · 36节点)"]
+    E5["第五纪·超级智能体与万亿资本纪\n(2026-01 ~ 2026-12 · 38节点)"]
     E0 --> E1 --> E2 --> E3 --> E4 --> E5
 ```
 
@@ -1079,5 +1079,23 @@ DeepSeek-R1 以 MIT 开源引爆全球震动，Qwen3、Kimi K2、DeepSeek-V3.2 �
 > **史评**：一个以 2.74 万亿参数拉高开源上限，一个以 3B 激活把第四代智慧塞进桌面主机——站在 2026 年 12 月的今天，大模型纪元正同时向着『极致宏大』与『极致轻盈』两极全速奔跑。
 
 - **信源**：[MiniMax: MiniMax M4 - OpenRouter](https://openrouter.ai/minimax/minimax-m4) · [Qwen/Qwen4-35B-A3B - Hugging Face](https://huggingface.co/Qwen/Qwen4-35B-A3B)
+
+#### `2026-12-05` ｜ 罕见联手：Anthropic 与 OpenAI 就前沿 AI 密码学突破发布联合安全声明
+- **定位**：⭐ **A级 · 重要里程碑** · `破圈与法规`
+- **相关主体**：Anthropic、OpenAI
+- **史实**：面对前沿推理模型在密码分析与安全攻防上的能力跃升，死对头 Anthropic 与 OpenAI 于 2026 年 12 月 5 日罕见共同发表密码学进展联合声明，呼吁全球基础安全设施加速应对 AI 辅助密码分析带来的潜在系统性风险。
+
+> **史评**：能让在商业与法庭上剑拔弩张的两大巨头坐到同一张桌前发联合声明，本身就说明前沿模型的密码学与安全能力已触及真正的高危红线。
+
+- **信源**：[Joint statement from Anthropic and OpenAI on recent advances in cryptography](https://www.anthropic.com/news/joint-statement-cryptography)
+
+#### `2026-12-11` ｜ OpenAI 发布原生音视频旗舰 GPT-6.3 Astra，同日披露 GPT-6 Cyber 助 Mozilla 发现 146 个漏洞
+- **定位**：🔥 **S级 · 纪元拐点** · `模型发布` · `🔗 主副双线共振`
+- **相关主体**：OpenAI ｜ **关联模型**：`GPT-6.3 Astra`
+- **史实**：OpenAI 正式推出 1050K 上下文旗舰 GPT-6.3 Astra，首次在 GPT-6 架构上实现原生视频与音频联合理解，强化自主编码与物理工程能力；同日披露 Mozilla 借助安全专用模型 GPT-6 Cyber 在 Firefox 浏览器中发现了 146 个安全漏洞。
+
+> **史评**：三周前 GPT-6.2 还被吐槽微调敷衍，三周后 OpenAI 便用原生音视频理解与 146 个真实浏览器漏洞战绩强势回击。
+
+- **信源**：[Introducing GPT-6.3 Astra - OpenAI](https://openai.com/index/introducing-gpt-6-3-astra) · [How Mozilla used GPT-6 Cyber to find 146 Firefox bugs](https://openai.com/business/customer-stories/mozilla-firefox-security)
 
 ---
