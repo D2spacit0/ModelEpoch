@@ -32,7 +32,9 @@ import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT / "data"
+RADAR_DIR = DATA_DIR / "radar"
 HEADERS = {"User-Agent": "ModelEpoch-Radar/2.0 (+https://github.com/D2spacit0/ModelEpoch)"}
+REPO_URL = "https://github.com/D2spacit0/ModelEpoch"
 
 # OpenRouter 前缀 -> 仓库 org id 映射
 OR_PREFIX_TO_ORG = {
@@ -387,21 +389,72 @@ def scan_hackernews(since_dt: dt.datetime, known_urls: set[str], min_points: int
     return results[:10]
 
 
+def mask_secret(text: str, secret: str) -> str:
+    """脱敏：任何输出/日志都不得出现密钥原文。"""
+    if secret and secret in text:
+        text = text.replace(secret, "***")
+    return text
+
+
+def normalize_curated(raw: Any, valid_urls: set[str]) -> dict[str, Any] | None:
+    """把模型输出规整为固定结构，剔除编造链接与残缺条目。"""
+    if not isinstance(raw, dict):
+        return None
+
+    signals: list[dict] = []
+    for s in raw.get("signals") or []:
+        if not isinstance(s, dict):
+            continue
+        title = str(s.get("title") or "").strip()
+        insight = str(s.get("insight") or "").strip()
+        if not title or not insight:
+            continue
+        url = str(s.get("url") or "").strip()
+        if url and url.rstrip("/") not in valid_urls:
+            url = ""
+        signals.append({"title": title[:80], "insight": insight[:320], "url": url})
+
+    def dict_items(key: str) -> list[dict]:
+        return [x for x in (raw.get(key) or []) if isinstance(x, dict)]
+
+    return {
+        "headline": str(raw.get("headline") or "").strip()[:160],
+        "signals": signals[:8],
+        "models": dict_items("models"),
+        "events": dict_items("events"),
+        "en_locales": raw.get("en_locales") if isinstance(raw.get("en_locales"), dict) else {},
+    }
+
+
 def generate_ai_curated_entries(
     or_models: list[dict], hf_models: list[dict], rss_news: list[dict], hn_topics: list[dict]
 ) -> dict[str, Any] | None:
-    """若配置了 RADAR_LLM_API_KEY，自动甄选 S/A 级高价值节点并返回结构化 JSON（含中英双语）。"""
+    """配置 RADAR_LLM_API_KEY 后：生成史官摘要 + 关键信号 + 可入库的中英双语史料草稿。"""
     api_key = os.environ.get("RADAR_LLM_API_KEY", "").strip()
     if not api_key:
         return None
 
-    base_url = os.environ.get("RADAR_LLM_BASE_URL", "https://api.openai.com/v1").rstrip("/")
-    model_name = os.environ.get("RADAR_LLM_MODEL", "gpt-4o-mini")
+    base_url = (os.environ.get("RADAR_LLM_BASE_URL") or "https://api.openai.com/v1").strip().rstrip("/")
+    model_name = (os.environ.get("RADAR_LLM_MODEL") or "gpt-4o-mini").strip()
+    today = dt.date.today().isoformat()
 
     orgs_data = yaml.safe_load((DATA_DIR / "orgs.yaml").read_text(encoding="utf-8")) or []
     valid_org_ids = [o["id"] for o in orgs_data]
 
+    valid_urls = {
+        str(item.get("url", "")).rstrip("/")
+        for group in (or_models, hf_models, rss_news, hn_topics)
+        for item in group
+        if item.get("url")
+    }
+    valid_urls |= {
+        str(item.get("hn_url", "")).rstrip("/")
+        for item in hn_topics
+        if item.get("hn_url")
+    }
+
     digest = {
+        "today": today,
         "valid_org_ids": valid_org_ids,
         "new_openrouter_models": or_models[:12],
         "trending_hf_models": hf_models[:10],
@@ -410,18 +463,27 @@ def generate_ai_curated_entries(
     }
 
     prompt = (
-        "你是开源编年史项目 ModelEpoch 的史官。请从以下本周原始情报中，严格甄选真正值得载入史册的 "
-        "0~3 个重大模型发布、模型退役或行业大事件（宁缺毋滥，不要收录普通小更新、八卦或营销软文）。\n"
-        "请只输出一个合法 JSON 对象（不要用 markdown 代码块包裹），结构如下：\n"
-        '{"models": [...], "events": [...], "en_locales": {"<id>": {...}}}\n'
+        "你是开源编年史项目 ModelEpoch 的史官（风格：克制、史实优先、只报真正有信息增量的事）。\n"
+        "请基于以下原始情报，完成三件事，并只输出一个合法 JSON 对象（不要 markdown 代码块）：\n\n"
+        "1) headline：一句话概括本周 AI 世界最值得记住的事（中文，40 字以内；若无重大事件，写本周真正的技术主线）。\n"
+        "2) signals：挑选 3~6 条本周关键信号。每条含 title(中文 20 字内)、insight(中文 40~100 字，说明『发生了什么 + 为什么重要』)、"
+        "url(必须原样取自输入，禁止编造)。优先：新模型/能力跃迁、开源与价格策略、安全与监管、算力与基础设施、里程碑论文。\n"
+        "3) 史料：严格甄选 0~5 个真正值得载入编年史的节点写入 models / events。判据：\n"
+        "   - 主流厂商发布新模型或重要版本、模型退役/下线/被并购、IPO/巨额融资/重大诉讼/安全事件；\n"
+        "   - Hugging Face 热度硬指标（likes ≥ 400）且非微调/量化衍生的开源权重，可作为模型条目或事件收录；\n"
+        "   - 普通小版本更新、教程、观点文、营销软文、纯八卦一律不收。确无值得入库的节点时，models 与 events 输出空数组。\n\n"
         "字段规范：\n"
         "- models 每项含: id(格式 <org>/<slug>), name, org(必须在 valid_org_ids 中), family, track(llm|beyond-llm), "
         "modality(text|multimodal|reasoning|image|video|audio|science|world), openness(closed|open-weights|open-source), "
         "status(active|preview|deprecated|sunset), lifecycle({released: YYYY-MM-DD}), highlights(中文客观定位), commentary(中文史评), sources([{title,url}])\n"
-        "- events 每项含: id(YYYY-MM-DD-slug), date(YYYY-MM-DD), tracks([llm]或[beyond-llm]), category(model|sunset|org|paper|infra|benchmark|society|image|video|audio|science|embodied), "
-        "tier(S|A|B), title(中文标题), orgs([valid_org_id]), models([关联模型id，可空]), summary(中文客观史实), commentary(中文史评), sources([{title,url}])\n"
-        "- en_locales 为每个新增 model.id 与 event.id 提供英文译文（model 含 name, highlights, commentary；event 含 title, summary, commentary）。\n"
-        "所有 url 必须严格取自输入，禁止编造。\n\n"
+        "- events 每项含: id(YYYY-MM-DD-slug), date(YYYY-MM-DD), tracks([llm]或[beyond-llm]), "
+        "category(model|sunset|org|paper|infra|benchmark|society|image|video|audio|science|embodied), "
+        "tier(S|A|B), title(中文标题), orgs([valid_org_id]), models([关联模型id，可空]), summary(中文客观史实), "
+        "commentary(中文史评), sources([{title,url}])\n"
+        "- en_locales 为每个新增 model.id 与 event.id 提供英文译文（model 含 name, highlights, commentary；event 含 title, summary, commentary）。\n\n"
+        "输出结构：\n"
+        '{"headline": "...", "signals": [{"title": "...", "insight": "...", "url": "..."}], '
+        '"models": [...], "events": [...], "en_locales": {"<id>": {...}}}\n\n'
         f"本周情报：\n{json.dumps(digest, ensure_ascii=False)}"
     )
 
@@ -431,8 +493,9 @@ def generate_ai_curated_entries(
         "temperature": 0.2,
     }).encode("utf-8")
 
+    endpoint = base_url if base_url.endswith("/chat/completions") else f"{base_url}/chat/completions"
     req = urllib.request.Request(
-        f"{base_url}/chat/completions",
+        endpoint,
         data=payload,
         headers={
             "Authorization": f"Bearer {api_key}",
@@ -442,13 +505,17 @@ def generate_ai_curated_entries(
         method="POST",
     )
     try:
-        with urllib.request.urlopen(req, timeout=60) as resp:
+        with urllib.request.urlopen(req, timeout=90) as resp:
             body = json.loads(resp.read().decode("utf-8"))
         raw_txt = body["choices"][0]["message"]["content"].strip()
+        raw_txt = re.sub(r"<think>.*?</think>", "", raw_txt, flags=re.DOTALL).strip()
         raw_txt = re.sub(r"^```(?:json)?\s*|\s*```$", "", raw_txt, flags=re.DOTALL).strip()
-        return json.loads(raw_txt)
+        start, end = raw_txt.find("{"), raw_txt.rfind("}")
+        if start != -1 and end > start:
+            raw_txt = raw_txt[start : end + 1]
+        return normalize_curated(json.loads(raw_txt), valid_urls)
     except Exception as exc:
-        print(f"[WARN] AI 精选草稿生成失败（已降级为纯情报简报）: {exc}", file=sys.stderr)
+        print(f"[WARN] AI 精选生成失败（已降级为纯情报简报）: {mask_secret(str(exc), api_key)}", file=sys.stderr)
         return None
 
 
@@ -470,11 +537,52 @@ def apply_curated_entries(curated: dict[str, Any]) -> tuple[int, int]:
     orgs_data = yaml.safe_load((DATA_DIR / "orgs.yaml").read_text(encoding="utf-8")) or []
     valid_orgs = {o["id"] for o in orgs_data}
 
-    # 1. 追加新模型到 data/models/auto-radar.yaml
-    new_models = [
-        m for m in (curated.get("models") or [])
-        if m.get("id") and m["id"] not in existing_model_ids and m.get("org") in valid_orgs and m.get("sources")
-    ]
+    valid_status = {"active", "deprecated", "sunset", "preview"}
+    valid_openness = {"open-source", "open-weights", "closed"}
+    valid_tracks = {"llm", "beyond-llm"}
+    valid_categories = {
+        "model", "sunset", "org", "paper", "infra", "benchmark",
+        "society", "image", "video", "audio", "science", "embodied",
+    }
+    valid_tiers = {"S", "A", "B"}
+    date_re = re.compile(r"^\d{4}-\d{2}(-\d{2})?$")
+
+    def clean_sources(raw_sources: Any) -> list[dict]:
+        out = []
+        for s in raw_sources or []:
+            if isinstance(s, dict) and s.get("title") and s.get("url"):
+                out.append({"title": str(s["title"]).strip(), "url": str(s["url"]).strip()})
+        return out
+
+    # 1. 追加新模型到 data/models/auto-radar.yaml（按 build.py Schema 过滤无效项）
+    added_ids: set[str] = set()
+    new_models: list[dict] = []
+    for m in curated.get("models") or []:
+        mid = str(m.get("id") or "").strip()
+        lc = m.get("lifecycle") if isinstance(m.get("lifecycle"), dict) else {}
+        rel = str(lc.get("released") or "").strip()
+        sources = clean_sources(m.get("sources"))
+        if (
+            not mid
+            or mid in existing_model_ids
+            or m.get("org") not in valid_orgs
+            or not date_re.match(rel)
+            or not sources
+        ):
+            continue
+        item = dict(m)
+        item["id"] = mid
+        item["status"] = item.get("status") if item.get("status") in valid_status else "active"
+        item["openness"] = item.get("openness") if item.get("openness") in valid_openness else "closed"
+        item["track"] = item.get("track") if item.get("track") in valid_tracks else "llm"
+        item["lifecycle"] = {k: str(v).strip() for k, v in lc.items() if k in ("announced", "released", "deprecated", "sunset") and date_re.match(str(v or "").strip())}
+        item["sources"] = sources
+        if item.get("successor") and item["successor"] not in existing_model_ids:
+            item.pop("successor", None)
+        new_models.append(item)
+        existing_model_ids.add(mid)
+        added_ids.add(mid)
+
     if new_models:
         target_mf = DATA_DIR / "models" / "auto-radar.yaml"
         cur_list = yaml.safe_load(target_mf.read_text(encoding="utf-8")) if target_mf.exists() else []
@@ -488,32 +596,47 @@ def apply_curated_entries(curated: dict[str, Any]) -> tuple[int, int]:
         added_models = len(new_models)
 
     # 2. 追加新事件到对应年份文件
-    for ev in (curated.get("events") or []):
-        ev_id = ev.get("id")
-        if not ev_id or ev_id in existing_event_ids or not ev.get("sources"):
+    for ev in curated.get("events") or []:
+        ev_id = str(ev.get("id") or "").strip()
+        ev_date = str(ev.get("date") or "").strip()
+        sources = clean_sources(ev.get("sources"))
+        if not ev_id or ev_id in existing_event_ids or not date_re.match(ev_date) or not sources:
             continue
-        ev["orgs"] = [o for o in (ev.get("orgs") or []) if o in valid_orgs]
-        tracks = ev.get("tracks") or ["llm"]
-        year = str(ev.get("date", dt.date.today().isoformat()))[:4]
+        item = dict(ev)
+        item["id"] = ev_id
+        item["date"] = ev_date
+        tracks = [t for t in (item.get("tracks") or []) if t in valid_tracks] or ["llm"]
+        item["tracks"] = tracks
+        item["category"] = item.get("category") if item.get("category") in valid_categories else "model"
+        item["tier"] = item.get("tier") if item.get("tier") in valid_tiers else "B"
+        item["orgs"] = [o for o in (item.get("orgs") or []) if o in valid_orgs]
+        item["models"] = [mid for mid in (item.get("models") or []) if mid in existing_model_ids]
+        item["sources"] = sources
+
+        year = ev_date[:4]
         target_ef = (
             DATA_DIR / "events" / "beyond-llm" / "timeline.yaml"
             if tracks == ["beyond-llm"]
             else DATA_DIR / "events" / "llm" / f"{year}.yaml"
         )
+        target_ef.parent.mkdir(parents=True, exist_ok=True)
         cur_evs = yaml.safe_load(target_ef.read_text(encoding="utf-8")) if target_ef.exists() else []
         cur_evs = cur_evs or []
-        cur_evs.append(ev)
+        cur_evs.append(item)
         target_ef.write_text(yaml.safe_dump(cur_evs, allow_unicode=True, sort_keys=False), encoding="utf-8")
         existing_event_ids.add(ev_id)
+        added_ids.add(ev_id)
         added_events += 1
 
-    # 3. 追加英文译文到 data/locales/en/auto-radar.yaml
+    # 3. 追加英文译文到 data/locales/en/auto-radar.yaml（仅写入本次实际入库的 ID）
     en_map = curated.get("en_locales") or {}
-    if (added_models or added_events) and isinstance(en_map, dict) and en_map:
+    filtered_en = {k: v for k, v in en_map.items() if k in added_ids and isinstance(v, dict)} if isinstance(en_map, dict) else {}
+    if filtered_en:
         en_file = DATA_DIR / "locales" / "en" / "auto-radar.yaml"
+        en_file.parent.mkdir(parents=True, exist_ok=True)
         cur_en = yaml.safe_load(en_file.read_text(encoding="utf-8")) if en_file.exists() else {}
         cur_en = cur_en or {}
-        cur_en.update(en_map)
+        cur_en.update(filtered_en)
         en_file.write_text(
             "# Auto-curated English translations added by ModelEpoch Radar\n\n"
             + yaml.safe_dump(cur_en, allow_unicode=True, sort_keys=False),
@@ -529,27 +652,40 @@ def render_markdown_report(
     hf_models: list[dict],
     rss_news: list[dict],
     hn_topics: list[dict],
-    ai_draft: str | None,
+    curated: dict[str, Any] | None,
 ) -> str:
     today = dt.date.today().isoformat()
     total_hits = len(or_models) + len(hf_models) + len(rss_news) + len(hn_topics)
 
     lines = [
-        f"# 📡 ModelEpoch 全维度情报雷达简报（{today} · 近 {days} 天）",
+        f"# 📡 ModelEpoch 情报雷达 · {today}",
         "",
-        f"> 本简报由 `scripts/radar.py` 自动扫描 **OpenRouter、Hugging Face、官方/媒体 RSS 与 Hacker News** 四路公开信源，并与仓库已有史料自动去重生成。共捕获 **{total_hits}** 条候选动态。",
-        "> 挑中值得收录的条目后，直接在 GitHub 网页修改 `data/` 下对应 YAML 并提交至 `main`，云端 Actions 将自动完成校验、四册 Markdown 重编译与在线网站发布。",
+        f"> 自动扫描 **OpenRouter / Hugging Face / 官方与媒体 RSS / Hacker News** 四路公开信源，"
+        f"与仓库已有史料去重。本期捕获 **{total_hits}** 条候选（近 {days} 天）。",
         "",
+    ]
+
+    if curated and curated.get("headline"):
+        lines += ["## 🧭 本周一句话", "", f"**{curated['headline']}**", ""]
+
+    if curated and curated.get("signals"):
+        lines += ["## 🛰️ 关键信号", ""]
+        for s in curated["signals"]:
+            title = f"[{s['title']}]({s['url']})" if s.get("url") else s["title"]
+            lines.append(f"- **{title}** — {s['insight']}")
+        lines.append("")
+
+    lines += [
         "---",
         "",
-        f"## 1. 商用与主流 API 新模型（OpenRouter · {len(or_models)} 款未收录）",
+        f"## 明细 1 · OpenRouter 新模型（{len(or_models)}）",
         "",
     ]
 
     if or_models:
         lines.append("| 日期 | 模型名称 | 归属机构 | 上下文 | 简介与链接 |")
         lines.append("| :--- | :--- | :--- | :--- | :--- |")
-        for m in or_models[:20]:
+        for m in or_models[:12]:
             ctx_k = f"{m['ctx'] // 1000}K" if m["ctx"] else "—"
             lines.append(
                 f"| `{m['date']}` | **{m['name']}** (`{m['id']}`) | `{m['org']}` | {ctx_k} | "
@@ -560,13 +696,13 @@ def render_markdown_report(
 
     lines.extend([
         "",
-        f"## 2. 开源权重与跨模态热榜（Hugging Face · {len(hf_models)} 款未收录）",
+        f"## 明细 2 · Hugging Face 热度权重（{len(hf_models)}）",
         "",
     ])
     if hf_models:
         lines.append("| 日期 | 仓库 ID | 机构/来源 | 类型 | Likes |")
         lines.append("| :--- | :--- | :--- | :--- | :--- |")
-        for m in hf_models[:20]:
+        for m in hf_models[:12]:
             lines.append(
                 f"| `{m['date']}` | [{m['id']}]({m['url']}) | `{m['org']}` ({m['source_kind']}) | `{m['tag']}` | ⭐ {m['likes']} |"
             )
@@ -575,69 +711,67 @@ def render_markdown_report(
 
     lines.extend([
         "",
-        f"## 3. 官方博客与行业大事件（RSS · {len(rss_news)} 条）",
+        f"## 明细 3 · 官方博客与行业动态（RSS · {len(rss_news)}）",
         "",
     ])
     if rss_news:
-        for a in rss_news[:20]:
+        for a in rss_news[:12]:
             lines.append(f"- `{a['date']}` **[{a['source']}]** [{a['title']}]({a['url']})")
     else:
         lines.append("_近几天 RSS 暂无匹配的高权重事件。_")
 
     lines.extend([
         "",
-        f"## 4. 社区破圈与热议风波（Hacker News · {len(hn_topics)} 条）",
+        f"## 明细 4 · 社区高赞讨论（Hacker News · {len(hn_topics)}）",
         "",
     ])
     if hn_topics:
-        for h in hn_topics[:12]:
+        for h in hn_topics[:10]:
             lines.append(
                 f"- `{h['date']}` [▲ {h['points']} · 💬 {h['comments']}] [{h['title']}]({h['url']}) ([HN 讨论]({h['hn_url']}))"
             )
     else:
         lines.append("_近几天暂无超过阈值的高赞 AI 讨论。_")
 
-    # 为最靠前的新模型自动生成可直接复制的 YAML 速填模板
-    if or_models:
-        top = or_models[0]
-        slug = top["id"].split("/")[-1]
+    if curated and (curated.get("models") or curated.get("events")):
+        draft = {k: curated.get(k) for k in ("models", "events", "en_locales")}
         lines.extend([
             "",
             "---",
             "",
-            "## ✍️ 快捷录史 YAML 草稿示例（按需挑选改写）",
+            "## 📜 本期拟入库史料",
             "",
             "```yaml",
-            f"- id: \"{top['org']}/{slug}\"",
-            f"  name: \"{top['name']}\"",
-            f"  org: \"{top['org']}\"",
-            f"  family: \"{top['name'].split()[0]}\"",
-            "  track: \"llm\"",
-            "  modality: \"reasoning\"",
-            "  openness: \"closed\"",
-            "  status: \"active\"",
-            "  lifecycle:",
-            f"    released: \"{top['date']}\"",
-            f"  highlights: \"{top['desc'] or '待补充客观规格与定位。'}\"",
-            "  commentary: \"待补充编者点评。\"",
-            "  sources:",
-            f"    - title: \"{top['name']}\"",
-            f"      url: \"{top['url']}\"",
+            yaml.safe_dump(draft, allow_unicode=True, sort_keys=False).strip(),
             "```",
-        ])
-
-    if ai_draft:
-        lines.extend([
-            "",
-            "---",
-            "",
-            "## 🤖 AI 史官精选双语草稿（由 `RADAR_LLM_API_KEY` 自动生成，审核后可直接使用）",
-            "",
-            ai_draft,
         ])
 
     lines.append("")
     return "\n".join(lines)
+
+
+def archive_radar_report(
+    md: str, curated: dict[str, Any] | None, stats: dict[str, int], added: tuple[int, int]
+) -> Path:
+    """把每期简报固化进仓库，保证雷达跑一次就在项目里留下可追溯记录。"""
+    RADAR_DIR.mkdir(parents=True, exist_ok=True)
+    today = dt.date.today().isoformat()
+    md_path = RADAR_DIR / f"{today}.md"
+    md_path.write_text(md, encoding="utf-8")
+
+    latest = {
+        "date": today,
+        "headline": (curated or {}).get("headline") or "",
+        "signals": (curated or {}).get("signals") or [],
+        "stats": stats,
+        "added_models": added[0],
+        "added_events": added[1],
+        "report_url": f"{REPO_URL}/blob/main/data/radar/{today}.md",
+    }
+    (RADAR_DIR / "latest.json").write_text(
+        json.dumps(latest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+    )
+    return md_path
 
 
 def main() -> int:
@@ -657,14 +791,20 @@ def main() -> int:
     hn_topics = scan_hackernews(since_dt, known_urls)
 
     curated = generate_ai_curated_entries(or_models, hf_models, rss_news, hn_topics) if args.ai_draft else None
-    ai_draft_md = None
-    if curated:
-        if args.apply:
-            am, ae = apply_curated_entries(curated)
-            print(f"[OK] AI 精选已写入 data/：新增 {am} 款模型，{ae} 条编年事件")
-        ai_draft_md = "```yaml\n" + yaml.safe_dump(curated, allow_unicode=True, sort_keys=False) + "```"
+    added = (0, 0)
+    if curated and args.apply:
+        added = apply_curated_entries(curated)
+        print(f"[OK] AI 精选已写入 data/：新增 {added[0]} 款模型，{added[1]} 条编年事件")
 
-    md = render_markdown_report(args.days, or_models, hf_models, rss_news, hn_topics, ai_draft_md)
+    md = render_markdown_report(args.days, or_models, hf_models, rss_news, hn_topics, curated)
+    stats = {
+        "openrouter": len(or_models),
+        "huggingface": len(hf_models),
+        "rss": len(rss_news),
+        "hackernews": len(hn_topics),
+    }
+    archived = archive_radar_report(md, curated, stats, added)
+    print(f"[OK] 简报已归档：{archived}")
 
     if args.out:
         out_path = Path(args.out)

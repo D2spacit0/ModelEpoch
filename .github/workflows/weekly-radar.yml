@@ -15,6 +15,7 @@ permissions:
   contents: write
   issues: write
   pull-requests: write
+  actions: write
 
 jobs:
   radar:
@@ -33,7 +34,12 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
 
-      - name: Run 4-source radar (auto-curate & apply if RADAR_LLM_API_KEY is set)
+      # 需要在仓库 Secrets 中配置（Settings → Secrets and variables → Actions）：
+      #   RADAR_LLM_API_KEY  必填，OpenAI 兼容接口的密钥
+      #   RADAR_LLM_BASE_URL 选填，默认 https://api.openai.com/v1
+      #   RADAR_LLM_MODEL    选填，默认 gpt-4o-mini
+      # 另可在 Variables 中设置 RADAR_AUTO_MERGE=false 关闭自动合并。
+      - name: Run 4-source radar (auto-curate & apply if AI curator is configured)
         env:
           RADAR_LLM_API_KEY: ${{ secrets.RADAR_LLM_API_KEY }}
           RADAR_LLM_BASE_URL: ${{ secrets.RADAR_LLM_BASE_URL }}
@@ -48,30 +54,52 @@ jobs:
           AUTO_MERGE: ${{ vars.RADAR_AUTO_MERGE }}
         run: |
           TODAY=$(date -u +%Y-%m-%d)
-          if ! git diff --quiet data/ || [ -n "$(git ls-files --others --exclude-standard data/)" ]; then
-            if python scripts/build.py; then
-              BRANCH="radar/auto-${TODAY}"
-              git config user.name "github-actions[bot]"
-              git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-              git checkout -B "$BRANCH"
-              git add data/ README.md chronicle/ docs/index.html docs/data.json docs/data.js
-              git commit -m "feat(radar): auto-add curated AI chronicle updates (${TODAY})"
-              git push -f origin "$BRANCH"
-              PR_URL=$(gh pr create \
+          if [ -z "$(git status --porcelain data/)" ]; then
+            echo "[INFO] 本期扫描结果与主分支一致，无需重复更新。"
+            exit 0
+          fi
+
+          if python scripts/build.py; then
+            BRANCH="radar/auto-${TODAY}"
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git checkout -B "$BRANCH"
+            git add data/ README.md chronicle/ docs/index.html docs/data.json docs/data.js
+            git commit -m "feat(radar): auto-add curated AI chronicle updates (${TODAY})"
+            git push -f origin "$BRANCH"
+
+            TITLE="📡 [Auto-Update] ${TODAY} 模型纪元自动更新"
+            PR_OK=0
+            if gh pr view "$BRANCH" --json number >/dev/null 2>&1; then
+              gh pr edit "$BRANCH" --title "$TITLE" --body-file radar_report.md && PR_OK=1
+            else
+              gh pr create \
                 --base main \
                 --head "$BRANCH" \
-                --title "📡 [Auto-Update] ${TODAY} 模型纪元自动更新" \
-                --body-file radar_report.md 2>&1 || true)
-              echo "PR created: $PR_URL"
-              if [ "$AUTO_MERGE" = "true" ]; then
-                gh pr merge "$BRANCH" --squash --auto || true
+                --title "$TITLE" \
+                --body-file radar_report.md && PR_OK=1
+            fi
+
+            if [ "$PR_OK" -eq 1 ]; then
+              # 默认自动合并；设置仓库变量 RADAR_AUTO_MERGE=false 可改为仅提 PR 人工审阅。
+              if [ "$AUTO_MERGE" != "false" ]; then
+                sleep 2
+                if gh pr merge "$BRANCH" --squash --delete-branch 2>/dev/null \
+                  || gh pr merge "$BRANCH" --squash --delete-branch --auto 2>/dev/null; then
+                  # GITHUB_TOKEN 合并产生的 push 不会递归触发其他 workflow，这里显式拉起构建与 Pages 部署。
+                  gh workflow run build-and-sync.yml --ref main 2>/dev/null \
+                    || echo "[WARN] 未能自动触发构建工作流，请手动运行 Build, Sync & Deploy Pages。"
+                else
+                  echo "[WARN] 自动合并未成功，请在 PR 页面手动合并。"
+                fi
               fi
               exit 0
-            else
-              echo "[WARN] AI 自动写入的 YAML 未通过 build.py 校验，已自动回滚并降级发布情报 Issue。"
-              git checkout -- .
-              git clean -fd data/
             fi
+            echo "[WARN] 创建或更新 PR 失败，已降级发布情报 Issue。"
+          else
+            echo "[WARN] AI 自动写入的 YAML 未通过 build.py 校验，已自动回滚并降级发布情报 Issue。"
+            git checkout -- .
+            git clean -fd data/
           fi
 
           gh label create "radar" --color "d9b872" --description "自动情报雷达简报" 2>/dev/null || true

@@ -8523,5 +8523,6 @@ window.MODEL_EPOCH_DATA = {
         "commentary": "Native video-audio understanding paired with 146 real-world browser vulnerabilities closed out 2026 on a commanding note."
       }
     }
-  }
+  },
+  "radar": null
 };

@@ -164,6 +164,11 @@
       ins_life_sub: "统计拥有官方明确发布与下线日期的模型服役天数（点击可查看详情）",
       ins_unit_models: "款",
       ins_unit_days: "天",
+      ins_radar_title: "情报雷达 · 最新一期",
+      ins_radar_sub: (d, m, e) => `${d} 自动扫描 · 新增 ${m} 款模型 / ${e} 条编年事件`,
+      ins_radar_empty: "本期暂无新增精选信号，可点击右上角查看完整四路原始扫描明细。",
+      ins_radar_full: "查看全文 ↗",
+      ins_radar_stats: (a, b, c, d) => `OpenRouter ${a} · Hugging Face ${b} · RSS ${c} · Hacker News ${d}`,
       drawer_model_kicker: "MODEL ARCHIVE · 模型生命周期档案",
       drawer_org_kicker: "LAB DOSSIER · 全球机构档案",
       drawer_org_label: "研发机构：",
@@ -364,6 +369,11 @@
       ins_life_sub: "Exact service duration for models with official launch and shutdown dates (click to inspect)",
       ins_unit_models: "models",
       ins_unit_days: "days",
+      ins_radar_title: "Intelligence Radar · Latest Sweep",
+      ins_radar_sub: (d, m, e) => `${d} auto-scan · +${m} models / +${e} events`,
+      ins_radar_empty: "No curated highlights for this sweep — open the full report for raw feed details.",
+      ins_radar_full: "Read full report ↗",
+      ins_radar_stats: (a, b, c, d) => `OpenRouter ${a} · Hugging Face ${b} · RSS ${c} · Hacker News ${d}`,
       drawer_model_kicker: "MODEL ARCHIVE · LIFECYCLE DOSSIER",
       drawer_org_kicker: "LAB DOSSIER · ORGANIZATION PROFILE",
       drawer_org_label: "Developer: ",
@@ -459,6 +469,13 @@
       .replace(/>/g, "&gt;")
       .replace(/"/g, "&quot;")
       .replace(/'/g, "&#39;");
+  }
+
+  // 搜索归一化：忽略空格、连字符、点号等分隔符，让 "gpt6.3" 能命中 "GPT-6.3 Astra"
+  function normalizeSearch(s) {
+    return String(s || "")
+      .toLowerCase()
+      .replace(/[\s\-_.,·:：/\\|'"()\[\]]+/g, "");
   }
 
   function tField(entity, field) {
@@ -973,7 +990,7 @@
   }
 
   function getFilteredEvents() {
-    const q = state.searchQuery.trim().toLowerCase();
+    const q = normalizeSearch(state.searchQuery);
 
     const list = DATA.events.filter((ev) => {
       if (state.selectedEpoch && ev.epoch_id !== state.selectedEpoch) return false;
@@ -1001,7 +1018,7 @@
             return `${id} ${m?.name || ""} ${m?.highlights || ""} ${enM.name || ""} ${enM.highlights || ""}`;
           })
           .join(" ");
-        const hay = `${ev.id} ${ev.date} ${ev.title} ${ev.summary} ${ev.commentary || ""} ${enEv.title || ""} ${enEv.summary || ""} ${enEv.commentary || ""} ${orgText} ${modelText}`.toLowerCase();
+        const hay = normalizeSearch(`${ev.id} ${ev.date} ${ev.title} ${ev.summary} ${ev.commentary || ""} ${enEv.title || ""} ${enEv.summary || ""} ${enEv.commentary || ""} ${orgText} ${modelText}`);
         if (!hay.includes(q)) return false;
       }
       return true;
@@ -1675,6 +1692,34 @@
 
   /* ================= 视图 4：演进洞察 ================= */
 
+  function buildRadarCardHtml() {
+    const r = DATA.radar;
+    if (!r) return "";
+    const stats = r.stats || {};
+    const signals = (r.signals || [])
+      .map((s) => {
+        const title = s.url
+          ? `<a href="${escapeHtml(s.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(s.title)} ↗</a>`
+          : escapeHtml(s.title);
+        return `<div class="radar-signal"><div class="radar-signal-title">${title}</div><div class="radar-signal-insight">${escapeHtml(s.insight)}</div></div>`;
+      })
+      .join("");
+    return `
+      <div class="insight-card hud-box full-span radar-card">
+        <div class="radar-card-head">
+          <div>
+            <h4>📡 ${escapeHtml(ui("ins_radar_title"))}</h4>
+            <p class="insight-sub">${escapeHtml(ui("ins_radar_sub", r.date || "—", r.added_models || 0, r.added_events || 0))}</p>
+          </div>
+          ${r.report_url ? `<a class="mini-hud-btn" href="${escapeHtml(r.report_url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(ui("ins_radar_full"))}</a>` : ""}
+        </div>
+        ${r.headline ? `<p class="radar-headline">${escapeHtml(r.headline)}</p>` : ""}
+        ${signals ? `<div class="radar-signals">${signals}</div>` : `<p class="insight-sub">${escapeHtml(ui("ins_radar_empty"))}</p>`}
+        <div class="radar-stats">${escapeHtml(ui("ins_radar_stats", stats.openrouter || 0, stats.huggingface || 0, stats.rss || 0, stats.hackernews || 0))}</div>
+      </div>
+    `;
+  }
+
   function renderInsights() {
     const grid = document.getElementById("insightsGrid");
 
@@ -1769,6 +1814,8 @@
         <p class="insight-sub">${escapeHtml(ui("ins_life_sub"))}</p>
         <div class="hbar-list">${lifespanHtml}</div>
       </div>
+
+      ${buildRadarCardHtml()}
     `;
   }
 
@@ -1896,7 +1943,7 @@
   function renderCmdResults(query) {
     const listEl = document.getElementById("cmdResultsList");
     if (!listEl || !DATA) return;
-    const q = query.trim().toLowerCase();
+    const q = normalizeSearch(query);
     const groups = [];
 
     if (!q) {
@@ -1938,7 +1985,7 @@
       const mHits = DATA.models
         .filter((m) => {
           const enM = DATA.locales?.en?.[m.id] || {};
-          const hay = `${m.id} ${m.name} ${m.highlights} ${enM.name || ""} ${enM.highlights || ""}`.toLowerCase();
+          const hay = normalizeSearch(`${m.id} ${m.name} ${m.highlights} ${enM.name || ""} ${enM.highlights || ""}`);
           return hay.includes(q);
         })
         .slice(0, 6)
@@ -1953,7 +2000,7 @@
       const eHits = DATA.events
         .filter((e) => {
           const enE = DATA.locales?.en?.[e.id] || {};
-          const hay = `${e.id} ${e.date} ${e.title} ${e.summary} ${enE.title || ""} ${enE.summary || ""}`.toLowerCase();
+          const hay = normalizeSearch(`${e.id} ${e.date} ${e.title} ${e.summary} ${enE.title || ""} ${enE.summary || ""}`);
           return hay.includes(q);
         })
         .slice(0, 6)
@@ -1968,7 +2015,7 @@
       const oHits = DATA.orgs
         .filter((o) => {
           const enO = DATA.locales?.en?.[o.id] || {};
-          const hay = `${o.id} ${o.name} ${enO.name || ""}`.toLowerCase();
+          const hay = normalizeSearch(`${o.id} ${o.name} ${enO.name || ""}`);
           return hay.includes(q);
         })
         .slice(0, 4)

@@ -660,6 +660,18 @@ def build_readme(epochs: list[dict], orgs: list[dict], models: list[dict], event
     return "\n".join(lines)
 
 
+def load_radar_latest() -> dict[str, Any] | None:
+    """读入最新一期情报雷达摘要（由 scripts/radar.py 生成），供站点展示。"""
+    path = DATA_DIR / "radar" / "latest.json"
+    if not path.exists():
+        return None
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except Exception:
+        return None
+    return data if isinstance(data, dict) else None
+
+
 def build_frontend_payload(
     epochs: list[dict],
     orgs: list[dict],
@@ -717,6 +729,7 @@ def build_frontend_payload(
         "models": clean_models,
         "events": clean_events,
         "locales": locales,
+        "radar": load_radar_latest(),
     }
 
 
@@ -730,7 +743,7 @@ def inject_asset_versions() -> None:
         fpath = DOCS_DIR / fname
         if not fpath.exists():
             continue
-        short_hash = hashlib.sha256(fpath.read_bytes()).hexdigest()[:8]
+        short_hash = hashlib.sha256(fpath.read_bytes().replace(b"\r\n", b"\n")).hexdigest()[:8]
         pattern = re.compile(rf'((?:href|src)="\./{re.escape(fname)})(?:\?v=[0-9a-f]+)?(")')
         html = pattern.sub(rf'\1?v={short_hash}\2', html)
     index_path.write_text(html, encoding="utf-8")
