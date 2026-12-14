@@ -465,10 +465,10 @@ def generate_ai_curated_entries(
     prompt = (
         "你是开源编年史项目 ModelEpoch 的史官（风格：克制、史实优先、只报真正有信息增量的事）。\n"
         "请基于以下原始情报，完成三件事，并只输出一个合法 JSON 对象（不要 markdown 代码块）：\n\n"
-        "1) headline：一句话概括本周 AI 世界最值得记住的事（中文，40 字以内；若无重大事件，写本周真正的技术主线）。\n"
-        "2) signals：挑选 3~6 条本周关键信号。每条含 title(中文 20 字内)、insight(中文 40~100 字，说明『发生了什么 + 为什么重要』)、"
+        "1) headline：一句话概括本周 AI 世界最值得记住的事（中文，35 字以内；若无重大事件，写本周技术主线）。\n"
+        "2) signals：挑选 3~5 条本周关键信号。每条含 title(中文 18 字内)、insight(中文 35~65 字，说明『发生了什么 + 为什么重要』)、"
         "url(必须原样取自输入，禁止编造)。优先：新模型/能力跃迁、开源与价格策略、安全与监管、算力与基础设施、里程碑论文。\n"
-        "3) 史料：严格甄选 0~5 个真正值得载入编年史的节点写入 models / events。判据：\n"
+        "3) 史料：严格甄选 0~3 个真正值得载入编年史的节点写入 models / events。判据：\n"
         "   - 主流厂商发布新模型或重要版本、模型退役/下线/被并购、IPO/巨额融资/重大诉讼/安全事件；\n"
         "   - Hugging Face 热度硬指标（likes ≥ 400）且非微调/量化衍生的开源权重，可作为模型条目或事件收录；\n"
         "   - 普通小版本更新、教程、观点文、营销软文、纯八卦一律不收。确无值得入库的节点时，models 与 events 输出空数组。\n\n"
@@ -491,6 +491,7 @@ def generate_ai_curated_entries(
         "model": model_name,
         "messages": [{"role": "user", "content": prompt}],
         "temperature": 0.2,
+        "max_tokens": 2500,
     }).encode("utf-8")
 
     endpoint = base_url if base_url.endswith("/chat/completions") else f"{base_url}/chat/completions"
@@ -505,9 +506,12 @@ def generate_ai_curated_entries(
         method="POST",
     )
     try:
-        with urllib.request.urlopen(req, timeout=90) as resp:
+        with urllib.request.urlopen(req, timeout=180) as resp:
             body = json.loads(resp.read().decode("utf-8"))
-        raw_txt = body["choices"][0]["message"]["content"].strip()
+        msg = body["choices"][0]["message"]
+        raw_txt = (msg.get("content") or "").strip()
+        if not raw_txt and msg.get("reasoning_content"):
+            raw_txt = str(msg["reasoning_content"]).strip()
         raw_txt = re.sub(r"<think>.*?</think>", "", raw_txt, flags=re.DOTALL).strip()
         raw_txt = re.sub(r"^```(?:json)?\s*|\s*```$", "", raw_txt, flags=re.DOTALL).strip()
         start, end = raw_txt.find("{"), raw_txt.rfind("}")
