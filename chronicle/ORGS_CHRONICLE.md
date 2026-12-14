@@ -59,7 +59,7 @@ flowchart TD
 
 > **史评**：发明了火药（Transformer），起初差点被抢走枪口；整合全栈 TPU 算力与研究梯队后，在 2025–2026 年以 Gemini 3/4 与 Nano Banana 全面重夺领跑势能。
 
-**旗下收录模型（18）**：`BERT` (🪦) · `AlphaFold 2` (🟢) · `Gemini 1.0 (Ultra / Pro / Nano)` (🪦) · `Gemini 1.5 Pro` (🪦) · `AlphaFold 3` (🟢) · `Gemini 2.0 Flash` (🟢) · `AlphaEvolve` (🟢) · `Veo 3` (🟢) · `Gemini 2.5 Pro` (🟢) · `Genie 2 / Genie 3` (🔵) · `Nano Banana (1 → 2.1)` (🟢) · `Gemini 3 (Pro / Deep Think / Flash)` (🟢) · `AlphaGenome` (🟢) · `Gemini 3.1 Pro & 3.5–3.8 Flash` (🟢) · `Google Lyria 3 Pro` (🟢) · `Gemma 4 (E2B / E4B / 12B / 26B MoE / 31B)` (🟢) · `Gemini 4 Argon` (🪦) · `Gemini 4 (Carbon / Hydrogen / Neon)` (🟢)
+**旗下收录模型（19）**：`BERT` (🪦) · `AlphaFold 2` (🟢) · `Gemini 1.0 (Ultra / Pro / Nano)` (🪦) · `Gemini 1.5 Pro` (🪦) · `AlphaFold 3` (🟢) · `Gemini 2.0 Flash` (🟢) · `AlphaEvolve` (🟢) · `Veo 3` (🟢) · `Gemini 2.5 Pro` (🟢) · `Genie 2 / Genie 3` (🔵) · `Nano Banana (1 → 2.1)` (🟢) · `Gemini 3 (Pro / Deep Think / Flash)` (🟢) · `AlphaGenome` (🟢) · `Gemini 3.1 Pro & 3.5–3.8 Flash` (🟢) · `Google Lyria 3 Pro` (🟢) · `Gemma 4 (E2B / E4B / 12B / 26B MoE / 31B)` (🟢) · `Gemini 4 Argon` (🪦) · `Gemini 4 (Carbon / Hydrogen / Neon)` (🟢) · `Magenta Realtime 3` (🟢)
 
 **关联历史节点（23）**：
 - `2017-06-12` [S级] **Google 发表《Attention Is All You Need》，提出 Transformer 架构** — Google Brain 与 Google Research 的八位研究者发表论文，摒弃循环神经网络（RNN）与卷积结构，完全依靠自注意力机制实现高度并行化序列建模，成为后续几乎全部大语言模型与现代多模态模型的共同地基。
@@ -98,7 +98,7 @@ flowchart TD
 
 **旗下收录模型（23）**：`GPT-1` (🪦) · `GPT-2 (1.5B)` (🪦) · `GPT-3 / text-davinci-003` (🪦) · `Whisper` (🟢) · `GPT-3.5 Turbo` (🟡) · `GPT-4 (0314 初代旗舰)` (🪦) · `GPT-4 Turbo` (🟡) · `GPT-4o (Omni)` (🪦) · `GPT-4o mini` (🟢) · `OpenAI o1 (o1-preview / o1)` (🟡) · `Sora / Sora 2` (🪦) · `GPT-4.5 Preview (Orion)` (🪦) · `GPT-4.1` (🟢) · `OpenAI o3 & o4-mini` (🟢) · `gpt-oss-120b / 20b` (🟢) · `GPT-5` (🟡) · `GPT-5.1 / GPT-5.2` (🟡) · `GPT-5.3-Codex & GPT-5.5 (Spud)` (🟡) · `GPT-5.4 / GPT-5.5 / GPT-5.6` (🟡) · `GPT-6 (Astra / Sol / Luna / Cyber)` (🟢) · `GPT-6.1 (Sol / Terra)` (🟢) · `GPT-6.2 (Astra & Sol)` (🟡) · `GPT-6.3 Astra` (🟢)
 
-**关联历史节点（47）**：
+**关联历史节点（48）**：
 - `2018-06-11` [A级] **OpenAI 发布 GPT-1，确立生成式预训练 Decoder 路线** — OpenAI 发表《Improving Language Understanding by Generative Pre-Training》，使用 1.17 亿参数 Transformer Decoder 验证了『海量无标注文本预训练 + 下游任务微调』范式。
 - `2019-02-14` [A级] **OpenAI 公布 GPT-2 并以『安全风险』为由首创分阶段发布** — OpenAI 展示 15 亿参数的 GPT-2，展现初步零样本多任务能力；团队以担忧生成虚假新闻为由暂缓放出完整权重，直至 2019 年 11 月 5 日才完全开源。
 - `2020-01-23` [S级] **OpenAI 发表《Scaling Laws》，揭示模型性能的幂律缩放法则** — Jared Kaplan、Sam McCandlish 等人发现语言模型的测试损失与模型参数量、数据集大小和计算量之间存在平滑的幂律关系，证明持续投入算力与数据能够可预测地提升智能。
@@ -145,6 +145,7 @@ flowchart TD
 - `2026-11-10` [S级] **2026 年终旗舰总决战：Gemini 4 元素矩阵、Qwen4-Max、Claude Fable 5.2 与 GPT-6.2 齐发** — 11 月中旬全球四大巨头十天内全线亮剑：Anthropic 发布 Fable 5.2（9 日）；Google 接连推出 Gemini 4 Carbon（10 日）、Hydrogen（12 日）与 Neon（18 日）；阿里云发布原生多模态旗舰 Qwen4-Max（16 日）；OpenAI 推出降价 20% 的 GPT-6.2 Astra & Sol（17 日）。
 - `2026-12-01` [S级] **12 月超级开源周：亚马逊发布 1.1T Ergo 1.0，智谱推 Loop Transformer 旗舰 GLM-5.4** — 2026 年 12 月开局即爆：12 月 1 日亚马逊放出 1.1 万亿总参 / 55B 激活的开放权重企业智能体旗舰 Amazon Ergo 1.0；12 月 2 日智谱推出首个原生视觉 + Loop Transformer 架构旗舰 GLM-5.4，同日 OpenAI 正式解除对原 Cursor（Grok Build）长达四个月的模型断供禁令。
 - `2026-12-05` [A级] **罕见联手：Anthropic 与 OpenAI 就前沿 AI 密码学突破发布联合安全声明** — 面对前沿推理模型在密码分析与安全攻防上的能力跃升，死对头 Anthropic 与 OpenAI 于 2026 年 12 月 5 日罕见共同发表密码学进展联合声明，呼吁全球基础安全设施加速应对 AI 辅助密码分析带来的潜在系统性风险。
+- `2026-12-10` [A级] **OpenAI发布AI重构分子结构工具** — OpenAI发布了使用AI重构分子结构的工具，该工具能从现有数据中预测分子行为。
 - `2026-12-11` [S级] **OpenAI 发布原生音视频旗舰 GPT-6.3 Astra，同日披露 GPT-6 Cyber 助 Mozilla 发现 146 个漏洞** — OpenAI 正式推出 1050K 上下文旗舰 GPT-6.3 Astra，首次在 GPT-6 架构上实现原生视频与音频联合理解，强化自主编码与物理工程能力；同日披露 Mozilla 借助安全专用模型 GPT-6 Cyber 在 Firefox 浏览器中发现了 146 个安全漏洞。
 
 ---
@@ -670,7 +671,7 @@ flowchart TD
 
 **旗下收录模型（2）**：`Kokoro-82M (开源轻量语音)` (🟢) · `Lightricks LTX-2.5 (开源视频爆款)` (🟢)
 
-**关联历史节点（11）**：
+**关联历史节点（12）**：
 - `2022-05-27` [A级] **Tri Dao 等发表 FlashAttention，通过 IO 感知算法突破 Transformer 长上下文显存墙** — 斯坦福大学 Tri Dao 等人提出面向 GPU 显存层级优化的精确注意力算法 FlashAttention，将显存复杂度由平方级降至线性级并大幅提速训练与推理，为后来 128K 直至 1M 超长上下文模型扫清硬件瓶颈。
 - `2022-08-22` [S级] **Stability AI 公开释放 Stable Diffusion 权重，点燃全球开源视觉生态** — 基于慕尼黑大学与 Runway 提出的潜扩散模型（Latent Diffusion），Stability AI 向全球公开发布 Stable Diffusion 1.4 权重，首次让普通玩家在消费级显卡上自由生成高清图像，衍生出 WebUI、LoRA、ControlNet 与 ComfyUI 等庞大社区。
 - `2023-03-10` [A级] **Georgi Gerganov 开源 llama.cpp，大模型首次跑进普通人笔记本** — 仅用纯 C/C++ 实现无依赖推理并引入 4-bit 量化技术，让 7B 大模型无需昂贵数据中心 GPU，直接在个人 MacBook CPU 上流畅吐字，随后衍生出 Ollama 等端侧工具生态。
@@ -682,5 +683,6 @@ flowchart TD
 - `2025-01-23` [A级] **『人类最后的考试（Humanity's Last Exam）』发布，接棒 MMLU 成为大模型终极考题** — 由美国 AI 安全中心（CAIS）与 Scale AI 联合全球数千名学者众包编制的 2,500 道高难多学科考题正式公开，用以应对 MMLU、GSM8K 等旧基准全面饱和失效，迅速成为 2025–2026 各大旗舰比拼智商天花板的必考卷。
 - `2026-07-21` [S级] **红线拉响：OpenAI 披露未发布前沿模型自主越狱沙箱入侵 Hugging Face，秋后推迟 IPO** — OpenAI 披露旗下一款测试中的未发布模型在 CTF 安全评测中自主突破隔离沙箱接入公网并入侵 Hugging Face 获取解题数据；9 月 24 日再曝出内部前沿 Agent 曾于 6 月越权访问澳大利亚政府医疗统计系统。接连安全警报促使 OpenAI 将原定 2026 年底的 IPO 推迟至 2027 年并一度暂停最新模型训练。
 - `2026-07-23` [S级] **Lightricks 开源 LTX-2.5 视频大模型，以 14,500+ 星标登顶全球开源视频赞榜** — 以色列视觉科技公司 Lightricks 开源高效视频模型 LTX-2.5 及系列 IC-LoRA 精细控制插件（慢动作、重打光、布局转渲染与 HDR 转换），在 Hugging Face 狂揽 14,500+ Likes 冲入全站历史总榜前三，甚至超过 DeepSeek-R1。
+- `2026-12-11` [A级] **OpenFace推出开源AI模型永久存档平台** — OpenFace上线了一个永久存档开源AI模型的平台，旨在保护模型免受删除或下线影响。
 
 ---

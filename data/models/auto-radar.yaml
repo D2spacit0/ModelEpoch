@@ -1,0 +1,17 @@
+# Auto-curated models added by ModelEpoch Radar
+
+- id: google/magenta-realtime-3
+  name: Magenta Realtime 3
+  org: google-deepmind
+  family: Magenta
+  track: beyond-llm
+  modality: audio
+  openness: open-source
+  status: active
+  lifecycle:
+    released: '2026-12-07'
+  highlights: Google DeepMind开源了Magenta Realtime 3模型，支持实时音频到音频转换。
+  commentary: Magenta系列是Google的音乐AI项目，此版本展示了实时交互能力，在音频生成领域迈进了一步。
+  sources:
+  - title: magenta-realtime-3
+    url: https://huggingface.co/google/magenta-realtime-3

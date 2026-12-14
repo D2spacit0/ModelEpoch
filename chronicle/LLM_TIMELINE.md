@@ -3,7 +3,7 @@
 > 收录通用大语言模型、原生多模态、深度推理模型、底层范式论文、算力基建、开源运动与全球行业博弈的核心历史节点。
 > 返回导航：[README 总序](../README.md) ｜ [外篇 · 跨模态与科学编年](./BEYOND_LLM.md) ｜ [生死簿 · 模型生命周期](./MODEL_LIFECYCLE.md) ｜ [世家 · 全球厂商志](./ORGS_CHRONICLE.md)
 
-**当前收录**：共 **114** 条主线节点（其中纪元拐点 S 级 **48** 条），横跨 **6** 大纪元。
+**当前收录**：共 **115** 条主线节点（其中纪元拐点 S 级 **48** 条），横跨 **6** 大纪元。
 
 ## 纪元断代总脉络
 
@@ -14,7 +14,7 @@ flowchart LR
     E2["第二纪·对话破圈与百模大战纪\n(2022-11 ~ 2024-04 · 24节点)"]
     E3["第三纪·多模态、价格战与慢思考纪\n(2024-05 ~ 2024-12 · 12节点)"]
     E4["第四纪·开源平权与智能体纪\n(2025-01 ~ 2025-12 · 25节点)"]
-    E5["第五纪·超级智能体与万亿资本纪\n(2026-01 ~ 2026-12 · 38节点)"]
+    E5["第五纪·超级智能体与万亿资本纪\n(2026-01 ~ 2026-12 · 39节点)"]
     E0 --> E1 --> E2 --> E3 --> E4 --> E5
 ```
 
@@ -1097,5 +1097,14 @@ DeepSeek-R1 以 MIT 开源引爆全球震动，Qwen3、Kimi K2、DeepSeek-V3.2 �
 > **史评**：三周前 GPT-6.2 还被吐槽微调敷衍，三周后 OpenAI 便用原生音视频理解与 146 个真实浏览器漏洞战绩强势回击。
 
 - **信源**：[Introducing GPT-6.3 Astra - OpenAI](https://openai.com/index/introducing-gpt-6-3-astra) · [How Mozilla used GPT-6 Cyber to find 146 Firefox bugs](https://openai.com/business/customer-stories/mozilla-firefox-security)
+
+#### `2026-12-11` ｜ OpenFace推出开源AI模型永久存档平台
+- **定位**：⭐ **A级 · 重要里程碑** · `破圈与法规`
+- **相关主体**：全球开源社区（llama.cpp / vLLM 等）
+- **史实**：OpenFace上线了一个永久存档开源AI模型的平台，旨在保护模型免受删除或下线影响。
+
+> **史评**：此举在AI开源社区中具有重要意义，有助于长期保存和可持续使用开源模型。
+
+- **信源**：[OpenFace – A permanent archive for open-source AI models](https://openface.co/)
 
 ---

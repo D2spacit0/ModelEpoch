@@ -1,0 +1,22 @@
+# Auto-curated English translations added by ModelEpoch Radar
+
+google/magenta-realtime-3:
+  name: Magenta Realtime 3
+  highlights: Google DeepMind released Magenta Realtime 3 model, supporting real-time
+    audio-to-audio conversion.
+  commentary: The Magenta series is Google's music AI project. This version demonstrates
+    real-time interaction capabilities and takes a step forward in the field of audio
+    generation.
+2026-12-10-openai-molecular-structures:
+  title: OpenAI Releases AI Tool for Reconstructing Molecular Structures
+  summary: OpenAI released a tool that uses AI to reconstruct molecular structures,
+    which can predict molecular behavior from existing data.
+  commentary: This work demonstrates the potential of AI in scientific discovery and
+    accelerates the design of materials and drugs.
+2026-12-11-openface-archive:
+  title: OpenFace Launches Permanent Archive for Open-Source AI Models
+  summary: OpenFace has launched a platform for permanently archiving open-source
+    AI models, aiming to protect models from being deleted or taken offline.
+  commentary: This initiative holds significant importance in the AI open-source ecosystem,
+    helping to ensure the long-term preservation and sustainable use of open-source
+    models.

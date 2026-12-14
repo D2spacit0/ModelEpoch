@@ -3,7 +3,7 @@
 > 大语言模型并非 AI 时代的唯一叙事。本卷独立记录图像生成、视频生成、语音与音乐、AI for Science（生命与物质科学）以及交互式世界模型的演进脉络，并标注与通用大模型合流共振的历史拐点。
 > 返回导航：[README 总序](../README.md) ｜ [本纪 · 大模型主线](./LLM_TIMELINE.md) ｜ [生死簿 · 模型生命周期](./MODEL_LIFECYCLE.md) ｜ [世家 · 全球厂商志](./ORGS_CHRONICLE.md)
 
-**当前收录**：共 **40** 条跨模态与科学节点（视频生成 **9** ｜ 图像生成 **8** ｜ 科学智能 **6** ｜ 世界模型与具身 **5** ｜ 语音与音乐 **4** ｜ 模型发布 **3** ｜ 范式论文 **2** ｜ 破圈与法规 **1** ｜ 能力标尺 **1** ｜ 模型退役 **1**）。
+**当前收录**：共 **41** 条跨模态与科学节点（视频生成 **9** ｜ 图像生成 **8** ｜ 科学智能 **7** ｜ 世界模型与具身 **5** ｜ 语音与音乐 **4** ｜ 模型发布 **3** ｜ 范式论文 **2** ｜ 破圈与法规 **1** ｜ 能力标尺 **1** ｜ 模型退役 **1**）。
 
 ## 多模态与科学前沿演进脉络
 
@@ -397,6 +397,15 @@ flowchart TD
 > **史评**：无论黎曼猜想的证明最终经受住多少年的人类同行审查，2026 年 11 月注定载入文明史册：人类第一次真切感受到，自己或许不再是地球上唯一能开拓数学边界的物种。
 
 - **信源**：[Claude (AI) - Mathematical Proofs & METR Assessment (2026)](https://en.wikipedia.org/wiki/Claude_(AI)) · [Meta Superintelligence Labs - Recursive Self-Improvement Warning](https://en.wikipedia.org/wiki/Meta_Superintelligence_Labs)
+
+#### `2026-12-10` ｜ OpenAI发布AI重构分子结构工具
+- **定位**：⭐ **A级 · 重要里程碑** · `科学智能`
+- **相关主体**：OpenAI
+- **史实**：OpenAI发布了使用AI重构分子结构的工具，该工具能从现有数据中预测分子行为。
+
+> **史评**：这项工作展示了AI在科学发现中的潜力，加速了材料和药物设计。
+
+- **信源**：[Reconstructing molecular structures with AI](https://openai.com/index/reconstructing-molecular-structures-with-ai)
 
 #### `2026-12-11` ｜ OpenAI 发布原生音视频旗舰 GPT-6.3 Astra，同日披露 GPT-6 Cyber 助 Mozilla 发现 146 个漏洞
 - **定位**：🔥 **S级 · 纪元拐点** · `模型发布` · `🔗 主副双线共振`
