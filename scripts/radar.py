@@ -458,10 +458,10 @@ def generate_ai_curated_entries(
     digest = {
         "today": today,
         "valid_org_ids": valid_org_ids,
-        "new_openrouter_models": or_models[:12],
-        "trending_hf_models": hf_models[:10],
-        "rss_news": rss_news[:15],
-        "hn_hot_ai": hn_topics[:10],
+        "new_openrouter_models": or_models[:10],
+        "trending_hf_models": hf_models[:8],
+        "rss_news": rss_news[:12],
+        "hn_hot_ai": hn_topics[:8],
     }
 
     prompt = (
@@ -494,6 +494,7 @@ def generate_ai_curated_entries(
         "messages": [{"role": "user", "content": prompt}],
         "temperature": 0.2,
         "max_tokens": 2500,
+        "stream": True,
     }).encode("utf-8")
 
     endpoint = base_url if base_url.endswith("/chat/completions") else f"{base_url}/chat/completions"
@@ -503,19 +504,64 @@ def generate_ai_curated_entries(
         headers={
             "Authorization": f"Bearer {api_key}",
             "Content-Type": "application/json",
+            "Accept": "text/event-stream, application/json",
             "User-Agent": HEADERS["User-Agent"],
         },
         method="POST",
     )
+
+    def read_completion_text(resp: Any) -> str:
+        """同时支持 SSE 流式响应（规避 Cloudflare 100s 524 超时）与普通 JSON 响应。"""
+        ctype = (resp.headers.get("Content-Type") or "").lower()
+        if "text/event-stream" in ctype:
+            chunks: list[str] = []
+            reasoning_chunks: list[str] = []
+            for raw_line in resp:
+                line = raw_line.decode("utf-8", errors="ignore").strip()
+                if not line.startswith("data:"):
+                    continue
+                data_str = line[5:].strip()
+                if not data_str or data_str == "[DONE]":
+                    continue
+                try:
+                    ev = json.loads(data_str)
+                except Exception:
+                    continue
+                delta = ((ev.get("choices") or [{}])[0].get("delta") or {})
+                if delta.get("content"):
+                    chunks.append(str(delta["content"]))
+                elif delta.get("reasoning_content"):
+                    reasoning_chunks.append(str(delta["reasoning_content"]))
+            return ("".join(chunks) or "".join(reasoning_chunks)).strip()
+
+        raw_body = resp.read().decode("utf-8", errors="ignore").strip()
+        if raw_body.startswith("data:"):
+            chunks = []
+            for line in raw_body.splitlines():
+                line = line.strip()
+                if not line.startswith("data:"):
+                    continue
+                data_str = line[5:].strip()
+                if not data_str or data_str == "[DONE]":
+                    continue
+                try:
+                    ev = json.loads(data_str)
+                    delta = ((ev.get("choices") or [{}])[0].get("delta") or {})
+                    if delta.get("content"):
+                        chunks.append(str(delta["content"]))
+                except Exception:
+                    continue
+            return "".join(chunks).strip()
+
+        body = json.loads(raw_body)
+        msg = body["choices"][0]["message"]
+        return (msg.get("content") or msg.get("reasoning_content") or "").strip()
+
     last_exc: Exception | None = None
     for attempt in range(3):
         try:
             with urllib.request.urlopen(req, timeout=180) as resp:
-                body = json.loads(resp.read().decode("utf-8"))
-            msg = body["choices"][0]["message"]
-            raw_txt = (msg.get("content") or "").strip()
-            if not raw_txt and msg.get("reasoning_content"):
-                raw_txt = str(msg["reasoning_content"]).strip()
+                raw_txt = read_completion_text(resp)
             raw_txt = re.sub(r"<think>.*?</think>", "", raw_txt, flags=re.DOTALL).strip()
             raw_txt = re.sub(r"^```(?:json)?\s*|\s*```$", "", raw_txt, flags=re.DOTALL).strip()
             start, end = raw_txt.find("{"), raw_txt.rfind("}")
@@ -524,7 +570,7 @@ def generate_ai_curated_entries(
             return normalize_curated(json.loads(raw_txt), valid_urls)
         except urllib.error.HTTPError as exc:
             last_exc = exc
-            if exc.code in (429, 500, 502, 503, 504) and attempt < 2:
+            if exc.code in (429, 500, 502, 503, 504, 520, 522, 524) and attempt < 2:
                 time.sleep(4 * (attempt + 1))
                 continue
             break

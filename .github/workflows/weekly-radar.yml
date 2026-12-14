@@ -60,9 +60,22 @@ jobs:
           fi
 
           if python scripts/build.py; then
-            BRANCH="radar/auto-${TODAY}"
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+            # 默认自动直推 main 并触发 Pages 部署（免去无意义的秒合 PR 与假红叉）；
+            # 设置仓库变量 RADAR_AUTO_MERGE=false 时，改为提 PR 等待人工审阅。
+            if [ "$AUTO_MERGE" != "false" ]; then
+              git add data/ README.md chronicle/ docs/index.html docs/data.json docs/data.js
+              git commit -m "feat(radar): auto-update AI chronicle & radar digest (${TODAY})"
+              git push origin HEAD:main
+              # GITHUB_TOKEN 推送不会递归触发其他 workflow，显式触发 Pages 构建与部署。
+              gh workflow run build-and-sync.yml --ref main 2>/dev/null \
+                || echo "[WARN] 未能自动触发构建工作流，请手动运行 Build, Sync & Deploy Pages。"
+              exit 0
+            fi
+
+            BRANCH="radar/auto-${TODAY}"
             git checkout -B "$BRANCH"
             git add data/ README.md chronicle/ docs/index.html docs/data.json docs/data.js
             git commit -m "feat(radar): auto-add curated AI chronicle updates (${TODAY})"
@@ -82,18 +95,6 @@ jobs:
             fi
 
             if [ "$PR_OK" -eq 1 ]; then
-              # 默认自动合并；设置仓库变量 RADAR_AUTO_MERGE=false 可改为仅提 PR 人工审阅。
-              if [ "$AUTO_MERGE" != "false" ]; then
-                sleep 2
-                if gh pr merge "$BRANCH" --squash --delete-branch 2>/dev/null \
-                  || gh pr merge "$BRANCH" --squash --delete-branch --auto 2>/dev/null; then
-                  # GITHUB_TOKEN 合并产生的 push 不会递归触发其他 workflow，这里显式拉起构建与 Pages 部署。
-                  gh workflow run build-and-sync.yml --ref main 2>/dev/null \
-                    || echo "[WARN] 未能自动触发构建工作流，请手动运行 Build, Sync & Deploy Pages。"
-                else
-                  echo "[WARN] 自动合并未成功，请在 PR 页面手动合并。"
-                fi
-              fi
               exit 0
             fi
             echo "[WARN] 创建或更新 PR 失败，已降级发布情报 Issue。"
