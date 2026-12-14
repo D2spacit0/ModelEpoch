@@ -70,8 +70,9 @@ jobs:
 
             TITLE="📡 [Auto-Update] ${TODAY} 模型纪元自动更新"
             PR_OK=0
-            if gh pr view "$BRANCH" --json number >/dev/null 2>&1; then
-              gh pr edit "$BRANCH" --title "$TITLE" --body-file radar_report.md && PR_OK=1
+            OPEN_PR=$(gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number')
+            if [ -n "$OPEN_PR" ]; then
+              gh pr edit "$OPEN_PR" --title "$TITLE" --body-file radar_report.md && PR_OK=1
             else
               gh pr create \
                 --base main \

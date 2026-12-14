@@ -22,6 +22,8 @@ import json
 import os
 import re
 import sys
+import time
+import urllib.error
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
@@ -505,22 +507,36 @@ def generate_ai_curated_entries(
         },
         method="POST",
     )
-    try:
-        with urllib.request.urlopen(req, timeout=180) as resp:
-            body = json.loads(resp.read().decode("utf-8"))
-        msg = body["choices"][0]["message"]
-        raw_txt = (msg.get("content") or "").strip()
-        if not raw_txt and msg.get("reasoning_content"):
-            raw_txt = str(msg["reasoning_content"]).strip()
-        raw_txt = re.sub(r"<think>.*?</think>", "", raw_txt, flags=re.DOTALL).strip()
-        raw_txt = re.sub(r"^```(?:json)?\s*|\s*```$", "", raw_txt, flags=re.DOTALL).strip()
-        start, end = raw_txt.find("{"), raw_txt.rfind("}")
-        if start != -1 and end > start:
-            raw_txt = raw_txt[start : end + 1]
-        return normalize_curated(json.loads(raw_txt), valid_urls)
-    except Exception as exc:
-        print(f"[WARN] AI 精选生成失败（已降级为纯情报简报）: {mask_secret(str(exc), api_key)}", file=sys.stderr)
-        return None
+    last_exc: Exception | None = None
+    for attempt in range(3):
+        try:
+            with urllib.request.urlopen(req, timeout=180) as resp:
+                body = json.loads(resp.read().decode("utf-8"))
+            msg = body["choices"][0]["message"]
+            raw_txt = (msg.get("content") or "").strip()
+            if not raw_txt and msg.get("reasoning_content"):
+                raw_txt = str(msg["reasoning_content"]).strip()
+            raw_txt = re.sub(r"<think>.*?</think>", "", raw_txt, flags=re.DOTALL).strip()
+            raw_txt = re.sub(r"^```(?:json)?\s*|\s*```$", "", raw_txt, flags=re.DOTALL).strip()
+            start, end = raw_txt.find("{"), raw_txt.rfind("}")
+            if start != -1 and end > start:
+                raw_txt = raw_txt[start : end + 1]
+            return normalize_curated(json.loads(raw_txt), valid_urls)
+        except urllib.error.HTTPError as exc:
+            last_exc = exc
+            if exc.code in (429, 500, 502, 503, 504) and attempt < 2:
+                time.sleep(4 * (attempt + 1))
+                continue
+            break
+        except Exception as exc:
+            last_exc = exc
+            if attempt < 2:
+                time.sleep(4 * (attempt + 1))
+                continue
+            break
+
+    print(f"[WARN] AI 精选生成失败（已降级为纯情报简报）: {mask_secret(str(last_exc), api_key)}", file=sys.stderr)
+    return None
 
 
 def apply_curated_entries(curated: dict[str, Any]) -> tuple[int, int]:
