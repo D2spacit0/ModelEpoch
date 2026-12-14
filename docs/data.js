@@ -8524,5 +8524,18 @@ window.MODEL_EPOCH_DATA = {
       }
     }
   },
-  "radar": null
+  "radar": {
+    "date": "2026-12-14",
+    "headline": "",
+    "signals": [],
+    "stats": {
+      "openrouter": 0,
+      "huggingface": 4,
+      "rss": 18,
+      "hackernews": 9
+    },
+    "added_models": 0,
+    "added_events": 0,
+    "report_url": "https://github.com/D2spacit0/ModelEpoch/blob/main/data/radar/2026-12-14.md"
+  }
 };
