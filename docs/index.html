@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" />
-  <link rel="stylesheet" href="./styles.css?v=affaf28b" />
+  <link rel="stylesheet" href="./styles.css?v=62eba265" />
 </head>
 <body data-active-view="universe">
   <div class="ambient-bg" aria-hidden="true"></div>
@@ -78,8 +78,8 @@
       <!-- 右上极简磨砂玻璃控制胶囊 -->
       <div class="uni-floating-controls">
         <div class="glass-pill-group" id="uniModeGroup" role="group">
-          <button type="button" class="pill-tab active" data-umode="all" data-i18n="uni_mode_all">全星盘</button>
-          <button type="button" class="pill-tab" data-umode="turning" data-i18n="uni_mode_turning">重大拐点</button>
+          <button type="button" class="pill-tab active" data-umode="turning" data-i18n="uni_mode_turning">重大拐点</button>
+          <button type="button" class="pill-tab" data-umode="all" data-i18n="uni_mode_all">全星盘</button>
           <button type="button" class="pill-tab" data-umode="lineage" data-i18n="uni_mode_lineage">代际传承</button>
           <button type="button" class="pill-tab" data-umode="retired" data-i18n="uni_mode_retired">退役星碑</button>
         </div>
@@ -108,7 +108,7 @@
         <div id="uniInspectorBody" class="uni-inspector-body"></div>
       </aside>
 
-      <!-- 底部居中悬浮：瑞士天文仪风格「十年演化回放」播控胶囊 -->
+      <!-- 底部居中悬浮：极简超薄推演细条 -->
       <div class="uni-floating-dock">
         <div class="uni-dock-controls">
           <button id="uniPlayBtn" type="button" class="gold-play-btn">▶ <span data-i18n="uni_play">推演十年</span></button>
@@ -120,18 +120,9 @@
           <div class="uni-scrubber-meta">
             <span id="uniCurrentDate" class="uni-date-readout">2026-12</span>
             <span id="uniCurrentEpoch" class="uni-epoch-readout"></span>
-            <span id="uniLiveTicker" class="uni-live-ticker"></span>
           </div>
           <input id="uniTimeSlider" class="uni-time-slider" type="range" min="0" max="1000" value="1000" aria-label="Timeline Progress" />
         </div>
-      </div>
-
-      <!-- 左下角单行极简图例 -->
-      <div class="uni-micro-legend">
-        <span><i class="u-dot u-s"></i><em data-i18n="uni_leg_s">拐点</em></span>
-        <span><i class="u-dot u-llm"></i><em data-i18n="uni_leg_llm">大模型</em></span>
-        <span><i class="u-dot u-beyond"></i><em data-i18n="uni_leg_beyond">跨模态</em></span>
-        <span><i class="u-dot u-retired"></i><em data-i18n="uni_leg_retired">退役</em></span>
       </div>
     </div>
   </section>
@@ -326,7 +317,7 @@
   <div id="copyToast" class="copy-toast hidden" role="status" aria-live="polite"></div>
 
   <script src="./data.js?v=3075be6f"></script>
-  <script src="./universe.js?v=f74f4b05"></script>
-  <script src="./app.js?v=fc445101"></script>
+  <script src="./universe.js?v=8213aa55"></script>
+  <script src="./app.js?v=93a650fd"></script>
 </body>
 </html>

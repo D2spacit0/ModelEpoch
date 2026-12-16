@@ -230,7 +230,7 @@
 
     const uiState = {
       active: true,
-      mode: "all",
+      mode: "turning",
       orgFilter: "ALL",
       selectedKey: null,
       hoveredKey: null,
@@ -615,48 +615,48 @@
       const isLight = hooks.getTheme() === "light";
       return isLight
         ? {
-            bgInner: "#faf6ee",
-            bgOuter: "#ede7da",
-            starDust: "rgba(154, 108, 42, 0.26)",
-            ringStroke: "rgba(154, 108, 42, 0.19)",
-            ringOuterStroke: "rgba(154, 108, 42, 0.38)",
-            bezelTick: "rgba(28, 25, 21, 0.2)",
-            bezelMajor: "rgba(154, 108, 42, 0.52)",
-            sectorLine: "rgba(28, 25, 21, 0.085)",
-            sectorText: "rgba(154, 108, 42, 0.88)",
-            ringLabel: "rgba(76, 74, 69, 0.76)",
-            gold: "#9a6c2a",
-            silver: "#3c4352",
-            beyond: "#3b6989",
-            retired: "#a54654",
-            coreGlow: "rgba(154, 108, 42, 0.11)",
-            edgeBase: "rgba(154, 108, 42, 0.28)",
-            edgeHl: "#9a6c2a",
-            labelColor: "#1a1917",
-            labelHalo: "rgba(242, 237, 227, 0.94)",
-            voidFill: "#f2ede3",
+            bgInner: "#ffffff",
+            bgOuter: "#f4f6fa",
+            starDust: "rgba(37, 99, 235, 0.16)",
+            ringStroke: "rgba(15, 23, 42, 0.08)",
+            ringOuterStroke: "rgba(37, 99, 235, 0.24)",
+            bezelTick: "rgba(15, 23, 42, 0.14)",
+            bezelMajor: "rgba(37, 99, 235, 0.45)",
+            sectorLine: "rgba(15, 23, 42, 0.055)",
+            sectorText: "rgba(71, 85, 105, 0.65)",
+            ringLabel: "rgba(100, 116, 139, 0.65)",
+            gold: "#2563eb",
+            silver: "#475569",
+            beyond: "#0284c7",
+            retired: "#e11d48",
+            coreGlow: "rgba(37, 99, 235, 0.075)",
+            edgeBase: "rgba(37, 99, 235, 0.18)",
+            edgeHl: "#2563eb",
+            labelColor: "#0f172a",
+            labelHalo: "rgba(247, 248, 250, 0.94)",
+            voidFill: "#f7f8fa",
           }
         : {
             bgInner: "#0d1018",
-            bgOuter: "#050609",
-            starDust: "rgba(237, 226, 200, 0.72)",
-            ringStroke: "rgba(223, 185, 111, 0.14)",
-            ringOuterStroke: "rgba(223, 185, 111, 0.28)",
-            bezelTick: "rgba(223, 185, 111, 0.2)",
-            bezelMajor: "rgba(237, 208, 146, 0.56)",
-            sectorLine: "rgba(255, 255, 255, 0.06)",
-            sectorText: "rgba(223, 185, 111, 0.72)",
-            ringLabel: "rgba(166, 174, 188, 0.58)",
-            gold: "#e5c378",
-            silver: "#dce2ed",
-            beyond: "#8eb3cf",
-            retired: "#ca747f",
-            coreGlow: "rgba(223, 185, 111, 0.11)",
-            edgeBase: "rgba(223, 185, 111, 0.21)",
-            edgeHl: "#edd092",
-            labelColor: "#eff1f5",
-            labelHalo: "rgba(6, 7, 10, 0.9)",
-            voidFill: "#06070a",
+            bgOuter: "#07080b",
+            starDust: "rgba(186, 214, 255, 0.42)",
+            ringStroke: "rgba(255, 255, 255, 0.065)",
+            ringOuterStroke: "rgba(96, 165, 250, 0.24)",
+            bezelTick: "rgba(255, 255, 255, 0.11)",
+            bezelMajor: "rgba(96, 165, 250, 0.48)",
+            sectorLine: "rgba(255, 255, 255, 0.04)",
+            sectorText: "rgba(156, 163, 175, 0.56)",
+            ringLabel: "rgba(148, 163, 184, 0.48)",
+            gold: "#60a5fa",
+            silver: "#e2e8f0",
+            beyond: "#38bdf8",
+            retired: "#f47285",
+            coreGlow: "rgba(96, 165, 250, 0.095)",
+            edgeBase: "rgba(96, 165, 250, 0.18)",
+            edgeHl: "#93c5fd",
+            labelColor: "#f4f4f6",
+            labelHalo: "rgba(8, 9, 12, 0.92)",
+            voidFill: "#08090c",
           };
     }
 
@@ -815,15 +815,15 @@
         ctx.lineWidth = (idx === RING_MARKS.length - 1 ? 1.2 : 0.9) / uiState.scale;
         ctx.stroke();
 
-        // 沿 270° 方向（星盘正北微偏）镌刻典雅罗马数字与年份
+        // 沿 270° 方向镌刻极简年份刻度
         const labelAng = (-96 * Math.PI) / 180;
         const lx = Math.cos(labelAng) * rm.r;
         const ly = Math.sin(labelAng) * rm.r;
-        ctx.font = '600 10.5px "Cormorant Garamond", Georgia, serif';
+        ctx.font = '500 10px "JetBrains Mono", monospace';
         ctx.fillStyle = pal.ringLabel;
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
-        ctx.fillText(`${rm.roman} · ${rm.year}`, lx, ly - 8);
+        ctx.fillText(rm.year, lx, ly - 8);
       });
 
       // 5. 最外层瑞士天文仪精密旋转双层刻度表圈
@@ -875,7 +875,7 @@
 
         const waveGrad = ctx.createRadialGradient(0, 0, Math.max(0, playheadR - 28), 0, 0, playheadR);
         waveGrad.addColorStop(0, "transparent");
-        waveGrad.addColorStop(1, "rgba(217, 184, 114, 0.14)");
+        waveGrad.addColorStop(1, "rgba(96, 165, 250, 0.16)");
         ctx.fillStyle = waveGrad;
         ctx.fill();
         ctx.globalAlpha = 1;
@@ -942,7 +942,7 @@
         const inHl = !hlSet || hlSet.has(n.key);
         const col = nodeColor(n, pal);
 
-        const baseVis = matched ? (inHl ? 1.0 : 0.12) : (isSel || isHov ? 1.0 : 0.06);
+        const baseVis = matched ? (inHl ? 1.0 : 0.12) : (isSel || isHov ? 1.0 : 0.045);
         const retiredNow = n.isSunset && (!n.sunsetMs || n.sunsetMs <= playheadMs);
         const r = n.radius / Math.pow(uiState.scale, 0.35);
 
@@ -952,9 +952,9 @@
         // 圆心 Transformer 奇点恒星：十字星芒 + 双光环
         if (n.r === 0) {
           const pulse = 1 + Math.sin(uiState.animClock * 1.8) * 0.1;
-          const halo = ctx.createRadialGradient(0, 0, 2, 0, 0, r * 4.2 * pulse);
-          halo.addColorStop(0, "rgba(226, 194, 122, 0.55)");
-          halo.addColorStop(1, "transparent");
+        const halo = ctx.createRadialGradient(0, 0, 2, 0, 0, r * 4.2 * pulse);
+        halo.addColorStop(0, "rgba(96, 165, 250, 0.55)");
+        halo.addColorStop(1, "transparent");
           ctx.fillStyle = halo;
           ctx.beginPath();
           ctx.arc(0, 0, r * 4.2 * pulse, 0, Math.PI * 2);
@@ -991,7 +991,7 @@
           // S 级拐点恒星：柔和鎏金辉光 + 精致四角星菱
           if (baseVis > 0.4) {
             const halo = ctx.createRadialGradient(n.x, n.y, 1, n.x, n.y, r * 3.0);
-            halo.addColorStop(0, "rgba(226, 194, 122, 0.34)");
+            halo.addColorStop(0, "rgba(96, 165, 250, 0.34)");
             halo.addColorStop(1, "transparent");
             ctx.fillStyle = halo;
             ctx.beginPath();

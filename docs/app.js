@@ -428,7 +428,7 @@
     sidebarMode: "list",
     sidebarOnlyS: false,
     sidebarDock: "left",
-    sidebarCollapsed: false,
+    sidebarCollapsed: true,
     activeEventId: null,
     lcTrack: "ALL",
     lcStatus: "ALL",
@@ -1038,56 +1038,26 @@
     const inBeyond = ev.tracks.includes("beyond-llm");
     const isBeyondOnly = !inLlm && inBeyond;
 
-    let trackBadge = "";
-    if (state.trackMode === "all") {
-      if (inLlm && inBeyond) {
-        trackBadge = `<span class="pill pill-S">${escapeHtml(ui("badge_dual"))}</span>`;
-      } else if (isBeyondOnly) {
-        trackBadge = `<span class="pill pill-beyond">${escapeHtml(ui("badge_beyond"))}</span>`;
-      } else {
-        trackBadge = `<span class="pill pill-A">${escapeHtml(ui("badge_llm"))}</span>`;
-      }
-    }
-
-    const orgChips = (ev.orgs || [])
-      .map((oid) => {
-        const o = ORGS_MAP[oid];
-        if (!o) return "";
-        return `<button type="button" class="chip-btn" data-open-org="${escapeHtml(oid)}">${escapeHtml(tField(o, "name"))}</button>`;
-      })
-      .join("");
-
-    const modelChips = (ev.models || [])
-      .map((mid) => {
-        const m = MODELS_MAP[mid];
-        if (!m) return "";
-        return `<button type="button" class="chip-btn" data-open-model="${escapeHtml(mid)}">${statusDot(m.status)} ${escapeHtml(tField(m, "name"))}</button>`;
-      })
-      .join("");
-
-    const sourcesHtml = (ev.sources || [])
-      .map((s) => `<a href="${escapeHtml(s.url)}" target="_blank" rel="noopener noreferrer">↗ ${escapeHtml(s.title)}</a>`)
-      .join("");
-
-    const commentary = tField(ev, "commentary");
+    const primaryOrg = (ev.orgs || []).length && ORGS_MAP[ev.orgs[0]] ? tField(ORGS_MAP[ev.orgs[0]], "name") : "";
+    const tierBadge = ev.tier === "S" ? `<span class="pill pill-S">${escapeHtml(tierLabel(ev.tier))}</span>` : "";
 
     return `
-      <article id="ev-card-${escapeHtml(ev.id)}" data-event-id="${escapeHtml(ev.id)}" data-event-date="${escapeHtml(ev.sort_date)}" class="event-card tier-${escapeHtml(ev.tier)} ${isSunset ? "sunset-card" : ""} ${isBeyondOnly ? "beyond-only-card" : ""}">
-        <div class="ev-meta-top">
+      <article id="ev-card-${escapeHtml(ev.id)}" data-event-id="${escapeHtml(ev.id)}" data-open-event="${escapeHtml(ev.id)}" data-event-date="${escapeHtml(ev.sort_date)}" role="button" tabindex="0" class="event-card ev-row tier-${escapeHtml(ev.tier)} ${isSunset ? "sunset-card" : ""} ${isBeyondOnly ? "beyond-only-card" : ""}">
+        <div class="ev-row-left">
           <span class="ev-date">${escapeHtml(ev.date)}</span>
-          <div class="ev-badges">
-            ${trackBadge}
-            <span class="pill pill-${escapeHtml(ev.tier)}">${escapeHtml(tierLabel(ev.tier))}</span>
-            <span class="pill ${isSunset ? "pill-sunset" : isBeyondOnly ? "pill-beyond" : "pill-cat"}">${escapeHtml(catName)}</span>
+          ${primaryOrg ? `<span class="ev-row-org">${escapeHtml(primaryOrg)}</span>` : ""}
+        </div>
+        <div class="ev-row-main">
+          <div class="ev-row-head">
+            <h4 class="ev-title">${escapeHtml(tField(ev, "title"))}</h4>
+            <div class="ev-badges">
+              ${tierBadge}
+              <span class="pill ${isSunset ? "pill-sunset" : isBeyondOnly ? "pill-beyond" : "pill-cat"}">${escapeHtml(catName)}</span>
+            </div>
           </div>
+          <p class="ev-summary ev-summary-clamp">${escapeHtml(tField(ev, "summary"))}</p>
         </div>
-        <h4 class="ev-title">${escapeHtml(tField(ev, "title"))}</h4>
-        <p class="ev-summary">${escapeHtml(tField(ev, "summary"))}</p>
-        ${commentary ? `<div class="ev-commentary"><strong>${escapeHtml(ui("commentary_prefix"))}</strong>${escapeHtml(commentary)}</div>` : ""}
-        <div class="ev-footer">
-          <div class="entity-chips">${orgChips}${modelChips}</div>
-          <div class="ev-sources">${sourcesHtml}</div>
-        </div>
+        <span class="ev-row-arrow" aria-hidden="true">→</span>
       </article>
     `;
   }
@@ -1876,6 +1846,50 @@
     showDrawer();
   }
 
+  function openEventDrawer(eventId) {
+    const ev = EVENTS_MAP[eventId];
+    if (!ev) return;
+    const catName = getCategoryLabel(ev.category);
+    const isSunset = ev.category === "sunset";
+    const commentary = tField(ev, "commentary");
+    const orgChips = (ev.orgs || [])
+      .map((oid) => {
+        const o = ORGS_MAP[oid];
+        if (!o) return "";
+        return `<button type="button" class="chip-btn" data-open-org="${escapeHtml(oid)}">${escapeHtml(tField(o, "name"))}</button>`;
+      })
+      .join("");
+    const modelChips = (ev.models || [])
+      .map((mid) => {
+        const m = MODELS_MAP[mid];
+        if (!m) return "";
+        return `<button type="button" class="chip-btn" data-open-model="${escapeHtml(mid)}">${statusDot(m.status)} ${escapeHtml(tField(m, "name"))}</button>`;
+      })
+      .join("");
+    const sourcesHtml = (ev.sources || [])
+      .map((s) => `<a href="${escapeHtml(s.url)}" target="_blank" rel="noopener noreferrer">↗ ${escapeHtml(s.title)}</a>`)
+      .join("");
+
+    document.getElementById("drawerKicker").textContent = `${ev.date} · ${tierLabel(ev.tier)}`;
+    document.getElementById("drawerBody").innerHTML = `
+      <div style="margin-bottom:14px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <span class="pill pill-${escapeHtml(ev.tier)}">${escapeHtml(tierLabel(ev.tier))}</span>
+          <span class="pill ${isSunset ? "pill-sunset" : "pill-cat"}">${escapeHtml(catName)}</span>
+        </div>
+        <button type="button" class="mini-hud-btn" data-locate-universe="ev:${escapeHtml(ev.id)}">${escapeHtml(ui("uni_focus_in_universe"))}</button>
+      </div>
+      <h3 style="margin:0 0 14px;font-size:20px;line-height:1.4;color:var(--text-primary);">${escapeHtml(tField(ev, "title"))}</h3>
+      <p style="margin:0 0 16px;font-size:14.5px;line-height:1.8;color:var(--text-secondary);">${escapeHtml(tField(ev, "summary"))}</p>
+      ${commentary ? `<div class="ev-commentary"><strong>${escapeHtml(ui("commentary_prefix"))}</strong>${escapeHtml(commentary)}</div>` : ""}
+      ${orgChips || modelChips ? `<div class="entity-chips" style="margin:18px 0;">${orgChips}${modelChips}</div>` : ""}
+      ${sourcesHtml ? `<h4 style="margin:20px 0 8px;font-size:13px;color:var(--text-muted);letter-spacing:0.06em;text-transform:uppercase;">${escapeHtml(ui("drawer_sources"))}</h4><div class="ev-sources">${sourcesHtml}</div>` : ""}
+    `;
+    activeDrawerHash = `event=${encodeURIComponent(ev.id)}`;
+    updateUrlHash(activeDrawerHash);
+    showDrawer();
+  }
+
   function openOrgDrawer(orgId) {
     const org = ORGS_MAP[orgId];
     if (!org) return;
@@ -2417,6 +2431,11 @@
       const orgDrawerTrigger = e.target.closest("[data-open-org]");
       if (orgDrawerTrigger) {
         openOrgDrawer(orgDrawerTrigger.dataset.openOrg);
+        return;
+      }
+      const eventTrigger = e.target.closest("[data-open-event]");
+      if (eventTrigger) {
+        openEventDrawer(eventTrigger.dataset.openEvent);
         return;
       }
       const orgSelectTrigger = e.target.closest("[data-select-org]");
