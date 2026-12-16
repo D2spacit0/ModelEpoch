@@ -1708,7 +1708,10 @@
       <div class="insight-card hud-box full-span radar-card">
         <div class="radar-card-head">
           <div>
-            <h4>📡 ${escapeHtml(ui("ins_radar_title"))}</h4>
+            <h4 class="radar-title-row">
+              <svg class="radar-title-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"/><path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5"/><circle cx="12" cy="12" r="2"/><path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"/><path d="M19.1 4.9C23 8.8 23 15.1 19.1 19"/></svg>
+              <span>${escapeHtml(ui("ins_radar_title"))}</span>
+            </h4>
             <p class="insight-sub">${escapeHtml(ui("ins_radar_sub", r.date || "—", r.added_models || 0, r.added_events || 0))}</p>
           </div>
           ${r.report_url ? `<a class="mini-hud-btn" href="${escapeHtml(r.report_url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(ui("ins_radar_full"))}</a>` : ""}
@@ -2154,11 +2157,14 @@
       btn.addEventListener("click", () => switchView(btn.dataset.view));
     });
 
+    const SUN_SVG = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.2M12 19.8V22M4.93 4.93l1.56 1.56M17.51 17.51l1.56 1.56M2 12h2.2M19.8 12H22M4.93 19.07l1.56-1.56M17.51 6.49l1.56-1.56"/></svg>';
+    const MOON_SVG = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+
     document.getElementById("themeToggle").addEventListener("click", () => {
       const root = document.documentElement;
       const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
       root.setAttribute("data-theme", next);
-      document.getElementById("themeIcon").textContent = next === "dark" ? "☀️" : "🌙";
+      document.getElementById("themeIcon").innerHTML = next === "dark" ? SUN_SVG : MOON_SVG;
     });
 
     document.getElementById("localeSelect").addEventListener("change", (e) => {

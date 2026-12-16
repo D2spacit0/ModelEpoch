@@ -615,46 +615,48 @@
       const isLight = hooks.getTheme() === "light";
       return isLight
         ? {
-            bgInner: "#faf8f3",
-            bgOuter: "#f1ede4",
-            starDust: "rgba(154, 111, 46, 0.25)",
-            ringStroke: "rgba(154, 111, 46, 0.2)",
-            ringOuterStroke: "rgba(154, 111, 46, 0.34)",
-            bezelTick: "rgba(24, 26, 32, 0.22)",
-            sectorLine: "rgba(24, 26, 32, 0.1)",
-            sectorText: "rgba(154, 111, 46, 0.85)",
-            ringLabel: "rgba(78, 84, 97, 0.72)",
-            gold: "#9a6f2e",
+            bgInner: "#faf6ee",
+            bgOuter: "#ede7da",
+            starDust: "rgba(154, 108, 42, 0.26)",
+            ringStroke: "rgba(154, 108, 42, 0.19)",
+            ringOuterStroke: "rgba(154, 108, 42, 0.38)",
+            bezelTick: "rgba(28, 25, 21, 0.2)",
+            bezelMajor: "rgba(154, 108, 42, 0.52)",
+            sectorLine: "rgba(28, 25, 21, 0.085)",
+            sectorText: "rgba(154, 108, 42, 0.88)",
+            ringLabel: "rgba(76, 74, 69, 0.76)",
+            gold: "#9a6c2a",
             silver: "#3c4352",
-            beyond: "#3e6b8a",
-            retired: "#a84856",
-            coreGlow: "rgba(154, 111, 46, 0.1)",
-            edgeBase: "rgba(154, 111, 46, 0.28)",
-            edgeHl: "#9a6f2e",
-            labelColor: "#181a20",
-            labelHalo: "rgba(246, 244, 239, 0.92)",
-            voidFill: "#f6f4ef",
+            beyond: "#3b6989",
+            retired: "#a54654",
+            coreGlow: "rgba(154, 108, 42, 0.11)",
+            edgeBase: "rgba(154, 108, 42, 0.28)",
+            edgeHl: "#9a6c2a",
+            labelColor: "#1a1917",
+            labelHalo: "rgba(242, 237, 227, 0.94)",
+            voidFill: "#f2ede3",
           }
         : {
-            bgInner: "#0b0d14",
+            bgInner: "#0d1018",
             bgOuter: "#050609",
-            starDust: "rgba(235, 224, 198, 0.7)",
-            ringStroke: "rgba(217, 184, 114, 0.13)",
-            ringOuterStroke: "rgba(217, 184, 114, 0.24)",
-            bezelTick: "rgba(217, 184, 114, 0.22)",
+            starDust: "rgba(237, 226, 200, 0.72)",
+            ringStroke: "rgba(223, 185, 111, 0.14)",
+            ringOuterStroke: "rgba(223, 185, 111, 0.28)",
+            bezelTick: "rgba(223, 185, 111, 0.2)",
+            bezelMajor: "rgba(237, 208, 146, 0.56)",
             sectorLine: "rgba(255, 255, 255, 0.06)",
-            sectorText: "rgba(217, 184, 114, 0.68)",
-            ringLabel: "rgba(164, 172, 185, 0.56)",
-            gold: "#e2c27a",
-            silver: "#d8dee9",
-            beyond: "#89b4d8",
-            retired: "#c7727d",
-            coreGlow: "rgba(217, 184, 114, 0.095)",
-            edgeBase: "rgba(217, 184, 114, 0.2)",
-            edgeHl: "#e2c27a",
-            labelColor: "#eceef2",
-            labelHalo: "rgba(6, 7, 11, 0.88)",
-            voidFill: "#06070b",
+            sectorText: "rgba(223, 185, 111, 0.72)",
+            ringLabel: "rgba(166, 174, 188, 0.58)",
+            gold: "#e5c378",
+            silver: "#dce2ed",
+            beyond: "#8eb3cf",
+            retired: "#ca747f",
+            coreGlow: "rgba(223, 185, 111, 0.11)",
+            edgeBase: "rgba(223, 185, 111, 0.21)",
+            edgeHl: "#edd092",
+            labelColor: "#eff1f5",
+            labelHalo: "rgba(6, 7, 10, 0.9)",
+            voidFill: "#06070a",
           };
     }
 
@@ -824,17 +826,25 @@
         ctx.fillText(`${rm.roman} · ${rm.year}`, lx, ly - 8);
       });
 
-      // 5. 最外层瑞士天文仪精密旋转刻度表圈
+      // 5. 最外层瑞士天文仪精密旋转双层刻度表圈
       const bezelRot = uiState.animClock * 0.008;
       ctx.save();
       ctx.rotate(bezelRot);
-      ctx.strokeStyle = pal.bezelTick;
-      ctx.lineWidth = 0.9 / uiState.scale;
+      // 极细外环边界线
+      ctx.beginPath();
+      ctx.arc(0, 0, BEZEL_R + 1.5, 0, Math.PI * 2);
+      ctx.strokeStyle = pal.ringStroke;
+      ctx.lineWidth = 0.75 / uiState.scale;
+      ctx.stroke();
+
       for (let i = 0; i < 180; i++) {
         const a = (i * 2 * Math.PI) / 180;
         const isMajor = i % 15 === 0;
-        const r1 = BEZEL_R - (isMajor ? 9 : 4);
+        const isMid = !isMajor && i % 5 === 0;
+        const r1 = BEZEL_R - (isMajor ? 10.5 : isMid ? 6.5 : 3.5);
         const r2 = BEZEL_R;
+        ctx.strokeStyle = isMajor ? pal.bezelMajor : pal.bezelTick;
+        ctx.lineWidth = (isMajor ? 1.25 : 0.8) / uiState.scale;
         ctx.beginPath();
         ctx.moveTo(Math.cos(a) * r1, Math.sin(a) * r1);
         ctx.lineTo(Math.cos(a) * r2, Math.sin(a) * r2);
