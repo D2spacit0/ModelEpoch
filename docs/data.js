@@ -8611,39 +8611,19 @@ window.MODEL_EPOCH_DATA = {
     }
   },
   "radar": {
-    "date": "2026-12-14",
-    "headline": "开源AI模型永久存档平台OpenFace上线",
-    "signals": [
-      {
-        "title": "OpenAI发布AI分子结构重构工具",
-        "insight": "OpenAI发布了使用AI重构分子结构的工具，该工具能从现有数据中预测分子行为。这项技术对于生物医药和材料科学领域具有突破性意义，因为它能加速药物发现和新型材料开发。",
-        "url": "https://openai.com/index/reconstructing-molecular-structures-with-ai"
-      },
-      {
-        "title": "Google更新SynthID检测器",
-        "insight": "Google AI发布了SynthID检测器的更新版本，提升了AI生成内容的溯源能力。这项安全工具对防止AI滥用、确保内容真实性至关重要，尤其在社交媒体和新闻传播中。",
-        "url": "https://blog.google/innovation-and-ai/technology/ai/new-updates-to-synthid-detector/"
-      },
-      {
-        "title": "OpenFace上线开源AI模型永久存档",
-        "insight": "OpenFace推出了永久存档开源AI模型的平台，旨在保护模型免受删除或下线的影响。这项举措在AI开源生态中具有里程碑意义，平衡了创新与长期可持续性。",
-        "url": "https://openface.co/"
-      },
-      {
-        "title": "Hugging Face实现S3到存储的PB级流式复制",
-        "insight": "Hugging Face实现了从Amazon S3到其存储的PB级流式复制，优化了开源模型分发效率。这项基础设施升级降低了模型部署成本，推动了AI社区协作。",
-        "url": "https://huggingface.co/blog/hf-s3ream"
-      }
-    ],
+    "date": "2026-12-16",
+    "headline": "",
+    "signals": [],
     "stats": {
-      "openrouter": 0,
-      "huggingface": 5,
+      "openrouter": 1,
+      "huggingface": 3,
       "rss": 18,
-      "hackernews": 9
+      "hackernews": 10
     },
-    "added_models": 1,
-    "added_events": 2,
-    "report_url": "https://github.com/D2spacit0/ModelEpoch/blob/main/data/radar/2026-12-14.md"
+    "added_models": 0,
+    "added_events": 0,
+    "updated_entities": 0,
+    "report_url": "https://github.com/D2spacit0/ModelEpoch/blob/main/data/radar/2026-12-16.md"
   },
   "benchmarks": {
     "meta": {
