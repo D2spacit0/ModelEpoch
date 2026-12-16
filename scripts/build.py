@@ -672,6 +672,18 @@ def load_radar_latest() -> dict[str, Any] | None:
     return data if isinstance(data, dict) else None
 
 
+def load_benchmarks() -> dict[str, Any] | None:
+    """读入前沿模型评测帕累托前沿快照（Artificial Analysis Intelligence Index vs. Cost）。"""
+    path = DATA_DIR / "benchmarks" / "frontier-scores.yaml"
+    if not path.exists():
+        return None
+    try:
+        data = yaml.safe_load(path.read_text(encoding="utf-8"))
+    except Exception:
+        return None
+    return data if isinstance(data, dict) else None
+
+
 def build_frontend_payload(
     epochs: list[dict],
     orgs: list[dict],
@@ -730,6 +742,7 @@ def build_frontend_payload(
         "events": clean_events,
         "locales": locales,
         "radar": load_radar_latest(),
+        "benchmarks": load_benchmarks(),
     }
 
 

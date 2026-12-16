@@ -840,6 +840,86 @@ def archive_radar_report(
     return md_path
 
 
+def sync_artificial_analysis_benchmarks() -> bool:
+    """若配置了 AA_API_KEY，自动从 Artificial Analysis v2 API 拉取最新智能指数与成本快照。"""
+    aa_key = os.environ.get("AA_API_KEY", "").strip()
+    if not aa_key:
+        return False
+
+    req = urllib.request.Request(
+        "https://artificialanalysis.ai/api/v2/data/llms/models",
+        headers={"x-api-key": aa_key, "Authorization": f"Bearer {aa_key}", "User-Agent": HEADERS["User-Agent"]},
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=25) as resp:
+            payload = json.loads(resp.read().decode("utf-8"))
+    except Exception as exc:
+        print(f"[WARN] Artificial Analysis 跑分同步跳过: {mask_secret(str(exc), aa_key)}", file=sys.stderr)
+        return False
+
+    raw_models = payload.get("data") if isinstance(payload, dict) else payload
+    if not isinstance(raw_models, list) or not raw_models:
+        return False
+
+    creator_map = {
+        "openai": "openai", "anthropic": "anthropic", "google": "google-deepmind",
+        "deepseek": "deepseek", "alibaba": "alibaba-qwen", "qwen": "alibaba-qwen",
+        "moonshot": "moonshot", "zhipu": "zhipu", "z-ai": "zhipu", "minimax": "minimax",
+        "meta": "meta", "xai": "xai", "mistral": "mistral", "amazon": "amazon",
+        "nvidia": "nvidia", "tencent": "tencent", "thinking": "thinking-machines",
+    }
+
+    parsed: list[dict[str, Any]] = []
+    for item in raw_models:
+        if not isinstance(item, dict):
+            continue
+        evals = item.get("evaluations") or {}
+        pricing = item.get("pricing") or {}
+        score = evals.get("artificial_analysis_intelligence_index") or item.get("intelligence_index")
+        cost = pricing.get("price_1m_blended_3_to_1") or pricing.get("blended_price")
+        if not isinstance(score, (int, float)) or not isinstance(cost, (int, float)) or score <= 0 or cost <= 0:
+            continue
+        creator = item.get("model_creator") or {}
+        c_name = str(creator.get("name") or creator.get("slug") or "Other").strip()
+        c_low = c_name.lower()
+        org_id = next((v for k, v in creator_map.items() if k in c_low), "oss-community")
+        parsed.append({
+            "name": str(item.get("name") or item.get("slug") or "").strip(),
+            "org": org_id,
+            "org_label": c_name,
+            "score": round(float(score), 1),
+            "cost": round(float(cost), 3),
+            "openness": "open-weights" if item.get("is_open_weights") else "closed",
+        })
+
+    if len(parsed) < 8:
+        return False
+
+    parsed.sort(key=lambda x: x["score"], reverse=True)
+    top_items = parsed[:30]
+    bench_dir = DATA_DIR / "benchmarks"
+    bench_dir.mkdir(parents=True, exist_ok=True)
+    out = {
+        "meta": {
+            "source": "Artificial Analysis",
+            "source_url": "https://artificialanalysis.ai/leaderboards/models",
+            "updated": dt.date.today().isoformat(),
+            "metric_y": "Artificial Analysis Intelligence Index",
+            "metric_x": "混合调用成本（美元/百万 Token，对数刻度）",
+            "metric_x_en": "Blended Price (USD / 1M Tokens, Log Scale)",
+            "sweet_spot": {"min_score": 35, "max_cost": 1.8},
+        },
+        "models": top_items,
+    }
+    (bench_dir / "frontier-scores.yaml").write_text(
+        "# Auto-synced from Artificial Analysis API v2\n\n"
+        + yaml.safe_dump(out, allow_unicode=True, sort_keys=False),
+        encoding="utf-8",
+    )
+    print(f"[OK] 已从 Artificial Analysis 同步 {len(top_items)} 款前沿模型跑分")
+    return True
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="ModelEpoch 四路全维度情报雷达")
     parser.add_argument("--days", type=int, default=10, help="回溯扫描天数（默认 10 天）")
@@ -856,6 +936,7 @@ def main() -> int:
     rss_news = scan_rss_feeds(since_dt, known_urls)
     hn_topics = scan_hackernews(since_dt, known_urls)
 
+    sync_artificial_analysis_benchmarks()
     curated = generate_ai_curated_entries(or_models, hf_models, rss_news, hn_topics) if args.ai_draft else None
     added = (0, 0)
     if curated and args.apply:

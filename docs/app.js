@@ -174,6 +174,15 @@
       kpi_models: "收录模型",
       kpi_events: "编年里程碑",
       kpi_orgs: "全球实验室",
+      bench_title: "前沿模型智能指数 vs 成本（帕累托前沿）",
+      bench_sub: (src, dt, n) => `数据源：${src}（${dt} · ${n} 款模型）· 虚线为同价位最优前沿，点击节点直达模型档案`,
+      bench_all: "全部",
+      bench_frontier: "仅前沿",
+      bench_open: "开源权重",
+      bench_closed: "闭源旗舰",
+      bench_sweet: "高性价比甜点区",
+      bench_pareto_tag: "帕累托前沿",
+      bench_click_hint: "点击查看模型完整档案 ↗",
       drawer_model_kicker: "MODEL ARCHIVE · 模型生命周期档案",
       drawer_org_kicker: "LAB DOSSIER · 全球机构档案",
       drawer_org_label: "研发机构：",
@@ -384,6 +393,15 @@
       kpi_models: "Tracked Models",
       kpi_events: "Milestones",
       kpi_orgs: "Global Labs",
+      bench_title: "Frontier Intelligence Index vs. Cost (Pareto Frontier)",
+      bench_sub: (src, dt, n) => `Source: ${src} (${dt} · ${n} models) · Dotted line marks Pareto-optimal frontier; click a node for dossier`,
+      bench_all: "All",
+      bench_frontier: "Frontier",
+      bench_open: "Open-Weights",
+      bench_closed: "Proprietary",
+      bench_sweet: "Value Sweet Spot",
+      bench_pareto_tag: "Pareto Frontier",
+      bench_click_hint: "Click to inspect model dossier ↗",
       drawer_model_kicker: "MODEL ARCHIVE · LIFECYCLE DOSSIER",
       drawer_org_kicker: "LAB DOSSIER · ORGANIZATION PROFILE",
       drawer_org_label: "Developer: ",
@@ -439,6 +457,7 @@
     sidebarOnlyS: false,
     sidebarDock: "left",
     sidebarCollapsed: true,
+    benchFilter: "all",
     activeEventId: null,
     lcTrack: "ALL",
     lcStatus: "ALL",
@@ -1684,6 +1703,185 @@
 
   /* ================= 视图 4：演进洞察 ================= */
 
+  const BENCH_ORG_COLORS = {
+    openai: "#e2e8f0",
+    anthropic: "#d97757",
+    "google-deepmind": "#34d399",
+    deepseek: "#3b82f6",
+    minimax: "#ec4899",
+    "alibaba-qwen": "#f97316",
+    moonshot: "#38bdf8",
+    meta: "#60a5fa",
+    zhipu: "#3b82f6",
+    xai: "#a78bfa",
+    mistral: "#ef4444",
+    nvidia: "#84cc16",
+    amazon: "#f59e0b",
+    tencent: "#38bdf8",
+    "thinking-machines": "#94a3b8",
+    "oss-community": "#7c8ea6",
+  };
+
+  function computeParetoIds(items) {
+    const sorted = [...items].sort((a, b) => a.cost - b.cost || b.score - a.score);
+    const frontier = [];
+    let bestScore = -Infinity;
+    for (const m of sorted) {
+      if (m.score > bestScore) {
+        frontier.push(m);
+        bestScore = m.score;
+      }
+    }
+    return frontier;
+  }
+
+  function buildBenchCardHtml() {
+    const bench = DATA.benchmarks;
+    if (!bench || !Array.isArray(bench.models) || !bench.models.length) return "";
+    const meta = bench.meta || {};
+    const allModels = bench.models;
+    const paretoList = computeParetoIds(allModels);
+    const paretoNames = new Set(paretoList.map((m) => m.name));
+
+    const filtered = allModels.filter((m) => {
+      if (state.benchFilter === "frontier") return paretoNames.has(m.name);
+      if (state.benchFilter === "open") return m.openness !== "closed";
+      if (state.benchFilter === "closed") return m.openness === "closed";
+      return true;
+    });
+
+    const W = 1040;
+    const H = 400;
+    const padL = 56;
+    const padR = 32;
+    const padT = 24;
+    const padB = 54;
+    const plotW = W - padL - padR;
+    const plotH = H - padT - padB;
+
+    const minCost = 0.068;
+    const maxCost = 44;
+    const logMin = Math.log10(minCost);
+    const logMax = Math.log10(maxCost);
+    const maxScore = 70;
+
+    const xOf = (c) => padL + ((Math.log10(Math.max(minCost, Math.min(maxCost, c))) - logMin) / (logMax - logMin)) * plotW;
+    const yOf = (s) => padT + (1 - Math.max(0, Math.min(maxScore, s)) / maxScore) * plotH;
+
+    const yTicks = [0, 10, 20, 30, 40, 50, 60, 70];
+    const xTicks = [0.08, 0.1, 0.2, 0.3, 0.5, 0.8, 1, 2, 3, 5, 8, 10, 20, 40];
+
+    const sweet = meta.sweet_spot || { min_score: 35, max_cost: 1.8 };
+    const swX = padL;
+    const swW = Math.max(0, xOf(sweet.max_cost) - padL);
+    const swY = padT;
+    const swH = Math.max(0, yOf(sweet.min_score) - padT);
+
+    const gridSvg = yTicks
+      .map((y) => {
+        const py = yOf(y).toFixed(1);
+        return `
+          <line x1="${padL}" y1="${py}" x2="${W - padR}" y2="${py}" class="bench-grid-line" />
+          <text x="${padL - 10}" y="${py}" text-anchor="end" dominant-baseline="middle" class="bench-axis-tick">${y}</text>
+        `;
+      })
+      .join("");
+
+    const xTicksSvg = xTicks
+      .map((c) => {
+        const px = xOf(c).toFixed(1);
+        return `
+          <line x1="${px}" y1="${H - padB}" x2="${px}" y2="${H - padB + 5}" class="bench-tick-mark" />
+          <text x="${px}" y="${H - padB + 19}" text-anchor="middle" class="bench-axis-tick">$${c}</text>
+        `;
+      })
+      .join("");
+
+    const paretoVisible = computeParetoIds(filtered);
+    const paretoPoints = paretoVisible.map((m) => `${xOf(m.cost).toFixed(1)},${yOf(m.score).toFixed(1)}`).join(" ");
+
+    const isLight = document.documentElement.getAttribute("data-theme") === "light";
+    const nodesSvg = filtered
+      .map((m, idx) => {
+        const cx = xOf(m.cost);
+        const cy = yOf(m.score);
+        const isPareto = paretoNames.has(m.name);
+        let fill = BENCH_ORG_COLORS[m.org] || "#60a5fa";
+        if (m.org === "openai" && isLight) fill = "#18181b";
+        const r = isPareto ? 6.2 : 5.2;
+
+        const pos = m.label_pos || "right";
+        let lx = cx + 9;
+        let ly = cy + 0.5;
+        let anchor = "start";
+        if (pos === "left") { lx = cx - 9; anchor = "end"; }
+        else if (pos === "left-top") { lx = cx - 8; ly = cy - 9; anchor = "end"; }
+        else if (pos === "left-bottom") { lx = cx - 8; ly = cy + 12; anchor = "end"; }
+        else if (pos === "right-top") { lx = cx + 8; ly = cy - 9; anchor = "start"; }
+        else if (pos === "right-bottom") { lx = cx + 8; ly = cy + 12; anchor = "start"; }
+        else if (pos === "bottom") { lx = cx; ly = cy + 16; anchor = "middle"; }
+        else if (pos === "top") { lx = cx; ly = cy - 12; anchor = "middle"; }
+        if (lx > W - padR - 18 && anchor === "start") { lx = cx - 9; anchor = "end"; }
+
+        const hasModel = m.model_id && MODELS_MAP[m.model_id];
+        return `
+          <g class="bench-node ${isPareto ? "is-pareto" : ""} ${hasModel ? "is-clickable" : ""}"
+             data-bench-idx="${idx}"
+             data-bench-name="${escapeHtml(m.name)}"
+             data-bench-org="${escapeHtml(m.org_label || m.org)}"
+             data-bench-score="${escapeHtml(m.score)}"
+             data-bench-cost="${escapeHtml(m.cost)}"
+             data-bench-pareto="${isPareto ? "1" : "0"}"
+             ${hasModel ? `data-open-model="${escapeHtml(m.model_id)}"` : ""}>
+            ${isPareto ? `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${(r + 4.5).toFixed(1)}" fill="${fill}" opacity="0.18" class="bench-halo" />` : ""}
+            <circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${r}" fill="${fill}" class="bench-dot" />
+            <text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="${anchor}" dominant-baseline="middle" class="bench-label ${isPareto ? "is-pareto" : ""}">${escapeHtml(m.name)}</text>
+          </g>
+        `;
+      })
+      .join("");
+
+    const xAxisTitle = state.locale === "en" ? (meta.metric_x_en || "Cost per Task (USD, Log Scale)") : (meta.metric_x || "单任务成本（美元，对数刻度）");
+    const yAxisTitle = meta.metric_y || "Artificial Analysis Intelligence Index";
+
+    const filterBtns = [
+      { k: "all", lbl: ui("bench_all") },
+      { k: "frontier", lbl: ui("bench_frontier") },
+      { k: "open", lbl: ui("bench_open") },
+      { k: "closed", lbl: ui("bench_closed") },
+    ]
+      .map((f) => `<button type="button" class="seg-btn ${state.benchFilter === f.k ? "active" : ""}" data-bench-filter="${f.k}">${escapeHtml(f.lbl)}</button>`)
+      .join("");
+
+    return `
+      <div class="insight-card hud-box full-span bench-card">
+        <div class="bench-card-head">
+          <div>
+            <h4>${escapeHtml(ui("bench_title"))}</h4>
+            <p class="insight-sub">${escapeHtml(ui("bench_sub", meta.source || "Artificial Analysis", meta.updated || "—", allModels.length))}</p>
+          </div>
+          <div class="bench-head-actions">
+            <div class="segmented-group" id="benchFilterGroup" role="group">${filterBtns}</div>
+            ${meta.source_url ? `<a class="mini-hud-btn" href="${escapeHtml(meta.source_url)}" target="_blank" rel="noopener noreferrer">Artificial Analysis ↗</a>` : ""}
+          </div>
+        </div>
+        <div class="bench-svg-wrap">
+          <svg id="benchParetoSvg" class="bench-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${escapeHtml(ui("bench_title"))}">
+            <rect x="${swX}" y="${swY}" width="${swW.toFixed(1)}" height="${swH.toFixed(1)}" class="bench-sweet-rect" rx="4" />
+            <text x="${(swX + 12).toFixed(1)}" y="${(swY + 18).toFixed(1)}" class="bench-sweet-label">${escapeHtml(ui("bench_sweet"))}</text>
+            ${gridSvg}
+            <line x1="${padL}" y1="${H - padB}" x2="${W - padR}" y2="${H - padB}" class="bench-axis-line" />
+            ${xTicksSvg}
+            ${paretoVisible.length > 1 ? `<polyline points="${paretoPoints}" fill="none" class="bench-pareto-line" />` : ""}
+            ${nodesSvg}
+            <text x="${((padL + W - padR) / 2).toFixed(1)}" y="${H - 8}" text-anchor="middle" class="bench-axis-title">${escapeHtml(xAxisTitle)}</text>
+            <text x="16" y="${((padT + H - padB) / 2).toFixed(1)}" text-anchor="middle" transform="rotate(-90 16 ${((padT + H - padB) / 2).toFixed(1)})" class="bench-axis-title">${escapeHtml(yAxisTitle)}</text>
+          </svg>
+        </div>
+      </div>
+    `;
+  }
+
   function buildRadarCardHtml() {
     const r = DATA.radar;
     if (!r) return "";
@@ -1815,6 +2013,8 @@
 
     grid.innerHTML = `
       ${bentoKpiHtml}
+
+      ${buildBenchCardHtml()}
 
       ${buildRadarCardHtml()}
 
@@ -2225,6 +2425,7 @@
       const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
       root.setAttribute("data-theme", next);
       document.getElementById("themeIcon").innerHTML = next === "dark" ? SUN_SVG : MOON_SVG;
+      if (state.view === "insights") renderInsights();
     });
 
     document.getElementById("localeSelect").addEventListener("change", (e) => {
@@ -2280,6 +2481,33 @@
 
     const sidebarBody = document.getElementById("chronoSidebarBody");
     const tooltip = document.getElementById("radarTooltip");
+
+    const insightsGridEl = document.getElementById("insightsGrid");
+    if (insightsGridEl) {
+      insightsGridEl.addEventListener("mousemove", (e) => {
+        const bNode = e.target.closest(".bench-node");
+        if (!bNode) {
+          tooltip.classList.add("hidden");
+          return;
+        }
+        const isPareto = bNode.dataset.benchPareto === "1";
+        const clickable = bNode.classList.contains("is-clickable");
+        tooltip.innerHTML = `
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:4px;">
+            <strong style="color:var(--text-primary);font-size:13px;">${escapeHtml(bNode.dataset.benchName)}</strong>
+            ${isPareto ? `<span class="pill pill-S">${escapeHtml(ui("bench_pareto_tag"))}</span>` : ""}
+          </div>
+          <div style="font-size:12px;color:var(--text-secondary);font-family:JetBrains Mono,monospace;">
+            ${escapeHtml(bNode.dataset.benchOrg)} · Index <strong style="color:var(--accent-gold);">${escapeHtml(bNode.dataset.benchScore)}</strong> · $${escapeHtml(bNode.dataset.benchCost)}
+          </div>
+          ${clickable ? `<div style="margin-top:5px;font-size:11px;color:var(--accent-gold);">${escapeHtml(ui("bench_click_hint"))}</div>` : ""}
+        `;
+        tooltip.style.left = `${Math.min(window.innerWidth - 310, e.clientX + 16)}px`;
+        tooltip.style.top = `${Math.max(12, e.clientY - 14)}px`;
+        tooltip.classList.remove("hidden");
+      });
+      insightsGridEl.addEventListener("mouseleave", () => tooltip.classList.add("hidden"));
+    }
 
     sidebarBody.addEventListener("mouseover", (e) => {
       const pt = e.target.closest(".radar-node-point");
@@ -2492,6 +2720,12 @@
       const eventTrigger = e.target.closest("[data-open-event]");
       if (eventTrigger) {
         openEventDrawer(eventTrigger.dataset.openEvent);
+        return;
+      }
+      const benchFilterBtn = e.target.closest("[data-bench-filter]");
+      if (benchFilterBtn) {
+        state.benchFilter = benchFilterBtn.dataset.benchFilter;
+        renderInsights();
         return;
       }
       const orgSelectTrigger = e.target.closest("[data-select-org]");

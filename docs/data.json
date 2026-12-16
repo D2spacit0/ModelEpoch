@@ -8643,5 +8643,292 @@
     "added_models": 1,
     "added_events": 2,
     "report_url": "https://github.com/D2spacit0/ModelEpoch/blob/main/data/radar/2026-12-14.md"
+  },
+  "benchmarks": {
+    "meta": {
+      "source": "Artificial Analysis",
+      "source_url": "https://artificialanalysis.ai/leaderboards/models",
+      "updated": "2026-12-16",
+      "metric_y": "Artificial Analysis Intelligence Index",
+      "metric_x": "单任务成本（美元，对数刻度）",
+      "metric_x_en": "Cost per Task (USD, Log Scale)",
+      "sweet_spot": {
+        "min_score": 35,
+        "max_cost": 1.8
+      }
+    },
+    "models": [
+      {
+        "name": "Claude Fable 5.2 (max)",
+        "org": "anthropic",
+        "org_label": "Anthropic",
+        "score": 64.8,
+        "cost": 26.5,
+        "openness": "closed",
+        "model_id": "anthropic/claude-fable-5-2",
+        "label_pos": "bottom"
+      },
+      {
+        "name": "GPT-6.3 Astra (max)",
+        "org": "openai",
+        "org_label": "OpenAI",
+        "score": 64.2,
+        "cost": 6.1,
+        "openness": "closed",
+        "model_id": "openai/gpt-6.3-astra",
+        "label_pos": "right-top"
+      },
+      {
+        "name": "Gemini 4 Neon (xhigh)",
+        "org": "google-deepmind",
+        "org_label": "Google",
+        "score": 61.6,
+        "cost": 6.45,
+        "openness": "closed",
+        "label_pos": "left-bottom"
+      },
+      {
+        "name": "Gemini 4 Carbon (high)",
+        "org": "google-deepmind",
+        "org_label": "Google",
+        "score": 60.2,
+        "cost": 7.75,
+        "openness": "closed",
+        "model_id": "google-deepmind/gemini-4-carbon",
+        "label_pos": "right-top"
+      },
+      {
+        "name": "Claude Opus 5.5 (max)",
+        "org": "anthropic",
+        "org_label": "Anthropic",
+        "score": 59.1,
+        "cost": 10.1,
+        "openness": "closed",
+        "model_id": "anthropic/claude-5-5",
+        "label_pos": "right"
+      },
+      {
+        "name": "GPT-6.2 Sol (max)",
+        "org": "openai",
+        "org_label": "OpenAI",
+        "score": 57.3,
+        "cost": 1.02,
+        "openness": "closed",
+        "model_id": "openai/gpt-6.2",
+        "label_pos": "left-top"
+      },
+      {
+        "name": "Claude Sonnet 5.5 (max)",
+        "org": "anthropic",
+        "org_label": "Anthropic",
+        "score": 54.7,
+        "cost": 10.1,
+        "openness": "closed",
+        "model_id": "anthropic/claude-5-5",
+        "label_pos": "right"
+      },
+      {
+        "name": "Gemini 4 Hydrogen (xhigh)",
+        "org": "google-deepmind",
+        "org_label": "Google",
+        "score": 54.1,
+        "cost": 3.15,
+        "openness": "closed",
+        "label_pos": "right"
+      },
+      {
+        "name": "GPT-6.1 Terra (max)",
+        "org": "openai",
+        "org_label": "OpenAI",
+        "score": 51.3,
+        "cost": 0.96,
+        "openness": "closed",
+        "model_id": "openai/gpt-6.1",
+        "label_pos": "right"
+      },
+      {
+        "name": "MiniMax-M4 (max)",
+        "org": "minimax",
+        "org_label": "MiniMax",
+        "score": 46.7,
+        "cost": 1.75,
+        "openness": "open-weights",
+        "model_id": "minimax/minimax-m4",
+        "label_pos": "right-top"
+      },
+      {
+        "name": "Kimi K3.1 Pro",
+        "org": "moonshot",
+        "org_label": "Moonshot",
+        "score": 46.5,
+        "cost": 3.7,
+        "openness": "open-weights",
+        "model_id": "moonshot/kimi-k3",
+        "label_pos": "right"
+      },
+      {
+        "name": "Muse Wonder (max)",
+        "org": "meta",
+        "org_label": "Meta",
+        "score": 43.8,
+        "cost": 6.9,
+        "openness": "open-weights",
+        "label_pos": "right"
+      },
+      {
+        "name": "Qwen4 Max",
+        "org": "alibaba-qwen",
+        "org_label": "Alibaba Qwen",
+        "score": 42.6,
+        "cost": 3.25,
+        "openness": "closed",
+        "model_id": "alibaba-qwen/qwen4-max",
+        "label_pos": "left-top"
+      },
+      {
+        "name": "GLM-5.4 (max)",
+        "org": "zhipu",
+        "org_label": "Zhipu AI",
+        "score": 41.6,
+        "cost": 5.1,
+        "openness": "open-weights",
+        "model_id": "zhipu/glm-5-4",
+        "label_pos": "bottom"
+      },
+      {
+        "name": "Muse Ember 1.1 (max)",
+        "org": "meta",
+        "org_label": "Meta",
+        "score": 40.7,
+        "cost": 0.077,
+        "openness": "open-weights",
+        "label_pos": "right-bottom"
+      },
+      {
+        "name": "DeepSeek V4.1 Flash 1214 (max)",
+        "org": "deepseek",
+        "org_label": "DeepSeek",
+        "score": 40.6,
+        "cost": 0.86,
+        "openness": "open-weights",
+        "model_id": "deepseek/deepseek-v4-1-flash",
+        "label_pos": "left-top"
+      },
+      {
+        "name": "Amazon Ergo",
+        "org": "amazon",
+        "org_label": "Amazon",
+        "score": 38.0,
+        "cost": 1.68,
+        "openness": "closed",
+        "label_pos": "left"
+      },
+      {
+        "name": "Claude Haiku 5.5 (max)",
+        "org": "anthropic",
+        "org_label": "Anthropic",
+        "score": 36.4,
+        "cost": 1.88,
+        "openness": "closed",
+        "model_id": "anthropic/claude-5-5",
+        "label_pos": "right"
+      },
+      {
+        "name": "Grok 4.7 (xhigh)",
+        "org": "xai",
+        "org_label": "xAI",
+        "score": 35.4,
+        "cost": 12.4,
+        "openness": "closed",
+        "model_id": "xai/grok-4-7",
+        "label_pos": "right"
+      },
+      {
+        "name": "Tencent Hy4",
+        "org": "tencent",
+        "org_label": "Tencent",
+        "score": 34.4,
+        "cost": 1.03,
+        "openness": "open-weights",
+        "label_pos": "right"
+      },
+      {
+        "name": "Ling 3.2 Flash",
+        "org": "oss-community",
+        "org_label": "InclusionAI",
+        "score": 32.6,
+        "cost": 0.77,
+        "openness": "open-weights",
+        "label_pos": "left-top"
+      },
+      {
+        "name": "Inkling 2 Small",
+        "org": "thinking-machines",
+        "org_label": "Thinking Machines",
+        "score": 30.6,
+        "cost": 1.18,
+        "openness": "closed",
+        "model_id": "thinking-machines/inkling",
+        "label_pos": "right"
+      },
+      {
+        "name": "GPT-6 Luna (max)",
+        "org": "openai",
+        "org_label": "OpenAI",
+        "score": 27.8,
+        "cost": 0.205,
+        "openness": "closed",
+        "model_id": "openai/gpt-6-astra",
+        "label_pos": "right"
+      },
+      {
+        "name": "Mistral Large 4 (high)",
+        "org": "mistral",
+        "org_label": "Mistral",
+        "score": 26.1,
+        "cost": 2.06,
+        "openness": "open-weights",
+        "model_id": "mistral/mistral-large-4",
+        "label_pos": "right"
+      },
+      {
+        "name": "Qwen4 35B A3B (xhigh)",
+        "org": "alibaba-qwen",
+        "org_label": "Alibaba Qwen",
+        "score": 24.7,
+        "cost": 0.55,
+        "openness": "open-weights",
+        "model_id": "alibaba-qwen/qwen4-35b-a3b",
+        "label_pos": "bottom"
+      },
+      {
+        "name": "Solar Mini 4.5",
+        "org": "oss-community",
+        "org_label": "Upstage",
+        "score": 24.4,
+        "cost": 1.02,
+        "openness": "closed",
+        "label_pos": "right"
+      },
+      {
+        "name": "Beam 1.0",
+        "org": "oss-community",
+        "org_label": "Beam",
+        "score": 17.6,
+        "cost": 0.285,
+        "openness": "open-weights",
+        "label_pos": "right"
+      },
+      {
+        "name": "Nemotron 3.5 Super VL",
+        "org": "nvidia",
+        "org_label": "NVIDIA",
+        "score": 13.6,
+        "cost": 0.51,
+        "openness": "open-weights",
+        "model_id": "nvidia/nemotron-3-5-vl",
+        "label_pos": "right"
+      }
+    ]
   }
 }

@@ -48,6 +48,7 @@ jobs:
           RADAR_LLM_API_KEY: ${{ secrets.RADAR_LLM_API_KEY }}
           RADAR_LLM_BASE_URL: ${{ secrets.RADAR_LLM_BASE_URL }}
           RADAR_LLM_MODEL: ${{ secrets.RADAR_LLM_MODEL }}
+          AA_API_KEY: ${{ secrets.AA_API_KEY }}
         run: |
           DAYS="${{ github.event.inputs.days || '7' }}"
           python scripts/radar.py --days "$DAYS" --ai-draft --apply --out radar_report.md
@@ -63,8 +64,8 @@ jobs:
             exit 0
           fi
 
-          # 每 2 小时高频巡检防刷屏：定时任务下，若今日已归档且本次无新模型/新事件入库，则静默跳过提交
-          HAS_CHRONICLE=$(git status --porcelain data/models/ data/events/ data/locales/)
+          # 每 2 小时高频巡检防刷屏：定时任务下，若今日已归档且本次无新模型/新事件/新跑分更新，则静默跳过提交
+          HAS_CHRONICLE=$(git status --porcelain data/models/ data/events/ data/locales/ data/benchmarks/)
           IS_NEW_DAY=$(git status --porcelain "data/radar/${TODAY}.md" | grep '^??' || true)
           if [ "${{ github.event_name }}" = "schedule" ] && [ -z "$HAS_CHRONICLE" ] && [ -z "$IS_NEW_DAY" ]; then
             echo "[INFO] 今日简报已归档且本轮 2 小时巡检无新增模型或事件，跳过重复提交。"
