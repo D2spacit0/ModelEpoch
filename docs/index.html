@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" />
-  <link rel="stylesheet" href="./styles.css?v=62eba265" />
+  <link rel="stylesheet" href="./styles.css?v=20128cca" />
 </head>
 <body data-active-view="universe">
   <div class="ambient-bg" aria-hidden="true"></div>
@@ -75,24 +75,6 @@
         <div class="uni-subline" id="uniStatsLine"></div>
       </div>
 
-      <!-- 右上极简磨砂玻璃控制胶囊 -->
-      <div class="uni-floating-controls">
-        <div class="glass-pill-group" id="uniModeGroup" role="group">
-          <button type="button" class="pill-tab active" data-umode="turning" data-i18n="uni_mode_turning">重大拐点</button>
-          <button type="button" class="pill-tab" data-umode="all" data-i18n="uni_mode_all">全星盘</button>
-          <button type="button" class="pill-tab" data-umode="lineage" data-i18n="uni_mode_lineage">代际传承</button>
-          <button type="button" class="pill-tab" data-umode="retired" data-i18n="uni_mode_retired">退役星碑</button>
-        </div>
-
-        <select id="uniOrgSelect" class="glass-select" aria-label="Focus Lab"></select>
-
-        <div class="glass-icon-cluster">
-          <button id="uniZoomIn" type="button" class="glass-icon-btn" title="放大">+</button>
-          <button id="uniZoomOut" type="button" class="glass-icon-btn" title="缩小">−</button>
-          <button id="uniResetView" type="button" class="glass-icon-btn reset-txt" data-i18n="uni_reset">复位</button>
-        </div>
-      </div>
-
       <!-- 悬停轻量浮标 -->
       <div id="uniHoverTip" class="uni-hover-tip hidden" role="tooltip"></div>
 
@@ -108,20 +90,40 @@
         <div id="uniInspectorBody" class="uni-inspector-body"></div>
       </aside>
 
-      <!-- 底部居中悬浮：极简超薄推演细条 -->
-      <div class="uni-floating-dock">
-        <div class="uni-dock-controls">
-          <button id="uniPlayBtn" type="button" class="gold-play-btn">▶ <span data-i18n="uni_play">推演十年</span></button>
-          <button id="uniReplayBtn" type="button" class="glass-icon-btn" title="从 2017 重演">⟲</button>
-          <button id="uniSpeedBtn" type="button" class="glass-icon-btn">1×</button>
+      <!-- 底部居中一体化精密控制台（释放右上角 90% 纯净星图空间） -->
+      <div class="uni-floating-dock uni-command-dock">
+        <div class="uni-dock-top">
+          <div class="uni-dock-controls">
+            <button id="uniPlayBtn" type="button" class="gold-play-btn">▶ <span data-i18n="uni_play">推演十年</span></button>
+            <button id="uniReplayBtn" type="button" class="glass-icon-btn" title="从 2017 重演">⟲</button>
+            <button id="uniSpeedBtn" type="button" class="glass-icon-btn">1×</button>
+          </div>
+
+          <div class="uni-scrubber-wrap">
+            <div class="uni-scrubber-meta">
+              <span id="uniCurrentDate" class="uni-date-readout">2026-12</span>
+              <span id="uniCurrentEpoch" class="uni-epoch-readout"></span>
+            </div>
+            <input id="uniTimeSlider" class="uni-time-slider" type="range" min="0" max="1000" value="1000" aria-label="Timeline Progress" />
+          </div>
         </div>
 
-        <div class="uni-scrubber-wrap">
-          <div class="uni-scrubber-meta">
-            <span id="uniCurrentDate" class="uni-date-readout">2026-12</span>
-            <span id="uniCurrentEpoch" class="uni-epoch-readout"></span>
+        <div class="uni-dock-bottom">
+          <div class="glass-pill-group" id="uniModeGroup" role="group">
+            <button type="button" class="pill-tab active" data-umode="turning" data-i18n="uni_mode_turning">重大拐点</button>
+            <button type="button" class="pill-tab" data-umode="all" data-i18n="uni_mode_all">全星盘</button>
+            <button type="button" class="pill-tab" data-umode="lineage" data-i18n="uni_mode_lineage">代际传承</button>
+            <button type="button" class="pill-tab" data-umode="retired" data-i18n="uni_mode_retired">退役星碑</button>
           </div>
-          <input id="uniTimeSlider" class="uni-time-slider" type="range" min="0" max="1000" value="1000" aria-label="Timeline Progress" />
+
+          <div class="uni-dock-tools">
+            <select id="uniOrgSelect" class="glass-select" aria-label="Focus Lab"></select>
+            <div class="glass-icon-cluster">
+              <button id="uniZoomIn" type="button" class="glass-icon-btn" title="放大">+</button>
+              <button id="uniZoomOut" type="button" class="glass-icon-btn" title="缩小">−</button>
+              <button id="uniResetView" type="button" class="glass-icon-btn reset-txt" data-i18n="uni_reset">复位</button>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -132,39 +134,52 @@
     <!-- 极简单行全局史料状态条 -->
     <div class="compact-status-strip" id="compactStatusStrip"></div>
 
-    <!-- 视图 1：编年时间线 -->
+    <!-- 视图 1：编年时间线（大年份吸顶 + 大小节奏画廊 + 折叠筛选） -->
     <section id="view-chronicle" class="view-panel" role="tabpanel">
-      <!-- 单行横向时代断代胶囊条（选中才展开断代导言） -->
-      <div id="epochRibbon" class="epoch-strip"></div>
-      <div id="activeEpochDetail" class="epoch-detail-card hidden"></div>
-
-      <!-- 极简紧凑单行筛选控制台 -->
-      <div class="compact-toolbar">
-        <div class="segmented-group" id="trackModeGroup" role="group">
-          <button type="button" class="seg-btn active" data-track="all" data-i18n="track_all">全部</button>
-          <button type="button" class="seg-btn" data-track="llm" data-i18n="track_llm">大模型</button>
-          <button type="button" class="seg-btn" data-track="beyond-llm" data-i18n="track_beyond">跨模态</button>
-          <button type="button" class="seg-btn" data-track="split" data-i18n="track_split">双轨</button>
+      <div class="chronicle-hero">
+        <div class="chronicle-hero-text">
+          <div class="hero-kicker">CHRONICLE · 2017 — 2026</div>
+          <h2 class="chronicle-hero-title" data-i18n="nav_chronicle">编年时间线</h2>
         </div>
-
-        <div class="segmented-group" id="tierGroup" role="group">
-          <button type="button" class="seg-btn active" data-tier="ALL" data-i18n="tier_all">全量</button>
-          <button type="button" class="seg-btn" data-tier="S" data-i18n="tier_s">S 级</button>
-          <button type="button" class="seg-btn" data-tier="SA" data-i18n="tier_sa">S+A</button>
+        <div class="chronicle-hero-actions">
+          <div class="search-box compact-search">
+            <svg class="search-icon-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7.5"/><path d="m20 20-3.8-3.8"/></svg>
+            <input id="eventSearchInput" type="search" placeholder="搜索时间线…" />
+          </div>
+          <button id="toggleFilterDrawerBtn" type="button" class="filter-toggle-btn" aria-expanded="false">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="6" x2="20" y2="6"/><line x1="7" y1="12" x2="17" y2="12"/><line x1="10" y1="18" x2="14" y2="18"/></svg>
+            <span data-i18n="filter_btn_label">筛选</span>
+            <span id="activeFilterDot" class="filter-active-dot hidden"></span>
+          </button>
+          <button id="sortOrderBtn" type="button" class="ghost-btn" data-order="desc"></button>
         </div>
+      </div>
 
-        <div class="search-box compact-search">
-          <svg class="search-icon-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7.5"/><path d="m20 20-3.8-3.8"/></svg>
-          <input id="eventSearchInput" type="search" placeholder="过滤当前时间线…" />
-        </div>
+      <!-- 折叠式高级筛选抽屉（默认收起，彻底消灭后台感） -->
+      <div id="chronicleFilterPanel" class="filter-drawer-panel hidden">
+        <div id="epochRibbon" class="epoch-strip"></div>
+        <div id="activeEpochDetail" class="epoch-detail-card hidden"></div>
+        <div class="compact-toolbar">
+          <div class="segmented-group" id="trackModeGroup" role="group">
+            <button type="button" class="seg-btn active" data-track="all" data-i18n="track_all">全部</button>
+            <button type="button" class="seg-btn" data-track="llm" data-i18n="track_llm">大模型</button>
+            <button type="button" class="seg-btn" data-track="beyond-llm" data-i18n="track_beyond">跨模态</button>
+            <button type="button" class="seg-btn" data-track="split" data-i18n="track_split">双轨</button>
+          </div>
 
-        <select id="orgFilterSelect" class="filter-select" aria-label="Organization Filter"></select>
-        <select id="categoryFilterSelect" class="filter-select" aria-label="Category Filter"></select>
-        <button id="sortOrderBtn" type="button" class="ghost-btn" data-order="asc"></button>
+          <div class="segmented-group" id="tierGroup" role="group">
+            <button type="button" class="seg-btn active" data-tier="ALL" data-i18n="tier_all">全量</button>
+            <button type="button" class="seg-btn" data-tier="S" data-i18n="tier_s">S 级</button>
+            <button type="button" class="seg-btn" data-tier="SA" data-i18n="tier_sa">S+A</button>
+          </div>
 
-        <div class="toolbar-meta">
-          <span id="chronicleResultCount"></span>
-          <button id="clearFiltersBtn" type="button" class="text-link-btn hidden" data-i18n="clear_filters">重置</button>
+          <select id="orgFilterSelect" class="filter-select" aria-label="Organization Filter"></select>
+          <select id="categoryFilterSelect" class="filter-select" aria-label="Category Filter"></select>
+
+          <div class="toolbar-meta">
+            <span id="chronicleResultCount"></span>
+            <button id="clearFiltersBtn" type="button" class="text-link-btn hidden" data-i18n="clear_filters">重置</button>
+          </div>
         </div>
       </div>
 
@@ -318,6 +333,6 @@
 
   <script src="./data.js?v=3075be6f"></script>
   <script src="./universe.js?v=8213aa55"></script>
-  <script src="./app.js?v=93a650fd"></script>
+  <script src="./app.js?v=35f760ae"></script>
 </body>
 </html>

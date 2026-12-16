@@ -169,6 +169,11 @@
       ins_radar_empty: "本期暂无新增精选信号，可点击右上角查看完整四路原始扫描明细。",
       ins_radar_full: "查看全文 ↗",
       ins_radar_stats: (a, b, c, d) => `OpenRouter ${a} · Hugging Face ${b} · RSS ${c} · Hacker News ${d}`,
+      filter_btn_label: "筛选",
+      kpi_years: "编年跨度",
+      kpi_models: "收录模型",
+      kpi_events: "编年里程碑",
+      kpi_orgs: "全球实验室",
       drawer_model_kicker: "MODEL ARCHIVE · 模型生命周期档案",
       drawer_org_kicker: "LAB DOSSIER · 全球机构档案",
       drawer_org_label: "研发机构：",
@@ -374,6 +379,11 @@
       ins_radar_empty: "No curated highlights for this sweep — open the full report for raw feed details.",
       ins_radar_full: "Read full report ↗",
       ins_radar_stats: (a, b, c, d) => `OpenRouter ${a} · Hugging Face ${b} · RSS ${c} · Hacker News ${d}`,
+      filter_btn_label: "Filters",
+      kpi_years: "Years Tracked",
+      kpi_models: "Tracked Models",
+      kpi_events: "Milestones",
+      kpi_orgs: "Global Labs",
       drawer_model_kicker: "MODEL ARCHIVE · LIFECYCLE DOSSIER",
       drawer_org_kicker: "LAB DOSSIER · ORGANIZATION PROFILE",
       drawer_org_label: "Developer: ",
@@ -424,7 +434,7 @@
     orgFilter: "ALL",
     catFilter: "ALL",
     searchQuery: "",
-    sortOrder: "asc",
+    sortOrder: "desc",
     sidebarMode: "list",
     sidebarOnlyS: false,
     sidebarDock: "left",
@@ -1039,24 +1049,33 @@
     const isBeyondOnly = !inLlm && inBeyond;
 
     const primaryOrg = (ev.orgs || []).length && ORGS_MAP[ev.orgs[0]] ? tField(ORGS_MAP[ev.orgs[0]], "name") : "";
-    const tierBadge = ev.tier === "S" ? `<span class="pill pill-S">${escapeHtml(tierLabel(ev.tier))}</span>` : "";
+    const isFeatured = ev.tier === "S";
+    const dateShort = ev.date.length >= 10 ? ev.date.slice(5) : ev.date;
+
+    if (isFeatured) {
+      return `
+        <article id="ev-card-${escapeHtml(ev.id)}" data-event-id="${escapeHtml(ev.id)}" data-open-event="${escapeHtml(ev.id)}" data-event-date="${escapeHtml(ev.sort_date)}" role="button" tabindex="0" class="event-card ev-featured tier-S ${isSunset ? "sunset-card" : ""} ${isBeyondOnly ? "beyond-only-card" : ""}">
+          <div class="ev-feat-top">
+            <span class="ev-date">${escapeHtml(ev.date)}</span>
+            ${primaryOrg ? `<span class="ev-feat-org">${escapeHtml(primaryOrg)}</span>` : ""}
+            <span class="pill pill-S">${escapeHtml(tierLabel(ev.tier))}</span>
+            <span class="pill ${isSunset ? "pill-sunset" : isBeyondOnly ? "pill-beyond" : "pill-cat"}">${escapeHtml(catName)}</span>
+            <span class="ev-row-arrow" aria-hidden="true">→</span>
+          </div>
+          <h4 class="ev-feat-title">${escapeHtml(tField(ev, "title"))}</h4>
+          <p class="ev-summary ev-summary-clamp">${escapeHtml(tField(ev, "summary"))}</p>
+        </article>
+      `;
+    }
 
     return `
-      <article id="ev-card-${escapeHtml(ev.id)}" data-event-id="${escapeHtml(ev.id)}" data-open-event="${escapeHtml(ev.id)}" data-event-date="${escapeHtml(ev.sort_date)}" role="button" tabindex="0" class="event-card ev-row tier-${escapeHtml(ev.tier)} ${isSunset ? "sunset-card" : ""} ${isBeyondOnly ? "beyond-only-card" : ""}">
-        <div class="ev-row-left">
-          <span class="ev-date">${escapeHtml(ev.date)}</span>
+      <article id="ev-card-${escapeHtml(ev.id)}" data-event-id="${escapeHtml(ev.id)}" data-open-event="${escapeHtml(ev.id)}" data-event-date="${escapeHtml(ev.sort_date)}" role="button" tabindex="0" class="event-card ev-compact tier-${escapeHtml(ev.tier)} ${isSunset ? "sunset-card" : ""} ${isBeyondOnly ? "beyond-only-card" : ""}">
+        <span class="ev-date">${escapeHtml(dateShort)}</span>
+        <span class="ev-compact-title">${escapeHtml(tField(ev, "title"))}</span>
+        <span class="ev-compact-meta">
           ${primaryOrg ? `<span class="ev-row-org">${escapeHtml(primaryOrg)}</span>` : ""}
-        </div>
-        <div class="ev-row-main">
-          <div class="ev-row-head">
-            <h4 class="ev-title">${escapeHtml(tField(ev, "title"))}</h4>
-            <div class="ev-badges">
-              ${tierBadge}
-              <span class="pill ${isSunset ? "pill-sunset" : isBeyondOnly ? "pill-beyond" : "pill-cat"}">${escapeHtml(catName)}</span>
-            </div>
-          </div>
-          <p class="ev-summary ev-summary-clamp">${escapeHtml(tField(ev, "summary"))}</p>
-        </div>
+          <span class="pill ${isSunset ? "pill-sunset" : isBeyondOnly ? "pill-beyond" : "pill-cat"}">${escapeHtml(catName)}</span>
+        </span>
         <span class="ev-row-arrow" aria-hidden="true">→</span>
       </article>
     `;
@@ -1120,35 +1139,36 @@
   }
 
   function renderSingleTimeline(events) {
-    const epochOrder = state.sortOrder === "asc" ? DATA.epochs : [...DATA.epochs].reverse();
-    let html = "";
-    const seenYears = new Set();
-
-    epochOrder.forEach((ep) => {
-      const epEvents = events.filter((e) => e.epoch_id === ep.id);
-      if (!epEvents.length) return;
-      html += `
-        <div class="single-epoch-section">
-          <div class="single-epoch-heading">
-            <h4 style="color:${escapeHtml(ep.theme_color)}">${escapeHtml(tField(ep, "code"))} · ${escapeHtml(tField(ep, "name"))}</h4>
-            <span class="section-sub">${escapeHtml(ep.start)} ~ ${escapeHtml(ep.end)} · ${escapeHtml(ui("single_epoch_cnt", epEvents.length))}</span>
-          </div>
-          <div class="single-timeline-list">
-            ${epEvents
-              .map((ev) => {
-                const yr = ev.date.slice(0, 4);
-                let anchorAttr = "";
-                if (!seenYears.has(yr)) {
-                  seenYears.add(yr);
-                  anchorAttr = `<div data-year-anchor="${escapeHtml(yr)}"></div>`;
-                }
-                return anchorAttr + renderEventCardHtml(ev);
-              })
-              .join("")}
-          </div>
-        </div>
-      `;
+    // 按年份分组，左侧 64px 超大号吸顶年份 + 右侧大小节奏画廊
+    const byYear = new Map();
+    events.forEach((ev) => {
+      const yr = ev.date.slice(0, 4);
+      if (!byYear.has(yr)) byYear.set(yr, []);
+      byYear.get(yr).push(ev);
     });
+
+    const epMap = new Map(DATA.epochs.map((ep) => [ep.id, ep]));
+    let html = "";
+
+    for (const [yr, yrEvents] of byYear.entries()) {
+      const firstEp = epMap.get(yrEvents[0].epoch_id);
+      const epSub = firstEp ? tField(firstEp, "name") : "";
+      const sCount = yrEvents.filter((e) => e.tier === "S").length;
+      html += `
+        <section class="year-chapter" data-year-anchor="${escapeHtml(yr)}">
+          <div class="year-rail">
+            <div class="year-rail-sticky">
+              <div class="year-giant">${escapeHtml(yr)}</div>
+              ${epSub ? `<div class="year-epoch-tag">${escapeHtml(epSub)}</div>` : ""}
+              <div class="year-count-tag">${yrEvents.length}${sCount ? ` · ${sCount} S` : ""}</div>
+            </div>
+          </div>
+          <div class="year-stream">
+            ${yrEvents.map((ev) => renderEventCardHtml(ev)).join("")}
+          </div>
+        </section>
+      `;
+    }
     return html;
   }
 
@@ -1168,6 +1188,8 @@
       state.catFilter !== "ALL" ||
       state.searchQuery.trim() !== "";
 
+    const filterDot = document.getElementById("activeFilterDot");
+    if (filterDot) filterDot.classList.toggle("hidden", !hasCustomFilter);
     clearBtn.classList.toggle("hidden", !hasCustomFilter);
     countEl.textContent = ui("result_count", events.length, DATA.events.length);
 
@@ -1769,7 +1791,33 @@
       })
       .join("");
 
+    const yearSpan = (DATA.meta?.max_year || 2026) - (DATA.meta?.min_year || 2017) + 1;
+    const bentoKpiHtml = `
+      <div class="bento-kpi-row full-span">
+        <div class="bento-kpi-card">
+          <div class="bento-kpi-val">${yearSpan}<span class="bento-kpi-unit">Y</span></div>
+          <div class="bento-kpi-label">${escapeHtml(ui("kpi_years"))} · ${DATA.meta?.min_year || 2017}–${DATA.meta?.max_year || 2026}</div>
+        </div>
+        <div class="bento-kpi-card">
+          <div class="bento-kpi-val">${DATA.models.length}</div>
+          <div class="bento-kpi-label">${escapeHtml(ui("kpi_models"))}</div>
+        </div>
+        <div class="bento-kpi-card">
+          <div class="bento-kpi-val">${DATA.events.length}</div>
+          <div class="bento-kpi-label">${escapeHtml(ui("kpi_events"))}</div>
+        </div>
+        <div class="bento-kpi-card">
+          <div class="bento-kpi-val">${DATA.orgs.length}</div>
+          <div class="bento-kpi-label">${escapeHtml(ui("kpi_orgs"))}</div>
+        </div>
+      </div>
+    `;
+
     grid.innerHTML = `
+      ${bentoKpiHtml}
+
+      ${buildRadarCardHtml()}
+
       <div class="insight-card hud-box full-span">
         <h4>${escapeHtml(ui("ins_yearly_title"))}</h4>
         <p class="insight-sub">${escapeHtml(ui("ins_yearly_sub"))}</p>
@@ -1787,8 +1835,6 @@
         <p class="insight-sub">${escapeHtml(ui("ins_life_sub"))}</p>
         <div class="hbar-list">${lifespanHtml}</div>
       </div>
-
-      ${buildRadarCardHtml()}
     `;
   }
 
@@ -2373,6 +2419,16 @@
       e.currentTarget.textContent = state.sortOrder === "asc" ? ui("sort_asc") : ui("sort_desc");
       renderChronicle();
     });
+
+    const toggleFilterBtn = document.getElementById("toggleFilterDrawerBtn");
+    const filterPanel = document.getElementById("chronicleFilterPanel");
+    if (toggleFilterBtn && filterPanel) {
+      toggleFilterBtn.addEventListener("click", () => {
+        const open = filterPanel.classList.toggle("hidden") === false;
+        toggleFilterBtn.setAttribute("aria-expanded", String(open));
+        toggleFilterBtn.classList.toggle("active", open);
+      });
+    }
 
     document.getElementById("clearFiltersBtn").addEventListener("click", () => {
       state.selectedEpoch = null;
