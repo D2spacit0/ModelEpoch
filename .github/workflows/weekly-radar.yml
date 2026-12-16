@@ -2,14 +2,18 @@ name: Scheduled AI Chronicle Radar
 
 on:
   schedule:
-    # 每周一、周四北京时间 09:00（UTC 01:00）自动巡检全球新模型与 AI 大事件
-    - cron: "0 1 * * 1,4"
+    # 每 2 小时自动巡检全球新模型与 AI 大事件（UTC 00:00 起每 2 小时整点）
+    - cron: "0 */2 * * *"
   workflow_dispatch:
     inputs:
       days:
         description: "回溯扫描天数（默认 7 天）"
         required: false
         default: "7"
+
+concurrency:
+  group: "modelepoch-radar"
+  cancel-in-progress: false
 
 permissions:
   contents: write
@@ -56,6 +60,14 @@ jobs:
           TODAY=$(date -u +%Y-%m-%d)
           if [ -z "$(git status --porcelain data/)" ]; then
             echo "[INFO] 本期扫描结果与主分支一致，无需重复更新。"
+            exit 0
+          fi
+
+          # 每 2 小时高频巡检防刷屏：定时任务下，若今日已归档且本次无新模型/新事件入库，则静默跳过提交
+          HAS_CHRONICLE=$(git status --porcelain data/models/ data/events/ data/locales/)
+          IS_NEW_DAY=$(git status --porcelain "data/radar/${TODAY}.md" | grep '^??' || true)
+          if [ "${{ github.event_name }}" = "schedule" ] && [ -z "$HAS_CHRONICLE" ] && [ -z "$IS_NEW_DAY" ]; then
+            echo "[INFO] 今日简报已归档且本轮 2 小时巡检无新增模型或事件，跳过重复提交。"
             exit 0
           fi
 
