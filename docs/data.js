@@ -9,7 +9,7 @@ window.MODEL_EPOCH_DATA = {
     ],
     "latest_date": "2026-12-11",
     "latest_ym": "2026-12",
-    "build_date": "2026-12-14",
+    "build_date": "2026-12-16",
     "min_year": 2017,
     "max_year": 2026,
     "counts": {
