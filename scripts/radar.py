@@ -423,6 +423,8 @@ def normalize_curated(raw: Any, valid_urls: set[str]) -> dict[str, Any] | None:
         "headline": str(raw.get("headline") or "").strip()[:160],
         "signals": signals[:8],
         "models": dict_items("models"),
+        "model_updates": dict_items("model_updates"),
+        "org_updates": dict_items("org_updates"),
         "events": dict_items("events"),
         "en_locales": raw.get("en_locales") if isinstance(raw.get("en_locales"), dict) else {},
     }
@@ -443,6 +445,18 @@ def generate_ai_curated_entries(
     orgs_data = yaml.safe_load((DATA_DIR / "orgs.yaml").read_text(encoding="utf-8")) or []
     valid_org_ids = [o["id"] for o in orgs_data]
 
+    # 汇总现有活跃/预览/弃用模型清单，使 AI 史官可识别下线、弃用、转正、开源与代际接棒
+    tracked_models: list[dict[str, str]] = []
+    for mf in sorted((DATA_DIR / "models").glob("*.yaml")):
+        for m in (yaml.safe_load(mf.read_text(encoding="utf-8")) or []):
+            if m.get("status") != "sunset":
+                tracked_models.append({
+                    "id": m["id"],
+                    "name": m.get("name", ""),
+                    "status": m.get("status", "active"),
+                    "openness": m.get("openness", "closed"),
+                })
+
     valid_urls = {
         str(item.get("url", "")).rstrip("/")
         for group in (or_models, hf_models, rss_news, hn_topics)
@@ -458,6 +472,7 @@ def generate_ai_curated_entries(
     digest = {
         "today": today,
         "valid_org_ids": valid_org_ids,
+        "tracked_models": tracked_models,
         "new_openrouter_models": or_models[:10],
         "trending_hf_models": hf_models[:8],
         "rss_news": rss_news[:12],
@@ -466,14 +481,19 @@ def generate_ai_curated_entries(
 
     prompt = (
         "你是开源编年史项目 ModelEpoch 的史官（风格：克制、史实优先、只报真正有信息增量的事）。\n"
-        "请基于以下原始情报，完成三件事，并只输出一个合法 JSON 对象（不要 markdown 代码块）：\n\n"
+        "请基于以下原始情报与仓库现有 tracked_models，完成四件事，并只输出一个合法 JSON 对象（不要 markdown 代码块）：\n\n"
         "1) headline：一句话概括本周 AI 世界最值得记住的事（中文，35 字以内；若无重大事件，写本周技术主线）。\n"
         "2) signals：挑选 3~5 条本周关键信号。每条含 title(中文 18 字内)、insight(中文 35~65 字，说明『发生了什么 + 为什么重要』)、"
         "url(必须原样取自输入，禁止编造)。优先：新模型/能力跃迁、开源与价格策略、安全与监管、算力与基础设施、里程碑论文。\n"
-        "3) 史料：严格甄选 0~3 个真正值得载入编年史的节点写入 models / events。判据：\n"
+        "3) 新增史料（models / events）：严格甄选 0~3 个真正值得载入编年史的新节点。判据：\n"
         "   - 主流厂商发布新模型或重要版本、模型退役/下线/被并购、IPO/巨额融资/重大诉讼/安全事件；\n"
         "   - Hugging Face 热度硬指标（likes ≥ 400）且非微调/量化衍生的开源权重，可作为模型条目或事件收录；\n"
-        "   - 普通小版本更新、教程、观点文、营销软文、纯八卦一律不收。确无值得入库的节点时，models 与 events 输出空数组。\n\n"
+        "   - 普通小版本更新、教程、观点文、营销软文、纯八卦一律不收。确无值得入库的节点时，输出空数组。\n"
+        "4) 存量实体原地更新（model_updates / org_updates，必须有明确一手信源，禁止猜测）：\n"
+        "   - model_updates 覆盖 5 类变更：预览转正式(preview→active)、正式弃用(deprecated+日期)、正式下线(sunset+日期)、闭源转开源(openness)、代际接棒(给前代回填 successor)。\n"
+        "     每项含: id(必须在 tracked_models 中), 可选 status, openness, successor, lifecycle({released/deprecated/sunset}), highlights, commentary, sources([{title,url}])\n"
+        "   - org_updates 覆盖机构重大变迁（IPO、被收购、合并、更名、停运）：\n"
+        "     每项含: id(必须在 valid_org_ids 中), 可选 name, description, commentary, sources([{title,url}])\n\n"
         "字段规范：\n"
         "- models 每项含: id(格式 <org>/<slug>), name, org(必须在 valid_org_ids 中), family, track(llm|beyond-llm), "
         "modality(text|multimodal|reasoning|image|video|audio|science|world), openness(closed|open-weights|open-source), "
@@ -482,10 +502,10 @@ def generate_ai_curated_entries(
         "category(model|sunset|org|paper|infra|benchmark|society|image|video|audio|science|embodied), "
         "tier(S|A|B), title(中文标题), orgs([valid_org_id]), models([关联模型id，可空]), summary(中文客观史实), "
         "commentary(中文史评), sources([{title,url}])\n"
-        "- en_locales 为每个新增 model.id 与 event.id 提供英文译文（model 含 name, highlights, commentary；event 含 title, summary, commentary）。\n\n"
+        "- en_locales 为每个新增或修改了文案的 model.id / event.id / org.id 提供英文译文。\n\n"
         "输出结构：\n"
         '{"headline": "...", "signals": [{"title": "...", "insight": "...", "url": "..."}], '
-        '"models": [...], "events": [...], "en_locales": {"<id>": {...}}}\n\n'
+        '"models": [...], "model_updates": [...], "org_updates": [...], "events": [...], "en_locales": {"<id>": {...}}}\n\n'
         f"本周情报：\n{json.dumps(digest, ensure_ascii=False)}"
     )
 
@@ -585,22 +605,26 @@ def generate_ai_curated_entries(
     return None
 
 
-def apply_curated_entries(curated: dict[str, Any]) -> tuple[int, int]:
-    """将 AI 甄选的新模型、事件与英文译文安全追加至 data/ 目录。"""
+def apply_curated_entries(curated: dict[str, Any]) -> tuple[int, int, int]:
+    """将 AI 甄选的新增模型/事件、存量模型状态更新、机构变迁与英文译文安全写入 data/ 目录。"""
     added_models = 0
     added_events = 0
+    updated_entities = 0
 
     existing_model_ids: set[str] = set()
-    for mf in (DATA_DIR / "models").glob("*.yaml"):
+    model_file_map: dict[str, Path] = {}
+    for mf in sorted((DATA_DIR / "models").glob("*.yaml")):
         for m in (yaml.safe_load(mf.read_text(encoding="utf-8")) or []):
             existing_model_ids.add(m["id"])
+            model_file_map[m["id"]] = mf
 
     existing_event_ids: set[str] = set()
-    for ef in (DATA_DIR / "events").rglob("*.yaml"):
+    for ef in sorted((DATA_DIR / "events").rglob("*.yaml")):
         for ev in (yaml.safe_load(ef.read_text(encoding="utf-8")) or []):
             existing_event_ids.add(ev["id"])
 
-    orgs_data = yaml.safe_load((DATA_DIR / "orgs.yaml").read_text(encoding="utf-8")) or []
+    orgs_path = DATA_DIR / "orgs.yaml"
+    orgs_data = yaml.safe_load(orgs_path.read_text(encoding="utf-8")) or []
     valid_orgs = {o["id"] for o in orgs_data}
 
     valid_status = {"active", "deprecated", "sunset", "preview"}
@@ -620,8 +644,18 @@ def apply_curated_entries(curated: dict[str, Any]) -> tuple[int, int]:
                 out.append({"title": str(s["title"]).strip(), "url": str(s["url"]).strip()})
         return out
 
+    def merge_sources(existing: list[dict], incoming: list[dict]) -> list[dict]:
+        seen = {str(s.get("url", "")).rstrip("/") for s in existing if isinstance(s, dict)}
+        merged = list(existing)
+        for s in incoming:
+            u = s["url"].rstrip("/")
+            if u not in seen:
+                merged.append(s)
+                seen.add(u)
+        return merged
+
     # 1. 追加新模型到 data/models/auto-radar.yaml（按 build.py Schema 过滤无效项）
-    added_ids: set[str] = set()
+    touched_ids: set[str] = set()
     new_models: list[dict] = []
     for m in curated.get("models") or []:
         mid = str(m.get("id") or "").strip()
@@ -642,12 +676,15 @@ def apply_curated_entries(curated: dict[str, Any]) -> tuple[int, int]:
         item["openness"] = item.get("openness") if item.get("openness") in valid_openness else "closed"
         item["track"] = item.get("track") if item.get("track") in valid_tracks else "llm"
         item["lifecycle"] = {k: str(v).strip() for k, v in lc.items() if k in ("announced", "released", "deprecated", "sunset") and date_re.match(str(v or "").strip())}
+        if item["lifecycle"].get("sunset"):
+            item["status"] = "sunset"
         item["sources"] = sources
         if item.get("successor") and item["successor"] not in existing_model_ids:
             item.pop("successor", None)
         new_models.append(item)
         existing_model_ids.add(mid)
-        added_ids.add(mid)
+        model_file_map[mid] = DATA_DIR / "models" / "auto-radar.yaml"
+        touched_ids.add(mid)
 
     if new_models:
         target_mf = DATA_DIR / "models" / "auto-radar.yaml"
@@ -661,7 +698,95 @@ def apply_curated_entries(curated: dict[str, Any]) -> tuple[int, int]:
         )
         added_models = len(new_models)
 
-    # 2. 追加新事件到对应年份文件
+    # 2. 原地更新已有模型（覆盖预览转正、弃用、退役下线、闭源转开源、代际接棒 successor）
+    updates_by_file: dict[Path, list[dict]] = {}
+    for upd in curated.get("model_updates") or []:
+        mid = str(upd.get("id") or "").strip()
+        if not mid or mid not in model_file_map:
+            continue
+        updates_by_file.setdefault(model_file_map[mid], []).append(upd)
+
+    for mfile, file_updates in updates_by_file.items():
+        items = yaml.safe_load(mfile.read_text(encoding="utf-8")) or []
+        by_id = {x["id"]: x for x in items if isinstance(x, dict) and x.get("id")}
+        file_dirty = False
+        for upd in file_updates:
+            m = by_id.get(str(upd["id"]).strip())
+            if not m:
+                continue
+            changed = False
+            if upd.get("status") in valid_status and upd["status"] != m.get("status"):
+                m["status"] = upd["status"]
+                changed = True
+            if upd.get("openness") in valid_openness and upd["openness"] != m.get("openness"):
+                m["openness"] = upd["openness"]
+                changed = True
+            succ = str(upd.get("successor") or "").strip()
+            if succ and succ in existing_model_ids and succ != m["id"] and succ != m.get("successor"):
+                m["successor"] = succ
+                changed = True
+            lc_upd = upd.get("lifecycle") if isinstance(upd.get("lifecycle"), dict) else {}
+            if lc_upd:
+                lc = m.setdefault("lifecycle", {})
+                for k in ("announced", "released", "deprecated", "sunset"):
+                    v = str(lc_upd.get(k) or "").strip()
+                    if v and date_re.match(v) and lc.get(k) != v:
+                        lc[k] = v
+                        changed = True
+                if lc.get("sunset") and m.get("status") != "sunset":
+                    m["status"] = "sunset"
+                    changed = True
+                elif lc.get("deprecated") and m.get("status") == "active":
+                    m["status"] = "deprecated"
+                    changed = True
+            for txt_key in ("highlights", "commentary"):
+                v = str(upd.get(txt_key) or "").strip()
+                if v and v != m.get(txt_key):
+                    m[txt_key] = v
+                    changed = True
+            new_srcs = clean_sources(upd.get("sources"))
+            if new_srcs:
+                merged = merge_sources(m.get("sources") or [], new_srcs)
+                if len(merged) != len(m.get("sources") or []):
+                    m["sources"] = merged
+                    changed = True
+            if changed:
+                file_dirty = True
+                updated_entities += 1
+                touched_ids.add(m["id"])
+        if file_dirty:
+            mfile.write_text(yaml.safe_dump(items, allow_unicode=True, sort_keys=False), encoding="utf-8")
+
+    # 3. 原地更新机构重大变迁（IPO、收购、合并、更名、停运）
+    org_updates = curated.get("org_updates") or []
+    if org_updates:
+        orgs_by_id = {o["id"]: o for o in orgs_data if isinstance(o, dict) and o.get("id")}
+        orgs_dirty = False
+        for upd in org_updates:
+            oid = str(upd.get("id") or "").strip()
+            o = orgs_by_id.get(oid)
+            if not o:
+                continue
+            changed = False
+            for txt_key in ("name", "description", "commentary"):
+                v = str(upd.get(txt_key) or "").strip()
+                if v and v != o.get(txt_key):
+                    o[txt_key] = v
+                    changed = True
+            new_srcs = clean_sources(upd.get("sources"))
+            if new_srcs:
+                merged = merge_sources(o.get("sources") or [], new_srcs)
+                if len(merged) != len(o.get("sources") or []):
+                    o["sources"] = merged
+                    changed = True
+            if changed:
+                orgs_dirty = True
+                updated_entities += 1
+                touched_ids.add(oid)
+        if orgs_dirty:
+            orgs_path.write_text(yaml.safe_dump(orgs_data, allow_unicode=True, sort_keys=False), encoding="utf-8")
+
+    # 4. 追加新事件到对应年份文件
     for ev in curated.get("events") or []:
         ev_id = str(ev.get("id") or "").strip()
         ev_date = str(ev.get("date") or "").strip()
@@ -691,25 +816,29 @@ def apply_curated_entries(curated: dict[str, Any]) -> tuple[int, int]:
         cur_evs.append(item)
         target_ef.write_text(yaml.safe_dump(cur_evs, allow_unicode=True, sort_keys=False), encoding="utf-8")
         existing_event_ids.add(ev_id)
-        added_ids.add(ev_id)
+        touched_ids.add(ev_id)
         added_events += 1
 
-    # 3. 追加英文译文到 data/locales/en/auto-radar.yaml（仅写入本次实际入库的 ID）
+    # 5. 追加/更新英文译文到 data/locales/en/auto-radar.yaml（仅写入本次实际新增或更新的 ID）
     en_map = curated.get("en_locales") or {}
-    filtered_en = {k: v for k, v in en_map.items() if k in added_ids and isinstance(v, dict)} if isinstance(en_map, dict) else {}
+    filtered_en = {k: v for k, v in en_map.items() if k in touched_ids and isinstance(v, dict)} if isinstance(en_map, dict) else {}
     if filtered_en:
         en_file = DATA_DIR / "locales" / "en" / "auto-radar.yaml"
         en_file.parent.mkdir(parents=True, exist_ok=True)
         cur_en = yaml.safe_load(en_file.read_text(encoding="utf-8")) if en_file.exists() else {}
         cur_en = cur_en or {}
-        cur_en.update(filtered_en)
+        for k, v in filtered_en.items():
+            if isinstance(cur_en.get(k), dict):
+                cur_en[k].update(v)
+            else:
+                cur_en[k] = v
         en_file.write_text(
             "# Auto-curated English translations added by ModelEpoch Radar\n\n"
             + yaml.safe_dump(cur_en, allow_unicode=True, sort_keys=False),
             encoding="utf-8",
         )
 
-    return added_models, added_events
+    return added_models, added_events, updated_entities
 
 
 def render_markdown_report(
@@ -799,13 +928,17 @@ def render_markdown_report(
     else:
         lines.append("_近几天暂无超过阈值的高赞 AI 讨论。_")
 
-    if curated and (curated.get("models") or curated.get("events")):
-        draft = {k: curated.get(k) for k in ("models", "events", "en_locales")}
+    if curated and (curated.get("models") or curated.get("events") or curated.get("model_updates") or curated.get("org_updates")):
+        draft = {
+            k: curated.get(k)
+            for k in ("models", "model_updates", "org_updates", "events", "en_locales")
+            if curated.get(k)
+        }
         lines.extend([
             "",
             "---",
             "",
-            "## 📜 本期拟入库史料",
+            "## 📜 本期拟入库与更新史料",
             "",
             "```yaml",
             yaml.safe_dump(draft, allow_unicode=True, sort_keys=False).strip(),
@@ -817,7 +950,7 @@ def render_markdown_report(
 
 
 def archive_radar_report(
-    md: str, curated: dict[str, Any] | None, stats: dict[str, int], added: tuple[int, int]
+    md: str, curated: dict[str, Any] | None, stats: dict[str, int], added: tuple[int, int, int]
 ) -> Path:
     """把每期简报固化进仓库，保证雷达跑一次就在项目里留下可追溯记录。"""
     RADAR_DIR.mkdir(parents=True, exist_ok=True)
@@ -832,6 +965,7 @@ def archive_radar_report(
         "stats": stats,
         "added_models": added[0],
         "added_events": added[1],
+        "updated_entities": added[2],
         "report_url": f"{REPO_URL}/blob/main/data/radar/{today}.md",
     }
     (RADAR_DIR / "latest.json").write_text(
@@ -938,10 +1072,10 @@ def main() -> int:
 
     sync_artificial_analysis_benchmarks()
     curated = generate_ai_curated_entries(or_models, hf_models, rss_news, hn_topics) if args.ai_draft else None
-    added = (0, 0)
+    added = (0, 0, 0)
     if curated and args.apply:
         added = apply_curated_entries(curated)
-        print(f"[OK] AI 精选已写入 data/：新增 {added[0]} 款模型，{added[1]} 条编年事件")
+        print(f"[OK] AI 精选已写入 data/：新增 {added[0]} 款模型，{added[1]} 条编年事件，原地更新 {added[2]} 条存量档案")
 
     md = render_markdown_report(args.days, or_models, hf_models, rss_news, hn_topics, curated)
     stats = {

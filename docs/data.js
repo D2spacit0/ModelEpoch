@@ -7084,21 +7084,6 @@ window.MODEL_EPOCH_DATA = {
   ],
   "locales": {
     "en": {
-      "google/magenta-realtime-3": {
-        "name": "Magenta Realtime 3",
-        "highlights": "Google DeepMind released Magenta Realtime 3 model, supporting real-time audio-to-audio conversion.",
-        "commentary": "The Magenta series is Google's music AI project. This version demonstrates real-time interaction capabilities and takes a step forward in the field of audio generation."
-      },
-      "2026-12-10-openai-molecular-structures": {
-        "title": "OpenAI Releases AI Tool for Reconstructing Molecular Structures",
-        "summary": "OpenAI released a tool that uses AI to reconstruct molecular structures, which can predict molecular behavior from existing data.",
-        "commentary": "This work demonstrates the potential of AI in scientific discovery and accelerates the design of materials and drugs."
-      },
-      "2026-12-11-openface-archive": {
-        "title": "OpenFace Launches Permanent Archive for Open-Source AI Models",
-        "summary": "OpenFace has launched a platform for permanently archiving open-source AI models, aiming to protect models from being deleted or taken offline.",
-        "commentary": "This initiative holds significant importance in the AI open-source ecosystem, helping to ensure the long-term preservation and sustainable use of open-source models."
-      },
       "epoch-0": {
         "code": "Prologue",
         "name": "Foundations of Attention",
@@ -8607,6 +8592,21 @@ window.MODEL_EPOCH_DATA = {
         "title": "OpenAI Launches Native Video-Audio Flagship GPT-6.3 Astra; GPT-6 Cyber Finds 146 Firefox Bugs",
         "summary": "OpenAI debuts 1.05M-context GPT-6.3 Astra with native video and audio comprehension for hard coding and engineering tasks, while disclosing that Mozilla used GPT-6 Cyber to uncover 146 Firefox security vulnerabilities.",
         "commentary": "Native video-audio understanding paired with 146 real-world browser vulnerabilities closed out 2026 on a commanding note."
+      },
+      "google/magenta-realtime-3": {
+        "name": "Magenta Realtime 3",
+        "highlights": "Google DeepMind released Magenta Realtime 3 model, supporting real-time audio-to-audio conversion.",
+        "commentary": "The Magenta series is Google's music AI project. This version demonstrates real-time interaction capabilities and takes a step forward in the field of audio generation."
+      },
+      "2026-12-10-openai-molecular-structures": {
+        "title": "OpenAI Releases AI Tool for Reconstructing Molecular Structures",
+        "summary": "OpenAI released a tool that uses AI to reconstruct molecular structures, which can predict molecular behavior from existing data.",
+        "commentary": "This work demonstrates the potential of AI in scientific discovery and accelerates the design of materials and drugs."
+      },
+      "2026-12-11-openface-archive": {
+        "title": "OpenFace Launches Permanent Archive for Open-Source AI Models",
+        "summary": "OpenFace has launched a platform for permanently archiving open-source AI models, aiming to protect models from being deleted or taken offline.",
+        "commentary": "This initiative holds significant importance in the AI open-source ecosystem, helping to ensure the long-term preservation and sustainable use of open-source models."
       }
     }
   },
@@ -8667,7 +8667,8 @@ window.MODEL_EPOCH_DATA = {
         "cost": 26.5,
         "openness": "closed",
         "model_id": "anthropic/claude-fable-5-2",
-        "label_pos": "bottom"
+        "label_pos": "bottom",
+        "status": "active"
       },
       {
         "name": "GPT-6.3 Astra (max)",
@@ -8677,7 +8678,8 @@ window.MODEL_EPOCH_DATA = {
         "cost": 6.1,
         "openness": "closed",
         "model_id": "openai/gpt-6.3-astra",
-        "label_pos": "right-top"
+        "label_pos": "right-top",
+        "status": "active"
       },
       {
         "name": "Gemini 4 Neon (xhigh)",
@@ -8686,7 +8688,8 @@ window.MODEL_EPOCH_DATA = {
         "score": 61.6,
         "cost": 6.45,
         "openness": "closed",
-        "label_pos": "left-bottom"
+        "label_pos": "left-bottom",
+        "status": "active"
       },
       {
         "name": "Gemini 4 Carbon (high)",
@@ -8696,7 +8699,8 @@ window.MODEL_EPOCH_DATA = {
         "cost": 7.75,
         "openness": "closed",
         "model_id": "google-deepmind/gemini-4-carbon",
-        "label_pos": "right-top"
+        "label_pos": "right-top",
+        "status": "active"
       },
       {
         "name": "Claude Opus 5.5 (max)",
@@ -8706,7 +8710,8 @@ window.MODEL_EPOCH_DATA = {
         "cost": 10.1,
         "openness": "closed",
         "model_id": "anthropic/claude-5-5",
-        "label_pos": "right"
+        "label_pos": "right",
+        "status": "active"
       },
       {
         "name": "GPT-6.2 Sol (max)",
@@ -8716,7 +8721,8 @@ window.MODEL_EPOCH_DATA = {
         "cost": 1.02,
         "openness": "closed",
         "model_id": "openai/gpt-6.2",
-        "label_pos": "left-top"
+        "label_pos": "left-top",
+        "status": "deprecated"
       },
       {
         "name": "Claude Sonnet 5.5 (max)",
@@ -8726,7 +8732,8 @@ window.MODEL_EPOCH_DATA = {
         "cost": 10.1,
         "openness": "closed",
         "model_id": "anthropic/claude-5-5",
-        "label_pos": "right"
+        "label_pos": "right",
+        "status": "active"
       },
       {
         "name": "Gemini 4 Hydrogen (xhigh)",
@@ -8735,7 +8742,8 @@ window.MODEL_EPOCH_DATA = {
         "score": 54.1,
         "cost": 3.15,
         "openness": "closed",
-        "label_pos": "right"
+        "label_pos": "right",
+        "status": "active"
       },
       {
         "name": "GPT-6.1 Terra (max)",
@@ -8745,7 +8753,8 @@ window.MODEL_EPOCH_DATA = {
         "cost": 0.96,
         "openness": "closed",
         "model_id": "openai/gpt-6.1",
-        "label_pos": "right"
+        "label_pos": "right",
+        "status": "active"
       },
       {
         "name": "MiniMax-M4 (max)",
@@ -8755,7 +8764,8 @@ window.MODEL_EPOCH_DATA = {
         "cost": 1.75,
         "openness": "open-weights",
         "model_id": "minimax/minimax-m4",
-        "label_pos": "right-top"
+        "label_pos": "right-top",
+        "status": "active"
       },
       {
         "name": "Kimi K3.1 Pro",
@@ -8765,7 +8775,8 @@ window.MODEL_EPOCH_DATA = {
         "cost": 3.7,
         "openness": "open-weights",
         "model_id": "moonshot/kimi-k3",
-        "label_pos": "right"
+        "label_pos": "right",
+        "status": "active"
       },
       {
         "name": "Muse Wonder (max)",
@@ -8774,7 +8785,8 @@ window.MODEL_EPOCH_DATA = {
         "score": 43.8,
         "cost": 6.9,
         "openness": "open-weights",
-        "label_pos": "right"
+        "label_pos": "right",
+        "status": "active"
       },
       {
         "name": "Qwen4 Max",
@@ -8784,7 +8796,8 @@ window.MODEL_EPOCH_DATA = {
         "cost": 3.25,
         "openness": "closed",
         "model_id": "alibaba-qwen/qwen4-max",
-        "label_pos": "left-top"
+        "label_pos": "left-top",
+        "status": "active"
       },
       {
         "name": "GLM-5.4 (max)",
@@ -8794,7 +8807,8 @@ window.MODEL_EPOCH_DATA = {
         "cost": 5.1,
         "openness": "open-weights",
         "model_id": "zhipu/glm-5-4",
-        "label_pos": "bottom"
+        "label_pos": "bottom",
+        "status": "active"
       },
       {
         "name": "Muse Ember 1.1 (max)",
@@ -8803,7 +8817,8 @@ window.MODEL_EPOCH_DATA = {
         "score": 40.7,
         "cost": 0.077,
         "openness": "open-weights",
-        "label_pos": "right-bottom"
+        "label_pos": "right-bottom",
+        "status": "active"
       },
       {
         "name": "DeepSeek V4.1 Flash 1214 (max)",
@@ -8811,9 +8826,10 @@ window.MODEL_EPOCH_DATA = {
         "org_label": "DeepSeek",
         "score": 40.6,
         "cost": 0.86,
-        "openness": "open-weights",
+        "openness": "open-source",
         "model_id": "deepseek/deepseek-v4-1-flash",
-        "label_pos": "left-top"
+        "label_pos": "left-top",
+        "status": "active"
       },
       {
         "name": "Amazon Ergo",
@@ -8822,7 +8838,8 @@ window.MODEL_EPOCH_DATA = {
         "score": 38.0,
         "cost": 1.68,
         "openness": "closed",
-        "label_pos": "left"
+        "label_pos": "left",
+        "status": "active"
       },
       {
         "name": "Claude Haiku 5.5 (max)",
@@ -8832,7 +8849,8 @@ window.MODEL_EPOCH_DATA = {
         "cost": 1.88,
         "openness": "closed",
         "model_id": "anthropic/claude-5-5",
-        "label_pos": "right"
+        "label_pos": "right",
+        "status": "active"
       },
       {
         "name": "Grok 4.7 (xhigh)",
@@ -8842,7 +8860,8 @@ window.MODEL_EPOCH_DATA = {
         "cost": 12.4,
         "openness": "closed",
         "model_id": "xai/grok-4-7",
-        "label_pos": "right"
+        "label_pos": "right",
+        "status": "active"
       },
       {
         "name": "Tencent Hy4",
@@ -8851,7 +8870,8 @@ window.MODEL_EPOCH_DATA = {
         "score": 34.4,
         "cost": 1.03,
         "openness": "open-weights",
-        "label_pos": "right"
+        "label_pos": "right",
+        "status": "active"
       },
       {
         "name": "Ling 3.2 Flash",
@@ -8860,7 +8880,8 @@ window.MODEL_EPOCH_DATA = {
         "score": 32.6,
         "cost": 0.77,
         "openness": "open-weights",
-        "label_pos": "left-top"
+        "label_pos": "left-top",
+        "status": "active"
       },
       {
         "name": "Inkling 2 Small",
@@ -8868,9 +8889,10 @@ window.MODEL_EPOCH_DATA = {
         "org_label": "Thinking Machines",
         "score": 30.6,
         "cost": 1.18,
-        "openness": "closed",
+        "openness": "open-source",
         "model_id": "thinking-machines/inkling",
-        "label_pos": "right"
+        "label_pos": "right",
+        "status": "active"
       },
       {
         "name": "GPT-6 Luna (max)",
@@ -8880,7 +8902,8 @@ window.MODEL_EPOCH_DATA = {
         "cost": 0.205,
         "openness": "closed",
         "model_id": "openai/gpt-6-astra",
-        "label_pos": "right"
+        "label_pos": "right",
+        "status": "active"
       },
       {
         "name": "Mistral Large 4 (high)",
@@ -8890,7 +8913,8 @@ window.MODEL_EPOCH_DATA = {
         "cost": 2.06,
         "openness": "open-weights",
         "model_id": "mistral/mistral-large-4",
-        "label_pos": "right"
+        "label_pos": "right",
+        "status": "active"
       },
       {
         "name": "Qwen4 35B A3B (xhigh)",
@@ -8898,9 +8922,10 @@ window.MODEL_EPOCH_DATA = {
         "org_label": "Alibaba Qwen",
         "score": 24.7,
         "cost": 0.55,
-        "openness": "open-weights",
+        "openness": "open-source",
         "model_id": "alibaba-qwen/qwen4-35b-a3b",
-        "label_pos": "bottom"
+        "label_pos": "bottom",
+        "status": "active"
       },
       {
         "name": "Solar Mini 4.5",
@@ -8909,7 +8934,8 @@ window.MODEL_EPOCH_DATA = {
         "score": 24.4,
         "cost": 1.02,
         "openness": "closed",
-        "label_pos": "right"
+        "label_pos": "right",
+        "status": "active"
       },
       {
         "name": "Beam 1.0",
@@ -8918,7 +8944,8 @@ window.MODEL_EPOCH_DATA = {
         "score": 17.6,
         "cost": 0.285,
         "openness": "open-weights",
-        "label_pos": "right"
+        "label_pos": "right",
+        "status": "active"
       },
       {
         "name": "Nemotron 3.5 Super VL",
@@ -8928,7 +8955,8 @@ window.MODEL_EPOCH_DATA = {
         "cost": 0.51,
         "openness": "open-weights",
         "model_id": "nvidia/nemotron-3-5-vl",
-        "label_pos": "right"
+        "label_pos": "right",
+        "status": "active"
       }
     ]
   }

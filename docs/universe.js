@@ -468,8 +468,8 @@
     }
 
     function getFitScale(rect) {
-      const diameter = 1068;
-      return Math.min((rect.width - 48) / diameter, (rect.height - 116) / diameter);
+      const diameter = 1120;
+      return Math.min((rect.width - 80) / diameter, (rect.height - 210) / diameter);
     }
 
     function clampPan(scale, panX, panY) {
@@ -477,7 +477,7 @@
       if (rect.width < 10 || rect.height < 10) return { panX, panY };
       const fitS = getFitScale(rect);
       const cx = rect.width * 0.5;
-      const cy = rect.height * 0.452;
+      const cy = rect.height * 0.468;
 
       // 接近或小于全览比例时自动向中心收束，避免缩小时飘走；放大后允许自由漫游但绝不脱离星盘有效范围
       const zoomRatio = Math.max(0, (scale - fitS * 0.92) / Math.max(0.1, fitS));
@@ -495,7 +495,7 @@
       if (rect.width < 10 || rect.height < 10) return;
       const fitScale = getFitScale(rect);
       const px = rect.width * 0.5;
-      const py = rect.height * 0.452;
+      const py = rect.height * 0.468;
       if (animate) {
         uiState.targetScale = fitScale;
         uiState.targetPanX = px;
@@ -571,9 +571,11 @@
       uiState.targetPanY = targetY - node.y * desiredScale;
     }
 
-    function getHighlightSet() {
+    function getHighlightSet(playheadMs) {
       const focusKey = uiState.selectedKey || uiState.hoveredKey;
       if (!focusKey) return null;
+      const focusNode = nodesMap.get(focusKey);
+      if (playheadMs != null && focusNode && focusNode.ms > playheadMs) return null;
       const set = new Set([focusKey]);
       const neighbors = adjacency.get(focusKey);
       if (neighbors) {
@@ -763,7 +765,7 @@
       const W = rect.width;
       const H = rect.height;
       const pal = getPalette();
-      const hlSet = getHighlightSet();
+      const hlSet = getHighlightSet(playheadMs);
       const isEn = hooks.getLocale() === "en";
 
       // 1. 深邃丝绒渐变宇宙底幕
@@ -1395,12 +1397,22 @@
       });
 
       document.getElementById("uniPlayBtn").addEventListener("click", () => {
-        if (!uiState.playing && uiState.progress >= 0.995) {
-          uiState.progress = 0;
-          prevPlayheadMs = sliderToMs(0);
-          activeRipples = [];
+        const willPlay = !uiState.playing;
+        if (willPlay) {
+          if (uiState.progress >= 0.995) {
+            uiState.progress = 0;
+            prevPlayheadMs = sliderToMs(0);
+            activeRipples = [];
+          }
+          // 开始推演时清场：收起可能残留的未来节点情报卡并回归全盘视野，避免压暗全场星点
+          if (uiState.selectedKey) {
+            uiState.selectedKey = null;
+            renderInspector();
+            if (hooks.onSelectNode) hooks.onSelectNode(null);
+          }
+          fitViewport(true);
         }
-        uiState.playing = !uiState.playing;
+        uiState.playing = willPlay;
         syncPlayBtnText();
       });
 
@@ -1408,6 +1420,12 @@
         uiState.progress = 0;
         prevPlayheadMs = sliderToMs(0);
         activeRipples = [];
+        if (uiState.selectedKey) {
+          uiState.selectedKey = null;
+          renderInspector();
+          if (hooks.onSelectNode) hooks.onSelectNode(null);
+        }
+        fitViewport(true);
         uiState.playing = true;
         document.getElementById("uniTimeSlider").value = "0";
         syncPlayBtnText();
@@ -1423,7 +1441,16 @@
       document.getElementById("uniTimeSlider").addEventListener("input", (e) => {
         uiState.playing = false;
         uiState.progress = Number(e.target.value) / 1000;
-        prevPlayheadMs = sliderToMs(uiState.progress);
+        const curMs = sliderToMs(uiState.progress);
+        prevPlayheadMs = curMs;
+        if (uiState.selectedKey) {
+          const selNode = nodesMap.get(uiState.selectedKey);
+          if (selNode && selNode.ms > curMs) {
+            uiState.selectedKey = null;
+            renderInspector();
+            if (hooks.onSelectNode) hooks.onSelectNode(null);
+          }
+        }
         syncPlayBtnText();
       });
 

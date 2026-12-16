@@ -165,7 +165,7 @@
       ins_unit_models: "款",
       ins_unit_days: "天",
       ins_radar_title: "情报雷达 · 最新一期",
-      ins_radar_sub: (d, m, e) => `${d} 自动扫描 · 新增 ${m} 款模型 / ${e} 条编年事件`,
+      ins_radar_sub: (d, m, e, u) => `${d} 自动扫描 · 新增 ${m} 款模型 / ${e} 条事件${u ? ` · 更新 ${u} 条存量档案` : ""}`,
       ins_radar_empty: "本期暂无新增精选信号，可点击右上角查看完整四路原始扫描明细。",
       ins_radar_full: "查看全文 ↗",
       ins_radar_stats: (a, b, c, d) => `OpenRouter ${a} · Hugging Face ${b} · RSS ${c} · Hacker News ${d}`,
@@ -384,7 +384,7 @@
       ins_unit_models: "models",
       ins_unit_days: "days",
       ins_radar_title: "Intelligence Radar · Latest Sweep",
-      ins_radar_sub: (d, m, e) => `${d} auto-scan · +${m} models / +${e} events`,
+      ins_radar_sub: (d, m, e, u) => `${d} auto-scan · +${m} models / +${e} events${u ? ` · ${u} updated` : ""}`,
       ins_radar_empty: "No curated highlights for this sweep — open the full report for raw feed details.",
       ins_radar_full: "Read full report ↗",
       ins_radar_stats: (a, b, c, d) => `OpenRouter ${a} · Hugging Face ${b} · RSS ${c} · Hacker News ${d}`,
@@ -1824,13 +1824,15 @@
         if (lx > W - padR - 18 && anchor === "start") { lx = cx - 9; anchor = "end"; }
 
         const hasModel = m.model_id && MODELS_MAP[m.model_id];
+        const liveStatus = (hasModel ? MODELS_MAP[m.model_id].status : m.status) || "active";
         return `
-          <g class="bench-node ${isPareto ? "is-pareto" : ""} ${hasModel ? "is-clickable" : ""}"
+          <g class="bench-node ${isPareto ? "is-pareto" : ""} ${hasModel ? "is-clickable" : ""} ${liveStatus === "sunset" ? "is-sunset" : ""}"
              data-bench-idx="${idx}"
              data-bench-name="${escapeHtml(m.name)}"
              data-bench-org="${escapeHtml(m.org_label || m.org)}"
              data-bench-score="${escapeHtml(m.score)}"
              data-bench-cost="${escapeHtml(m.cost)}"
+             data-bench-status="${escapeHtml(liveStatus)}"
              data-bench-pareto="${isPareto ? "1" : "0"}"
              ${hasModel ? `data-open-model="${escapeHtml(m.model_id)}"` : ""}>
             ${isPareto ? `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${(r + 4.5).toFixed(1)}" fill="${fill}" opacity="0.18" class="bench-halo" />` : ""}
@@ -1902,7 +1904,7 @@
               <svg class="radar-title-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.9 19.1C1 15.2 1 8.8 4.9 4.9"/><path d="M7.8 16.2c-2.3-2.3-2.3-6.1 0-8.5"/><circle cx="12" cy="12" r="2"/><path d="M16.2 7.8c2.3 2.3 2.3 6.1 0 8.5"/><path d="M19.1 4.9C23 8.8 23 15.1 19.1 19"/></svg>
               <span>${escapeHtml(ui("ins_radar_title"))}</span>
             </h4>
-            <p class="insight-sub">${escapeHtml(ui("ins_radar_sub", r.date || "—", r.added_models || 0, r.added_events || 0))}</p>
+            <p class="insight-sub">${escapeHtml(ui("ins_radar_sub", r.date || "—", r.added_models || 0, r.added_events || 0, r.updated_entities || 0))}</p>
           </div>
           ${r.report_url ? `<a class="mini-hud-btn" href="${escapeHtml(r.report_url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(ui("ins_radar_full"))}</a>` : ""}
         </div>
@@ -2492,10 +2494,12 @@
         }
         const isPareto = bNode.dataset.benchPareto === "1";
         const clickable = bNode.classList.contains("is-clickable");
+        const st = bNode.dataset.benchStatus || "active";
+        const stBadge = st !== "active" ? `<span class="pill ${st === "sunset" ? "pill-sunset" : "pill-cat"}">${escapeHtml(ui("st_" + st))}</span>` : "";
         tooltip.innerHTML = `
           <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:4px;">
             <strong style="color:var(--text-primary);font-size:13px;">${escapeHtml(bNode.dataset.benchName)}</strong>
-            ${isPareto ? `<span class="pill pill-S">${escapeHtml(ui("bench_pareto_tag"))}</span>` : ""}
+            <div style="display:inline-flex;gap:4px;">${stBadge}${isPareto ? `<span class="pill pill-S">${escapeHtml(ui("bench_pareto_tag"))}</span>` : ""}</div>
           </div>
           <div style="font-size:12px;color:var(--text-secondary);font-family:JetBrains Mono,monospace;">
             ${escapeHtml(bNode.dataset.benchOrg)} · Index <strong style="color:var(--accent-gold);">${escapeHtml(bNode.dataset.benchScore)}</strong> · $${escapeHtml(bNode.dataset.benchCost)}

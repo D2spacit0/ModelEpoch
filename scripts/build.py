@@ -164,6 +164,9 @@ def load_and_validate() -> tuple[list[dict], list[dict], list[dict], list[dict],
                 if lc.get(k):
                     normalize_date_for_sort(lc[k])
 
+            if lc.get("sunset") and m.get("status") != "sunset":
+                errors.append(f"模型 {mid} 已填写 lifecycle.sunset={lc['sunset']!r}，但 status 仍为 {m.get('status')!r}（必须同步改为 'sunset'）")
+
             if lc.get("released") and lc.get("sunset"):
                 days = calc_days_between(lc["released"], lc["sunset"])
                 if days is not None and days < 0:
@@ -214,6 +217,8 @@ def load_and_validate() -> tuple[list[dict], list[dict], list[dict], list[dict],
             for mid in ev.get("models", []):
                 if mid not in models_by_id:
                     errors.append(f"事件 {evid} 引用了未知模型: {mid}")
+                elif ev.get("category") == "sunset" and models_by_id[mid].get("status") == "active":
+                    print(f"[WARN] 退役事件 {evid} 关联的模型 {mid} 仍为 active，请核对是否应同步改为 sunset", file=sys.stderr)
             if not ev.get("sources"):
                 errors.append(f"事件 {evid} 缺少权威信源 sources")
 
@@ -246,10 +251,16 @@ def load_and_validate() -> tuple[list[dict], list[dict], list[dict], list[dict],
         for lsub in sorted(locales_dir.iterdir()):
             if lsub.is_dir():
                 merged: dict[str, Any] = locales.setdefault(lsub.name, {})
-                for yf in sorted(lsub.glob("*.yaml")):
+                # auto-radar.yaml 放到最后加载，并以字段级合并覆盖，确保雷达对存量实体的英文更新生效且不丢失原有字段
+                yfiles = sorted(lsub.glob("*.yaml"), key=lambda p: (p.name == "auto-radar.yaml", p.name))
+                for yf in yfiles:
                     chunk = load_yaml_file(yf)
                     if isinstance(chunk, dict):
-                        merged.update(chunk)
+                        for k, v in chunk.items():
+                            if isinstance(merged.get(k), dict) and isinstance(v, dict):
+                                merged[k].update(v)
+                            else:
+                                merged[k] = v
 
     return epochs, orgs, models, events, locales
 
@@ -672,8 +683,8 @@ def load_radar_latest() -> dict[str, Any] | None:
     return data if isinstance(data, dict) else None
 
 
-def load_benchmarks() -> dict[str, Any] | None:
-    """读入前沿模型评测帕累托前沿快照（Artificial Analysis Intelligence Index vs. Cost）。"""
+def load_benchmarks(models_by_id: dict[str, dict] | None = None) -> dict[str, Any] | None:
+    """读入前沿模型评测帕累托前沿快照，并与主库实时同步开放度与生命周期状态。"""
     path = DATA_DIR / "benchmarks" / "frontier-scores.yaml"
     if not path.exists():
         return None
@@ -681,7 +692,25 @@ def load_benchmarks() -> dict[str, Any] | None:
         data = yaml.safe_load(path.read_text(encoding="utf-8"))
     except Exception:
         return None
-    return data if isinstance(data, dict) else None
+    if not isinstance(data, dict):
+        return None
+    if models_by_id and isinstance(data.get("models"), list):
+        synced = []
+        for item in data["models"]:
+            if not isinstance(item, dict):
+                continue
+            row = dict(item)
+            mid = row.get("model_id")
+            if mid and mid in models_by_id:
+                master = models_by_id[mid]
+                row["openness"] = master.get("openness", row.get("openness", "closed"))
+                row["status"] = master.get("status", "active")
+            else:
+                row.setdefault("status", "active")
+            synced.append(row)
+        data = dict(data)
+        data["models"] = synced
+    return data
 
 
 def build_frontend_payload(
@@ -742,7 +771,7 @@ def build_frontend_payload(
         "events": clean_events,
         "locales": locales,
         "radar": load_radar_latest(),
-        "benchmarks": load_benchmarks(),
+        "benchmarks": load_benchmarks({m["id"]: m for m in clean_models}),
     }
 
 
