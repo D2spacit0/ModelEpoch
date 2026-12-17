@@ -398,6 +398,49 @@ def mask_secret(text: str, secret: str) -> str:
     return text
 
 
+def extract_json_object(raw_txt: str) -> dict[str, Any]:
+    """从可能混有思考链、解释文字或 markdown 代码块的模型输出中，稳健提取目标 JSON 对象。"""
+    cleaned = re.sub(r"<think>.*?</think>", "", raw_txt, flags=re.DOTALL).strip()
+
+    # 1. 优先尝试 markdown 代码块（从最后一个开始，思考模型往往把最终 JSON 放末尾）
+    fences = re.findall(r"```(?:json)?\s*([\s\S]*?)```", cleaned, flags=re.IGNORECASE)
+    for block in reversed(fences):
+        try:
+            obj = json.loads(block.strip())
+            if isinstance(obj, dict):
+                return obj
+        except Exception:
+            pass
+
+    # 2. 用 JSONDecoder 扫描所有合法 JSON 对象，优先返回包含业务主键的对象
+    decoder = json.JSONDecoder()
+    candidates: list[dict[str, Any]] = []
+    pos = 0
+    n = len(cleaned)
+    while pos < n:
+        idx = cleaned.find("{", pos)
+        if idx == -1:
+            break
+        try:
+            obj, end = decoder.raw_decode(cleaned, idx)
+            if isinstance(obj, dict):
+                candidates.append(obj)
+                pos = end
+                continue
+        except Exception:
+            pass
+        pos = idx + 1
+
+    target_keys = {"headline", "signals", "models", "events", "model_updates", "org_updates"}
+    for obj in reversed(candidates):
+        if target_keys & obj.keys():
+            return obj
+    if candidates:
+        return candidates[-1]
+
+    raise ValueError(f"no valid JSON object found (tail={cleaned[-120:]!r})")
+
+
 def normalize_curated(raw: Any, valid_urls: set[str]) -> dict[str, Any] | None:
     """把模型输出规整为固定结构，剔除编造链接与残缺条目。"""
     if not isinstance(raw, dict):
@@ -571,7 +614,7 @@ def generate_ai_curated_entries(
             "model": model_name,
             "messages": [{"role": "user", "content": prompt}],
             "temperature": 0.2,
-            "max_tokens": 4096,
+            "max_tokens": 8192,
             "stream": use_stream,
         }).encode("utf-8")
         req = urllib.request.Request(
@@ -588,14 +631,9 @@ def generate_ai_curated_entries(
         try:
             with urllib.request.urlopen(req, timeout=180) as resp:
                 raw_txt, last_diag = read_completion_text(resp)
-            raw_txt = re.sub(r"<think>.*?</think>", "", raw_txt, flags=re.DOTALL).strip()
-            raw_txt = re.sub(r"^```(?:json)?\s*|\s*```$", "", raw_txt, flags=re.DOTALL).strip()
-            start, end = raw_txt.find("{"), raw_txt.rfind("}")
-            if start != -1 and end > start:
-                raw_txt = raw_txt[start : end + 1]
             if not raw_txt:
                 raise ValueError(f"empty completion (stream={use_stream}, {last_diag})")
-            return normalize_curated(json.loads(raw_txt), valid_urls)
+            return normalize_curated(extract_json_object(raw_txt), valid_urls)
         except urllib.error.HTTPError as exc:
             last_exc = exc
             if exc.code in (429, 500, 502, 503, 504, 520, 522, 524) and attempt < 2:
