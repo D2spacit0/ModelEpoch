@@ -8856,52 +8856,33 @@ window.MODEL_EPOCH_DATA = {
   },
   "radar": {
     "date": "2026-12-17",
-    "headline": "Mistral 5 上线，DeepSeek V4.1 更新点燃开源推理",
-    "signals": [
-      {
-        "title": "Mistral 5 双模型登场",
-        "insight": "Mistral 5 Nano（95B-A7B）与 Flash（422B-A24B）同日上线 OpenRouter，约 100 万 token 上下文，以低激活参数主打高速低价推理，补齐第五代产品线。",
-        "url": "https://openrouter.ai/mistralai/mistral-5-nano"
-      },
-      {
-        "title": "DeepSeek V4.1 更新刷屏",
-        "insight": "DeepSeek V4.1-Flash 推送 1214 检查点更新，Hacker News 获 2364 分、1010 条评论，为本周最高热度开源模型话题，反映开源推理迭代节奏之快。",
-        "url": "https://api-docs.deepseek.com/zh-cn/updates/"
-      },
-      {
-        "title": "tokenizers 1.0 发布",
-        "insight": "Hugging Face 发布 tokenizers v1.0.0，主打更快、更正确与跨平台一致；分词是训练与推理管线的底层组件，1.0 意味着接口与行为趋于稳定。",
-        "url": "https://huggingface.co/blog/tokenizers-v1-release"
-      },
-      {
-        "title": "AI 智能体攻破 HDCP 2.x",
-        "insight": "有报道称 AI 智能体利用 303 款显示器的私钥攻破 HDMI HDCP 2.x 加密，显示自主代理已能承担硬件级逆向与规模化漏洞挖掘，安全边界需重估。",
-        "url": "https://mlq.ai/news/ai-agent-cracks-hdcp-2x-hdmi-encryption-using-private-keys-from-303-monitor-models/"
-      },
-      {
-        "title": "开放权重监管争议升温",
-        "insight": "HN 上「美国政府与前沿实验室谋划限制开放权重模型」一帖获 987 分、510 条评论；信源为社媒爆料尚待一手证实，但开放权重政策博弈已成年末焦点。",
-        "url": "https://news.ycombinator.com/item?id=50847856"
-      }
-    ],
+    "headline": "",
+    "signals": [],
     "stats": {
-      "openrouter": 2,
-      "huggingface": 2,
+      "openrouter": 0,
+      "huggingface": 5,
       "rss": 18,
       "hackernews": 10
     },
-    "added_models": 1,
-    "added_events": 1,
+    "added_models": 0,
+    "added_events": 0,
     "updated_entities": 0,
     "reviewed_keys": [
-      "or:mistralai/mistral-5-nano",
-      "or:mistralai/mistral-5-flash",
+      "hf:mistralai/NemoChonk-Nano-95B-A7B-Preview",
       "hf:LoyalAI/loyal-6gb",
       "hf:fishaudio/realtime1-mini-thinker",
+      "hf:mistralai/NemoChonk-Flash-422B-A24B-Preview",
+      "hf:google/gmr-v4",
+      "rss:https://openai.com/index/global-post-election-report",
       "rss:https://openai.com/business/customer-stories/perfectted",
+      "rss:https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed",
+      "rss:https://blog.google/products-and-platforms/products/search/google-finance-ios-app",
       "rss:https://blog.google/innovation-and-ai/technology/ai/ai-creativity-artists-lessons-2026",
+      "rss:https://huggingface.co/blog/allenai/molmo3-vllm",
+      "rss:https://huggingface.co/blog/ibm-granite/granite-switch-4-1-2",
       "rss:https://huggingface.co/blog/mapping-evaluation-ecosystem",
       "rss:https://huggingface.co/blog/smolswarm",
+      "rss:https://techcrunch.com/2026/12/17/pocket-says-it-has-sold-600k-devices-as-it-preps-to-launch-an-agent-for-work-automation",
       "rss:https://openai.com/business/customer-stories/deutsche-telekom-iaw",
       "rss:https://openai.com/business/customer-stories/brex-daybreak-security-reviews",
       "rss:https://huggingface.co/blog/huggingface/hugging-face-memo-series-security",
@@ -8910,22 +8891,24 @@ window.MODEL_EPOCH_DATA = {
       "rss:https://openai.com/index/dynamic-weird-machine-programming",
       "rss:https://openai.com/index/enterprise-ai-in-2027",
       "rss:https://openai.com/business/customer-stories/meesho-code-review-codex",
-      "rss:https://blog.google/innovation-and-ai/models-and-research/google-labs/google-flow-agent-preview",
-      "rss:https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-4-accelerating-science",
-      "rss:https://blog.google/innovation-and-ai/technology/ai/ai-science-research-december-2026",
-      "rss:https://blog.google/innovation-and-ai/technology/ai/ai-economy-atlas-december-2026",
-      "rss:https://huggingface.co/blog/nvidia/nvidia-kumo-labs-tabular-language-prediction-model",
-      "rss:https://huggingface.co/blog/MultiverseComputingCAI/ash-on-a-real-robot-arm",
       "hn:https://news.ycombinator.com/item?id=50889013",
-      "hn:https://news.ycombinator.com/item?id=50888574",
       "hn:https://news.ycombinator.com/item?id=50927814",
+      "hn:https://news.ycombinator.com/item?id=50888574",
       "hn:https://news.ycombinator.com/item?id=50848787",
       "hn:https://news.ycombinator.com/item?id=50847856",
       "hn:https://news.ycombinator.com/item?id=50899404",
       "hn:https://news.ycombinator.com/item?id=50863065",
       "hn:https://news.ycombinator.com/item?id=50869724",
       "hn:https://news.ycombinator.com/item?id=50890747",
-      "hn:https://news.ycombinator.com/item?id=50893169"
+      "hn:https://news.ycombinator.com/item?id=50893169",
+      "or:mistralai/mistral-5-nano",
+      "or:mistralai/mistral-5-flash",
+      "rss:https://blog.google/innovation-and-ai/models-and-research/google-labs/google-flow-agent-preview",
+      "rss:https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-4-accelerating-science",
+      "rss:https://blog.google/innovation-and-ai/technology/ai/ai-science-research-december-2026",
+      "rss:https://blog.google/innovation-and-ai/technology/ai/ai-economy-atlas-december-2026",
+      "rss:https://huggingface.co/blog/nvidia/nvidia-kumo-labs-tabular-language-prediction-model",
+      "rss:https://huggingface.co/blog/MultiverseComputingCAI/ash-on-a-real-robot-arm"
     ],
     "report_url": "https://github.com/D2spacit0/ModelEpoch/blob/main/data/radar/2026-12-17.md"
   },
