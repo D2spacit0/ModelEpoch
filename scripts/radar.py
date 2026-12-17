@@ -995,14 +995,56 @@ def render_markdown_report(
     return "\n".join(lines)
 
 
+def collect_candidate_keys(
+    or_models: list[dict], hf_models: list[dict], rss_news: list[dict], hn_topics: list[dict]
+) -> list[str]:
+    """为本轮四路候选情报生成稳定唯一键列表，用于判断是否出现未审阅的新增情报。"""
+    keys: list[str] = []
+    seen: set[str] = set()
+
+    def add(k: str) -> None:
+        if k and k not in seen:
+            seen.add(k)
+            keys.append(k)
+
+    for m in or_models:
+        add(f"or:{m.get('id', '')}")
+    for m in hf_models:
+        add(f"hf:{m.get('id', '')}")
+    for a in rss_news:
+        add(f"rss:{str(a.get('url', '')).rstrip('/')}")
+    for h in hn_topics:
+        add(f"hn:{str(h.get('hn_url') or h.get('url') or '').rstrip('/')}")
+    return keys
+
+
+def load_previous_radar_state() -> dict[str, Any]:
+    path = RADAR_DIR / "latest.json"
+    if not path.exists():
+        return {}
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+        return data if isinstance(data, dict) else {}
+    except Exception:
+        return {}
+
+
 def archive_radar_report(
-    md: str, curated: dict[str, Any] | None, stats: dict[str, int], added: tuple[int, int, int]
+    md: str,
+    curated: dict[str, Any] | None,
+    stats: dict[str, int],
+    added: tuple[int, int, int],
+    reviewed_keys: list[str] | None = None,
 ) -> Path:
-    """把每期简报固化进仓库，保证雷达跑一次就在项目里留下可追溯记录。"""
+    """把每期简报固化进仓库，并记录已审阅候选键以便下轮无新动态时 0 Token 跳过 LLM。"""
     RADAR_DIR.mkdir(parents=True, exist_ok=True)
     today = dt.date.today().isoformat()
     md_path = RADAR_DIR / f"{today}.md"
     md_path.write_text(md, encoding="utf-8")
+
+    prev = load_previous_radar_state()
+    prev_keys = prev.get("reviewed_keys") if isinstance(prev.get("reviewed_keys"), list) else []
+    merged_keys = list(dict.fromkeys((reviewed_keys or []) + prev_keys))[:240]
 
     latest = {
         "date": today,
@@ -1012,6 +1054,7 @@ def archive_radar_report(
         "added_models": added[0],
         "added_events": added[1],
         "updated_entities": added[2],
+        "reviewed_keys": merged_keys,
         "report_url": f"{REPO_URL}/blob/main/data/radar/{today}.md",
     }
     (RADAR_DIR / "latest.json").write_text(
@@ -1106,6 +1149,7 @@ def main() -> int:
     parser.add_argument("--out", type=str, default="", help="将 Markdown 简报写入指定文件路径")
     parser.add_argument("--ai-draft", action="store_true", help="若配置了 RADAR_LLM_API_KEY 则自动精选")
     parser.add_argument("--apply", action="store_true", help="将 AI 精选结果直接写入 data/ 目录以便自动提交 PR")
+    parser.add_argument("--force-llm", action="store_true", help="忽略已审阅缓存，强制调用 LLM")
     args = parser.parse_args()
 
     since_dt = dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=args.days)
@@ -1117,21 +1161,47 @@ def main() -> int:
     hn_topics = scan_hackernews(since_dt, known_urls)
 
     sync_artificial_analysis_benchmarks()
-    curated = generate_ai_curated_entries(or_models, hf_models, rss_news, hn_topics) if args.ai_draft else None
+
+    current_keys = collect_candidate_keys(or_models, hf_models, rss_news, hn_topics)
+    prev_state = load_previous_radar_state()
+    prev_reviewed = set(prev_state.get("reviewed_keys") or [])
+    new_keys = [k for k in current_keys if k not in prev_reviewed]
+
+    curated: dict[str, Any] | None = None
+    skipped_llm = False
+    if args.ai_draft:
+        if not current_keys:
+            skipped_llm = True
+            print("[SKIP] 四路信源暂无未收录候选动态，跳过 LLM 调用（0 Token）")
+        elif not args.force_llm and not new_keys and prev_state.get("headline"):
+            skipped_llm = True
+            print(f"[SKIP] 本轮 {len(current_keys)} 条候选均已审阅且无新动态，跳过 LLM 调用（0 Token）")
+        else:
+            print(f"[INFO] 检测到 {len(new_keys)} 条未审阅新候选（总候选 {len(current_keys)} 条），调用 AI 史官精选...")
+            curated = generate_ai_curated_entries(or_models, hf_models, rss_news, hn_topics)
+
     added = (0, 0, 0)
     if curated and args.apply:
         added = apply_curated_entries(curated)
         print(f"[OK] AI 精选已写入 data/：新增 {added[0]} 款模型，{added[1]} 条编年事件，原地更新 {added[2]} 条存量档案")
 
-    md = render_markdown_report(args.days, or_models, hf_models, rss_news, hn_topics, curated)
+    effective_curated = curated if curated is not None else (
+        {"headline": prev_state.get("headline", ""), "signals": prev_state.get("signals", [])} if skipped_llm else None
+    )
+    md = render_markdown_report(args.days, or_models, hf_models, rss_news, hn_topics, effective_curated)
     stats = {
         "openrouter": len(or_models),
         "huggingface": len(hf_models),
         "rss": len(rss_news),
         "hackernews": len(hn_topics),
     }
-    archived = archive_radar_report(md, curated, stats, added)
-    print(f"[OK] 简报已归档：{archived}")
+
+    # 无新动态跳过 LLM 时不改写归档文件，避免产生无意义 diff 或覆盖已有头条
+    if not skipped_llm:
+        archived = archive_radar_report(md, curated, stats, added, reviewed_keys=current_keys if curated else None)
+        print(f"[OK] 简报已归档：{archived}")
+    else:
+        print("[INFO] 保留已有归档与站点摘要，无需写入 data/radar/")
 
     if args.out:
         out_path = Path(args.out)
