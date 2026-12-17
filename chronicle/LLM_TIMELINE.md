@@ -3,7 +3,7 @@
 > 收录通用大语言模型、原生多模态、深度推理模型、底层范式论文、算力基建、开源运动与全球行业博弈的核心历史节点。
 > 返回导航：[README 总序](../README.md) ｜ [外篇 · 跨模态与科学编年](./BEYOND_LLM.md) ｜ [生死簿 · 模型生命周期](./MODEL_LIFECYCLE.md) ｜ [世家 · 全球厂商志](./ORGS_CHRONICLE.md)
 
-**当前收录**：共 **116** 条主线节点（其中纪元拐点 S 级 **48** 条），横跨 **6** 大纪元。
+**当前收录**：共 **117** 条主线节点（其中纪元拐点 S 级 **48** 条），横跨 **6** 大纪元。
 
 ## 纪元断代总脉络
 
@@ -14,7 +14,7 @@ flowchart LR
     E2["第二纪·对话破圈与百模大战纪\n(2022-11 ~ 2024-04 · 24节点)"]
     E3["第三纪·多模态、价格战与慢思考纪\n(2024-05 ~ 2024-12 · 12节点)"]
     E4["第四纪·开源平权与智能体纪\n(2025-01 ~ 2025-12 · 25节点)"]
-    E5["第五纪·超级智能体与万亿资本纪\n(2026-01 ~ 2026-12 · 40节点)"]
+    E5["第五纪·超级智能体与万亿资本纪\n(2026-01 ~ 2026-12 · 41节点)"]
     E0 --> E1 --> E2 --> E3 --> E4 --> E5
 ```
 
@@ -1106,6 +1106,15 @@ DeepSeek-R1 以 MIT 开源引爆全球震动，Qwen3、Kimi K2、DeepSeek-V3.2 �
 > **史评**：此举在AI开源社区中具有重要意义，有助于长期保存和可持续使用开源模型。
 
 - **信源**：[OpenFace – A permanent archive for open-source AI models](https://openface.co/)
+
+#### `2026-12-16` ｜ 开放权重联盟呼吁国会保护开源 AI
+- **定位**：⭐ **A级 · 重要里程碑** · `破圈与法规`
+- **相关主体**：全球开源社区（llama.cpp / vLLM 等）
+- **史实**：Open Intelligence Foundation 发起公开呼吁，要求美国国会保护开源与开放权重 AI；该帖在 Hacker News 获 1185 分、399 条讨论。
+
+> **史评**：开放权重监管博弈升温，社区以立法倡导争取政策空间，可能影响后续 AI 立法与开源生态。
+
+- **信源**：[We call upon Congress to protect open source and open-weight A.I.](https://openintelligence.foundation/protect-open-models/) · [We call upon Congress to protect open source and open-weight A.I. (HN)](https://news.ycombinator.com/item?id=50913048)
 
 #### `2026-12-16` ｜ 多州起诉AI巨头，寻求叫停前沿开发
 - **定位**：⭐ **A级 · 重要里程碑** · `破圈与法规`

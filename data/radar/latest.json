@@ -1,41 +1,41 @@
 {
   "date": "2026-12-17",
-  "headline": "多州起诉AI巨头，开源模型与监管博弈升温",
+  "headline": "DeepSeek 更新与 Gemini 安全模型领衔本周",
   "signals": [
     {
-      "title": "DeepSeek-V4.1-Flash 热榜登顶",
-      "insight": "DeepSeek 更新 V4.1-Flash-1214，Hacker News 热度超 2300 分；开源推理模型仍是开发者焦点，也加剧与闭源前沿模型的性价比竞争。",
+      "title": "DeepSeek V4.1 更新",
+      "insight": "DeepSeek 更新 V4.1-Flash 1214 版本，Hacker News 讨论逾 2360 分；开源推理模型迭代仍是本周最高热度技术事件。",
       "url": "https://api-docs.deepseek.com/zh-cn/updates/"
     },
     {
-      "title": "多州起诉AI巨头",
-      "insight": "美国多州以‘超危险活动’为由起诉 AI 公司，请求叫停前沿模型开发；若进入实体审理，将为模型责任与监管边界立下判例。",
-      "url": "https://www.theverge.com/ai-artificial-intelligence/1057364/states-sue-ai-companies-over-ai-ultrahazardous-activity"
+      "title": "Gemini Titanium 发布",
+      "insight": "Google 推出面向前沿网络防御的 Gemini Titanium；前沿模型正从通用助手延伸至国家级安全攻防场景，安全能力成为竞争焦点。",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/"
     },
     {
-      "title": "Google Lyria 4 上线",
-      "insight": "Lyria 4 经 Gemini API/OpenRouter 提供 45 秒至 5 分钟歌曲生成，单曲 0.10 美元；音乐生成进入低价长曲阶段。",
-      "url": "https://openrouter.ai/google/lyria-4"
-    },
-    {
-      "title": "开源界致信国会",
-      "insight": "开放智能基金会发起请愿，呼吁国会保护开源与开放权重 AI；在州诉讼与监管升温之际，开源阵营正主动争夺政策话语权。",
+      "title": "开放权重立法呼吁",
+      "insight": "Open Intelligence Foundation 呼吁美国国会保护开源与开放权重 AI，HN 获 1185 分；监管博弈进入社区公开动员阶段。",
       "url": "https://openintelligence.foundation/protect-open-models/"
     },
     {
       "title": "tokenizers 1.0 发布",
-      "insight": "Hugging Face 发布 tokenizers v1.0.0，强调更快与跨平台一致；作为训练推理管线关键组件，将降低模型工程维护成本。",
+      "insight": "Hugging Face 发布 tokenizers v1.0.0，强调更快、更正确与跨平台一致；分词基础设施进入稳定大版本，利好模型训练与推理。",
       "url": "https://huggingface.co/blog/tokenizers-v1-release"
+    },
+    {
+      "title": "GPT-6.3 多模态实测",
+      "insight": "Simon Willison 实测称 GPT-6.3 Astra 在视频创作与 3D 建模表现突出，HN 获 944 分；多模态生成能力继续外溢。",
+      "url": "https://simonwillison.net/2026/Dec/13/astra-is-a-beast/"
     }
   ],
   "stats": {
-    "openrouter": 1,
-    "huggingface": 4,
+    "openrouter": 0,
+    "huggingface": 3,
     "rss": 18,
     "hackernews": 10
   },
   "added_models": 2,
   "added_events": 1,
-  "updated_entities": 1,
+  "updated_entities": 0,
   "report_url": "https://github.com/D2spacit0/ModelEpoch/blob/main/data/radar/2026-12-17.md"
 }

@@ -45,3 +45,33 @@
   sources:
   - title: 'Hugging Face: ACE-Music-V1-Flash'
     url: https://huggingface.co/ACE-Music/ACE-Music-V1-Flash
+- id: google-deepmind/gemini-titanium
+  name: Gemini Titanium
+  org: google-deepmind
+  family: Gemini
+  track: llm
+  modality: reasoning
+  openness: closed
+  status: active
+  lifecycle:
+    released: '2026-12-16'
+  highlights: Google DeepMind 面向前沿网络防御推出的 Gemini Titanium 模型，强化威胁分析与安全响应。
+  commentary: 将前沿模型嵌入网络安全攻防，标志安全能力成为大模型竞争的新战场。
+  sources:
+  - title: Advancing frontier cyber defense with Gemini Titanium
+    url: https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/
+- id: oss-community/dexter-1-0-8b
+  name: Dexter-1 0.8B
+  org: oss-community
+  family: Dexter
+  track: beyond-llm
+  modality: world
+  openness: open-weights
+  status: active
+  lifecycle:
+    released: '2026-12-10'
+  highlights: SteelmanLabs 开源的 0.8B 机器人模型，Hugging Face 本周获 581 赞，是唯一破 400 赞的机器人权重。
+  commentary: 轻量机器人权重获得社区高关注，反映具身智能开源生态升温。
+  sources:
+  - title: SteelmanLabs/Dexter-1-0.8B
+    url: https://huggingface.co/SteelmanLabs/Dexter-1-0.8B

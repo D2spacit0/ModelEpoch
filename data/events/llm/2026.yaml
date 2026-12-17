@@ -768,3 +768,21 @@
   sources:
   - title: 'The Verge: States sue AI giants to halt ‘ultrahazardous’ AI development'
     url: https://www.theverge.com/ai-artificial-intelligence/1057364/states-sue-ai-companies-over-ai-ultrahazardous-activity
+- id: 2026-12-16-protect-open-weight-ai
+  date: '2026-12-16'
+  tracks:
+  - llm
+  category: society
+  tier: A
+  title: 开放权重联盟呼吁国会保护开源 AI
+  orgs:
+  - oss-community
+  models: []
+  summary: Open Intelligence Foundation 发起公开呼吁，要求美国国会保护开源与开放权重 AI；该帖在 Hacker News
+    获 1185 分、399 条讨论。
+  commentary: 开放权重监管博弈升温，社区以立法倡导争取政策空间，可能影响后续 AI 立法与开源生态。
+  sources:
+  - title: We call upon Congress to protect open source and open-weight A.I.
+    url: https://openintelligence.foundation/protect-open-models/
+  - title: We call upon Congress to protect open source and open-weight A.I. (HN)
+    url: https://news.ycombinator.com/item?id=50913048

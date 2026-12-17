@@ -46,3 +46,23 @@ google-deepmind/lyria-3:
   commentary: If the lawsuits proceed to merits review, they will test whether the
     'ultrahazardous activity' doctrine can apply to foundation model development,
     potentially reshaping compliance and release cadence at frontier labs.
+google-deepmind/gemini-titanium:
+  name: Gemini Titanium
+  highlights: Google DeepMind's Gemini Titanium model for frontier cyber defense,
+    strengthening threat analysis and security response.
+  commentary: Embedding frontier models into cyber offense and defense marks security
+    as a new competitive arena for large models.
+oss-community/dexter-1-0-8b:
+  name: Dexter-1 0.8B
+  highlights: An open 0.8B robotics model from SteelmanLabs; it gained 581 likes on
+    Hugging Face this week, the only robotics weight to pass 400 likes.
+  commentary: High community interest in a lightweight robotics weight reflects the
+    warming open-source embodied AI ecosystem.
+2026-12-16-protect-open-weight-ai:
+  title: Open-weight coalition calls on Congress to protect open-source AI
+  summary: The Open Intelligence Foundation launched a public call for the U.S. Congress
+    to protect open-source and open-weight AI; the post received 1,185 points and
+    399 comments on Hacker News.
+  commentary: The regulatory contest over open weights is heating up, with community
+    legislative advocacy seeking policy space and potentially shaping future AI legislation
+    and the open-source ecosystem.

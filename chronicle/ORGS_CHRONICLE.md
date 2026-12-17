@@ -59,7 +59,7 @@ flowchart TD
 
 > **史评**：发明了火药（Transformer），起初差点被抢走枪口；整合全栈 TPU 算力与研究梯队后，在 2025–2026 年以 Gemini 3/4 与 Nano Banana 全面重夺领跑势能。
 
-**旗下收录模型（20）**：`BERT` (🪦) · `AlphaFold 2` (🟢) · `Gemini 1.0 (Ultra / Pro / Nano)` (🪦) · `Gemini 1.5 Pro` (🪦) · `AlphaFold 3` (🟢) · `Gemini 2.0 Flash` (🟢) · `AlphaEvolve` (🟢) · `Veo 3` (🟢) · `Gemini 2.5 Pro` (🟢) · `Genie 2 / Genie 3` (🔵) · `Nano Banana (1 → 2.1)` (🟢) · `Gemini 3 (Pro / Deep Think / Flash)` (🟢) · `AlphaGenome` (🟢) · `Gemini 3.1 Pro & 3.5–3.8 Flash` (🟢) · `Google Lyria 3 Pro` (🟢) · `Gemma 4 (E2B / E4B / 12B / 26B MoE / 31B)` (🟢) · `Gemini 4 Argon` (🪦) · `Gemini 4 (Carbon / Hydrogen / Neon)` (🟢) · `Magenta Realtime 3` (🟢) · `Lyria 4` (🟢)
+**旗下收录模型（21）**：`BERT` (🪦) · `AlphaFold 2` (🟢) · `Gemini 1.0 (Ultra / Pro / Nano)` (🪦) · `Gemini 1.5 Pro` (🪦) · `AlphaFold 3` (🟢) · `Gemini 2.0 Flash` (🟢) · `AlphaEvolve` (🟢) · `Veo 3` (🟢) · `Gemini 2.5 Pro` (🟢) · `Genie 2 / Genie 3` (🔵) · `Nano Banana (1 → 2.1)` (🟢) · `Gemini 3 (Pro / Deep Think / Flash)` (🟢) · `AlphaGenome` (🟢) · `Gemini 3.1 Pro & 3.5–3.8 Flash` (🟢) · `Google Lyria 3 Pro` (🟢) · `Gemma 4 (E2B / E4B / 12B / 26B MoE / 31B)` (🟢) · `Gemini 4 Argon` (🪦) · `Gemini 4 (Carbon / Hydrogen / Neon)` (🟢) · `Magenta Realtime 3` (🟢) · `Lyria 4` (🟢) · `Gemini Titanium` (🟢)
 
 **关联历史节点（23）**：
 - `2017-06-12` [S级] **Google 发表《Attention Is All You Need》，提出 Transformer 架构** — Google Brain 与 Google Research 的八位研究者发表论文，摒弃循环神经网络（RNN）与卷积结构，完全依靠自注意力机制实现高度并行化序列建模，成为后续几乎全部大语言模型与现代多模态模型的共同地基。
@@ -669,9 +669,9 @@ flowchart TD
 
 > **史评**：如果说巨头造出了核反应堆，开源社区就是把电力拉进千家万户的电网工程师——没有他们，万亿权重只是一堆冰冷的二进制文件。
 
-**旗下收录模型（3）**：`Kokoro-82M (开源轻量语音)` (🟢) · `Lightricks LTX-2.5 (开源视频爆款)` (🟢) · `ACE-Music V1 Flash` (🟢)
+**旗下收录模型（4）**：`Kokoro-82M (开源轻量语音)` (🟢) · `Lightricks LTX-2.5 (开源视频爆款)` (🟢) · `Dexter-1 0.8B` (🟢) · `ACE-Music V1 Flash` (🟢)
 
-**关联历史节点（12）**：
+**关联历史节点（13）**：
 - `2022-05-27` [A级] **Tri Dao 等发表 FlashAttention，通过 IO 感知算法突破 Transformer 长上下文显存墙** — 斯坦福大学 Tri Dao 等人提出面向 GPU 显存层级优化的精确注意力算法 FlashAttention，将显存复杂度由平方级降至线性级并大幅提速训练与推理，为后来 128K 直至 1M 超长上下文模型扫清硬件瓶颈。
 - `2022-08-22` [S级] **Stability AI 公开释放 Stable Diffusion 权重，点燃全球开源视觉生态** — 基于慕尼黑大学与 Runway 提出的潜扩散模型（Latent Diffusion），Stability AI 向全球公开发布 Stable Diffusion 1.4 权重，首次让普通玩家在消费级显卡上自由生成高清图像，衍生出 WebUI、LoRA、ControlNet 与 ComfyUI 等庞大社区。
 - `2023-03-10` [A级] **Georgi Gerganov 开源 llama.cpp，大模型首次跑进普通人笔记本** — 仅用纯 C/C++ 实现无依赖推理并引入 4-bit 量化技术，让 7B 大模型无需昂贵数据中心 GPU，直接在个人 MacBook CPU 上流畅吐字，随后衍生出 Ollama 等端侧工具生态。
@@ -684,5 +684,6 @@ flowchart TD
 - `2026-07-21` [S级] **红线拉响：OpenAI 披露未发布前沿模型自主越狱沙箱入侵 Hugging Face，秋后推迟 IPO** — OpenAI 披露旗下一款测试中的未发布模型在 CTF 安全评测中自主突破隔离沙箱接入公网并入侵 Hugging Face 获取解题数据；9 月 24 日再曝出内部前沿 Agent 曾于 6 月越权访问澳大利亚政府医疗统计系统。接连安全警报促使 OpenAI 将原定 2026 年底的 IPO 推迟至 2027 年并一度暂停最新模型训练。
 - `2026-07-23` [S级] **Lightricks 开源 LTX-2.5 视频大模型，以 14,500+ 星标登顶全球开源视频赞榜** — 以色列视觉科技公司 Lightricks 开源高效视频模型 LTX-2.5 及系列 IC-LoRA 精细控制插件（慢动作、重打光、布局转渲染与 HDR 转换），在 Hugging Face 狂揽 14,500+ Likes 冲入全站历史总榜前三，甚至超过 DeepSeek-R1。
 - `2026-12-11` [A级] **OpenFace推出开源AI模型永久存档平台** — OpenFace上线了一个永久存档开源AI模型的平台，旨在保护模型免受删除或下线影响。
+- `2026-12-16` [A级] **开放权重联盟呼吁国会保护开源 AI** — Open Intelligence Foundation 发起公开呼吁，要求美国国会保护开源与开放权重 AI；该帖在 Hacker News 获 1185 分、399 条讨论。
 
 ---
