@@ -6,7 +6,7 @@
       "zh-CN",
       "en"
     ],
-    "latest_date": "2026-12-11",
+    "latest_date": "2026-12-16",
     "latest_ym": "2026-12",
     "build_date": "2026-12-17",
     "min_year": 2017,
@@ -14,9 +14,9 @@
     "counts": {
       "epochs": 6,
       "orgs": 31,
-      "models": 109,
-      "events": 144,
-      "llm_events": 115,
+      "models": 111,
+      "events": 145,
+      "llm_events": 116,
       "beyond_events": 41,
       "sunset_models": 16
     }
@@ -2347,13 +2347,18 @@
         "released": "2026-03-30"
       },
       "highlights": "Google DeepMind 2026 年 3 月推出的新一代音乐生成旗舰模型，支持超长上下文音乐结构编排与专业级音质输出。",
-      "commentary": "在 Suno 与 Udio 陷入唱片巨头版权诉讼泥潭之际，Google 用合规音乐生态与大模型底座打出了漂亮反击。",
+      "commentary": "Lyria 4 上线后接棒 Lyria 3，音乐生成进入长曲低价阶段。",
       "sources": [
         {
           "title": "Google: Lyria 3 Pro Preview - OpenRouter",
           "url": "https://openrouter.ai/google/lyria-3-pro-preview"
+        },
+        {
+          "title": "OpenRouter: Google Lyria 4",
+          "url": "https://openrouter.ai/google/lyria-4"
         }
       ],
+      "successor": "google-deepmind/lyria-4",
       "lifespan_days": null,
       "sort_date": "2026-03-30"
     },
@@ -3199,6 +3204,52 @@
       ],
       "lifespan_days": null,
       "sort_date": "2026-12-11"
+    },
+    {
+      "id": "oss-community/ace-music-v1-flash",
+      "name": "ACE-Music V1 Flash",
+      "org": "oss-community",
+      "family": "ACE-Music",
+      "track": "beyond-llm",
+      "modality": "audio",
+      "openness": "open-weights",
+      "status": "active",
+      "lifecycle": {
+        "released": "2026-12-11"
+      },
+      "highlights": "开源文本到音频音乐生成模型，Hugging Face 热度近千赞，主打 Flash 轻量推理。",
+      "commentary": "在闭源音乐模型降价之际，ACE-Music 以开放权重和高社区热度证明开源音频生成仍有旺盛需求，补足开放生态的生成媒体版图。",
+      "sources": [
+        {
+          "title": "Hugging Face: ACE-Music-V1-Flash",
+          "url": "https://huggingface.co/ACE-Music/ACE-Music-V1-Flash"
+        }
+      ],
+      "lifespan_days": null,
+      "sort_date": "2026-12-11"
+    },
+    {
+      "id": "google-deepmind/lyria-4",
+      "name": "Lyria 4",
+      "org": "google-deepmind",
+      "family": "Lyria",
+      "track": "beyond-llm",
+      "modality": "audio",
+      "openness": "closed",
+      "status": "active",
+      "lifecycle": {
+        "released": "2026-12-15"
+      },
+      "highlights": "Google DeepMind 音乐生成模型，支持 45 秒至 5 分钟全长歌曲，经 Gemini API 提供，单曲定价 0.10 美元。",
+      "commentary": "Lyria 4 把长曲生成与低价 API 结合，音乐生成从演示走向可规模化内容生产，也延续 Google 在生成媒体上的全栈布局。",
+      "sources": [
+        {
+          "title": "OpenRouter: Google Lyria 4",
+          "url": "https://openrouter.ai/google/lyria-4"
+        }
+      ],
+      "lifespan_days": null,
+      "sort_date": "2026-12-15"
     }
   ],
   "events": [
@@ -7079,6 +7130,28 @@
       ],
       "epoch_id": "epoch-5",
       "sort_date": "2026-12-11"
+    },
+    {
+      "id": "2026-12-16-states-sue-ai-giants",
+      "date": "2026-12-16",
+      "tracks": [
+        "llm"
+      ],
+      "category": "society",
+      "tier": "A",
+      "title": "多州起诉AI巨头，寻求叫停前沿开发",
+      "orgs": [],
+      "models": [],
+      "summary": "美国多州总检察长以 AI 开发构成‘超危险活动’为由起诉多家 AI 巨头，请求法院叫停相关前沿模型开发。诉状将产品责任与公共安全风险直接带入司法程序。",
+      "commentary": "若诉讼进入实体审理，将首次检验‘超危险活动’原则能否适用于基础模型开发，可能重塑前沿实验室的合规与发布节奏。",
+      "sources": [
+        {
+          "title": "The Verge: States sue AI giants to halt ‘ultrahazardous’ AI development",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1057364/states-sue-ai-companies-over-ai-ultrahazardous-activity"
+        }
+      ],
+      "epoch_id": "epoch-5",
+      "sort_date": "2026-12-16"
     }
   ],
   "locales": {
@@ -8455,7 +8528,7 @@
       "google-deepmind/lyria-3": {
         "name": "Google Lyria 3 Pro",
         "highlights": "Google DeepMind's million-context music generation flagship previewed March 30, 2026 for high-fidelity structured composition.",
-        "commentary": "Leveraging licensed music pipelines and long-context modeling to challenge early generative audio startups."
+        "commentary": "With Lyria 4 launched, Lyria 3 passes the baton as music generation enters a long-form, low-price phase."
       },
       "oss-community/kokoro-82m": {
         "name": "Kokoro-82M (Open Lightweight TTS)",
@@ -8606,22 +8679,63 @@
         "title": "OpenFace Launches Permanent Archive for Open-Source AI Models",
         "summary": "OpenFace has launched a platform for permanently archiving open-source AI models, aiming to protect models from being deleted or taken offline.",
         "commentary": "This initiative holds significant importance in the AI open-source ecosystem, helping to ensure the long-term preservation and sustainable use of open-source models."
+      },
+      "google-deepmind/lyria-4": {
+        "name": "Lyria 4",
+        "highlights": "Google DeepMind music generation model supporting 45-second to 5-minute full songs via the Gemini API at $0.10 per song.",
+        "commentary": "Lyria 4 combines long-form generation with low-cost API pricing, moving music generation from demo to scalable production and extending Google's full-stack generative media push."
+      },
+      "oss-community/ace-music-v1-flash": {
+        "name": "ACE-Music V1 Flash",
+        "highlights": "Open text-to-audio music generation model with nearly 1,000 Hugging Face likes, positioned as a lightweight Flash inference model.",
+        "commentary": "As closed music models cut prices, ACE-Music's open weights and high community traction show strong demand for open audio generation, filling a gap in the open generative media ecosystem."
+      },
+      "2026-12-16-states-sue-ai-giants": {
+        "title": "Multiple states sue AI giants to halt frontier development",
+        "summary": "Multiple U.S. state attorneys general sued several AI giants, arguing that AI development constitutes an 'ultrahazardous activity' and asking courts to halt frontier model development. The complaints bring product liability and public-safety risks directly into judicial proceedings.",
+        "commentary": "If the lawsuits proceed to merits review, they will test whether the 'ultrahazardous activity' doctrine can apply to foundation model development, potentially reshaping compliance and release cadence at frontier labs."
       }
     }
   },
   "radar": {
     "date": "2026-12-17",
-    "headline": "",
-    "signals": [],
+    "headline": "多州起诉AI巨头，开源模型与监管博弈升温",
+    "signals": [
+      {
+        "title": "DeepSeek-V4.1-Flash 热榜登顶",
+        "insight": "DeepSeek 更新 V4.1-Flash-1214，Hacker News 热度超 2300 分；开源推理模型仍是开发者焦点，也加剧与闭源前沿模型的性价比竞争。",
+        "url": "https://api-docs.deepseek.com/zh-cn/updates/"
+      },
+      {
+        "title": "多州起诉AI巨头",
+        "insight": "美国多州以‘超危险活动’为由起诉 AI 公司，请求叫停前沿模型开发；若进入实体审理，将为模型责任与监管边界立下判例。",
+        "url": "https://www.theverge.com/ai-artificial-intelligence/1057364/states-sue-ai-companies-over-ai-ultrahazardous-activity"
+      },
+      {
+        "title": "Google Lyria 4 上线",
+        "insight": "Lyria 4 经 Gemini API/OpenRouter 提供 45 秒至 5 分钟歌曲生成，单曲 0.10 美元；音乐生成进入低价长曲阶段。",
+        "url": "https://openrouter.ai/google/lyria-4"
+      },
+      {
+        "title": "开源界致信国会",
+        "insight": "开放智能基金会发起请愿，呼吁国会保护开源与开放权重 AI；在州诉讼与监管升温之际，开源阵营正主动争夺政策话语权。",
+        "url": "https://openintelligence.foundation/protect-open-models/"
+      },
+      {
+        "title": "tokenizers 1.0 发布",
+        "insight": "Hugging Face 发布 tokenizers v1.0.0，强调更快与跨平台一致；作为训练推理管线关键组件，将降低模型工程维护成本。",
+        "url": "https://huggingface.co/blog/tokenizers-v1-release"
+      }
+    ],
     "stats": {
       "openrouter": 1,
       "huggingface": 4,
       "rss": 18,
       "hackernews": 10
     },
-    "added_models": 0,
-    "added_events": 0,
-    "updated_entities": 0,
+    "added_models": 2,
+    "added_events": 1,
+    "updated_entities": 1,
     "report_url": "https://github.com/D2spacit0/ModelEpoch/blob/main/data/radar/2026-12-17.md"
   },
   "benchmarks": {

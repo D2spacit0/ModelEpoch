@@ -20,3 +20,29 @@ google/magenta-realtime-3:
   commentary: This initiative holds significant importance in the AI open-source ecosystem,
     helping to ensure the long-term preservation and sustainable use of open-source
     models.
+google-deepmind/lyria-4:
+  name: Lyria 4
+  highlights: Google DeepMind music generation model supporting 45-second to 5-minute
+    full songs via the Gemini API at $0.10 per song.
+  commentary: Lyria 4 combines long-form generation with low-cost API pricing, moving
+    music generation from demo to scalable production and extending Google's full-stack
+    generative media push.
+oss-community/ace-music-v1-flash:
+  name: ACE-Music V1 Flash
+  highlights: Open text-to-audio music generation model with nearly 1,000 Hugging
+    Face likes, positioned as a lightweight Flash inference model.
+  commentary: As closed music models cut prices, ACE-Music's open weights and high
+    community traction show strong demand for open audio generation, filling a gap
+    in the open generative media ecosystem.
+google-deepmind/lyria-3:
+  commentary: With Lyria 4 launched, Lyria 3 passes the baton as music generation
+    enters a long-form, low-price phase.
+2026-12-16-states-sue-ai-giants:
+  title: Multiple states sue AI giants to halt frontier development
+  summary: Multiple U.S. state attorneys general sued several AI giants, arguing that
+    AI development constitutes an 'ultrahazardous activity' and asking courts to halt
+    frontier model development. The complaints bring product liability and public-safety
+    risks directly into judicial proceedings.
+  commentary: If the lawsuits proceed to merits review, they will test whether the
+    'ultrahazardous activity' doctrine can apply to foundation model development,
+    potentially reshaping compliance and release cadence at frontier labs.

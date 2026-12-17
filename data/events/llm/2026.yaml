@@ -754,3 +754,17 @@
   sources:
   - title: OpenFace – A permanent archive for open-source AI models
     url: https://openface.co/
+- id: 2026-12-16-states-sue-ai-giants
+  date: '2026-12-16'
+  tracks:
+  - llm
+  category: society
+  tier: A
+  title: 多州起诉AI巨头，寻求叫停前沿开发
+  orgs: []
+  models: []
+  summary: 美国多州总检察长以 AI 开发构成‘超危险活动’为由起诉多家 AI 巨头，请求法院叫停相关前沿模型开发。诉状将产品责任与公共安全风险直接带入司法程序。
+  commentary: 若诉讼进入实体审理，将首次检验‘超危险活动’原则能否适用于基础模型开发，可能重塑前沿实验室的合规与发布节奏。
+  sources:
+  - title: 'The Verge: States sue AI giants to halt ‘ultrahazardous’ AI development'
+    url: https://www.theverge.com/ai-artificial-intelligence/1057364/states-sue-ai-companies-over-ai-ultrahazardous-activity

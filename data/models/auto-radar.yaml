@@ -15,3 +15,33 @@
   sources:
   - title: magenta-realtime-3
     url: https://huggingface.co/google/magenta-realtime-3
+- id: google-deepmind/lyria-4
+  name: Lyria 4
+  org: google-deepmind
+  family: Lyria
+  track: beyond-llm
+  modality: audio
+  openness: closed
+  status: active
+  lifecycle:
+    released: '2026-12-15'
+  highlights: Google DeepMind 音乐生成模型，支持 45 秒至 5 分钟全长歌曲，经 Gemini API 提供，单曲定价 0.10 美元。
+  commentary: Lyria 4 把长曲生成与低价 API 结合，音乐生成从演示走向可规模化内容生产，也延续 Google 在生成媒体上的全栈布局。
+  sources:
+  - title: 'OpenRouter: Google Lyria 4'
+    url: https://openrouter.ai/google/lyria-4
+- id: oss-community/ace-music-v1-flash
+  name: ACE-Music V1 Flash
+  org: oss-community
+  family: ACE-Music
+  track: beyond-llm
+  modality: audio
+  openness: open-weights
+  status: active
+  lifecycle:
+    released: '2026-12-11'
+  highlights: 开源文本到音频音乐生成模型，Hugging Face 热度近千赞，主打 Flash 轻量推理。
+  commentary: 在闭源音乐模型降价之际，ACE-Music 以开放权重和高社区热度证明开源音频生成仍有旺盛需求，补足开放生态的生成媒体版图。
+  sources:
+  - title: 'Hugging Face: ACE-Music-V1-Flash'
+    url: https://huggingface.co/ACE-Music/ACE-Music-V1-Flash
