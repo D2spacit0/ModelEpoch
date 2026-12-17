@@ -10,6 +10,11 @@ on:
         description: "回溯扫描天数（默认 7 天）"
         required: false
         default: "7"
+      force_llm:
+        description: "忽略已审阅缓存，强制调用 LLM"
+        required: false
+        type: boolean
+        default: false
 
 concurrency:
   group: "modelepoch-radar"
@@ -51,7 +56,11 @@ jobs:
           AA_API_KEY: ${{ secrets.AA_API_KEY }}
         run: |
           DAYS="${{ github.event.inputs.days || '7' }}"
-          python scripts/radar.py --days "$DAYS" --ai-draft --apply --out radar_report.md
+          FORCE_FLAG=""
+          if [ "${{ github.event.inputs.force_llm }}" = "true" ]; then
+            FORCE_FLAG="--force-llm"
+          fi
+          python scripts/radar.py --days "$DAYS" --ai-draft --apply $FORCE_FLAG --out radar_report.md
 
       - name: Validate & create PR (or fallback to Radar Issue)
         env:
@@ -60,16 +69,7 @@ jobs:
         run: |
           TODAY=$(date -u +%Y-%m-%d)
           if [ -z "$(git status --porcelain data/)" ]; then
-            echo "[INFO] 本期扫描结果与主分支一致，无需重复更新。"
-            exit 0
-          fi
-
-          # 每 2 小时高频巡检防刷屏：定时任务下，若今日已归档、无新史料变动、且非「空摘要恢复为有摘要」，则静默跳过提交
-          HAS_CHRONICLE=$(git status --porcelain data/models/ data/events/ data/locales/ data/benchmarks/ data/orgs.yaml)
-          IS_NEW_DAY=$(git status --porcelain "data/radar/${TODAY}.md" | grep '^??' || true)
-          HEALED_DIGEST=$(python -c "import json,subprocess; old=json.loads(subprocess.check_output(['git','show','HEAD:data/radar/latest.json'],text=True)); new=json.load(open('data/radar/latest.json',encoding='utf-8')); print('1' if (not old.get('headline')) and bool(new.get('headline')) else '')" 2>/dev/null || true)
-          if [ "${{ github.event_name }}" = "schedule" ] && [ -z "$HAS_CHRONICLE" ] && [ -z "$IS_NEW_DAY" ] && [ -z "$HEALED_DIGEST" ]; then
-            echo "[INFO] 今日简报已归档且本轮 2 小时巡检无新增史料变动，跳过重复提交。"
+            echo "[INFO] 无新增待处理情报或数据变动，0 Token 跳过提交。"
             exit 0
           fi
 
