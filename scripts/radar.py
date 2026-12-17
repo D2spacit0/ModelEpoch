@@ -509,84 +509,92 @@ def generate_ai_curated_entries(
         f"本周情报：\n{json.dumps(digest, ensure_ascii=False)}"
     )
 
-    payload = json.dumps({
-        "model": model_name,
-        "messages": [{"role": "user", "content": prompt}],
-        "temperature": 0.2,
-        "max_tokens": 2500,
-        "stream": True,
-    }).encode("utf-8")
-
     endpoint = base_url if base_url.endswith("/chat/completions") else f"{base_url}/chat/completions"
-    req = urllib.request.Request(
-        endpoint,
-        data=payload,
-        headers={
-            "Authorization": f"Bearer {api_key}",
-            "Content-Type": "application/json",
-            "Accept": "text/event-stream, application/json",
-            "User-Agent": HEADERS["User-Agent"],
-        },
-        method="POST",
-    )
 
-    def read_completion_text(resp: Any) -> str:
-        """同时支持 SSE 流式响应（规避 Cloudflare 100s 524 超时）与普通 JSON 响应。"""
+    def parse_sse_lines(lines_iter: Any) -> str:
+        chunks: list[str] = []
+        reasoning_chunks: list[str] = []
+        for raw_line in lines_iter:
+            line = raw_line.decode("utf-8", errors="ignore").strip() if isinstance(raw_line, (bytes, bytearray)) else str(raw_line).strip()
+            if not line.startswith("data:"):
+                continue
+            data_str = line[5:].strip()
+            if not data_str or data_str == "[DONE]":
+                continue
+            try:
+                ev = json.loads(data_str)
+            except Exception:
+                continue
+            choices = ev.get("choices") or []
+            if not choices:
+                continue
+            ch0 = choices[0] if isinstance(choices[0], dict) else {}
+            delta = ch0.get("delta") or ch0.get("message") or {}
+            if delta.get("content"):
+                chunks.append(str(delta["content"]))
+            elif ch0.get("text"):
+                chunks.append(str(ch0["text"]))
+            elif delta.get("reasoning_content"):
+                reasoning_chunks.append(str(delta["reasoning_content"]))
+        return ("".join(chunks) or "".join(reasoning_chunks)).strip()
+
+    def read_completion_text(resp: Any) -> tuple[str, str]:
+        """兼容 SSE 流式（含 event: 前缀）、普通 JSON 与思考链响应，返回 (文本, 诊断摘要)。"""
         ctype = (resp.headers.get("Content-Type") or "").lower()
         if "text/event-stream" in ctype:
-            chunks: list[str] = []
-            reasoning_chunks: list[str] = []
-            for raw_line in resp:
-                line = raw_line.decode("utf-8", errors="ignore").strip()
-                if not line.startswith("data:"):
-                    continue
-                data_str = line[5:].strip()
-                if not data_str or data_str == "[DONE]":
-                    continue
-                try:
-                    ev = json.loads(data_str)
-                except Exception:
-                    continue
-                delta = ((ev.get("choices") or [{}])[0].get("delta") or {})
-                if delta.get("content"):
-                    chunks.append(str(delta["content"]))
-                elif delta.get("reasoning_content"):
-                    reasoning_chunks.append(str(delta["reasoning_content"]))
-            return ("".join(chunks) or "".join(reasoning_chunks)).strip()
+            txt = parse_sse_lines(resp)
+            return txt, f"ctype={ctype}, len={len(txt)}"
 
         raw_body = resp.read().decode("utf-8", errors="ignore").strip()
-        if raw_body.startswith("data:"):
-            chunks = []
-            for line in raw_body.splitlines():
-                line = line.strip()
-                if not line.startswith("data:"):
-                    continue
-                data_str = line[5:].strip()
-                if not data_str or data_str == "[DONE]":
-                    continue
-                try:
-                    ev = json.loads(data_str)
-                    delta = ((ev.get("choices") or [{}])[0].get("delta") or {})
-                    if delta.get("content"):
-                        chunks.append(str(delta["content"]))
-                except Exception:
-                    continue
-            return "".join(chunks).strip()
+        if "\ndata:" in raw_body or raw_body.startswith("data:") or raw_body.startswith("event:"):
+            txt = parse_sse_lines(raw_body.splitlines())
+            return txt, f"ctype={ctype}(sse-body), len={len(txt)}"
+
+        if not raw_body:
+            return "", f"ctype={ctype}, empty-body"
 
         body = json.loads(raw_body)
-        msg = body["choices"][0]["message"]
-        return (msg.get("content") or msg.get("reasoning_content") or "").strip()
+        if isinstance(body, dict) and body.get("error"):
+            raise RuntimeError(f"API error: {body['error']}")
+        choices = body.get("choices") or []
+        if not choices:
+            return "", f"ctype={ctype}, no-choices, preview={raw_body[:120]}"
+        msg = choices[0].get("message") or choices[0].get("delta") or {}
+        txt = (msg.get("content") or choices[0].get("text") or msg.get("reasoning_content") or "").strip()
+        return txt, f"ctype={ctype}, len={len(txt)}"
 
     last_exc: Exception | None = None
-    for attempt in range(3):
+    last_diag = ""
+    # 第 1 次用流式规避 Cloudflare 524；若空包或解析失败，第 2 次切非流式兼容不支持 SSE 的中转
+    for attempt, use_stream in enumerate((True, False, True)):
+        payload = json.dumps({
+            "model": model_name,
+            "messages": [{"role": "user", "content": prompt}],
+            "temperature": 0.2,
+            "max_tokens": 4096,
+            "stream": use_stream,
+        }).encode("utf-8")
+        req = urllib.request.Request(
+            endpoint,
+            data=payload,
+            headers={
+                "Authorization": f"Bearer {api_key}",
+                "Content-Type": "application/json",
+                "Accept": "text/event-stream, application/json" if use_stream else "application/json",
+                "User-Agent": HEADERS["User-Agent"],
+            },
+            method="POST",
+        )
         try:
             with urllib.request.urlopen(req, timeout=180) as resp:
-                raw_txt = read_completion_text(resp)
+                raw_txt, last_diag = read_completion_text(resp)
             raw_txt = re.sub(r"<think>.*?</think>", "", raw_txt, flags=re.DOTALL).strip()
             raw_txt = re.sub(r"^```(?:json)?\s*|\s*```$", "", raw_txt, flags=re.DOTALL).strip()
             start, end = raw_txt.find("{"), raw_txt.rfind("}")
             if start != -1 and end > start:
                 raw_txt = raw_txt[start : end + 1]
+            if not raw_txt:
+                raise ValueError(f"empty completion (stream={use_stream}, {last_diag})")
             return normalize_curated(json.loads(raw_txt), valid_urls)
         except urllib.error.HTTPError as exc:
             last_exc = exc
@@ -597,11 +605,11 @@ def generate_ai_curated_entries(
         except Exception as exc:
             last_exc = exc
             if attempt < 2:
-                time.sleep(4 * (attempt + 1))
+                time.sleep(3 * (attempt + 1))
                 continue
             break
 
-    print(f"[WARN] AI 精选生成失败（已降级为纯情报简报）: {mask_secret(str(last_exc), api_key)}", file=sys.stderr)
+    print(f"[WARN] AI 精选生成失败（已降级为纯情报简报）: {mask_secret(str(last_exc), api_key)} [{last_diag}]", file=sys.stderr)
     return None
 
 
