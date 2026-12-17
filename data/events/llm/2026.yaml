@@ -786,3 +786,22 @@
     url: https://openintelligence.foundation/protect-open-models/
   - title: We call upon Congress to protect open source and open-weight A.I. (HN)
     url: https://news.ycombinator.com/item?id=50913048
+- id: 2026-12-17-mistral-5-launch
+  date: '2026-12-17'
+  tracks:
+  - llm
+  category: model
+  tier: B
+  title: Mistral 5 系列首发：Nano 与 Flash 上线
+  orgs:
+  - mistral
+  models:
+  - mistral/mistral-5
+  summary: 12 月 17 日，Mistral 5 Nano（95B-A7B）与 Mistral 5 Flash（422B-A24B）两款 MoE 推理模型在
+    OpenRouter 上线，均提供约 100 万 token 上下文，分别为该系列最快与最强型号。
+  commentary: 欧洲厂商继续在闭源 API 与开放权重之间双轨试探：第五代首发自轻量段切入、以推理平台渠道先行，权重是否开放尚未公布。
+  sources:
+  - title: 'OpenRouter: Mistral 5 Nano'
+    url: https://openrouter.ai/mistralai/mistral-5-nano
+  - title: 'OpenRouter: Mistral 5 Flash'
+    url: https://openrouter.ai/mistralai/mistral-5-flash

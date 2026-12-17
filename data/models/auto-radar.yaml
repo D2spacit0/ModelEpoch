@@ -75,3 +75,21 @@
   sources:
   - title: SteelmanLabs/Dexter-1-0.8B
     url: https://huggingface.co/SteelmanLabs/Dexter-1-0.8B
+- id: mistral/mistral-5
+  name: Mistral 5 Nano / Flash
+  org: mistral
+  family: Mistral 5
+  track: llm
+  modality: reasoning
+  openness: closed
+  status: active
+  lifecycle:
+    released: '2026-12-17'
+  highlights: Mistral 5 系列首批两款 MoE 推理模型：Nano 为 95B 总参 / 7B 激活，Flash 为 422B 总参 / 24B
+    激活，均提供约 100 万 token 上下文，分别定位该系列最快与最强。
+  commentary: Mistral 以「小激活参数 + 超长上下文」补齐第五代产品线的性价比段位，并先经第三方推理平台上线；权重开放安排尚未公开，其开源承诺仍待观察。
+  sources:
+  - title: 'OpenRouter: Mistral 5 Nano'
+    url: https://openrouter.ai/mistralai/mistral-5-nano
+  - title: 'OpenRouter: Mistral 5 Flash'
+    url: https://openrouter.ai/mistralai/mistral-5-flash

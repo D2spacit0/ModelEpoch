@@ -372,14 +372,15 @@ flowchart TD
 
 > **史评**：在中美双雄的白热化竞赛中，巴黎人靠 Apache 2.0、欧洲主权算力与万亿开源架构，硬生生守住了欧洲大陆的最后一块高地。
 
-**旗下收录模型（3）**：`Mistral 7B` (🟡) · `Mistral Small 4 & Large 3` (🟢) · `Mistral Large 4 (1T-A52B)` (🟢)
+**旗下收录模型（4）**：`Mistral 7B` (🟡) · `Mistral Small 4 & Large 3` (🟢) · `Mistral Large 4 (1T-A52B)` (🟢) · `Mistral 5 Nano / Flash` (🟢)
 
-**关联历史节点（5）**：
+**关联历史节点（6）**：
 - `2023-09-27` [A级] **法国 Mistral AI 以 Apache 2.0 开源 Mistral 7B，欧洲开源力量强势入局** — 由前 DeepMind 与 Meta 研究员创立的巴黎实验室 Mistral AI 通过一条磁力链接开源 70 亿参数模型 Mistral 7B，凭借滑动窗口注意力在多项基准越级击败 Llama 2 13B，且采用无附加商业限制的纯 Apache 2.0 协议。
 - `2024-08-01` [A级] **欧盟《人工智能法案》（EU AI Act）正式生效，全球首部综合性 AI 法规落地** — 历经多年博弈，全球首部全面监管人工智能的法律框架正式生效，确立基于风险等级的分类监管机制，并对通用人工智能（GPAI）提出透明度与系统性风险合规义务。
 - `2025-12-11` [B级] **OpenAI 发布 GPT-5.2，同期 Mistral 推出 675B 开源 MoE Mistral Large 3** — 继 11 月推出 GPT-5.1 后，OpenAI 发布支持可变思考时长档位的 GPT-5.2；同期法国 Mistral AI 推出 675B 总参稀疏 MoE Mistral Large 3 与高效编程开源模型 Devstral 2。
 - `2026-03-05` [B级] **OpenAI 推出 GPT-5.4，同月阿里通义千问领军人林俊旸离职引发开源路线关注** — OpenAI 发布 GPT-5.4（次月续推 GPT-5.5）；法国 Mistral 以 Apache 2.0 开源 256K 混合推理多模态模型 Mistral Small 4；同月阿里云通义千问技术负责人林俊旸离职，一度引发开源社区对 Qwen 路线转向的担忧，阿里随即重申坚定开源立场。
 - `2026-10-13` [S级] **百万输出与欧美万亿开源：Google 发 Gemini 4 Argon，Meta 开源 816B Muse、Mistral 开源 1T Large 4** — 10 月 13 日 Google DeepMind 公开发布 Gemini 4 首作 Argon，将单次输出上限暴力拉升至 100 万 Token（四周后即由 Carbon 迭代停产）；10 月 15 日 Meta 开源 816B MoE Muse Spark Open；10 月 29 日法国 Mistral 正式释放欧洲首个万亿开源旗舰 Mistral Large 4（1T-A52B）。
+- `2026-12-17` [B级] **Mistral 5 系列首发：Nano 与 Flash 上线** — 12 月 17 日，Mistral 5 Nano（95B-A7B）与 Mistral 5 Flash（422B-A24B）两款 MoE 推理模型在 OpenRouter 上线，均提供约 100 万 token 上下文，分别为该系列最快与最强型号。
 
 ---
 

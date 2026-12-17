@@ -66,3 +66,20 @@ oss-community/dexter-1-0-8b:
   commentary: The regulatory contest over open weights is heating up, with community
     legislative advocacy seeking policy space and potentially shaping future AI legislation
     and the open-source ecosystem.
+mistral/mistral-5:
+  name: Mistral 5 Nano / Flash
+  highlights: 'The first two MoE reasoning models of the Mistral 5 line: Nano at 95B
+    total / 7B active and Flash at 422B total / 24B active, both with roughly 1M-token
+    context, positioned as the series'' fastest and most capable entries.'
+  commentary: Mistral fills out the value tier of its fifth generation with small-active-parameter,
+    ultra-long-context models launched first through a third-party inference platform;
+    weight-release plans are undisclosed, so its open-weights commitment remains to
+    be seen.
+2026-12-17-mistral-5-launch:
+  title: 'Mistral 5 debuts: Nano and Flash go live'
+  summary: On December 17, Mistral 5 Nano (95B-A7B) and Mistral 5 Flash (422B-A24B)
+    went live on OpenRouter as MoE reasoning models with roughly 1M-token context,
+    the fastest and most capable entries of the series.
+  commentary: 'The European vendor keeps probing both closed API and open-weights
+    tracks: the fifth generation starts from the lightweight tier and ships through
+    an inference platform first, with no weight-release plan announced.'

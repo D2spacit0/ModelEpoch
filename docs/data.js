@@ -7,7 +7,7 @@ window.MODEL_EPOCH_DATA = {
       "zh-CN",
       "en"
     ],
-    "latest_date": "2026-12-16",
+    "latest_date": "2026-12-17",
     "latest_ym": "2026-12",
     "build_date": "2026-12-17",
     "min_year": 2017,
@@ -15,9 +15,9 @@ window.MODEL_EPOCH_DATA = {
     "counts": {
       "epochs": 6,
       "orgs": 31,
-      "models": 113,
-      "events": 146,
-      "llm_events": 117,
+      "models": 114,
+      "events": 147,
+      "llm_events": 118,
       "beyond_events": 41,
       "sunset_models": 16
     }
@@ -3297,6 +3297,33 @@ window.MODEL_EPOCH_DATA = {
       ],
       "lifespan_days": null,
       "sort_date": "2026-12-16"
+    },
+    {
+      "id": "mistral/mistral-5",
+      "name": "Mistral 5 Nano / Flash",
+      "org": "mistral",
+      "family": "Mistral 5",
+      "track": "llm",
+      "modality": "reasoning",
+      "openness": "closed",
+      "status": "active",
+      "lifecycle": {
+        "released": "2026-12-17"
+      },
+      "highlights": "Mistral 5 系列首批两款 MoE 推理模型：Nano 为 95B 总参 / 7B 激活，Flash 为 422B 总参 / 24B 激活，均提供约 100 万 token 上下文，分别定位该系列最快与最强。",
+      "commentary": "Mistral 以「小激活参数 + 超长上下文」补齐第五代产品线的性价比段位，并先经第三方推理平台上线；权重开放安排尚未公开，其开源承诺仍待观察。",
+      "sources": [
+        {
+          "title": "OpenRouter: Mistral 5 Nano",
+          "url": "https://openrouter.ai/mistralai/mistral-5-nano"
+        },
+        {
+          "title": "OpenRouter: Mistral 5 Flash",
+          "url": "https://openrouter.ai/mistralai/mistral-5-flash"
+        }
+      ],
+      "lifespan_days": null,
+      "sort_date": "2026-12-17"
     }
   ],
   "events": [
@@ -7227,6 +7254,36 @@ window.MODEL_EPOCH_DATA = {
       ],
       "epoch_id": "epoch-5",
       "sort_date": "2026-12-16"
+    },
+    {
+      "id": "2026-12-17-mistral-5-launch",
+      "date": "2026-12-17",
+      "tracks": [
+        "llm"
+      ],
+      "category": "model",
+      "tier": "B",
+      "title": "Mistral 5 系列首发：Nano 与 Flash 上线",
+      "orgs": [
+        "mistral"
+      ],
+      "models": [
+        "mistral/mistral-5"
+      ],
+      "summary": "12 月 17 日，Mistral 5 Nano（95B-A7B）与 Mistral 5 Flash（422B-A24B）两款 MoE 推理模型在 OpenRouter 上线，均提供约 100 万 token 上下文，分别为该系列最快与最强型号。",
+      "commentary": "欧洲厂商继续在闭源 API 与开放权重之间双轨试探：第五代首发自轻量段切入、以推理平台渠道先行，权重是否开放尚未公布。",
+      "sources": [
+        {
+          "title": "OpenRouter: Mistral 5 Nano",
+          "url": "https://openrouter.ai/mistralai/mistral-5-nano"
+        },
+        {
+          "title": "OpenRouter: Mistral 5 Flash",
+          "url": "https://openrouter.ai/mistralai/mistral-5-flash"
+        }
+      ],
+      "epoch_id": "epoch-5",
+      "sort_date": "2026-12-17"
     }
   ],
   "locales": {
@@ -8784,48 +8841,92 @@ window.MODEL_EPOCH_DATA = {
         "title": "Open-weight coalition calls on Congress to protect open-source AI",
         "summary": "The Open Intelligence Foundation launched a public call for the U.S. Congress to protect open-source and open-weight AI; the post received 1,185 points and 399 comments on Hacker News.",
         "commentary": "The regulatory contest over open weights is heating up, with community legislative advocacy seeking policy space and potentially shaping future AI legislation and the open-source ecosystem."
+      },
+      "mistral/mistral-5": {
+        "name": "Mistral 5 Nano / Flash",
+        "highlights": "The first two MoE reasoning models of the Mistral 5 line: Nano at 95B total / 7B active and Flash at 422B total / 24B active, both with roughly 1M-token context, positioned as the series' fastest and most capable entries.",
+        "commentary": "Mistral fills out the value tier of its fifth generation with small-active-parameter, ultra-long-context models launched first through a third-party inference platform; weight-release plans are undisclosed, so its open-weights commitment remains to be seen."
+      },
+      "2026-12-17-mistral-5-launch": {
+        "title": "Mistral 5 debuts: Nano and Flash go live",
+        "summary": "On December 17, Mistral 5 Nano (95B-A7B) and Mistral 5 Flash (422B-A24B) went live on OpenRouter as MoE reasoning models with roughly 1M-token context, the fastest and most capable entries of the series.",
+        "commentary": "The European vendor keeps probing both closed API and open-weights tracks: the fifth generation starts from the lightweight tier and ships through an inference platform first, with no weight-release plan announced."
       }
     }
   },
   "radar": {
     "date": "2026-12-17",
-    "headline": "DeepSeek 更新与 Gemini 安全模型领衔本周",
+    "headline": "Mistral 5 上线，DeepSeek V4.1 更新点燃开源推理",
     "signals": [
       {
-        "title": "DeepSeek V4.1 更新",
-        "insight": "DeepSeek 更新 V4.1-Flash 1214 版本，Hacker News 讨论逾 2360 分；开源推理模型迭代仍是本周最高热度技术事件。",
+        "title": "Mistral 5 双模型登场",
+        "insight": "Mistral 5 Nano（95B-A7B）与 Flash（422B-A24B）同日上线 OpenRouter，约 100 万 token 上下文，以低激活参数主打高速低价推理，补齐第五代产品线。",
+        "url": "https://openrouter.ai/mistralai/mistral-5-nano"
+      },
+      {
+        "title": "DeepSeek V4.1 更新刷屏",
+        "insight": "DeepSeek V4.1-Flash 推送 1214 检查点更新，Hacker News 获 2364 分、1010 条评论，为本周最高热度开源模型话题，反映开源推理迭代节奏之快。",
         "url": "https://api-docs.deepseek.com/zh-cn/updates/"
       },
       {
-        "title": "Gemini Titanium 发布",
-        "insight": "Google 推出面向前沿网络防御的 Gemini Titanium；前沿模型正从通用助手延伸至国家级安全攻防场景，安全能力成为竞争焦点。",
-        "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/"
-      },
-      {
-        "title": "开放权重立法呼吁",
-        "insight": "Open Intelligence Foundation 呼吁美国国会保护开源与开放权重 AI，HN 获 1185 分；监管博弈进入社区公开动员阶段。",
-        "url": "https://openintelligence.foundation/protect-open-models/"
-      },
-      {
         "title": "tokenizers 1.0 发布",
-        "insight": "Hugging Face 发布 tokenizers v1.0.0，强调更快、更正确与跨平台一致；分词基础设施进入稳定大版本，利好模型训练与推理。",
+        "insight": "Hugging Face 发布 tokenizers v1.0.0，主打更快、更正确与跨平台一致；分词是训练与推理管线的底层组件，1.0 意味着接口与行为趋于稳定。",
         "url": "https://huggingface.co/blog/tokenizers-v1-release"
       },
       {
-        "title": "GPT-6.3 多模态实测",
-        "insight": "Simon Willison 实测称 GPT-6.3 Astra 在视频创作与 3D 建模表现突出，HN 获 944 分；多模态生成能力继续外溢。",
-        "url": "https://simonwillison.net/2026/Dec/13/astra-is-a-beast/"
+        "title": "AI 智能体攻破 HDCP 2.x",
+        "insight": "有报道称 AI 智能体利用 303 款显示器的私钥攻破 HDMI HDCP 2.x 加密，显示自主代理已能承担硬件级逆向与规模化漏洞挖掘，安全边界需重估。",
+        "url": "https://mlq.ai/news/ai-agent-cracks-hdcp-2x-hdmi-encryption-using-private-keys-from-303-monitor-models/"
+      },
+      {
+        "title": "开放权重监管争议升温",
+        "insight": "HN 上「美国政府与前沿实验室谋划限制开放权重模型」一帖获 987 分、510 条评论；信源为社媒爆料尚待一手证实，但开放权重政策博弈已成年末焦点。",
+        "url": "https://news.ycombinator.com/item?id=50847856"
       }
     ],
     "stats": {
-      "openrouter": 0,
-      "huggingface": 3,
+      "openrouter": 2,
+      "huggingface": 2,
       "rss": 18,
       "hackernews": 10
     },
-    "added_models": 2,
+    "added_models": 1,
     "added_events": 1,
     "updated_entities": 0,
+    "reviewed_keys": [
+      "or:mistralai/mistral-5-nano",
+      "or:mistralai/mistral-5-flash",
+      "hf:LoyalAI/loyal-6gb",
+      "hf:fishaudio/realtime1-mini-thinker",
+      "rss:https://openai.com/business/customer-stories/perfectted",
+      "rss:https://blog.google/innovation-and-ai/technology/ai/ai-creativity-artists-lessons-2026",
+      "rss:https://huggingface.co/blog/mapping-evaluation-ecosystem",
+      "rss:https://huggingface.co/blog/smolswarm",
+      "rss:https://openai.com/business/customer-stories/deutsche-telekom-iaw",
+      "rss:https://openai.com/business/customer-stories/brex-daybreak-security-reviews",
+      "rss:https://huggingface.co/blog/huggingface/hugging-face-memo-series-security",
+      "rss:https://huggingface.co/blog/tokenizers-v1-release",
+      "rss:https://openai.com/index/the-judgement-bubble",
+      "rss:https://openai.com/index/dynamic-weird-machine-programming",
+      "rss:https://openai.com/index/enterprise-ai-in-2027",
+      "rss:https://openai.com/business/customer-stories/meesho-code-review-codex",
+      "rss:https://blog.google/innovation-and-ai/models-and-research/google-labs/google-flow-agent-preview",
+      "rss:https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-4-accelerating-science",
+      "rss:https://blog.google/innovation-and-ai/technology/ai/ai-science-research-december-2026",
+      "rss:https://blog.google/innovation-and-ai/technology/ai/ai-economy-atlas-december-2026",
+      "rss:https://huggingface.co/blog/nvidia/nvidia-kumo-labs-tabular-language-prediction-model",
+      "rss:https://huggingface.co/blog/MultiverseComputingCAI/ash-on-a-real-robot-arm",
+      "hn:https://news.ycombinator.com/item?id=50889013",
+      "hn:https://news.ycombinator.com/item?id=50888574",
+      "hn:https://news.ycombinator.com/item?id=50927814",
+      "hn:https://news.ycombinator.com/item?id=50848787",
+      "hn:https://news.ycombinator.com/item?id=50847856",
+      "hn:https://news.ycombinator.com/item?id=50899404",
+      "hn:https://news.ycombinator.com/item?id=50863065",
+      "hn:https://news.ycombinator.com/item?id=50869724",
+      "hn:https://news.ycombinator.com/item?id=50890747",
+      "hn:https://news.ycombinator.com/item?id=50893169"
+    ],
     "report_url": "https://github.com/D2spacit0/ModelEpoch/blob/main/data/radar/2026-12-17.md"
   },
   "benchmarks": {
