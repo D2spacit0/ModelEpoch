@@ -2,8 +2,8 @@ name: Scheduled AI Chronicle Radar
 
 on:
   schedule:
-    # 每 2 小时自动巡检全球新模型与 AI 大事件（UTC 00:00 起每 2 小时整点）
-    - cron: "0 */2 * * *"
+    # 每 2 小时自动巡检全球新模型与 AI 大事件（错峰 17 分，避开 GitHub 整点队列高峰）
+    - cron: "17 */2 * * *"
   workflow_dispatch:
     inputs:
       days:
@@ -64,11 +64,12 @@ jobs:
             exit 0
           fi
 
-          # 每 2 小时高频巡检防刷屏：定时任务下，若今日已归档且本次无新模型/新事件/存量更新/跑分更新，则静默跳过提交
+          # 每 2 小时高频巡检防刷屏：定时任务下，若今日已归档、无新史料变动、且非「空摘要恢复为有摘要」，则静默跳过提交
           HAS_CHRONICLE=$(git status --porcelain data/models/ data/events/ data/locales/ data/benchmarks/ data/orgs.yaml)
           IS_NEW_DAY=$(git status --porcelain "data/radar/${TODAY}.md" | grep '^??' || true)
-          if [ "${{ github.event_name }}" = "schedule" ] && [ -z "$HAS_CHRONICLE" ] && [ -z "$IS_NEW_DAY" ]; then
-            echo "[INFO] 今日简报已归档且本轮 2 小时巡检无新增模型或事件，跳过重复提交。"
+          HEALED_DIGEST=$(python -c "import json,subprocess; old=json.loads(subprocess.check_output(['git','show','HEAD:data/radar/latest.json'],text=True)); new=json.load(open('data/radar/latest.json',encoding='utf-8')); print('1' if (not old.get('headline')) and bool(new.get('headline')) else '')" 2>/dev/null || true)
+          if [ "${{ github.event_name }}" = "schedule" ] && [ -z "$HAS_CHRONICLE" ] && [ -z "$IS_NEW_DAY" ] && [ -z "$HEALED_DIGEST" ]; then
+            echo "[INFO] 今日简报已归档且本轮 2 小时巡检无新增史料变动，跳过重复提交。"
             exit 0
           fi
 
