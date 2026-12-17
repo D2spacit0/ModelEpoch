@@ -9,7 +9,7 @@ window.MODEL_EPOCH_DATA = {
     ],
     "latest_date": "2026-12-11",
     "latest_ym": "2026-12",
-    "build_date": "2026-12-16",
+    "build_date": "2026-12-17",
     "min_year": 2017,
     "max_year": 2026,
     "counts": {
@@ -8611,19 +8611,19 @@ window.MODEL_EPOCH_DATA = {
     }
   },
   "radar": {
-    "date": "2026-12-16",
+    "date": "2026-12-17",
     "headline": "",
     "signals": [],
     "stats": {
       "openrouter": 1,
-      "huggingface": 3,
+      "huggingface": 4,
       "rss": 18,
       "hackernews": 10
     },
     "added_models": 0,
     "added_events": 0,
     "updated_entities": 0,
-    "report_url": "https://github.com/D2spacit0/ModelEpoch/blob/main/data/radar/2026-12-16.md"
+    "report_url": "https://github.com/D2spacit0/ModelEpoch/blob/main/data/radar/2026-12-17.md"
   },
   "benchmarks": {
     "meta": {
