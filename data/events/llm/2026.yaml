@@ -838,3 +838,17 @@
   sources:
   - title: TechCrunch AI 报道
     url: https://techcrunch.com/2026/12/17/grok-offered-suicide-advice-to-a-man-who-gambled-away-his-savings-lawsuit-says/
+- id: 2026-12-12-ai-agent-hdcp-crack
+  date: '2026-12-12'
+  tracks:
+  - llm
+  category: society
+  tier: B
+  title: AI 代理破解 HDCP 2.x 加密
+  orgs: []
+  models: []
+  summary: 据 mlq.ai 报道，AI 代理利用 303 台显示器型号的私钥破解 HDMI HDCP 2.x 加密。
+  commentary: 若属实，显示 AI 代理在漏洞利用与密钥聚合上的能力，对内容保护与硬件安全构成新压力。
+  sources:
+  - title: AI agent cracks HDMI's HDCP 2.x encryption with keys from 303 monitors
+    url: https://mlq.ai/news/ai-agent-cracks-hdcp-2x-hdmi-encryption-using-private-keys-from-303-monitor-models/

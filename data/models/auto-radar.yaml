@@ -111,3 +111,33 @@
     url: https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview
   - title: 'Hugging Face: NemoChonk-Flash-422B-A24B-Preview'
     url: https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview
+- id: openai/gpt-live-1-2
+  name: GPT-Live-1.2
+  org: openai
+  family: GPT-Live
+  track: llm
+  modality: multimodal
+  openness: closed
+  status: active
+  lifecycle:
+    released: '2026-12-18'
+  highlights: OpenAI 发布 GPT-Live-1.2，支持全双工视频交互，扩展实时多模态对话能力。
+  commentary: 实时全双工视频把低延迟多模态交互推向产品化，竞争从文本与语音进一步转向视频。
+  sources:
+  - title: Introducing GPT-Live-1.2 with full-duplex video
+    url: https://openai.com/index/introducing-gpt-live-1-2
+- id: google-deepmind/gemini-helium
+  name: Gemini Helium
+  org: google-deepmind
+  family: Gemini
+  track: llm
+  modality: multimodal
+  openness: closed
+  status: active
+  lifecycle:
+    released: '2026-12-18'
+  highlights: Gemini Helium 作为 Gemini Hydrogen 继任者登陆 OpenRouter，支持 1M 上下文与文本、图像、音频、PDF、视频输入。
+  commentary: Helium 接棒 Hydrogen，显示 Gemini 长上下文多模态矩阵仍在快速迭代。
+  sources:
+  - title: 'Google: Gemini Helium'
+    url: https://openrouter.ai/google/gemini-helium

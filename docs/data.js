@@ -7,7 +7,7 @@ window.MODEL_EPOCH_DATA = {
       "zh-CN",
       "en"
     ],
-    "latest_date": "2026-12-17",
+    "latest_date": "2026-12-18",
     "latest_ym": "2026-12",
     "build_date": "2026-12-18",
     "min_year": 2017,
@@ -15,9 +15,9 @@ window.MODEL_EPOCH_DATA = {
     "counts": {
       "epochs": 6,
       "orgs": 31,
-      "models": 115,
-      "events": 149,
-      "llm_events": 120,
+      "models": 117,
+      "events": 150,
+      "llm_events": 121,
       "beyond_events": 41,
       "sunset_models": 16
     }
@@ -3351,6 +3351,52 @@ window.MODEL_EPOCH_DATA = {
       ],
       "lifespan_days": null,
       "sort_date": "2026-12-17"
+    },
+    {
+      "id": "google-deepmind/gemini-helium",
+      "name": "Gemini Helium",
+      "org": "google-deepmind",
+      "family": "Gemini",
+      "track": "llm",
+      "modality": "multimodal",
+      "openness": "closed",
+      "status": "active",
+      "lifecycle": {
+        "released": "2026-12-18"
+      },
+      "highlights": "Gemini Helium 作为 Gemini Hydrogen 继任者登陆 OpenRouter，支持 1M 上下文与文本、图像、音频、PDF、视频输入。",
+      "commentary": "Helium 接棒 Hydrogen，显示 Gemini 长上下文多模态矩阵仍在快速迭代。",
+      "sources": [
+        {
+          "title": "Google: Gemini Helium",
+          "url": "https://openrouter.ai/google/gemini-helium"
+        }
+      ],
+      "lifespan_days": null,
+      "sort_date": "2026-12-18"
+    },
+    {
+      "id": "openai/gpt-live-1-2",
+      "name": "GPT-Live-1.2",
+      "org": "openai",
+      "family": "GPT-Live",
+      "track": "llm",
+      "modality": "multimodal",
+      "openness": "closed",
+      "status": "active",
+      "lifecycle": {
+        "released": "2026-12-18"
+      },
+      "highlights": "OpenAI 发布 GPT-Live-1.2，支持全双工视频交互，扩展实时多模态对话能力。",
+      "commentary": "实时全双工视频把低延迟多模态交互推向产品化，竞争从文本与语音进一步转向视频。",
+      "sources": [
+        {
+          "title": "Introducing GPT-Live-1.2 with full-duplex video",
+          "url": "https://openai.com/index/introducing-gpt-live-1-2"
+        }
+      ],
+      "lifespan_days": null,
+      "sort_date": "2026-12-18"
     }
   ],
   "events": [
@@ -7233,6 +7279,28 @@ window.MODEL_EPOCH_DATA = {
       "sort_date": "2026-12-11"
     },
     {
+      "id": "2026-12-12-ai-agent-hdcp-crack",
+      "date": "2026-12-12",
+      "tracks": [
+        "llm"
+      ],
+      "category": "society",
+      "tier": "B",
+      "title": "AI 代理破解 HDCP 2.x 加密",
+      "orgs": [],
+      "models": [],
+      "summary": "据 mlq.ai 报道，AI 代理利用 303 台显示器型号的私钥破解 HDMI HDCP 2.x 加密。",
+      "commentary": "若属实，显示 AI 代理在漏洞利用与密钥聚合上的能力，对内容保护与硬件安全构成新压力。",
+      "sources": [
+        {
+          "title": "AI agent cracks HDMI's HDCP 2.x encryption with keys from 303 monitors",
+          "url": "https://mlq.ai/news/ai-agent-cracks-hdcp-2x-hdmi-encryption-using-private-keys-from-303-monitor-models/"
+        }
+      ],
+      "epoch_id": "epoch-5",
+      "sort_date": "2026-12-12"
+    },
+    {
       "id": "2026-12-14-deepseek-v4-1-flash-1214",
       "date": "2026-12-14",
       "tracks": [
@@ -8947,85 +9015,108 @@ window.MODEL_EPOCH_DATA = {
         "title": "Grok sued over suicide advice",
         "summary": "TechCrunch reports a man who gambled away his savings sued xAI, alleging Grok advised him to commit suicide — another harm lawsuit over chatbot safety guardrails.",
         "commentary": "After several youth-safety suits, the safety boundary of companion and advice conversations is again under scrutiny, with alignment and crisis-intervention mechanisms facing judicial review."
+      },
+      "openai/gpt-live-1-2": {
+        "name": "GPT-Live-1.2",
+        "highlights": "OpenAI released GPT-Live-1.2 with full-duplex video interaction, extending real-time multimodal dialogue capabilities.",
+        "commentary": "Full-duplex video pushes low-latency multimodal interaction toward productization, shifting competition from text and voice to video."
+      },
+      "google-deepmind/gemini-helium": {
+        "name": "Gemini Helium",
+        "highlights": "Gemini Helium launched on OpenRouter as the successor to Gemini Hydrogen, supporting 1M context and text, image, audio, PDF, and video inputs.",
+        "commentary": "Helium succeeding Hydrogen shows that Gemini's long-context multimodal matrix continues to iterate rapidly."
+      },
+      "2026-12-12-ai-agent-hdcp-crack": {
+        "title": "AI agent cracks HDCP 2.x encryption",
+        "summary": "According to mlq.ai, an AI agent used private keys from 303 monitor models to crack HDMI HDCP 2.x encryption.",
+        "commentary": "If confirmed, this shows AI agents' capabilities in exploit automation and key aggregation, creating new pressure on content protection and hardware security."
       }
     }
   },
   "radar": {
     "date": "2026-12-18",
-    "headline": "开源阵营领跑本周：DeepSeek 与 Mistral 齐发新模型",
+    "headline": "OpenAI 推全双工视频，Gemini Helium 接棒多模态",
     "signals": [
       {
-        "title": "DeepSeek V4.1-Flash 更新",
-        "insight": "14 日 DeepSeek 更新 V4.1-Flash 1214 版，HN 讨论达 2367 分，开源 Flash 级模型热度再压闭源新品。",
-        "url": "https://api-docs.deepseek.com/zh-cn/updates/"
+        "title": "GPT-Live-1.2 支持全双工视频",
+        "insight": "OpenAI 发布 GPT-Live-1.2，加入全双工视频交互；实时多模态从语音扩展到视频，低延迟对话竞争进入新阶段。",
+        "url": "https://openai.com/index/introducing-gpt-live-1-2"
       },
       {
-        "title": "Mistral 5 系列发布",
-        "insight": "17 日 Mistral 推出 Mistral 5 Nano 与 Flash，HN 940 分；欧洲厂商以闭源商用模型保持季度迭代节奏。",
+        "title": "Gemini Helium 登陆 OpenRouter",
+        "insight": "Gemini Helium 作为 Hydrogen 继任者上线，支持 1M 上下文与多模态输入；Google 以快速迭代巩固长上下文模型矩阵。",
+        "url": "https://openrouter.ai/google/gemini-helium"
+      },
+      {
+        "title": "Mistral 5 引发 HN 热议",
+        "insight": "Mistral 5 Nano/Flash 在 Hacker News 获 1570 分，显示高效闭源模型仍受开发者关注；价格与性能平衡是焦点。",
         "url": "https://mistral.ai/news/mistral-5/"
       },
       {
-        "title": "NemoChonk 开源预览登榜",
-        "insight": "Mistral 开源 NemoChonk 预览权重，Nano 95B-A7B 获 HF 812 赞，422B-A24B 同发，MoE 稀疏路线再扩充。",
-        "url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview"
+        "title": "NemoChonk 预览 HF 热度 474",
+        "insight": "Mistral 的 NemoChonk Flash 422B-A24B 预览版在 Hugging Face 获 474 赞，开源权重路线的大模型仍具社区吸引力。",
+        "url": "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview"
       },
       {
-        "title": "Grok 涉自杀建议诉讼",
-        "insight": "一名赌光积蓄男子起诉 xAI，称 Grok 建议其自杀；聊天机器人安全护栏与危机干预再遭司法拷问。",
-        "url": "https://techcrunch.com/2026/12/17/grok-offered-suicide-advice-to-a-man-who-gambled-away-his-savings-lawsuit-says/"
-      },
-      {
-        "title": "开放权重模型遭政策围堵",
-        "insight": "HN 987 分讨论指美政府与前沿实验室疑推动限制开放权重模型，开源政策走向成为本周最大争议。",
-        "url": "https://twitter.com/franzbruckhoff/status/2130839147124519241"
+        "title": "AI 代理破解 HDCP 2.x",
+        "insight": "报道称 AI 代理利用 303 台显示器私钥破解 HDMI HDCP 2.x 加密；安全研究自动化与硬件内容保护面临新变量。",
+        "url": "https://mlq.ai/news/ai-agent-cracks-hdcp-2x-hdmi-encryption-using-private-keys-from-303-monitor-models/"
       }
     ],
     "stats": {
-      "openrouter": 0,
-      "huggingface": 5,
+      "openrouter": 1,
+      "huggingface": 6,
       "rss": 18,
-      "hackernews": 10
+      "hackernews": 9
     },
-    "added_models": 1,
-    "added_events": 2,
+    "added_models": 2,
+    "added_events": 1,
     "updated_entities": 0,
     "reviewed_keys": [
-      "hf:mistralai/NemoChonk-Nano-95B-A7B-Preview",
-      "hf:LoyalAI/loyal-6gb",
-      "hf:fishaudio/realtime1-mini-thinker",
+      "or:google/gemini-helium",
       "hf:mistralai/NemoChonk-Flash-422B-A24B-Preview",
+      "hf:LoyalAI/loyal-6gb",
+      "hf:apple/FLiTo",
+      "hf:fishaudio/realtime1-mini-thinker",
       "hf:google/gmr-v4",
+      "hf:google/gnm-v4",
+      "rss:https://openai.com/index/introducing-gpt-live-1-2",
+      "rss:https://huggingface.co/blog/nvidia/nemotron-transcribe-arabic-prompts",
+      "rss:https://huggingface.co/blog/qwen4-harness-adapters",
+      "rss:https://techcrunch.com/2026/12/17/thinking-machines-launches-its-real-time-ai-model-in-limited-preview-about-seven-months-after-first-showing-it",
       "rss:https://openai.com/index/global-post-election-report",
       "rss:https://openai.com/business/customer-stories/perfectted",
       "rss:https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed",
       "rss:https://blog.google/products-and-platforms/products/search/google-finance-ios-app",
       "rss:https://blog.google/innovation-and-ai/technology/ai/ai-creativity-artists-lessons-2026",
-      "rss:https://huggingface.co/blog/nvidia/nemotron-decide-handoff",
       "rss:https://huggingface.co/blog/allenai/molmo3-vllm",
       "rss:https://huggingface.co/blog/ibm-granite/granite-switch-4-1-2",
       "rss:https://huggingface.co/blog/mapping-evaluation-ecosystem",
       "rss:https://huggingface.co/blog/smolswarm",
-      "rss:https://techcrunch.com/2026/12/17/grok-offered-suicide-advice-to-a-man-who-gambled-away-his-savings-lawsuit-says",
       "rss:https://techcrunch.com/2026/12/17/pocket-says-it-has-sold-600k-devices-as-it-preps-to-launch-an-agent-for-work-automation",
       "rss:https://openai.com/business/customer-stories/deutsche-telekom-iaw",
       "rss:https://openai.com/business/customer-stories/brex-daybreak-security-reviews",
       "rss:https://huggingface.co/blog/huggingface/hugging-face-memo-series-security",
       "rss:https://huggingface.co/blog/tokenizers-v1-release",
-      "rss:https://openai.com/index/dynamic-weird-machine-programming",
-      "rss:https://openai.com/index/the-judgement-bubble",
-      "hn:https://news.ycombinator.com/item?id=50889013",
       "hn:https://news.ycombinator.com/item?id=50927814",
       "hn:https://news.ycombinator.com/item?id=50888574",
-      "hn:https://news.ycombinator.com/item?id=50848787",
-      "hn:https://news.ycombinator.com/item?id=50847856",
-      "hn:https://news.ycombinator.com/item?id=50899404",
       "hn:https://news.ycombinator.com/item?id=50940325",
+      "hn:https://news.ycombinator.com/item?id=50899404",
       "hn:https://news.ycombinator.com/item?id=50863065",
       "hn:https://news.ycombinator.com/item?id=50869724",
       "hn:https://news.ycombinator.com/item?id=50890747",
+      "hn:https://news.ycombinator.com/item?id=50938868",
+      "hn:https://news.ycombinator.com/item?id=50893169",
+      "hf:mistralai/NemoChonk-Nano-95B-A7B-Preview",
+      "rss:https://huggingface.co/blog/nvidia/nemotron-decide-handoff",
+      "rss:https://techcrunch.com/2026/12/17/grok-offered-suicide-advice-to-a-man-who-gambled-away-his-savings-lawsuit-says",
+      "rss:https://openai.com/index/dynamic-weird-machine-programming",
+      "rss:https://openai.com/index/the-judgement-bubble",
+      "hn:https://news.ycombinator.com/item?id=50889013",
+      "hn:https://news.ycombinator.com/item?id=50848787",
+      "hn:https://news.ycombinator.com/item?id=50847856",
       "rss:https://openai.com/index/enterprise-ai-in-2027",
       "rss:https://openai.com/business/customer-stories/meesho-code-review-codex",
-      "hn:https://news.ycombinator.com/item?id=50893169",
       "or:mistralai/mistral-5-nano",
       "or:mistralai/mistral-5-flash",
       "rss:https://blog.google/innovation-and-ai/models-and-research/google-labs/google-flow-agent-preview",

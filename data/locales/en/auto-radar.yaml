@@ -107,3 +107,22 @@ mistral/nemochonk-nano-95b-a7b:
   commentary: After several youth-safety suits, the safety boundary of companion and
     advice conversations is again under scrutiny, with alignment and crisis-intervention
     mechanisms facing judicial review.
+openai/gpt-live-1-2:
+  name: GPT-Live-1.2
+  highlights: OpenAI released GPT-Live-1.2 with full-duplex video interaction, extending
+    real-time multimodal dialogue capabilities.
+  commentary: Full-duplex video pushes low-latency multimodal interaction toward productization,
+    shifting competition from text and voice to video.
+google-deepmind/gemini-helium:
+  name: Gemini Helium
+  highlights: Gemini Helium launched on OpenRouter as the successor to Gemini Hydrogen,
+    supporting 1M context and text, image, audio, PDF, and video inputs.
+  commentary: Helium succeeding Hydrogen shows that Gemini's long-context multimodal
+    matrix continues to iterate rapidly.
+2026-12-12-ai-agent-hdcp-crack:
+  title: AI agent cracks HDCP 2.x encryption
+  summary: According to mlq.ai, an AI agent used private keys from 303 monitor models
+    to crack HDMI HDCP 2.x encryption.
+  commentary: If confirmed, this shows AI agents' capabilities in exploit automation
+    and key aggregation, creating new pressure on content protection and hardware
+    security.
