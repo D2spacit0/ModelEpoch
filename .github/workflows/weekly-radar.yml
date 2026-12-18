@@ -2,8 +2,8 @@ name: Scheduled AI Chronicle Radar
 
 on:
   schedule:
-    # 每 2 小时自动巡检全球新模型与 AI 大事件（错峰 17 分，避开 GitHub 整点队列高峰）
-    - cron: "17 */2 * * *"
+    # 每天北京时间 08:00、12:00、16:00、20:00、24:00（对应 UTC 00/04/08/12/16 时）自动巡检
+    - cron: "0 0,4,8,12,16 * * *"
   workflow_dispatch:
     inputs:
       days:
