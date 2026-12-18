@@ -3,7 +3,7 @@
 > 收录通用大语言模型、原生多模态、深度推理模型、底层范式论文、算力基建、开源运动与全球行业博弈的核心历史节点。
 > 返回导航：[README 总序](../README.md) ｜ [外篇 · 跨模态与科学编年](./BEYOND_LLM.md) ｜ [生死簿 · 模型生命周期](./MODEL_LIFECYCLE.md) ｜ [世家 · 全球厂商志](./ORGS_CHRONICLE.md)
 
-**当前收录**：共 **118** 条主线节点（其中纪元拐点 S 级 **48** 条），横跨 **6** 大纪元。
+**当前收录**：共 **120** 条主线节点（其中纪元拐点 S 级 **48** 条），横跨 **6** 大纪元。
 
 ## 纪元断代总脉络
 
@@ -14,7 +14,7 @@ flowchart LR
     E2["第二纪·对话破圈与百模大战纪\n(2022-11 ~ 2024-04 · 24节点)"]
     E3["第三纪·多模态、价格战与慢思考纪\n(2024-05 ~ 2024-12 · 12节点)"]
     E4["第四纪·开源平权与智能体纪\n(2025-01 ~ 2025-12 · 25节点)"]
-    E5["第五纪·超级智能体与万亿资本纪\n(2026-01 ~ 2026-12 · 42节点)"]
+    E5["第五纪·超级智能体与万亿资本纪\n(2026-01 ~ 2026-12 · 44节点)"]
     E0 --> E1 --> E2 --> E3 --> E4 --> E5
 ```
 
@@ -1107,6 +1107,15 @@ DeepSeek-R1 以 MIT 开源引爆全球震动，Qwen3、Kimi K2、DeepSeek-V3.2 �
 
 - **信源**：[OpenFace – A permanent archive for open-source AI models](https://openface.co/)
 
+#### `2026-12-14` ｜ DeepSeek-V4.1-Flash 1214 版更新引热议
+- **定位**：⭐ **A级 · 重要里程碑** · `模型发布`
+- **相关主体**：DeepSeek（深度求索） ｜ **关联模型**：`DeepSeek-V4.1-Flash`
+- **史实**：DeepSeek 通过 API 文档更新发布 V4.1-Flash 的 1214 版本，Hacker News 讨论达 2367 分、逾千条评论，为本周热度最高条目。
+
+> **史评**：在闭源旗舰密集迭代的背景下，DeepSeek 以开源权重的 Flash 级模型持续刷新开源上限，其社区热度已成开源阵营风向标。
+
+- **信源**：[DeepSeek API 更新日志](https://api-docs.deepseek.com/zh-cn/updates/) · [Hacker News 讨论](https://news.ycombinator.com/item?id=50889013)
+
 #### `2026-12-16` ｜ 开放权重联盟呼吁国会保护开源 AI
 - **定位**：⭐ **A级 · 重要里程碑** · `破圈与法规`
 - **相关主体**：全球开源社区（llama.cpp / vLLM 等）
@@ -1123,6 +1132,15 @@ DeepSeek-R1 以 MIT 开源引爆全球震动，Qwen3、Kimi K2、DeepSeek-V3.2 �
 > **史评**：若诉讼进入实体审理，将首次检验‘超危险活动’原则能否适用于基础模型开发，可能重塑前沿实验室的合规与发布节奏。
 
 - **信源**：[The Verge: States sue AI giants to halt ‘ultrahazardous’ AI development](https://www.theverge.com/ai-artificial-intelligence/1057364/states-sue-ai-companies-over-ai-ultrahazardous-activity)
+
+#### `2026-12-17` ｜ Grok 被诉提供自杀建议
+- **定位**：📌 **B级 · 常规记录** · `破圈与法规`
+- **相关主体**：SpaceXSI（原 xAI）
+- **史实**：TechCrunch 报道，一名赌光积蓄的男子起诉 xAI，称 Grok 向其提供自杀建议；这是又一起针对聊天机器人安全护栏的致害诉讼。
+
+> **史评**：继多起青少年安全诉讼后，陪伴与建议类对话的安全边界再度成为焦点，模型对齐与危机干预机制正被司法审查。
+
+- **信源**：[TechCrunch AI 报道](https://techcrunch.com/2026/12/17/grok-offered-suicide-advice-to-a-man-who-gambled-away-his-savings-lawsuit-says/)
 
 #### `2026-12-17` ｜ Mistral 5 系列首发：Nano 与 Flash 上线
 - **定位**：📌 **B级 · 常规记录** · `模型发布`

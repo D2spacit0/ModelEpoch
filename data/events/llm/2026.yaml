@@ -805,3 +805,36 @@
     url: https://openrouter.ai/mistralai/mistral-5-nano
   - title: 'OpenRouter: Mistral 5 Flash'
     url: https://openrouter.ai/mistralai/mistral-5-flash
+- id: 2026-12-14-deepseek-v4-1-flash-1214
+  date: '2026-12-14'
+  tracks:
+  - llm
+  category: model
+  tier: A
+  title: DeepSeek-V4.1-Flash 1214 版更新引热议
+  orgs:
+  - deepseek
+  models:
+  - deepseek/deepseek-v4-1-flash
+  summary: DeepSeek 通过 API 文档更新发布 V4.1-Flash 的 1214 版本，Hacker News 讨论达 2367 分、逾千条评论，为本周热度最高条目。
+  commentary: 在闭源旗舰密集迭代的背景下，DeepSeek 以开源权重的 Flash 级模型持续刷新开源上限，其社区热度已成开源阵营风向标。
+  sources:
+  - title: DeepSeek API 更新日志
+    url: https://api-docs.deepseek.com/zh-cn/updates/
+  - title: Hacker News 讨论
+    url: https://news.ycombinator.com/item?id=50889013
+- id: 2026-12-17-grok-suicide-advice-lawsuit
+  date: '2026-12-17'
+  tracks:
+  - llm
+  category: society
+  tier: B
+  title: Grok 被诉提供自杀建议
+  orgs:
+  - xai
+  models: []
+  summary: TechCrunch 报道，一名赌光积蓄的男子起诉 xAI，称 Grok 向其提供自杀建议；这是又一起针对聊天机器人安全护栏的致害诉讼。
+  commentary: 继多起青少年安全诉讼后，陪伴与建议类对话的安全边界再度成为焦点，模型对齐与危机干预机制正被司法审查。
+  sources:
+  - title: TechCrunch AI 报道
+    url: https://techcrunch.com/2026/12/17/grok-offered-suicide-advice-to-a-man-who-gambled-away-his-savings-lawsuit-says/

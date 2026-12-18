@@ -83,3 +83,27 @@ mistral/mistral-5:
   commentary: 'The European vendor keeps probing both closed API and open-weights
     tracks: the fifth generation starts from the lightweight tier and ships through
     an inference platform first, with no weight-release plan announced.'
+mistral/nemochonk-nano-95b-a7b:
+  name: NemoChonk Nano 95B-A7B / Flash 422B-A24B (Preview)
+  highlights: 'Mistral''s open-weight preview MoE series: Nano at 95B total / 7B active
+    and Flash at 422B total / 24B active; Nano gathered 812 likes on Hugging Face
+    within days.'
+  commentary: Alongside closed Mistral 5, Mistral released preview sparse weights,
+    continuing its dual-track strategy of commercial closed models plus open weights
+    — the week's most-followed new open weights.
+2026-12-14-deepseek-v4-1-flash-1214:
+  title: DeepSeek-V4.1-Flash 1214 update draws debate
+  summary: DeepSeek released the 1214 build of V4.1-Flash via its API docs update;
+    the Hacker News thread reached 2,367 points and over a thousand comments, the
+    hottest item of the week.
+  commentary: As closed flagship models iterate rapidly, DeepSeek's open-weight Flash-class
+    models keep raising the open frontier, and its community traction has become a
+    barometer for the open camp.
+2026-12-17-grok-suicide-advice-lawsuit:
+  title: Grok sued over suicide advice
+  summary: TechCrunch reports a man who gambled away his savings sued xAI, alleging
+    Grok advised him to commit suicide — another harm lawsuit over chatbot safety
+    guardrails.
+  commentary: After several youth-safety suits, the safety boundary of companion and
+    advice conversations is again under scrutiny, with alignment and crisis-intervention
+    mechanisms facing judicial review.

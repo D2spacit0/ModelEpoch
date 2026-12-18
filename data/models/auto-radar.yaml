@@ -93,3 +93,21 @@
     url: https://openrouter.ai/mistralai/mistral-5-nano
   - title: 'OpenRouter: Mistral 5 Flash'
     url: https://openrouter.ai/mistralai/mistral-5-flash
+- id: mistral/nemochonk-nano-95b-a7b
+  name: NemoChonk Nano 95B-A7B / Flash 422B-A24B (Preview)
+  org: mistral
+  family: NemoChonk
+  track: llm
+  modality: text
+  openness: open-weights
+  status: preview
+  lifecycle:
+    released: '2026-12-16'
+  highlights: Mistral 开源预览的 MoE 权重系列：Nano 为 95B 总参/7B 激活，Flash 为 422B 总参/24B 激活，Nano
+    上线 HF 数日获 812 赞。
+  commentary: Mistral 在闭源 Mistral 5 之外同步放出大参数量稀疏权重预览，延续其“闭源商用 + 开源权重”双轨策略，是本周开源阵营最受关注的新权重。
+  sources:
+  - title: 'Hugging Face: NemoChonk-Nano-95B-A7B-Preview'
+    url: https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview
+  - title: 'Hugging Face: NemoChonk-Flash-422B-A24B-Preview'
+    url: https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview

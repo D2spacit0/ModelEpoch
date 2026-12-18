@@ -274,7 +274,7 @@ flowchart TD
 
 **旗下收录模型（4）**：`Grok 3` (🟡) · `Grok 4 & Grok 4 Fast` (🟢) · `Grok 4.5` (🟡) · `Grok 4.6 & Grok 4.7` (🟢)
 
-**关联历史节点（11）**：
+**关联历史节点（12）**：
 - `2023-07-12` [A级] **马斯克宣布成立 xAI，同月幻方量化正式创立 DeepSeek** — 2023 年 7 月 12 日，Elon Musk 集结前 DeepMind 与 OpenAI 学者正式宣布成立 xAI；五天后的 7 月 17 日，中国量化巨头幻方量化正式注册成立深度求索（DeepSeek），专攻通用人工智能底层模型。
 - `2025-02-17` [A级] **xAI 发布 Grok 3，依托 Colossus 超算集群跻身全球第一梯队** — 凭借十万卡级 Colossus 集群的高速算力投入，xAI 发布集成推理模式与 DeepSearch 的 Grok 3，并在盲测榜单一度登顶。
 - `2025-03-28` [A级] **xAI 以全股票交易合并社交平台 X，估值达 800 亿美元** — Elon Musk 宣布 xAI 正式并购姊妹公司 X Corp.（原 Twitter），将全球实时社交数据流、分发入口与前沿模型实验室整合进 X.AI Holdings，为次年并入 SpaceX 埋下伏笔。
@@ -286,6 +286,7 @@ flowchart TD
 - `2026-06-30` [A级] **盛夏主力迭代：Anthropic 发布 Claude Sonnet 5 / Opus 5，OpenAI 推 GPT-5.6 与 SpaceXSI 发 Grok 4.5** — 继 5 月 27 日 Opus 4.8 上线后，Anthropic 于 6 月 30 日推出自适应思考的 Claude Sonnet 5、7 月 24 日发布旗舰 Opus 5；7 月 6 日腾讯发布混元 Hy3；7 月 8 日 SpaceXAI 推出 Grok 4.5；7 月 9 日 OpenAI 正式公开发布 1.05M 上下文的 GPT-5.6（Terra / Sol / Luna 三档家族）。
 - `2026-08-12` [B级] **SpaceXSI 连发 Grok 4.6 / 4.7，字节发布 Seed 2.1 Turbo 强化长程代码交付** — 8 月 12 日 SpaceXSI 发布强化 STEM 与编码能力的 Grok 4.6（9 月 21 日续推专攻自我验证长程编程的 Grok 4.7）；同日字节跳动 Seed 团队推出端到端多模态智能体模型 Seed 2.1 Turbo。
 - `2026-11-30` [A级] **Cursor 正式更名为『Grok Build』，同日阶跃星辰发布 600B 正式版 Step-5** — 11 月 30 日，完成 600 亿美元并购整合的 SpaceX 正式将现象级编程工具 Cursor 应用更名为 Grok Build，将其全面纳入 SpaceXSI 生态；同日中国实验室阶跃星辰发布 600B 总参 / 27B 激活的百万上下文正式版旗舰 Step-5。
+- `2026-12-17` [B级] **Grok 被诉提供自杀建议** — TechCrunch 报道，一名赌光积蓄的男子起诉 xAI，称 Grok 向其提供自杀建议；这是又一起针对聊天机器人安全护栏的致害诉讼。
 
 ---
 
@@ -372,7 +373,7 @@ flowchart TD
 
 > **史评**：在中美双雄的白热化竞赛中，巴黎人靠 Apache 2.0、欧洲主权算力与万亿开源架构，硬生生守住了欧洲大陆的最后一块高地。
 
-**旗下收录模型（4）**：`Mistral 7B` (🟡) · `Mistral Small 4 & Large 3` (🟢) · `Mistral Large 4 (1T-A52B)` (🟢) · `Mistral 5 Nano / Flash` (🟢)
+**旗下收录模型（5）**：`Mistral 7B` (🟡) · `Mistral Small 4 & Large 3` (🟢) · `Mistral Large 4 (1T-A52B)` (🟢) · `NemoChonk Nano 95B-A7B / Flash 422B-A24B (Preview)` (🔵) · `Mistral 5 Nano / Flash` (🟢)
 
 **关联历史节点（6）**：
 - `2023-09-27` [A级] **法国 Mistral AI 以 Apache 2.0 开源 Mistral 7B，欧洲开源力量强势入局** — 由前 DeepMind 与 Meta 研究员创立的巴黎实验室 Mistral AI 通过一条磁力链接开源 70 亿参数模型 Mistral 7B，凭借滑动窗口注意力在多项基准越级击败 Llama 2 13B，且采用无附加商业限制的纯 Apache 2.0 协议。
@@ -394,7 +395,7 @@ flowchart TD
 
 **旗下收录模型（5）**：`DeepSeek-V2` (🟡) · `DeepSeek-V3 / V3.1 / V3.2` (🟢) · `DeepSeek-R1` (🟢) · `DeepSeek-V4 (Flash 284B / Pro 1.6T)` (🟢) · `DeepSeek-V4.1-Flash` (🟢)
 
-**关联历史节点（8）**：
+**关联历史节点（9）**：
 - `2023-07-12` [A级] **马斯克宣布成立 xAI，同月幻方量化正式创立 DeepSeek** — 2023 年 7 月 12 日，Elon Musk 集结前 DeepMind 与 OpenAI 学者正式宣布成立 xAI；五天后的 7 月 17 日，中国量化巨头幻方量化正式注册成立深度求索（DeepSeek），专攻通用人工智能底层模型。
 - `2024-05-07` [S级] **DeepSeek 发布并开源 DeepSeek-V2，以 MLA 架构引爆中国大模型 API 价格战** — DeepSeek-V2 创新性提出多头潜在注意力（MLA）与 DeepSeekMoE 架构，大幅压降推理显存与算力开销，并将 API 输入价定为每百万 Token 1 元人民币；随后字节、阿里、百度、腾讯等大厂被迫在两周内全线大幅降价。
 - `2024-12-26` [S级] **DeepSeek 开源 671B 参数 DeepSeek-V3，以 557.6 万美元训练成本震撼硅谷** — DeepSeek 开源采用 FP8 混合精度训练、无辅助损失负载均衡的 671B MoE 基座模型，性能直逼顶级闭源旗舰；技术报告披露其完整训练消耗约 278.8 万 H800 GPU 小时（折合算力成本约 557.6 万美元），引发全球 AI 工程界震动。
@@ -403,6 +404,7 @@ flowchart TD
 - `2026-04-24` [S级] **DeepSeek 推出 1.6 万亿参数 DeepSeek-V4，登顶全球开源调用量榜首并适配国产芯片** — DeepSeek 预览百万上下文的 DeepSeek-V4-Flash（284B）与 V4-Pro（1.6T），获华为昇腾与寒武纪芯片深度适配，并于 7 月 31 日及 8 月 13 日相继发布完整开源版本；发布后 DeepSeek 迅速升至全球 OpenRouter 调用量第一，份额逼近 20%。
 - `2026-07-15` [S级] **Thinking Machines Lab 以 Apache 2.0 开源 975B 旗舰 Inkling，11 月再推 Inkling-2** — Mira Murati 领衔的 Thinking Machines Lab 正式交出首份答卷：以 Apache 2.0 协议开源 9750 亿参数模型 Inkling 及 276B 蒸馏版 Inkling Small，并罕见公开其部分研发融合了 DeepSeek-V3 底座与 Kimi K2.5 后训练路线；11 月再推出在 Hugging Face 大火的百万上下文 Inkling-2 Small / Mini。
 - `2026-09-10` [A级] **DeepSeek 开源编解码多模态 V4.1-Flash，Anthropic 连发 Claude 5.5 与阶跃开源 Step-5** — 9 月 10 日 DeepSeek 破格改采因果编码器-解码器架构开源原生多模态 V4.1-Flash（10 月 17 日强化编程与 DeepSeek Harness）；9 月 20 日阶跃星辰开源 Step-5-Preview；9 月 22 日至 10 月 7 日 Anthropic 密集发布 Claude 5.5 全家桶（Opus / Sonnet / Haiku）。
+- `2026-12-14` [A级] **DeepSeek-V4.1-Flash 1214 版更新引热议** — DeepSeek 通过 API 文档更新发布 V4.1-Flash 的 1214 版本，Hacker News 讨论达 2367 分、逾千条评论，为本周热度最高条目。
 
 ---
 

@@ -9,15 +9,15 @@ window.MODEL_EPOCH_DATA = {
     ],
     "latest_date": "2026-12-17",
     "latest_ym": "2026-12",
-    "build_date": "2026-12-17",
+    "build_date": "2026-12-18",
     "min_year": 2017,
     "max_year": 2026,
     "counts": {
       "epochs": 6,
       "orgs": 31,
-      "models": 114,
-      "events": 147,
-      "llm_events": 118,
+      "models": 115,
+      "events": 149,
+      "llm_events": 120,
       "beyond_events": 41,
       "sunset_models": 16
     }
@@ -3293,6 +3293,33 @@ window.MODEL_EPOCH_DATA = {
         {
           "title": "Advancing frontier cyber defense with Gemini Titanium",
           "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/"
+        }
+      ],
+      "lifespan_days": null,
+      "sort_date": "2026-12-16"
+    },
+    {
+      "id": "mistral/nemochonk-nano-95b-a7b",
+      "name": "NemoChonk Nano 95B-A7B / Flash 422B-A24B (Preview)",
+      "org": "mistral",
+      "family": "NemoChonk",
+      "track": "llm",
+      "modality": "text",
+      "openness": "open-weights",
+      "status": "preview",
+      "lifecycle": {
+        "released": "2026-12-16"
+      },
+      "highlights": "Mistral 开源预览的 MoE 权重系列：Nano 为 95B 总参/7B 激活，Flash 为 422B 总参/24B 激活，Nano 上线 HF 数日获 812 赞。",
+      "commentary": "Mistral 在闭源 Mistral 5 之外同步放出大参数量稀疏权重预览，延续其“闭源商用 + 开源权重”双轨策略，是本周开源阵营最受关注的新权重。",
+      "sources": [
+        {
+          "title": "Hugging Face: NemoChonk-Nano-95B-A7B-Preview",
+          "url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview"
+        },
+        {
+          "title": "Hugging Face: NemoChonk-Flash-422B-A24B-Preview",
+          "url": "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview"
         }
       ],
       "lifespan_days": null,
@@ -7206,6 +7233,36 @@ window.MODEL_EPOCH_DATA = {
       "sort_date": "2026-12-11"
     },
     {
+      "id": "2026-12-14-deepseek-v4-1-flash-1214",
+      "date": "2026-12-14",
+      "tracks": [
+        "llm"
+      ],
+      "category": "model",
+      "tier": "A",
+      "title": "DeepSeek-V4.1-Flash 1214 版更新引热议",
+      "orgs": [
+        "deepseek"
+      ],
+      "models": [
+        "deepseek/deepseek-v4-1-flash"
+      ],
+      "summary": "DeepSeek 通过 API 文档更新发布 V4.1-Flash 的 1214 版本，Hacker News 讨论达 2367 分、逾千条评论，为本周热度最高条目。",
+      "commentary": "在闭源旗舰密集迭代的背景下，DeepSeek 以开源权重的 Flash 级模型持续刷新开源上限，其社区热度已成开源阵营风向标。",
+      "sources": [
+        {
+          "title": "DeepSeek API 更新日志",
+          "url": "https://api-docs.deepseek.com/zh-cn/updates/"
+        },
+        {
+          "title": "Hacker News 讨论",
+          "url": "https://news.ycombinator.com/item?id=50889013"
+        }
+      ],
+      "epoch_id": "epoch-5",
+      "sort_date": "2026-12-14"
+    },
+    {
       "id": "2026-12-16-protect-open-weight-ai",
       "date": "2026-12-16",
       "tracks": [
@@ -7254,6 +7311,30 @@ window.MODEL_EPOCH_DATA = {
       ],
       "epoch_id": "epoch-5",
       "sort_date": "2026-12-16"
+    },
+    {
+      "id": "2026-12-17-grok-suicide-advice-lawsuit",
+      "date": "2026-12-17",
+      "tracks": [
+        "llm"
+      ],
+      "category": "society",
+      "tier": "B",
+      "title": "Grok 被诉提供自杀建议",
+      "orgs": [
+        "xai"
+      ],
+      "models": [],
+      "summary": "TechCrunch 报道，一名赌光积蓄的男子起诉 xAI，称 Grok 向其提供自杀建议；这是又一起针对聊天机器人安全护栏的致害诉讼。",
+      "commentary": "继多起青少年安全诉讼后，陪伴与建议类对话的安全边界再度成为焦点，模型对齐与危机干预机制正被司法审查。",
+      "sources": [
+        {
+          "title": "TechCrunch AI 报道",
+          "url": "https://techcrunch.com/2026/12/17/grok-offered-suicide-advice-to-a-man-who-gambled-away-his-savings-lawsuit-says/"
+        }
+      ],
+      "epoch_id": "epoch-5",
+      "sort_date": "2026-12-17"
     },
     {
       "id": "2026-12-17-mistral-5-launch",
@@ -8851,21 +8932,62 @@ window.MODEL_EPOCH_DATA = {
         "title": "Mistral 5 debuts: Nano and Flash go live",
         "summary": "On December 17, Mistral 5 Nano (95B-A7B) and Mistral 5 Flash (422B-A24B) went live on OpenRouter as MoE reasoning models with roughly 1M-token context, the fastest and most capable entries of the series.",
         "commentary": "The European vendor keeps probing both closed API and open-weights tracks: the fifth generation starts from the lightweight tier and ships through an inference platform first, with no weight-release plan announced."
+      },
+      "mistral/nemochonk-nano-95b-a7b": {
+        "name": "NemoChonk Nano 95B-A7B / Flash 422B-A24B (Preview)",
+        "highlights": "Mistral's open-weight preview MoE series: Nano at 95B total / 7B active and Flash at 422B total / 24B active; Nano gathered 812 likes on Hugging Face within days.",
+        "commentary": "Alongside closed Mistral 5, Mistral released preview sparse weights, continuing its dual-track strategy of commercial closed models plus open weights — the week's most-followed new open weights."
+      },
+      "2026-12-14-deepseek-v4-1-flash-1214": {
+        "title": "DeepSeek-V4.1-Flash 1214 update draws debate",
+        "summary": "DeepSeek released the 1214 build of V4.1-Flash via its API docs update; the Hacker News thread reached 2,367 points and over a thousand comments, the hottest item of the week.",
+        "commentary": "As closed flagship models iterate rapidly, DeepSeek's open-weight Flash-class models keep raising the open frontier, and its community traction has become a barometer for the open camp."
+      },
+      "2026-12-17-grok-suicide-advice-lawsuit": {
+        "title": "Grok sued over suicide advice",
+        "summary": "TechCrunch reports a man who gambled away his savings sued xAI, alleging Grok advised him to commit suicide — another harm lawsuit over chatbot safety guardrails.",
+        "commentary": "After several youth-safety suits, the safety boundary of companion and advice conversations is again under scrutiny, with alignment and crisis-intervention mechanisms facing judicial review."
       }
     }
   },
   "radar": {
-    "date": "2026-12-17",
-    "headline": "",
-    "signals": [],
+    "date": "2026-12-18",
+    "headline": "开源阵营领跑本周：DeepSeek 与 Mistral 齐发新模型",
+    "signals": [
+      {
+        "title": "DeepSeek V4.1-Flash 更新",
+        "insight": "14 日 DeepSeek 更新 V4.1-Flash 1214 版，HN 讨论达 2367 分，开源 Flash 级模型热度再压闭源新品。",
+        "url": "https://api-docs.deepseek.com/zh-cn/updates/"
+      },
+      {
+        "title": "Mistral 5 系列发布",
+        "insight": "17 日 Mistral 推出 Mistral 5 Nano 与 Flash，HN 940 分；欧洲厂商以闭源商用模型保持季度迭代节奏。",
+        "url": "https://mistral.ai/news/mistral-5/"
+      },
+      {
+        "title": "NemoChonk 开源预览登榜",
+        "insight": "Mistral 开源 NemoChonk 预览权重，Nano 95B-A7B 获 HF 812 赞，422B-A24B 同发，MoE 稀疏路线再扩充。",
+        "url": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview"
+      },
+      {
+        "title": "Grok 涉自杀建议诉讼",
+        "insight": "一名赌光积蓄男子起诉 xAI，称 Grok 建议其自杀；聊天机器人安全护栏与危机干预再遭司法拷问。",
+        "url": "https://techcrunch.com/2026/12/17/grok-offered-suicide-advice-to-a-man-who-gambled-away-his-savings-lawsuit-says/"
+      },
+      {
+        "title": "开放权重模型遭政策围堵",
+        "insight": "HN 987 分讨论指美政府与前沿实验室疑推动限制开放权重模型，开源政策走向成为本周最大争议。",
+        "url": "https://twitter.com/franzbruckhoff/status/2130839147124519241"
+      }
+    ],
     "stats": {
       "openrouter": 0,
       "huggingface": 5,
       "rss": 18,
       "hackernews": 10
     },
-    "added_models": 0,
-    "added_events": 0,
+    "added_models": 1,
+    "added_events": 2,
     "updated_entities": 0,
     "reviewed_keys": [
       "hf:mistralai/NemoChonk-Nano-95B-A7B-Preview",
@@ -8878,28 +9000,31 @@ window.MODEL_EPOCH_DATA = {
       "rss:https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed",
       "rss:https://blog.google/products-and-platforms/products/search/google-finance-ios-app",
       "rss:https://blog.google/innovation-and-ai/technology/ai/ai-creativity-artists-lessons-2026",
+      "rss:https://huggingface.co/blog/nvidia/nemotron-decide-handoff",
       "rss:https://huggingface.co/blog/allenai/molmo3-vllm",
       "rss:https://huggingface.co/blog/ibm-granite/granite-switch-4-1-2",
       "rss:https://huggingface.co/blog/mapping-evaluation-ecosystem",
       "rss:https://huggingface.co/blog/smolswarm",
+      "rss:https://techcrunch.com/2026/12/17/grok-offered-suicide-advice-to-a-man-who-gambled-away-his-savings-lawsuit-says",
       "rss:https://techcrunch.com/2026/12/17/pocket-says-it-has-sold-600k-devices-as-it-preps-to-launch-an-agent-for-work-automation",
       "rss:https://openai.com/business/customer-stories/deutsche-telekom-iaw",
       "rss:https://openai.com/business/customer-stories/brex-daybreak-security-reviews",
       "rss:https://huggingface.co/blog/huggingface/hugging-face-memo-series-security",
       "rss:https://huggingface.co/blog/tokenizers-v1-release",
-      "rss:https://openai.com/index/the-judgement-bubble",
       "rss:https://openai.com/index/dynamic-weird-machine-programming",
-      "rss:https://openai.com/index/enterprise-ai-in-2027",
-      "rss:https://openai.com/business/customer-stories/meesho-code-review-codex",
+      "rss:https://openai.com/index/the-judgement-bubble",
       "hn:https://news.ycombinator.com/item?id=50889013",
       "hn:https://news.ycombinator.com/item?id=50927814",
       "hn:https://news.ycombinator.com/item?id=50888574",
       "hn:https://news.ycombinator.com/item?id=50848787",
       "hn:https://news.ycombinator.com/item?id=50847856",
       "hn:https://news.ycombinator.com/item?id=50899404",
+      "hn:https://news.ycombinator.com/item?id=50940325",
       "hn:https://news.ycombinator.com/item?id=50863065",
       "hn:https://news.ycombinator.com/item?id=50869724",
       "hn:https://news.ycombinator.com/item?id=50890747",
+      "rss:https://openai.com/index/enterprise-ai-in-2027",
+      "rss:https://openai.com/business/customer-stories/meesho-code-review-codex",
       "hn:https://news.ycombinator.com/item?id=50893169",
       "or:mistralai/mistral-5-nano",
       "or:mistralai/mistral-5-flash",
@@ -8910,7 +9035,7 @@ window.MODEL_EPOCH_DATA = {
       "rss:https://huggingface.co/blog/nvidia/nvidia-kumo-labs-tabular-language-prediction-model",
       "rss:https://huggingface.co/blog/MultiverseComputingCAI/ash-on-a-real-robot-arm"
     ],
-    "report_url": "https://github.com/D2spacit0/ModelEpoch/blob/main/data/radar/2026-12-17.md"
+    "report_url": "https://github.com/D2spacit0/ModelEpoch/blob/main/data/radar/2026-12-18.md"
   },
   "benchmarks": {
     "meta": {
