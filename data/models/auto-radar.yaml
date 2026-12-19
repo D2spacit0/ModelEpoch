@@ -1,5 +1,3 @@
-# Auto-curated models added by ModelEpoch Radar
-
 - id: google/magenta-realtime-3
   name: Magenta Realtime 3
   org: google-deepmind
@@ -85,14 +83,15 @@
   status: active
   lifecycle:
     released: '2026-12-17'
-  highlights: Mistral 5 系列首批两款 MoE 推理模型：Nano 为 95B 总参 / 7B 激活，Flash 为 422B 总参 / 24B
-    激活，均提供约 100 万 token 上下文，分别定位该系列最快与最强。
-  commentary: Mistral 以「小激活参数 + 超长上下文」补齐第五代产品线的性价比段位，并先经第三方推理平台上线；权重开放安排尚未公开，其开源承诺仍待观察。
+  highlights: Mistral 5 Nano / Flash：闭源轻量模型，2026-12-17 发布，主打高效推理与低成本部署。
+  commentary: 在开源权重与闭源前沿之间，Mistral 以 Nano/Flash 覆盖价格敏感场景，延续其轻量产品线。
   sources:
   - title: 'OpenRouter: Mistral 5 Nano'
     url: https://openrouter.ai/mistralai/mistral-5-nano
   - title: 'OpenRouter: Mistral 5 Flash'
     url: https://openrouter.ai/mistralai/mistral-5-flash
+  - title: Mistral 5 Nano and Flash
+    url: https://mistral.ai/news/mistral-5/
 - id: mistral/nemochonk-nano-95b-a7b
   name: NemoChonk Nano 95B-A7B / Flash 422B-A24B (Preview)
   org: mistral
@@ -136,8 +135,10 @@
   status: active
   lifecycle:
     released: '2026-12-18'
-  highlights: Gemini Helium 作为 Gemini Hydrogen 继任者登陆 OpenRouter，支持 1M 上下文与文本、图像、音频、PDF、视频输入。
-  commentary: Helium 接棒 Hydrogen，显示 Gemini 长上下文多模态矩阵仍在快速迭代。
+  highlights: Gemini Helium：Google DeepMind 新闭源 Gemini 模型，2026-12-18 发布，官方博客确认。
+  commentary: Helium 延续 Gemini 的元素命名序列，显示 Google 以多模型矩阵覆盖不同能力与成本档位。
   sources:
   - title: 'Google: Gemini Helium'
     url: https://openrouter.ai/google/gemini-helium
+  - title: Introducing Gemini Helium
+    url: https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/

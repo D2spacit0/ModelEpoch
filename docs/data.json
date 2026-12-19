@@ -15,8 +15,8 @@
       "epochs": 6,
       "orgs": 31,
       "models": 117,
-      "events": 152,
-      "llm_events": 123,
+      "events": 154,
+      "llm_events": 125,
       "beyond_events": 41,
       "sunset_models": 16
     }
@@ -3336,8 +3336,8 @@
       "lifecycle": {
         "released": "2026-12-17"
       },
-      "highlights": "Mistral 5 系列首批两款 MoE 推理模型：Nano 为 95B 总参 / 7B 激活，Flash 为 422B 总参 / 24B 激活，均提供约 100 万 token 上下文，分别定位该系列最快与最强。",
-      "commentary": "Mistral 以「小激活参数 + 超长上下文」补齐第五代产品线的性价比段位，并先经第三方推理平台上线；权重开放安排尚未公开，其开源承诺仍待观察。",
+      "highlights": "Mistral 5 Nano / Flash：闭源轻量模型，2026-12-17 发布，主打高效推理与低成本部署。",
+      "commentary": "在开源权重与闭源前沿之间，Mistral 以 Nano/Flash 覆盖价格敏感场景，延续其轻量产品线。",
       "sources": [
         {
           "title": "OpenRouter: Mistral 5 Nano",
@@ -3346,6 +3346,10 @@
         {
           "title": "OpenRouter: Mistral 5 Flash",
           "url": "https://openrouter.ai/mistralai/mistral-5-flash"
+        },
+        {
+          "title": "Mistral 5 Nano and Flash",
+          "url": "https://mistral.ai/news/mistral-5/"
         }
       ],
       "lifespan_days": null,
@@ -3363,12 +3367,16 @@
       "lifecycle": {
         "released": "2026-12-18"
       },
-      "highlights": "Gemini Helium 作为 Gemini Hydrogen 继任者登陆 OpenRouter，支持 1M 上下文与文本、图像、音频、PDF、视频输入。",
-      "commentary": "Helium 接棒 Hydrogen，显示 Gemini 长上下文多模态矩阵仍在快速迭代。",
+      "highlights": "Gemini Helium：Google DeepMind 新闭源 Gemini 模型，2026-12-18 发布，官方博客确认。",
+      "commentary": "Helium 延续 Gemini 的元素命名序列，显示 Google 以多模型矩阵覆盖不同能力与成本档位。",
       "sources": [
         {
           "title": "Google: Gemini Helium",
           "url": "https://openrouter.ai/google/gemini-helium"
+        },
+        {
+          "title": "Introducing Gemini Helium",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/"
         }
       ],
       "lifespan_days": null,
@@ -7380,6 +7388,32 @@
       "sort_date": "2026-12-16"
     },
     {
+      "id": "2026-12-17-mistral-5-release",
+      "date": "2026-12-17",
+      "tracks": [
+        "llm"
+      ],
+      "category": "model",
+      "tier": "A",
+      "title": "Mistral 5 Nano/Flash 发布",
+      "orgs": [
+        "mistral"
+      ],
+      "models": [
+        "mistral/mistral-5"
+      ],
+      "summary": "Mistral 发布 Mistral 5 Nano 与 Flash，官方新闻页上线，HN 讨论热度超过 1600 点；模型定位轻量、高效、闭源。",
+      "commentary": "轻量闭源模型仍是 2026 年底价格与延迟竞争的主战场；Mistral 5 以 Nano/Flash 双档覆盖不同部署预算。",
+      "sources": [
+        {
+          "title": "Mistral 5 Nano and Flash",
+          "url": "https://mistral.ai/news/mistral-5/"
+        }
+      ],
+      "epoch_id": "epoch-5",
+      "sort_date": "2026-12-17"
+    },
+    {
       "id": "2026-12-17-grok-suicide-advice-lawsuit",
       "date": "2026-12-17",
       "tracks": [
@@ -7432,6 +7466,32 @@
       ],
       "epoch_id": "epoch-5",
       "sort_date": "2026-12-17"
+    },
+    {
+      "id": "2026-12-18-gemini-helium-release",
+      "date": "2026-12-18",
+      "tracks": [
+        "llm"
+      ],
+      "category": "model",
+      "tier": "A",
+      "title": "Gemini Helium 发布",
+      "orgs": [
+        "google-deepmind"
+      ],
+      "models": [
+        "google-deepmind/gemini-helium"
+      ],
+      "summary": "Google 发布 Gemini Helium，官方博客介绍新 Gemini 模型；HN 热度约 690 点。",
+      "commentary": "Gemini 以元素命名扩展模型矩阵，Helium 的发布强化 Google 在多档位前沿模型上的持续迭代。",
+      "sources": [
+        {
+          "title": "Introducing Gemini Helium",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/"
+        }
+      ],
+      "epoch_id": "epoch-5",
+      "sort_date": "2026-12-18"
     },
     {
       "id": "2026-12-18-thinking-machines-realtime-preview",
@@ -9038,8 +9098,8 @@
       },
       "mistral/mistral-5": {
         "name": "Mistral 5 Nano / Flash",
-        "highlights": "The first two MoE reasoning models of the Mistral 5 line: Nano at 95B total / 7B active and Flash at 422B total / 24B active, both with roughly 1M-token context, positioned as the series' fastest and most capable entries.",
-        "commentary": "Mistral fills out the value tier of its fifth generation with small-active-parameter, ultra-long-context models launched first through a third-party inference platform; weight-release plans are undisclosed, so its open-weights commitment remains to be seen."
+        "highlights": "Mistral 5 Nano / Flash: closed lightweight models released on 2026-12-17, focused on efficient inference and low-cost deployment.",
+        "commentary": "Between open weights and closed frontier models, Mistral uses Nano/Flash to cover price-sensitive scenarios and continue its lightweight product line."
       },
       "2026-12-17-mistral-5-launch": {
         "title": "Mistral 5 debuts: Nano and Flash go live",
@@ -9068,8 +9128,8 @@
       },
       "google-deepmind/gemini-helium": {
         "name": "Gemini Helium",
-        "highlights": "Gemini Helium launched on OpenRouter as the successor to Gemini Hydrogen, supporting 1M context and text, image, audio, PDF, and video inputs.",
-        "commentary": "Helium succeeding Hydrogen shows that Gemini's long-context multimodal matrix continues to iterate rapidly."
+        "highlights": "Gemini Helium: a new closed Gemini model from Google DeepMind, released on 2026-12-18 and confirmed by the official blog.",
+        "commentary": "Helium continues Gemini's element-based naming sequence, showing Google's multi-model matrix across capability and cost tiers."
       },
       "2026-12-12-ai-agent-hdcp-crack": {
         "title": "AI agent cracks HDCP 2.x encryption",
@@ -9085,37 +9145,47 @@
         "title": "EFF calls on Google to allow turning off AI in Search",
         "summary": "The Electronic Frontier Foundation called on Google to let all users turn off AI features in Search and released a browser extension that removes AI content.",
         "commentary": "As generative AI is embedded deeper into search entry points, tension grows between user choice and default product design."
+      },
+      "2026-12-17-mistral-5-release": {
+        "title": "Mistral 5 Nano/Flash released",
+        "summary": "Mistral released Mistral 5 Nano and Flash, with an official news page and over 1,600 Hacker News points; the models are positioned as lightweight, efficient, and closed.",
+        "commentary": "Lightweight closed models remain the main battleground for price and latency at the end of 2026; Mistral 5's Nano/Flash tiers cover different deployment budgets."
+      },
+      "2026-12-18-gemini-helium-release": {
+        "title": "Gemini Helium released",
+        "summary": "Google released Gemini Helium, introducing a new Gemini model on its official blog; the Hacker News discussion reached about 690 points.",
+        "commentary": "Gemini extends its model matrix with element-based naming, and Helium reinforces Google's continued iteration across multiple frontier model tiers."
       }
     }
   },
   "radar": {
     "date": "2026-12-19",
-    "headline": "本周主线：实时模型预览、多模态能力与搜索 AI 控制权争议",
+    "headline": "Mistral 5 与 Gemini Helium 发布，轻量模型竞速",
     "signals": [
       {
-        "title": "思考机器实时模型预览",
-        "insight": "Thinking Machines 将其实时 AI 模型开放有限预览，距首次展示约七个月；实时交互成为模型竞争新维度。",
-        "url": "https://techcrunch.com/2026/12/17/thinking-machines-launches-its-real-time-ai-model-in-limited-preview-about-seven-months-after-first-showing-it/"
-      },
-      {
-        "title": "EFF 呼吁搜索可关 AI",
-        "insight": "EFF 要求 Google 允许所有人关闭搜索中的 AI，并推出移除 AI 的浏览器扩展；搜索入口的强制 AI 集成引发用户控制权争议。",
-        "url": "https://techcrunch.com/2026/12/18/eff-calls-on-google-to-let-everyone-turn-off-ai-in-search-launches-an-ai-removing-extension/"
-      },
-      {
-        "title": "Mistral 5 小模型高热",
-        "insight": "Mistral 5 Nano 与 Flash 在 Hacker News 获 1646 分，显示高效小模型仍是开发者关注焦点，也反映欧洲厂商的竞争热度。",
+        "title": "Mistral 5 发布",
+        "insight": "Mistral 推出 Mistral 5 Nano 与 Flash，官方页面确认定位轻量高效；HN 热度破千，显示闭源轻量模型仍是价格与部署竞争焦点。",
         "url": "https://mistral.ai/news/mistral-5/"
       },
       {
-        "title": "GPT-6.3 视频3D引热议",
-        "insight": "社区实测称 GPT-6.3 Astra 在视频生成与 3D 建模表现突出，引发 950 分讨论；多模态生成能力继续成为旗舰模型卖点。",
+        "title": "Gemini Helium 发布",
+        "insight": "Google 发布 Gemini Helium，官方博客上线后 HN 热议；这是 Gemini 4 之后的新命名线，继续加码闭源前沿模型。",
+        "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/"
+      },
+      {
+        "title": "GPT-6.3 Astra 视频/3D",
+        "insight": "社区实测称 GPT-6.3 Astra 在视频生成与 3D 建模表现突出，HN 近千点；若属实，OpenAI 正把通用模型能力推向内容生产。",
         "url": "https://simonwillison.net/2026/Dec/13/astra-is-a-beast/"
       },
       {
-        "title": "NemoChonk 预览版高热",
-        "insight": "Mistral NemoChonk-Flash 422B-A24B 预览版在 Hugging Face 获 558 likes，显示大 MoE 开源权重模型在社区持续升温。",
-        "url": "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview"
+        "title": "Agent 监督度量",
+        "insight": "OpenAI 发布 agent 介导 AI 研究的人类监督度量框架，试图把『人在回路』从原则变成可测指标；对自主研究 agent 治理有参考价值。",
+        "url": "https://openai.com/index/human-oversight-of-ai-research"
+      },
+      {
+        "title": "Claude 猜想",
+        "insight": "Anthropic 上线 Claude Conjectures，探索模型参与数学猜想生成与验证；HN 热议显示 AI for science 正从工具走向研究协作。",
+        "url": "https://www.anthropic.com/conjectures"
       }
     ],
     "stats": {
@@ -9126,7 +9196,7 @@
     },
     "added_models": 0,
     "added_events": 2,
-    "updated_entities": 0,
+    "updated_entities": 2,
     "reviewed_keys": [
       "hf:mistralai/NemoChonk-Flash-422B-A24B-Preview",
       "hf:LoyalAI/loyal-6gb",
@@ -9142,8 +9212,6 @@
       "rss:https://blog.google/innovation-and-ai/technology/ai/2026-google-year-in-review",
       "rss:https://huggingface.co/blog/nvidia/nemotron-transcribe-arabic-prompts",
       "rss:https://huggingface.co/blog/qwen4-harness-adapters",
-      "rss:https://techcrunch.com/2026/12/18/eff-calls-on-google-to-let-everyone-turn-off-ai-in-search-launches-an-ai-removing-extension",
-      "rss:https://techcrunch.com/2026/12/17/thinking-machines-launches-its-real-time-ai-model-in-limited-preview-about-seven-months-after-first-showing-it",
       "rss:https://openai.com/index/global-post-election-report",
       "rss:https://openai.com/business/customer-stories/perfectted",
       "rss:https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed",
@@ -9151,19 +9219,23 @@
       "rss:https://blog.google/innovation-and-ai/technology/ai/ai-creativity-artists-lessons-2026",
       "rss:https://huggingface.co/blog/allenai/molmo3-vllm",
       "rss:https://huggingface.co/blog/ibm-granite/granite-switch-4-1-2",
+      "rss:https://huggingface.co/blog/mapping-evaluation-ecosystem",
+      "rss:https://huggingface.co/blog/smolswarm",
       "hn:https://news.ycombinator.com/item?id=50927814",
       "hn:https://news.ycombinator.com/item?id=50888574",
       "hn:https://news.ycombinator.com/item?id=50940325",
       "hn:https://news.ycombinator.com/item?id=50899404",
-      "hn:https://news.ycombinator.com/item?id=50863065",
+      "hn:https://news.ycombinator.com/item?id=50953587",
       "hn:https://news.ycombinator.com/item?id=50890747",
       "hn:https://news.ycombinator.com/item?id=50938868",
+      "hn:https://news.ycombinator.com/item?id=50953345",
+      "rss:https://techcrunch.com/2026/12/18/eff-calls-on-google-to-let-everyone-turn-off-ai-in-search-launches-an-ai-removing-extension",
+      "rss:https://techcrunch.com/2026/12/17/thinking-machines-launches-its-real-time-ai-model-in-limited-preview-about-seven-months-after-first-showing-it",
+      "hn:https://news.ycombinator.com/item?id=50863065",
       "hn:https://news.ycombinator.com/item?id=50893169",
       "or:google/gemini-helium",
       "hf:fishaudio/realtime1-mini-thinker",
       "rss:https://openai.com/index/introducing-gpt-live-1-2",
-      "rss:https://huggingface.co/blog/mapping-evaluation-ecosystem",
-      "rss:https://huggingface.co/blog/smolswarm",
       "rss:https://techcrunch.com/2026/12/17/pocket-says-it-has-sold-600k-devices-as-it-preps-to-launch-an-agent-for-work-automation",
       "rss:https://openai.com/business/customer-stories/deutsche-telekom-iaw",
       "rss:https://openai.com/business/customer-stories/brex-daybreak-security-reviews",

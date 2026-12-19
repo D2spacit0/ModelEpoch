@@ -882,3 +882,35 @@
   - title: EFF calls on Google to let everyone turn off AI in Search, launches an
       AI-removing extension
     url: https://techcrunch.com/2026/12/18/eff-calls-on-google-to-let-everyone-turn-off-ai-in-search-launches-an-ai-removing-extension/
+- id: 2026-12-17-mistral-5-release
+  date: '2026-12-17'
+  tracks:
+  - llm
+  category: model
+  tier: A
+  title: Mistral 5 Nano/Flash 发布
+  orgs:
+  - mistral
+  models:
+  - mistral/mistral-5
+  summary: Mistral 发布 Mistral 5 Nano 与 Flash，官方新闻页上线，HN 讨论热度超过 1600 点；模型定位轻量、高效、闭源。
+  commentary: 轻量闭源模型仍是 2026 年底价格与延迟竞争的主战场；Mistral 5 以 Nano/Flash 双档覆盖不同部署预算。
+  sources:
+  - title: Mistral 5 Nano and Flash
+    url: https://mistral.ai/news/mistral-5/
+- id: 2026-12-18-gemini-helium-release
+  date: '2026-12-18'
+  tracks:
+  - llm
+  category: model
+  tier: A
+  title: Gemini Helium 发布
+  orgs:
+  - google-deepmind
+  models:
+  - google-deepmind/gemini-helium
+  summary: Google 发布 Gemini Helium，官方博客介绍新 Gemini 模型；HN 热度约 690 点。
+  commentary: Gemini 以元素命名扩展模型矩阵，Helium 的发布强化 Google 在多档位前沿模型上的持续迭代。
+  sources:
+  - title: Introducing Gemini Helium
+    url: https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/

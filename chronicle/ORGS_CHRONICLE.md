@@ -61,7 +61,7 @@ flowchart TD
 
 **旗下收录模型（22）**：`BERT` (🪦) · `AlphaFold 2` (🟢) · `Gemini 1.0 (Ultra / Pro / Nano)` (🪦) · `Gemini 1.5 Pro` (🪦) · `AlphaFold 3` (🟢) · `Gemini 2.0 Flash` (🟢) · `AlphaEvolve` (🟢) · `Veo 3` (🟢) · `Gemini 2.5 Pro` (🟢) · `Genie 2 / Genie 3` (🔵) · `Nano Banana (1 → 2.1)` (🟢) · `Gemini 3 (Pro / Deep Think / Flash)` (🟢) · `AlphaGenome` (🟢) · `Gemini 3.1 Pro & 3.5–3.8 Flash` (🟢) · `Google Lyria 3 Pro` (🟢) · `Gemma 4 (E2B / E4B / 12B / 26B MoE / 31B)` (🟢) · `Gemini 4 Argon` (🪦) · `Gemini 4 (Carbon / Hydrogen / Neon)` (🟢) · `Magenta Realtime 3` (🟢) · `Lyria 4` (🟢) · `Gemini Titanium` (🟢) · `Gemini Helium` (🟢)
 
-**关联历史节点（23）**：
+**关联历史节点（24）**：
 - `2017-06-12` [S级] **Google 发表《Attention Is All You Need》，提出 Transformer 架构** — Google Brain 与 Google Research 的八位研究者发表论文，摒弃循环神经网络（RNN）与卷积结构，完全依靠自注意力机制实现高度并行化序列建模，成为后续几乎全部大语言模型与现代多模态模型的共同地基。
 - `2018-10-11` [A级] **Google 发布 BERT，横扫 11 项自然语言处理基准** — Google 提出双向编码器表征模型 BERT，通过掩码语言建模刷新多项 NLP 评测纪录，迅速被部署至 Google 搜索核心系统并引领了数年的预训练微调浪潮。
 - `2020-11-30` [S级] **DeepMind 凭借 AlphaFold 2 攻克困扰学界 50 年的蛋白质折叠难题** — AlphaFold 2 在 CASP14 蛋白质结构预测竞赛中达到接近实验测定的原子级精度，随后于 2021 年 7 月发表 Nature 论文并开源代码与数据库；2024 年 10 月，Demis Hassabis 与 John Jumper 因此荣获诺贝尔化学奖。
@@ -85,6 +85,7 @@ flowchart TD
 - `2026-04-02` [A级] **Google 以纯 Apache 2.0 开源全模态 Gemma 4，31B 稠密版杀入全球盲测前三** — Google DeepMind 改采彻底宽松的 Apache 2.0 协议开源 Gemma 4（E2B/E4B/26B MoE/31B Dense，6 月补齐 12B），全系支持图文视频输入且端侧版支持原生音频，31B 版本直接冲上 Arena 文本榜第三名。
 - `2026-10-13` [S级] **百万输出与欧美万亿开源：Google 发 Gemini 4 Argon，Meta 开源 816B Muse、Mistral 开源 1T Large 4** — 10 月 13 日 Google DeepMind 公开发布 Gemini 4 首作 Argon，将单次输出上限暴力拉升至 100 万 Token（四周后即由 Carbon 迭代停产）；10 月 15 日 Meta 开源 816B MoE Muse Spark Open；10 月 29 日法国 Mistral 正式释放欧洲首个万亿开源旗舰 Mistral Large 4（1T-A52B）。
 - `2026-11-10` [S级] **2026 年终旗舰总决战：Gemini 4 元素矩阵、Qwen4-Max、Claude Fable 5.2 与 GPT-6.2 齐发** — 11 月中旬全球四大巨头十天内全线亮剑：Anthropic 发布 Fable 5.2（9 日）；Google 接连推出 Gemini 4 Carbon（10 日）、Hydrogen（12 日）与 Neon（18 日）；阿里云发布原生多模态旗舰 Qwen4-Max（16 日）；OpenAI 推出降价 20% 的 GPT-6.2 Astra & Sol（17 日）。
+- `2026-12-18` [A级] **Gemini Helium 发布** — Google 发布 Gemini Helium，官方博客介绍新 Gemini 模型；HN 热度约 690 点。
 
 ---
 
@@ -376,12 +377,13 @@ flowchart TD
 
 **旗下收录模型（5）**：`Mistral 7B` (🟡) · `Mistral Small 4 & Large 3` (🟢) · `Mistral Large 4 (1T-A52B)` (🟢) · `NemoChonk Nano 95B-A7B / Flash 422B-A24B (Preview)` (🔵) · `Mistral 5 Nano / Flash` (🟢)
 
-**关联历史节点（6）**：
+**关联历史节点（7）**：
 - `2023-09-27` [A级] **法国 Mistral AI 以 Apache 2.0 开源 Mistral 7B，欧洲开源力量强势入局** — 由前 DeepMind 与 Meta 研究员创立的巴黎实验室 Mistral AI 通过一条磁力链接开源 70 亿参数模型 Mistral 7B，凭借滑动窗口注意力在多项基准越级击败 Llama 2 13B，且采用无附加商业限制的纯 Apache 2.0 协议。
 - `2024-08-01` [A级] **欧盟《人工智能法案》（EU AI Act）正式生效，全球首部综合性 AI 法规落地** — 历经多年博弈，全球首部全面监管人工智能的法律框架正式生效，确立基于风险等级的分类监管机制，并对通用人工智能（GPAI）提出透明度与系统性风险合规义务。
 - `2025-12-11` [B级] **OpenAI 发布 GPT-5.2，同期 Mistral 推出 675B 开源 MoE Mistral Large 3** — 继 11 月推出 GPT-5.1 后，OpenAI 发布支持可变思考时长档位的 GPT-5.2；同期法国 Mistral AI 推出 675B 总参稀疏 MoE Mistral Large 3 与高效编程开源模型 Devstral 2。
 - `2026-03-05` [B级] **OpenAI 推出 GPT-5.4，同月阿里通义千问领军人林俊旸离职引发开源路线关注** — OpenAI 发布 GPT-5.4（次月续推 GPT-5.5）；法国 Mistral 以 Apache 2.0 开源 256K 混合推理多模态模型 Mistral Small 4；同月阿里云通义千问技术负责人林俊旸离职，一度引发开源社区对 Qwen 路线转向的担忧，阿里随即重申坚定开源立场。
 - `2026-10-13` [S级] **百万输出与欧美万亿开源：Google 发 Gemini 4 Argon，Meta 开源 816B Muse、Mistral 开源 1T Large 4** — 10 月 13 日 Google DeepMind 公开发布 Gemini 4 首作 Argon，将单次输出上限暴力拉升至 100 万 Token（四周后即由 Carbon 迭代停产）；10 月 15 日 Meta 开源 816B MoE Muse Spark Open；10 月 29 日法国 Mistral 正式释放欧洲首个万亿开源旗舰 Mistral Large 4（1T-A52B）。
+- `2026-12-17` [A级] **Mistral 5 Nano/Flash 发布** — Mistral 发布 Mistral 5 Nano 与 Flash，官方新闻页上线，HN 讨论热度超过 1600 点；模型定位轻量、高效、闭源。
 - `2026-12-17` [B级] **Mistral 5 系列首发：Nano 与 Flash 上线** — 12 月 17 日，Mistral 5 Nano（95B-A7B）与 Mistral 5 Flash（422B-A24B）两款 MoE 推理模型在 OpenRouter 上线，均提供约 100 万 token 上下文，分别为该系列最快与最强型号。
 
 ---

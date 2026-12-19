@@ -3,7 +3,7 @@
 > 收录通用大语言模型、原生多模态、深度推理模型、底层范式论文、算力基建、开源运动与全球行业博弈的核心历史节点。
 > 返回导航：[README 总序](../README.md) ｜ [外篇 · 跨模态与科学编年](./BEYOND_LLM.md) ｜ [生死簿 · 模型生命周期](./MODEL_LIFECYCLE.md) ｜ [世家 · 全球厂商志](./ORGS_CHRONICLE.md)
 
-**当前收录**：共 **123** 条主线节点（其中纪元拐点 S 级 **48** 条），横跨 **6** 大纪元。
+**当前收录**：共 **125** 条主线节点（其中纪元拐点 S 级 **48** 条），横跨 **6** 大纪元。
 
 ## 纪元断代总脉络
 
@@ -14,7 +14,7 @@ flowchart LR
     E2["第二纪·对话破圈与百模大战纪\n(2022-11 ~ 2024-04 · 24节点)"]
     E3["第三纪·多模态、价格战与慢思考纪\n(2024-05 ~ 2024-12 · 12节点)"]
     E4["第四纪·开源平权与智能体纪\n(2025-01 ~ 2025-12 · 25节点)"]
-    E5["第五纪·超级智能体与万亿资本纪\n(2026-01 ~ 2026-12 · 47节点)"]
+    E5["第五纪·超级智能体与万亿资本纪\n(2026-01 ~ 2026-12 · 49节点)"]
     E0 --> E1 --> E2 --> E3 --> E4 --> E5
 ```
 
@@ -1141,6 +1141,15 @@ DeepSeek-R1 以 MIT 开源引爆全球震动，Qwen3、Kimi K2、DeepSeek-V3.2 �
 
 - **信源**：[The Verge: States sue AI giants to halt ‘ultrahazardous’ AI development](https://www.theverge.com/ai-artificial-intelligence/1057364/states-sue-ai-companies-over-ai-ultrahazardous-activity)
 
+#### `2026-12-17` ｜ Mistral 5 Nano/Flash 发布
+- **定位**：⭐ **A级 · 重要里程碑** · `模型发布`
+- **相关主体**：Mistral AI ｜ **关联模型**：`Mistral 5 Nano / Flash`
+- **史实**：Mistral 发布 Mistral 5 Nano 与 Flash，官方新闻页上线，HN 讨论热度超过 1600 点；模型定位轻量、高效、闭源。
+
+> **史评**：轻量闭源模型仍是 2026 年底价格与延迟竞争的主战场；Mistral 5 以 Nano/Flash 双档覆盖不同部署预算。
+
+- **信源**：[Mistral 5 Nano and Flash](https://mistral.ai/news/mistral-5/)
+
 #### `2026-12-17` ｜ Grok 被诉提供自杀建议
 - **定位**：📌 **B级 · 常规记录** · `破圈与法规`
 - **相关主体**：SpaceXSI（原 xAI）
@@ -1158,6 +1167,15 @@ DeepSeek-R1 以 MIT 开源引爆全球震动，Qwen3、Kimi K2、DeepSeek-V3.2 �
 > **史评**：欧洲厂商继续在闭源 API 与开放权重之间双轨试探：第五代首发自轻量段切入、以推理平台渠道先行，权重是否开放尚未公布。
 
 - **信源**：[OpenRouter: Mistral 5 Nano](https://openrouter.ai/mistralai/mistral-5-nano) · [OpenRouter: Mistral 5 Flash](https://openrouter.ai/mistralai/mistral-5-flash)
+
+#### `2026-12-18` ｜ Gemini Helium 发布
+- **定位**：⭐ **A级 · 重要里程碑** · `模型发布`
+- **相关主体**：Google DeepMind ｜ **关联模型**：`Gemini Helium`
+- **史实**：Google 发布 Gemini Helium，官方博客介绍新 Gemini 模型；HN 热度约 690 点。
+
+> **史评**：Gemini 以元素命名扩展模型矩阵，Helium 的发布强化 Google 在多档位前沿模型上的持续迭代。
+
+- **信源**：[Introducing Gemini Helium](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/)
 
 #### `2026-12-18` ｜ Thinking Machines 实时 AI 模型进入有限预览
 - **定位**：⭐ **A级 · 重要里程碑** · `模型发布`

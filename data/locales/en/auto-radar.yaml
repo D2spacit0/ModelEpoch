@@ -68,13 +68,10 @@ oss-community/dexter-1-0-8b:
     and the open-source ecosystem.
 mistral/mistral-5:
   name: Mistral 5 Nano / Flash
-  highlights: 'The first two MoE reasoning models of the Mistral 5 line: Nano at 95B
-    total / 7B active and Flash at 422B total / 24B active, both with roughly 1M-token
-    context, positioned as the series'' fastest and most capable entries.'
-  commentary: Mistral fills out the value tier of its fifth generation with small-active-parameter,
-    ultra-long-context models launched first through a third-party inference platform;
-    weight-release plans are undisclosed, so its open-weights commitment remains to
-    be seen.
+  highlights: 'Mistral 5 Nano / Flash: closed lightweight models released on 2026-12-17,
+    focused on efficient inference and low-cost deployment.'
+  commentary: Between open weights and closed frontier models, Mistral uses Nano/Flash
+    to cover price-sensitive scenarios and continue its lightweight product line.
 2026-12-17-mistral-5-launch:
   title: 'Mistral 5 debuts: Nano and Flash go live'
   summary: On December 17, Mistral 5 Nano (95B-A7B) and Mistral 5 Flash (422B-A24B)
@@ -115,10 +112,10 @@ openai/gpt-live-1-2:
     shifting competition from text and voice to video.
 google-deepmind/gemini-helium:
   name: Gemini Helium
-  highlights: Gemini Helium launched on OpenRouter as the successor to Gemini Hydrogen,
-    supporting 1M context and text, image, audio, PDF, and video inputs.
-  commentary: Helium succeeding Hydrogen shows that Gemini's long-context multimodal
-    matrix continues to iterate rapidly.
+  highlights: 'Gemini Helium: a new closed Gemini model from Google DeepMind, released
+    on 2026-12-18 and confirmed by the official blog.'
+  commentary: Helium continues Gemini's element-based naming sequence, showing Google's
+    multi-model matrix across capability and cost tiers.
 2026-12-12-ai-agent-hdcp-crack:
   title: AI agent cracks HDCP 2.x encryption
   summary: According to mlq.ai, an AI agent used private keys from 303 monitor models
@@ -140,3 +137,17 @@ google-deepmind/gemini-helium:
     off AI features in Search and released a browser extension that removes AI content.
   commentary: As generative AI is embedded deeper into search entry points, tension
     grows between user choice and default product design.
+2026-12-17-mistral-5-release:
+  title: Mistral 5 Nano/Flash released
+  summary: Mistral released Mistral 5 Nano and Flash, with an official news page and
+    over 1,600 Hacker News points; the models are positioned as lightweight, efficient,
+    and closed.
+  commentary: Lightweight closed models remain the main battleground for price and
+    latency at the end of 2026; Mistral 5's Nano/Flash tiers cover different deployment
+    budgets.
+2026-12-18-gemini-helium-release:
+  title: Gemini Helium released
+  summary: Google released Gemini Helium, introducing a new Gemini model on its official
+    blog; the Hacker News discussion reached about 690 points.
+  commentary: Gemini extends its model matrix with element-based naming, and Helium
+    reinforces Google's continued iteration across multiple frontier model tiers.
