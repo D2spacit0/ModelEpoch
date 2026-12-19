@@ -3,7 +3,7 @@
 > 收录通用大语言模型、原生多模态、深度推理模型、底层范式论文、算力基建、开源运动与全球行业博弈的核心历史节点。
 > 返回导航：[README 总序](../README.md) ｜ [外篇 · 跨模态与科学编年](./BEYOND_LLM.md) ｜ [生死簿 · 模型生命周期](./MODEL_LIFECYCLE.md) ｜ [世家 · 全球厂商志](./ORGS_CHRONICLE.md)
 
-**当前收录**：共 **121** 条主线节点（其中纪元拐点 S 级 **48** 条），横跨 **6** 大纪元。
+**当前收录**：共 **123** 条主线节点（其中纪元拐点 S 级 **48** 条），横跨 **6** 大纪元。
 
 ## 纪元断代总脉络
 
@@ -14,7 +14,7 @@ flowchart LR
     E2["第二纪·对话破圈与百模大战纪\n(2022-11 ~ 2024-04 · 24节点)"]
     E3["第三纪·多模态、价格战与慢思考纪\n(2024-05 ~ 2024-12 · 12节点)"]
     E4["第四纪·开源平权与智能体纪\n(2025-01 ~ 2025-12 · 25节点)"]
-    E5["第五纪·超级智能体与万亿资本纪\n(2026-01 ~ 2026-12 · 45节点)"]
+    E5["第五纪·超级智能体与万亿资本纪\n(2026-01 ~ 2026-12 · 47节点)"]
     E0 --> E1 --> E2 --> E3 --> E4 --> E5
 ```
 
@@ -1158,5 +1158,22 @@ DeepSeek-R1 以 MIT 开源引爆全球震动，Qwen3、Kimi K2、DeepSeek-V3.2 �
 > **史评**：欧洲厂商继续在闭源 API 与开放权重之间双轨试探：第五代首发自轻量段切入、以推理平台渠道先行，权重是否开放尚未公布。
 
 - **信源**：[OpenRouter: Mistral 5 Nano](https://openrouter.ai/mistralai/mistral-5-nano) · [OpenRouter: Mistral 5 Flash](https://openrouter.ai/mistralai/mistral-5-flash)
+
+#### `2026-12-18` ｜ Thinking Machines 实时 AI 模型进入有限预览
+- **定位**：⭐ **A级 · 重要里程碑** · `模型发布`
+- **相关主体**：Thinking Machines Lab
+- **史实**：Thinking Machines 宣布其实时 AI 模型进入有限预览，距首次展示约七个月；报道未披露模型名称与开放范围。
+
+> **史评**：实时交互模型成为新竞争维度，但有限预览阶段仍需观察可用性与安全边界。
+
+- **信源**：[Thinking Machines launches its real-time AI model in limited preview](https://techcrunch.com/2026/12/17/thinking-machines-launches-its-real-time-ai-model-in-limited-preview-about-seven-months-after-first-showing-it/)
+
+#### `2026-12-18` ｜ EFF 呼吁 Google 允许关闭搜索中的 AI
+- **定位**：📌 **B级 · 常规记录** · `破圈与法规`
+- **史实**：电子前沿基金会（EFF）呼吁 Google 允许所有用户关闭搜索中的 AI 功能，并发布可移除 AI 内容的浏览器扩展。
+
+> **史评**：生成式 AI 深度嵌入搜索入口后，用户选择权与产品默认设置之间的张力上升。
+
+- **信源**：[EFF calls on Google to let everyone turn off AI in Search, launches an AI-removing extension](https://techcrunch.com/2026/12/18/eff-calls-on-google-to-let-everyone-turn-off-ai-in-search-launches-an-ai-removing-extension/)
 
 ---

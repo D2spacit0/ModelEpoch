@@ -8,15 +8,15 @@
     ],
     "latest_date": "2026-12-18",
     "latest_ym": "2026-12",
-    "build_date": "2026-12-18",
+    "build_date": "2026-12-19",
     "min_year": 2017,
     "max_year": 2026,
     "counts": {
       "epochs": 6,
       "orgs": 31,
       "models": 117,
-      "events": 150,
-      "llm_events": 121,
+      "events": 152,
+      "llm_events": 123,
       "beyond_events": 41,
       "sunset_models": 16
     }
@@ -7432,6 +7432,52 @@
       ],
       "epoch_id": "epoch-5",
       "sort_date": "2026-12-17"
+    },
+    {
+      "id": "2026-12-18-thinking-machines-realtime-preview",
+      "date": "2026-12-18",
+      "tracks": [
+        "llm"
+      ],
+      "category": "model",
+      "tier": "A",
+      "title": "Thinking Machines 实时 AI 模型进入有限预览",
+      "orgs": [
+        "thinking-machines"
+      ],
+      "models": [],
+      "summary": "Thinking Machines 宣布其实时 AI 模型进入有限预览，距首次展示约七个月；报道未披露模型名称与开放范围。",
+      "commentary": "实时交互模型成为新竞争维度，但有限预览阶段仍需观察可用性与安全边界。",
+      "sources": [
+        {
+          "title": "Thinking Machines launches its real-time AI model in limited preview",
+          "url": "https://techcrunch.com/2026/12/17/thinking-machines-launches-its-real-time-ai-model-in-limited-preview-about-seven-months-after-first-showing-it/"
+        }
+      ],
+      "epoch_id": "epoch-5",
+      "sort_date": "2026-12-18"
+    },
+    {
+      "id": "2026-12-18-eff-google-ai-search-toggle",
+      "date": "2026-12-18",
+      "tracks": [
+        "llm"
+      ],
+      "category": "society",
+      "tier": "B",
+      "title": "EFF 呼吁 Google 允许关闭搜索中的 AI",
+      "orgs": [],
+      "models": [],
+      "summary": "电子前沿基金会（EFF）呼吁 Google 允许所有用户关闭搜索中的 AI 功能，并发布可移除 AI 内容的浏览器扩展。",
+      "commentary": "生成式 AI 深度嵌入搜索入口后，用户选择权与产品默认设置之间的张力上升。",
+      "sources": [
+        {
+          "title": "EFF calls on Google to let everyone turn off AI in Search, launches an AI-removing extension",
+          "url": "https://techcrunch.com/2026/12/18/eff-calls-on-google-to-let-everyone-turn-off-ai-in-search-launches-an-ai-removing-extension/"
+        }
+      ],
+      "epoch_id": "epoch-5",
+      "sort_date": "2026-12-18"
     }
   ],
   "locales": {
@@ -9029,59 +9075,74 @@
         "title": "AI agent cracks HDCP 2.x encryption",
         "summary": "According to mlq.ai, an AI agent used private keys from 303 monitor models to crack HDMI HDCP 2.x encryption.",
         "commentary": "If confirmed, this shows AI agents' capabilities in exploit automation and key aggregation, creating new pressure on content protection and hardware security."
+      },
+      "2026-12-18-thinking-machines-realtime-preview": {
+        "title": "Thinking Machines launches real-time AI model in limited preview",
+        "summary": "Thinking Machines opened a limited preview of its real-time AI model, about seven months after first showing it; the report did not disclose the model name or availability details.",
+        "commentary": "Real-time interaction is becoming a new competitive dimension for AI models, while the limited preview leaves usability and safety boundaries to be observed."
+      },
+      "2026-12-18-eff-google-ai-search-toggle": {
+        "title": "EFF calls on Google to allow turning off AI in Search",
+        "summary": "The Electronic Frontier Foundation called on Google to let all users turn off AI features in Search and released a browser extension that removes AI content.",
+        "commentary": "As generative AI is embedded deeper into search entry points, tension grows between user choice and default product design."
       }
     }
   },
   "radar": {
-    "date": "2026-12-18",
-    "headline": "OpenAI 推全双工视频，Gemini Helium 接棒多模态",
+    "date": "2026-12-19",
+    "headline": "本周主线：实时模型预览、多模态能力与搜索 AI 控制权争议",
     "signals": [
       {
-        "title": "GPT-Live-1.2 支持全双工视频",
-        "insight": "OpenAI 发布 GPT-Live-1.2，加入全双工视频交互；实时多模态从语音扩展到视频，低延迟对话竞争进入新阶段。",
-        "url": "https://openai.com/index/introducing-gpt-live-1-2"
+        "title": "思考机器实时模型预览",
+        "insight": "Thinking Machines 将其实时 AI 模型开放有限预览，距首次展示约七个月；实时交互成为模型竞争新维度。",
+        "url": "https://techcrunch.com/2026/12/17/thinking-machines-launches-its-real-time-ai-model-in-limited-preview-about-seven-months-after-first-showing-it/"
       },
       {
-        "title": "Gemini Helium 登陆 OpenRouter",
-        "insight": "Gemini Helium 作为 Hydrogen 继任者上线，支持 1M 上下文与多模态输入；Google 以快速迭代巩固长上下文模型矩阵。",
-        "url": "https://openrouter.ai/google/gemini-helium"
+        "title": "EFF 呼吁搜索可关 AI",
+        "insight": "EFF 要求 Google 允许所有人关闭搜索中的 AI，并推出移除 AI 的浏览器扩展；搜索入口的强制 AI 集成引发用户控制权争议。",
+        "url": "https://techcrunch.com/2026/12/18/eff-calls-on-google-to-let-everyone-turn-off-ai-in-search-launches-an-ai-removing-extension/"
       },
       {
-        "title": "Mistral 5 引发 HN 热议",
-        "insight": "Mistral 5 Nano/Flash 在 Hacker News 获 1570 分，显示高效闭源模型仍受开发者关注；价格与性能平衡是焦点。",
+        "title": "Mistral 5 小模型高热",
+        "insight": "Mistral 5 Nano 与 Flash 在 Hacker News 获 1646 分，显示高效小模型仍是开发者关注焦点，也反映欧洲厂商的竞争热度。",
         "url": "https://mistral.ai/news/mistral-5/"
       },
       {
-        "title": "NemoChonk 预览 HF 热度 474",
-        "insight": "Mistral 的 NemoChonk Flash 422B-A24B 预览版在 Hugging Face 获 474 赞，开源权重路线的大模型仍具社区吸引力。",
-        "url": "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview"
+        "title": "GPT-6.3 视频3D引热议",
+        "insight": "社区实测称 GPT-6.3 Astra 在视频生成与 3D 建模表现突出，引发 950 分讨论；多模态生成能力继续成为旗舰模型卖点。",
+        "url": "https://simonwillison.net/2026/Dec/13/astra-is-a-beast/"
       },
       {
-        "title": "AI 代理破解 HDCP 2.x",
-        "insight": "报道称 AI 代理利用 303 台显示器私钥破解 HDMI HDCP 2.x 加密；安全研究自动化与硬件内容保护面临新变量。",
-        "url": "https://mlq.ai/news/ai-agent-cracks-hdcp-2x-hdmi-encryption-using-private-keys-from-303-monitor-models/"
+        "title": "NemoChonk 预览版高热",
+        "insight": "Mistral NemoChonk-Flash 422B-A24B 预览版在 Hugging Face 获 558 likes，显示大 MoE 开源权重模型在社区持续升温。",
+        "url": "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview"
       }
     ],
     "stats": {
-      "openrouter": 1,
-      "huggingface": 6,
+      "openrouter": 0,
+      "huggingface": 5,
       "rss": 18,
-      "hackernews": 9
+      "hackernews": 8
     },
-    "added_models": 2,
-    "added_events": 1,
+    "added_models": 0,
+    "added_events": 2,
     "updated_entities": 0,
     "reviewed_keys": [
-      "or:google/gemini-helium",
       "hf:mistralai/NemoChonk-Flash-422B-A24B-Preview",
       "hf:LoyalAI/loyal-6gb",
       "hf:apple/FLiTo",
-      "hf:fishaudio/realtime1-mini-thinker",
       "hf:google/gmr-v4",
       "hf:google/gnm-v4",
-      "rss:https://openai.com/index/introducing-gpt-live-1-2",
+      "rss:https://openai.com/index/human-oversight-of-ai-research",
+      "rss:https://openai.com/index/how-we-built-intelligent-ui",
+      "rss:https://openai.com/business/customer-stories/abundance-wealth-counselors",
+      "rss:https://openai.com/business/customer-stories/qodo",
+      "rss:https://openai.com/index/market-beyond-your-means",
+      "rss:https://openai.com/index/faster-inference-with-etched",
+      "rss:https://blog.google/innovation-and-ai/technology/ai/2026-google-year-in-review",
       "rss:https://huggingface.co/blog/nvidia/nemotron-transcribe-arabic-prompts",
       "rss:https://huggingface.co/blog/qwen4-harness-adapters",
+      "rss:https://techcrunch.com/2026/12/18/eff-calls-on-google-to-let-everyone-turn-off-ai-in-search-launches-an-ai-removing-extension",
       "rss:https://techcrunch.com/2026/12/17/thinking-machines-launches-its-real-time-ai-model-in-limited-preview-about-seven-months-after-first-showing-it",
       "rss:https://openai.com/index/global-post-election-report",
       "rss:https://openai.com/business/customer-stories/perfectted",
@@ -9090,6 +9151,17 @@
       "rss:https://blog.google/innovation-and-ai/technology/ai/ai-creativity-artists-lessons-2026",
       "rss:https://huggingface.co/blog/allenai/molmo3-vllm",
       "rss:https://huggingface.co/blog/ibm-granite/granite-switch-4-1-2",
+      "hn:https://news.ycombinator.com/item?id=50927814",
+      "hn:https://news.ycombinator.com/item?id=50888574",
+      "hn:https://news.ycombinator.com/item?id=50940325",
+      "hn:https://news.ycombinator.com/item?id=50899404",
+      "hn:https://news.ycombinator.com/item?id=50863065",
+      "hn:https://news.ycombinator.com/item?id=50890747",
+      "hn:https://news.ycombinator.com/item?id=50938868",
+      "hn:https://news.ycombinator.com/item?id=50893169",
+      "or:google/gemini-helium",
+      "hf:fishaudio/realtime1-mini-thinker",
+      "rss:https://openai.com/index/introducing-gpt-live-1-2",
       "rss:https://huggingface.co/blog/mapping-evaluation-ecosystem",
       "rss:https://huggingface.co/blog/smolswarm",
       "rss:https://techcrunch.com/2026/12/17/pocket-says-it-has-sold-600k-devices-as-it-preps-to-launch-an-agent-for-work-automation",
@@ -9097,15 +9169,7 @@
       "rss:https://openai.com/business/customer-stories/brex-daybreak-security-reviews",
       "rss:https://huggingface.co/blog/huggingface/hugging-face-memo-series-security",
       "rss:https://huggingface.co/blog/tokenizers-v1-release",
-      "hn:https://news.ycombinator.com/item?id=50927814",
-      "hn:https://news.ycombinator.com/item?id=50888574",
-      "hn:https://news.ycombinator.com/item?id=50940325",
-      "hn:https://news.ycombinator.com/item?id=50899404",
-      "hn:https://news.ycombinator.com/item?id=50863065",
       "hn:https://news.ycombinator.com/item?id=50869724",
-      "hn:https://news.ycombinator.com/item?id=50890747",
-      "hn:https://news.ycombinator.com/item?id=50938868",
-      "hn:https://news.ycombinator.com/item?id=50893169",
       "hf:mistralai/NemoChonk-Nano-95B-A7B-Preview",
       "rss:https://huggingface.co/blog/nvidia/nemotron-decide-handoff",
       "rss:https://techcrunch.com/2026/12/17/grok-offered-suicide-advice-to-a-man-who-gambled-away-his-savings-lawsuit-says",
@@ -9125,7 +9189,7 @@
       "rss:https://huggingface.co/blog/nvidia/nvidia-kumo-labs-tabular-language-prediction-model",
       "rss:https://huggingface.co/blog/MultiverseComputingCAI/ash-on-a-real-robot-arm"
     ],
-    "report_url": "https://github.com/D2spacit0/ModelEpoch/blob/main/data/radar/2026-12-18.md"
+    "report_url": "https://github.com/D2spacit0/ModelEpoch/blob/main/data/radar/2026-12-19.md"
   },
   "benchmarks": {
     "meta": {

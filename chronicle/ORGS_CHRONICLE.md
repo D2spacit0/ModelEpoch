@@ -329,9 +329,10 @@ flowchart TD
 
 **旗下收录模型（1）**：`Inkling (975B) & Inkling-2` (🟢)
 
-**关联历史节点（2）**：
+**关联历史节点（3）**：
 - `2025-02` [A级] **前 OpenAI CTO Mira Murati 创立 Thinking Machines Lab，种子轮估值飙至 120 亿美元** — 前 OpenAI 首席技术官 Mira Murati 携多位核心科研骨干在旧金山创立公益实验室 Thinking Machines Lab，并于 2025 年 7 月获 a16z 领投、NVIDIA/AMD/Cisco 等参投的 20 亿美元创纪录种子轮融资，估值高达 120 亿美元。
 - `2026-07-15` [S级] **Thinking Machines Lab 以 Apache 2.0 开源 975B 旗舰 Inkling，11 月再推 Inkling-2** — Mira Murati 领衔的 Thinking Machines Lab 正式交出首份答卷：以 Apache 2.0 协议开源 9750 亿参数模型 Inkling 及 276B 蒸馏版 Inkling Small，并罕见公开其部分研发融合了 DeepSeek-V3 底座与 Kimi K2.5 后训练路线；11 月再推出在 Hugging Face 大火的百万上下文 Inkling-2 Small / Mini。
+- `2026-12-18` [A级] **Thinking Machines 实时 AI 模型进入有限预览** — Thinking Machines 宣布其实时 AI 模型进入有限预览，距首次展示约七个月；报道未披露模型名称与开放范围。
 
 ---
 

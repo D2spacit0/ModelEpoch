@@ -126,3 +126,17 @@ google-deepmind/gemini-helium:
   commentary: If confirmed, this shows AI agents' capabilities in exploit automation
     and key aggregation, creating new pressure on content protection and hardware
     security.
+2026-12-18-thinking-machines-realtime-preview:
+  title: Thinking Machines launches real-time AI model in limited preview
+  summary: Thinking Machines opened a limited preview of its real-time AI model, about
+    seven months after first showing it; the report did not disclose the model name
+    or availability details.
+  commentary: Real-time interaction is becoming a new competitive dimension for AI
+    models, while the limited preview leaves usability and safety boundaries to be
+    observed.
+2026-12-18-eff-google-ai-search-toggle:
+  title: EFF calls on Google to allow turning off AI in Search
+  summary: The Electronic Frontier Foundation called on Google to let all users turn
+    off AI features in Search and released a browser extension that removes AI content.
+  commentary: As generative AI is embedded deeper into search entry points, tension
+    grows between user choice and default product design.
