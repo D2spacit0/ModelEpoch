@@ -194,3 +194,10 @@ oss-community/loyal-6gb:
   commentary: As agents take over research workflows, quantifying 'human in the loop'
     rather than nominally retaining human decisions becomes a new question for safety
     evaluation.
+2026-12-16-mistral-nemochonk-flash-preview:
+  title: Mistral releases NemoChonk Flash 422B-A24B Preview
+  summary: Mistral published NemoChonk Flash 422B-A24B Preview open weights on Hugging
+    Face, an image-text-to-text model that drew nearly 700 likes within two days.
+  commentary: A sparse MoE pushing open weights to the 422B scale, continuing the
+    European lab's differentiated open-model strategy; benchmark validation awaits
+    its full release.

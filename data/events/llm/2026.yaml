@@ -981,3 +981,20 @@
   sources:
   - title: 'Staying in the loop: Measuring human oversight of agent-mediated AI research'
     url: https://openai.com/index/human-oversight-of-ai-research
+- id: 2026-12-16-mistral-nemochonk-flash-preview
+  date: '2026-12-16'
+  tracks:
+  - llm
+  category: model
+  tier: B
+  title: Mistral 发布 NemoChonk Flash 422B-A24B 预览版
+  orgs:
+  - mistral
+  models:
+  - mistral/nemochonk-nano-95b-a7b
+  summary: Mistral 在 Hugging Face 上线 NemoChonk Flash 422B-A24B Preview 开源权重，支持图像-文本输入，发布两日内
+    likes 逼近 700。
+  commentary: 以稀疏 MoE 把开源权重推至 422B 量级，延续欧洲实验室在大模型开源上的差异化路线，待转正后能力仍待基准验证。
+  sources:
+  - title: NemoChonk-Flash-422B-A24B-Preview
+    url: https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview

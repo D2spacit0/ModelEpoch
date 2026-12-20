@@ -3,7 +3,7 @@
 > 收录通用大语言模型、原生多模态、深度推理模型、底层范式论文、算力基建、开源运动与全球行业博弈的核心历史节点。
 > 返回导航：[README 总序](../README.md) ｜ [外篇 · 跨模态与科学编年](./BEYOND_LLM.md) ｜ [生死簿 · 模型生命周期](./MODEL_LIFECYCLE.md) ｜ [世家 · 全球厂商志](./ORGS_CHRONICLE.md)
 
-**当前收录**：共 **129** 条主线节点（其中纪元拐点 S 级 **48** 条），横跨 **6** 大纪元。
+**当前收录**：共 **130** 条主线节点（其中纪元拐点 S 级 **48** 条），横跨 **6** 大纪元。
 
 ## 纪元断代总脉络
 
@@ -14,7 +14,7 @@ flowchart LR
     E2["第二纪·对话破圈与百模大战纪\n(2022-11 ~ 2024-04 · 24节点)"]
     E3["第三纪·多模态、价格战与慢思考纪\n(2024-05 ~ 2024-12 · 12节点)"]
     E4["第四纪·开源平权与智能体纪\n(2025-01 ~ 2025-12 · 25节点)"]
-    E5["第五纪·超级智能体与万亿资本纪\n(2026-01 ~ 2026-12 · 53节点)"]
+    E5["第五纪·超级智能体与万亿资本纪\n(2026-01 ~ 2026-12 · 54节点)"]
     E0 --> E1 --> E2 --> E3 --> E4 --> E5
 ```
 
@@ -1140,6 +1140,15 @@ DeepSeek-R1 以 MIT 开源引爆全球震动，Qwen3、Kimi K2、DeepSeek-V3.2 �
 > **史评**：若诉讼进入实体审理，将首次检验‘超危险活动’原则能否适用于基础模型开发，可能重塑前沿实验室的合规与发布节奏。
 
 - **信源**：[The Verge: States sue AI giants to halt ‘ultrahazardous’ AI development](https://www.theverge.com/ai-artificial-intelligence/1057364/states-sue-ai-companies-over-ai-ultrahazardous-activity)
+
+#### `2026-12-16` ｜ Mistral 发布 NemoChonk Flash 422B-A24B 预览版
+- **定位**：📌 **B级 · 常规记录** · `模型发布`
+- **相关主体**：Mistral AI ｜ **关联模型**：`NemoChonk Nano 95B-A7B / Flash 422B-A24B (Preview)`
+- **史实**：Mistral 在 Hugging Face 上线 NemoChonk Flash 422B-A24B Preview 开源权重，支持图像-文本输入，发布两日内 likes 逼近 700。
+
+> **史评**：以稀疏 MoE 把开源权重推至 422B 量级，延续欧洲实验室在大模型开源上的差异化路线，待转正后能力仍待基准验证。
+
+- **信源**：[NemoChonk-Flash-422B-A24B-Preview](https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview)
 
 #### `2026-12-17` ｜ Mistral 5 Nano/Flash 发布
 - **定位**：⭐ **A级 · 重要里程碑** · `模型发布`
