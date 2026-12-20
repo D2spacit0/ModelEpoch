@@ -159,3 +159,18 @@
   sources:
   - title: apple/FLiTo on Hugging Face
     url: https://huggingface.co/apple/FLiTo
+- id: oss-community/loyal-6gb
+  name: Loyal-6GB
+  org: oss-community
+  family: Loyal
+  track: llm
+  modality: text
+  openness: open-weights
+  status: active
+  lifecycle:
+    released: '2026-12-16'
+  highlights: 轻量文本生成权重，2026-12-16 登上 Hugging Face 趋势榜，likes 达 587。
+  commentary: 在万亿参数竞赛之外，小体积、易部署的开源权重仍能凭社区热度出圈，说明本地化推理需求持续存在。
+  sources:
+  - title: LoyalAI/loyal-6gb — Hugging Face
+    url: https://huggingface.co/LoyalAI/loyal-6gb

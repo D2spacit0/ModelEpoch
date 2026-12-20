@@ -99,7 +99,7 @@ flowchart TD
 
 **旗下收录模型（24）**：`GPT-1` (🪦) · `GPT-2 (1.5B)` (🪦) · `GPT-3 / text-davinci-003` (🪦) · `Whisper` (🟢) · `GPT-3.5 Turbo` (🟡) · `GPT-4 (0314 初代旗舰)` (🪦) · `GPT-4 Turbo` (🟡) · `GPT-4o (Omni)` (🪦) · `GPT-4o mini` (🟢) · `OpenAI o1 (o1-preview / o1)` (🟡) · `Sora / Sora 2` (🪦) · `GPT-4.5 Preview (Orion)` (🪦) · `GPT-4.1` (🟢) · `OpenAI o3 & o4-mini` (🟢) · `gpt-oss-120b / 20b` (🟢) · `GPT-5` (🟡) · `GPT-5.1 / GPT-5.2` (🟡) · `GPT-5.3-Codex & GPT-5.5 (Spud)` (🟡) · `GPT-5.4 / GPT-5.5 / GPT-5.6` (🟡) · `GPT-6 (Astra / Sol / Luna / Cyber)` (🟢) · `GPT-6.1 (Sol / Terra)` (🟢) · `GPT-6.2 (Astra & Sol)` (🟡) · `GPT-6.3 Astra` (🟢) · `GPT-Live-1.2` (🟢)
 
-**关联历史节点（48）**：
+**关联历史节点（50）**：
 - `2018-06-11` [A级] **OpenAI 发布 GPT-1，确立生成式预训练 Decoder 路线** — OpenAI 发表《Improving Language Understanding by Generative Pre-Training》，使用 1.17 亿参数 Transformer Decoder 验证了『海量无标注文本预训练 + 下游任务微调』范式。
 - `2019-02-14` [A级] **OpenAI 公布 GPT-2 并以『安全风险』为由首创分阶段发布** — OpenAI 展示 15 亿参数的 GPT-2，展现初步零样本多任务能力；团队以担忧生成虚假新闻为由暂缓放出完整权重，直至 2019 年 11 月 5 日才完全开源。
 - `2020-01-23` [S级] **OpenAI 发表《Scaling Laws》，揭示模型性能的幂律缩放法则** — Jared Kaplan、Sam McCandlish 等人发现语言模型的测试损失与模型参数量、数据集大小和计算量之间存在平滑的幂律关系，证明持续投入算力与数据能够可预测地提升智能。
@@ -148,6 +148,8 @@ flowchart TD
 - `2026-12-05` [A级] **罕见联手：Anthropic 与 OpenAI 就前沿 AI 密码学突破发布联合安全声明** — 面对前沿推理模型在密码分析与安全攻防上的能力跃升，死对头 Anthropic 与 OpenAI 于 2026 年 12 月 5 日罕见共同发表密码学进展联合声明，呼吁全球基础安全设施加速应对 AI 辅助密码分析带来的潜在系统性风险。
 - `2026-12-10` [A级] **OpenAI发布AI重构分子结构工具** — OpenAI发布了使用AI重构分子结构的工具，该工具能从现有数据中预测分子行为。
 - `2026-12-11` [S级] **OpenAI 发布原生音视频旗舰 GPT-6.3 Astra，同日披露 GPT-6 Cyber 助 Mozilla 发现 146 个漏洞** — OpenAI 正式推出 1050K 上下文旗舰 GPT-6.3 Astra，首次在 GPT-6 架构上实现原生视频与音频联合理解，强化自主编码与物理工程能力；同日披露 Mozilla 借助安全专用模型 GPT-6 Cyber 在 Firefox 浏览器中发现了 146 个安全漏洞。
+- `2026-12-18` [B级] **OpenAI 提出智能体研究的人类监督度量** — OpenAI 发布《Staying in the loop: Measuring human oversight of agent-mediated AI research》，提出衡量人类对智能体中介科研过程监督程度的度量方法。
+- `2026-12-18` [B级] **OpenAI 与 Etched 探索更快推理** — OpenAI 官方博客发布《From better models to faster inference with Etched》，介绍借助推理芯片公司 Etched 提升推理速度的路径。
 
 ---
 
@@ -676,7 +678,7 @@ flowchart TD
 
 > **史评**：如果说巨头造出了核反应堆，开源社区就是把电力拉进千家万户的电网工程师——没有他们，万亿权重只是一堆冰冷的二进制文件。
 
-**旗下收录模型（5）**：`Kokoro-82M (开源轻量语音)` (🟢) · `Lightricks LTX-2.5 (开源视频爆款)` (🟢) · `Dexter-1 0.8B` (🟢) · `ACE-Music V1 Flash` (🟢) · `FLiTo` (🟢)
+**旗下收录模型（6）**：`Kokoro-82M (开源轻量语音)` (🟢) · `Lightricks LTX-2.5 (开源视频爆款)` (🟢) · `Dexter-1 0.8B` (🟢) · `ACE-Music V1 Flash` (🟢) · `FLiTo` (🟢) · `Loyal-6GB` (🟢)
 
 **关联历史节点（14）**：
 - `2022-05-27` [A级] **Tri Dao 等发表 FlashAttention，通过 IO 感知算法突破 Transformer 长上下文显存墙** — 斯坦福大学 Tri Dao 等人提出面向 GPU 显存层级优化的精确注意力算法 FlashAttention，将显存复杂度由平方级降至线性级并大幅提速训练与推理，为后来 128K 直至 1M 超长上下文模型扫清硬件瓶颈。

@@ -949,3 +949,35 @@
   sources:
   - title: MIT + NO CLAUDE License (MITNC-1.0)
     url: https://github.com/the-shop/mitnc
+- id: 2026-12-18-openai-etched-inference
+  date: '2026-12-18'
+  tracks:
+  - llm
+  category: infra
+  tier: B
+  title: OpenAI 与 Etched 探索更快推理
+  orgs:
+  - openai
+  models: []
+  summary: OpenAI 官方博客发布《From better models to faster inference with Etched》，介绍借助推理芯片公司
+    Etched 提升推理速度的路径。
+  commentary: 模型能力之外，推理成本与专用硬件正成为前沿实验室公开讨论的竞争维度。
+  sources:
+  - title: From better models to faster inference with Etched
+    url: https://openai.com/index/faster-inference-with-etched
+- id: 2026-12-18-openai-agent-oversight
+  date: '2026-12-18'
+  tracks:
+  - llm
+  category: paper
+  tier: B
+  title: OpenAI 提出智能体研究的人类监督度量
+  orgs:
+  - openai
+  models: []
+  summary: 'OpenAI 发布《Staying in the loop: Measuring human oversight of agent-mediated
+    AI research》，提出衡量人类对智能体中介科研过程监督程度的度量方法。'
+  commentary: 当智能体开始承担研究流程，如何量化“人在环中”而非仅在名义上保留人类决策，正成为安全评估的新命题。
+  sources:
+  - title: 'Staying in the loop: Measuring human oversight of agent-mediated AI research'
+    url: https://openai.com/index/human-oversight-of-ai-research

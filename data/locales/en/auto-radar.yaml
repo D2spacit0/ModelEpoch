@@ -173,3 +173,24 @@ oss-community/flito:
   commentary: Licenses are turning from legal tools into statements of position; if
     such clauses spread, model vendors will face new compliance friction over training
     data and the code ecosystem.
+oss-community/loyal-6gb:
+  name: Loyal-6GB
+  highlights: A lightweight text-generation checkpoint that entered the Hugging Face
+    trending list on 2026-12-16 with 587 likes.
+  commentary: Beyond the trillion-parameter race, small, deployable open weights can
+    still break out on community momentum, showing that demand for local inference
+    persists.
+2026-12-18-openai-etched-inference:
+  title: OpenAI explores faster inference with Etched
+  summary: OpenAI's blog published 'From better models to faster inference with Etched,'
+    describing work with inference-chip company Etched to speed up serving.
+  commentary: Beyond model capability, inference cost and specialized hardware are
+    becoming a competitive dimension that frontier labs discuss openly.
+2026-12-18-openai-agent-oversight:
+  title: OpenAI proposes metrics for human oversight of agent research
+  summary: 'OpenAI released ''Staying in the loop: Measuring human oversight of agent-mediated
+    AI research,'' proposing ways to measure how much humans actually supervise agent-run
+    research.'
+  commentary: As agents take over research workflows, quantifying 'human in the loop'
+    rather than nominally retaining human decisions becomes a new question for safety
+    evaluation.

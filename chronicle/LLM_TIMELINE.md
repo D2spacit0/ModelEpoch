@@ -3,7 +3,7 @@
 > 收录通用大语言模型、原生多模态、深度推理模型、底层范式论文、算力基建、开源运动与全球行业博弈的核心历史节点。
 > 返回导航：[README 总序](../README.md) ｜ [外篇 · 跨模态与科学编年](./BEYOND_LLM.md) ｜ [生死簿 · 模型生命周期](./MODEL_LIFECYCLE.md) ｜ [世家 · 全球厂商志](./ORGS_CHRONICLE.md)
 
-**当前收录**：共 **127** 条主线节点（其中纪元拐点 S 级 **48** 条），横跨 **6** 大纪元。
+**当前收录**：共 **129** 条主线节点（其中纪元拐点 S 级 **48** 条），横跨 **6** 大纪元。
 
 ## 纪元断代总脉络
 
@@ -14,7 +14,7 @@ flowchart LR
     E2["第二纪·对话破圈与百模大战纪\n(2022-11 ~ 2024-04 · 24节点)"]
     E3["第三纪·多模态、价格战与慢思考纪\n(2024-05 ~ 2024-12 · 12节点)"]
     E4["第四纪·开源平权与智能体纪\n(2025-01 ~ 2025-12 · 25节点)"]
-    E5["第五纪·超级智能体与万亿资本纪\n(2026-01 ~ 2026-12 · 51节点)"]
+    E5["第五纪·超级智能体与万亿资本纪\n(2026-01 ~ 2026-12 · 53节点)"]
     E0 --> E1 --> E2 --> E3 --> E4 --> E5
 ```
 
@@ -1193,6 +1193,24 @@ DeepSeek-R1 以 MIT 开源引爆全球震动，Qwen3、Kimi K2、DeepSeek-V3.2 �
 > **史评**：生成式 AI 深度嵌入搜索入口后，用户选择权与产品默认设置之间的张力上升。
 
 - **信源**：[EFF calls on Google to let everyone turn off AI in Search, launches an AI-removing extension](https://techcrunch.com/2026/12/18/eff-calls-on-google-to-let-everyone-turn-off-ai-in-search-launches-an-ai-removing-extension/)
+
+#### `2026-12-18` ｜ OpenAI 提出智能体研究的人类监督度量
+- **定位**：📌 **B级 · 常规记录** · `范式论文`
+- **相关主体**：OpenAI
+- **史实**：OpenAI 发布《Staying in the loop: Measuring human oversight of agent-mediated AI research》，提出衡量人类对智能体中介科研过程监督程度的度量方法。
+
+> **史评**：当智能体开始承担研究流程，如何量化“人在环中”而非仅在名义上保留人类决策，正成为安全评估的新命题。
+
+- **信源**：[Staying in the loop: Measuring human oversight of agent-mediated AI research](https://openai.com/index/human-oversight-of-ai-research)
+
+#### `2026-12-18` ｜ OpenAI 与 Etched 探索更快推理
+- **定位**：📌 **B级 · 常规记录** · `算力与基建`
+- **相关主体**：OpenAI
+- **史实**：OpenAI 官方博客发布《From better models to faster inference with Etched》，介绍借助推理芯片公司 Etched 提升推理速度的路径。
+
+> **史评**：模型能力之外，推理成本与专用硬件正成为前沿实验室公开讨论的竞争维度。
+
+- **信源**：[From better models to faster inference with Etched](https://openai.com/index/faster-inference-with-etched)
 
 #### `2026-12-19` ｜ Anthropic 扩大 AI 研究保障措施，引发科学自由争议
 - **定位**：⭐ **A级 · 重要里程碑** · `破圈与法规`
