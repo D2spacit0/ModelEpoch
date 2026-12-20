@@ -242,7 +242,7 @@ flowchart TD
 
 **旗下收录模型（12）**：`Claude 1` (🪦) · `Claude 2 / 2.1` (🪦) · `Claude 3 Opus` (🪦) · `Claude 3.5 Sonnet` (🪦) · `Claude 3.7 Sonnet` (🟢) · `Claude 4 (Opus 4 / Sonnet 4)` (🟡) · `Claude 4.5 (Sonnet / Haiku / Opus)` (🟡) · `Claude 4.6 (Opus 4.6 / Sonnet 4.6)` (🟢) · `Claude Mythos 5 & Fable 5` (🟢) · `Claude 5 (Opus 4.8 / Sonnet 5 / Opus 5)` (🟢) · `Claude 5.5 (Opus / Sonnet / Haiku)` (🟢) · `Claude Fable 5.2` (🟢)
 
-**关联历史节点（19）**：
+**关联历史节点（20）**：
 - `2021-05-28` [A级] **Dario Amodei 等前 OpenAI 核心高管创立 Anthropic** — 因在 AI 安全治理与商业化节奏上存在路线分歧，原 OpenAI 研发副总裁 Dario Amodei 携 Daniela Amodei 及多位核心研究员宣布创立公益公司 Anthropic，获 1.24 亿美元 A 轮融资。
 - `2023-03-14` [S级] **OpenAI 发布旗舰 GPT-4，同日 Anthropic 推出 Claude 1 与智谱开源 ChatGLM-6B** — GPT-4 正式发布，在律师资格考试模拟中跻身前 10%，确立整整一年的行业绝对标杆；同日 Anthropic 宣布推出 Claude，清华系智谱开源双语模型 ChatGLM-6B。
 - `2024-03-04` [S级] **Anthropic 发布 Claude 3 系列，Claude 3 Opus 首次打破 GPT-4 王座垄断** — Anthropic 推出 Haiku、Sonnet、Opus 三档模型，旗舰 Claude 3 Opus 在多项推理、编程评测及 LMSYS Chatbot Arena 盲测榜上超越 GPT-4，并因敏锐识破『大海捞针测试』而刷屏社区。
@@ -262,6 +262,7 @@ flowchart TD
 - `2026-11-10` [S级] **2026 年终旗舰总决战：Gemini 4 元素矩阵、Qwen4-Max、Claude Fable 5.2 与 GPT-6.2 齐发** — 11 月中旬全球四大巨头十天内全线亮剑：Anthropic 发布 Fable 5.2（9 日）；Google 接连推出 Gemini 4 Carbon（10 日）、Hydrogen（12 日）与 Neon（18 日）；阿里云发布原生多模态旗舰 Qwen4-Max（16 日）；OpenAI 推出降价 20% 的 GPT-6.2 Astra & Sol（17 日）。
 - `2026-11-19` [S级] **Anthropic 登陆纳斯达克（ANT），募资约 810 亿美元创人类金融史最大规模 IPO** — Anthropic 正式在纳斯达克挂牌上市，发行价 83 美元募资约 810 亿美元（刷新人类金融史 IPO 募资纪录），开盘价飙升至 111.50 美元一度触及 2 万亿美元市值，收盘稳定在约 1.5 万亿美元级别，同时将 5% 股权注入公益基金。
 - `2026-12-05` [A级] **罕见联手：Anthropic 与 OpenAI 就前沿 AI 密码学突破发布联合安全声明** — 面对前沿推理模型在密码分析与安全攻防上的能力跃升，死对头 Anthropic 与 OpenAI 于 2026 年 12 月 5 日罕见共同发表密码学进展联合声明，呼吁全球基础安全设施加速应对 AI 辅助密码分析带来的潜在系统性风险。
+- `2026-12-19` [A级] **Anthropic 扩大 AI 研究保障措施，引发科学自由争议** — Anthropic 发布《Expanding our safeguards on AI research》，宣布扩大对 AI 研究相关访问与用途的保障限制；相关讨论在 Hacker News 获逾 2000 分，批评者指其威胁科研自由。
 
 ---
 
@@ -675,9 +676,9 @@ flowchart TD
 
 > **史评**：如果说巨头造出了核反应堆，开源社区就是把电力拉进千家万户的电网工程师——没有他们，万亿权重只是一堆冰冷的二进制文件。
 
-**旗下收录模型（4）**：`Kokoro-82M (开源轻量语音)` (🟢) · `Lightricks LTX-2.5 (开源视频爆款)` (🟢) · `Dexter-1 0.8B` (🟢) · `ACE-Music V1 Flash` (🟢)
+**旗下收录模型（5）**：`Kokoro-82M (开源轻量语音)` (🟢) · `Lightricks LTX-2.5 (开源视频爆款)` (🟢) · `Dexter-1 0.8B` (🟢) · `ACE-Music V1 Flash` (🟢) · `FLiTo` (🟢)
 
-**关联历史节点（13）**：
+**关联历史节点（14）**：
 - `2022-05-27` [A级] **Tri Dao 等发表 FlashAttention，通过 IO 感知算法突破 Transformer 长上下文显存墙** — 斯坦福大学 Tri Dao 等人提出面向 GPU 显存层级优化的精确注意力算法 FlashAttention，将显存复杂度由平方级降至线性级并大幅提速训练与推理，为后来 128K 直至 1M 超长上下文模型扫清硬件瓶颈。
 - `2022-08-22` [S级] **Stability AI 公开释放 Stable Diffusion 权重，点燃全球开源视觉生态** — 基于慕尼黑大学与 Runway 提出的潜扩散模型（Latent Diffusion），Stability AI 向全球公开发布 Stable Diffusion 1.4 权重，首次让普通玩家在消费级显卡上自由生成高清图像，衍生出 WebUI、LoRA、ControlNet 与 ComfyUI 等庞大社区。
 - `2023-03-10` [A级] **Georgi Gerganov 开源 llama.cpp，大模型首次跑进普通人笔记本** — 仅用纯 C/C++ 实现无依赖推理并引入 4-bit 量化技术，让 7B 大模型无需昂贵数据中心 GPU，直接在个人 MacBook CPU 上流畅吐字，随后衍生出 Ollama 等端侧工具生态。
@@ -691,5 +692,6 @@ flowchart TD
 - `2026-07-23` [S级] **Lightricks 开源 LTX-2.5 视频大模型，以 14,500+ 星标登顶全球开源视频赞榜** — 以色列视觉科技公司 Lightricks 开源高效视频模型 LTX-2.5 及系列 IC-LoRA 精细控制插件（慢动作、重打光、布局转渲染与 HDR 转换），在 Hugging Face 狂揽 14,500+ Likes 冲入全站历史总榜前三，甚至超过 DeepSeek-R1。
 - `2026-12-11` [A级] **OpenFace推出开源AI模型永久存档平台** — OpenFace上线了一个永久存档开源AI模型的平台，旨在保护模型免受删除或下线影响。
 - `2026-12-16` [A级] **开放权重联盟呼吁国会保护开源 AI** — Open Intelligence Foundation 发起公开呼吁，要求美国国会保护开源与开放权重 AI；该帖在 Hacker News 获 1185 分、399 条讨论。
+- `2026-12-19` [B级] **MITNC-1.0：MIT 许可附加“禁止 Claude”条款** — 开源社区发布 MITNC-1.0（MIT + No Claude）许可证，在 MIT 条款上附加禁止将代码用于 Claude 相关用途的限制，仓库在 Hacker News 获 1700 余分。
 
 ---

@@ -914,3 +914,38 @@
   sources:
   - title: Introducing Gemini Helium
     url: https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/
+- id: 2026-12-19-anthropic-research-safeguards
+  date: '2026-12-19'
+  tracks:
+  - llm
+  category: society
+  tier: A
+  title: Anthropic 扩大 AI 研究保障措施，引发科学自由争议
+  orgs:
+  - anthropic
+  models: []
+  summary: Anthropic 发布《Expanding our safeguards on AI research》，宣布扩大对 AI 研究相关访问与用途的保障限制；相关讨论在
+    Hacker News 获逾 2000 分，批评者指其威胁科研自由。
+  commentary: 当安全政策触及科研准入，模型厂商事实上获得了对学术议程的裁量权；这场争论将成为 2027 年 AI 治理与科研开放关系的预演。
+  sources:
+  - title: Expanding our safeguards on AI research
+    url: https://www.anthropic.com/news/expanding-safeguards-ai-research
+  - title: Hacker News 讨论：Anthropic is becoming one of the greatest threats to scientific
+      freedom
+    url: https://news.ycombinator.com/item?id=50965083
+- id: 2026-12-19-mitnc-license
+  date: '2026-12-19'
+  tracks:
+  - llm
+  category: society
+  tier: B
+  title: MITNC-1.0：MIT 许可附加“禁止 Claude”条款
+  orgs:
+  - oss-community
+  models: []
+  summary: 开源社区发布 MITNC-1.0（MIT + No Claude）许可证，在 MIT 条款上附加禁止将代码用于 Claude 相关用途的限制，仓库在
+    Hacker News 获 1700 余分。
+  commentary: 许可证从法律工具变为立场表达；若此类条款扩散，模型厂商的训练数据与代码生态将面临新的合规摩擦。
+  sources:
+  - title: MIT + NO CLAUDE License (MITNC-1.0)
+    url: https://github.com/the-shop/mitnc

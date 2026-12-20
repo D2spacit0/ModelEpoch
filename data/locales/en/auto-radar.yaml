@@ -151,3 +151,25 @@ google-deepmind/gemini-helium:
     blog; the Hacker News discussion reached about 690 points.
   commentary: Gemini extends its model matrix with element-based naming, and Helium
     reinforces Google's continued iteration across multiple frontier model tiers.
+oss-community/flito:
+  name: FLiTo
+  highlights: Apple's image-to-3D generation model released with open weights on Hugging
+    Face, drawing 545 likes in its first week.
+  commentary: 3D generation remains a new frontier of open-weights competition; Apple's
+    low-key community release makes image-to-3D asset generation publicly reproducible.
+2026-12-19-anthropic-research-safeguards:
+  title: Anthropic expands AI research safeguards, sparking scientific-freedom backlash
+  summary: Anthropic published 'Expanding our safeguards on AI research,' widening
+    safeguard restrictions on access and use for AI research; the move drew over 2,000
+    points on Hacker News, with critics saying it threatens scientific freedom.
+  commentary: When safety policy reaches research access, model vendors effectively
+    gain discretion over the academic agenda; this dispute previews the 2027 debate
+    over AI governance and open science.
+2026-12-19-mitnc-license:
+  title: 'MITNC-1.0: an MIT license with a ''No Claude'' clause'
+  summary: An open-source community released the MITNC-1.0 (MIT + No Claude) license,
+    adding a ban on Claude-related use atop MIT terms; the repository drew over 1,700
+    points on Hacker News.
+  commentary: Licenses are turning from legal tools into statements of position; if
+    such clauses spread, model vendors will face new compliance friction over training
+    data and the code ecosystem.

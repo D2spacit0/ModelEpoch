@@ -1,46 +1,47 @@
 {
-  "date": "2026-12-19",
-  "headline": "Mistral 5 与 Gemini Helium 发布，轻量模型竞速",
+  "date": "2026-12-20",
+  "headline": "Anthropic 扩大研究限制引发反弹，开源界以许可证反击",
   "signals": [
     {
-      "title": "Mistral 5 发布",
-      "insight": "Mistral 推出 Mistral 5 Nano 与 Flash，官方页面确认定位轻量高效；HN 热度破千，显示闭源轻量模型仍是价格与部署竞争焦点。",
-      "url": "https://mistral.ai/news/mistral-5/"
+      "title": "Anthropic 扩大 AI 研究保障",
+      "insight": "Anthropic 宣布扩大对 AI 研究相关访问与用途的保障限制，Hacker News 讨论逾两千分；批评者指其威胁科研自由，安全与开放的边界再次成为焦点。",
+      "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research"
     },
     {
-      "title": "Gemini Helium 发布",
-      "insight": "Google 发布 Gemini Helium，官方博客上线后 HN 热议；这是 Gemini 4 之后的新命名线，继续加码闭源前沿模型。",
-      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/"
+      "title": "MITNC 许可证抵制 Claude",
+      "insight": "社区推出 MITNC-1.0（MIT + No Claude）许可证，在 MIT 条款上附加禁止用于 Claude 的条款，获 Hacker News 1700 余分；许可证正被用作对厂商政策的表态工具。",
+      "url": "https://github.com/the-shop/mitnc"
     },
     {
-      "title": "GPT-6.3 Astra 视频/3D",
-      "insight": "社区实测称 GPT-6.3 Astra 在视频生成与 3D 建模表现突出，HN 近千点；若属实，OpenAI 正把通用模型能力推向内容生产。",
-      "url": "https://simonwillison.net/2026/Dec/13/astra-is-a-beast/"
+      "title": "NemoChonk Flash 预览版受关注",
+      "insight": "Mistral 422B-A24B 的 NemoChonk Flash 预览版在 Hugging Face 获 661 赞，成为开源大 MoE 的新焦点；大参数稀疏架构的开放权重竞赛延续到年末。",
+      "url": "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview"
     },
     {
-      "title": "Agent 监督度量",
-      "insight": "OpenAI 发布 agent 介导 AI 研究的人类监督度量框架，试图把『人在回路』从原则变成可测指标；对自主研究 agent 治理有参考价值。",
-      "url": "https://openai.com/index/human-oversight-of-ai-research"
+      "title": "OpenAI 联手 Etched 提速推理",
+      "insight": "OpenAI 披露与 Etched 合作，用专用推理硬件加速模型服务；在模型能力趋同的当下，推理成本与算力供给正成为竞争主战场。",
+      "url": "https://openai.com/index/faster-inference-with-etched"
     },
     {
-      "title": "Claude 猜想",
-      "insight": "Anthropic 上线 Claude Conjectures，探索模型参与数学猜想生成与验证；HN 热议显示 AI for science 正从工具走向研究协作。",
-      "url": "https://www.anthropic.com/conjectures"
+      "title": "Gemma 嵌入模型进军生物医学",
+      "insight": "Google 推出 EmbeddingGemma 生物医学版，把通用嵌入模型下沉到专业科研检索场景；垂直领域嵌入正成为开源模型落地的新切口。",
+      "url": "https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/"
     }
   ],
   "stats": {
     "openrouter": 0,
-    "huggingface": 5,
+    "huggingface": 6,
     "rss": 18,
-    "hackernews": 8
+    "hackernews": 9
   },
-  "added_models": 0,
+  "added_models": 1,
   "added_events": 2,
-  "updated_entities": 2,
+  "updated_entities": 0,
   "reviewed_keys": [
     "hf:mistralai/NemoChonk-Flash-422B-A24B-Preview",
     "hf:LoyalAI/loyal-6gb",
     "hf:apple/FLiTo",
+    "hf:nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
     "hf:google/gmr-v4",
     "hf:google/gnm-v4",
     "rss:https://openai.com/index/human-oversight-of-ai-research",
@@ -61,14 +62,18 @@
     "rss:https://huggingface.co/blog/ibm-granite/granite-switch-4-1-2",
     "rss:https://huggingface.co/blog/mapping-evaluation-ecosystem",
     "rss:https://huggingface.co/blog/smolswarm",
+    "hn:https://news.ycombinator.com/item?id=50965083",
     "hn:https://news.ycombinator.com/item?id=50927814",
     "hn:https://news.ycombinator.com/item?id=50888574",
-    "hn:https://news.ycombinator.com/item?id=50940325",
+    "hn:https://news.ycombinator.com/item?id=50966598",
     "hn:https://news.ycombinator.com/item?id=50899404",
-    "hn:https://news.ycombinator.com/item?id=50953587",
-    "hn:https://news.ycombinator.com/item?id=50890747",
-    "hn:https://news.ycombinator.com/item?id=50938868",
     "hn:https://news.ycombinator.com/item?id=50953345",
+    "hn:https://news.ycombinator.com/item?id=50960304",
+    "hn:https://news.ycombinator.com/item?id=50957517",
+    "hn:https://news.ycombinator.com/item?id=50890747",
+    "hn:https://news.ycombinator.com/item?id=50940325",
+    "hn:https://news.ycombinator.com/item?id=50953587",
+    "hn:https://news.ycombinator.com/item?id=50938868",
     "rss:https://techcrunch.com/2026/12/18/eff-calls-on-google-to-let-everyone-turn-off-ai-in-search-launches-an-ai-removing-extension",
     "rss:https://techcrunch.com/2026/12/17/thinking-machines-launches-its-real-time-ai-model-in-limited-preview-about-seven-months-after-first-showing-it",
     "hn:https://news.ycombinator.com/item?id=50863065",
@@ -101,5 +106,5 @@
     "rss:https://huggingface.co/blog/nvidia/nvidia-kumo-labs-tabular-language-prediction-model",
     "rss:https://huggingface.co/blog/MultiverseComputingCAI/ash-on-a-real-robot-arm"
   ],
-  "report_url": "https://github.com/D2spacit0/ModelEpoch/blob/main/data/radar/2026-12-19.md"
+  "report_url": "https://github.com/D2spacit0/ModelEpoch/blob/main/data/radar/2026-12-20.md"
 }

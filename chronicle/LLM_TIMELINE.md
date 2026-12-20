@@ -3,7 +3,7 @@
 > 收录通用大语言模型、原生多模态、深度推理模型、底层范式论文、算力基建、开源运动与全球行业博弈的核心历史节点。
 > 返回导航：[README 总序](../README.md) ｜ [外篇 · 跨模态与科学编年](./BEYOND_LLM.md) ｜ [生死簿 · 模型生命周期](./MODEL_LIFECYCLE.md) ｜ [世家 · 全球厂商志](./ORGS_CHRONICLE.md)
 
-**当前收录**：共 **125** 条主线节点（其中纪元拐点 S 级 **48** 条），横跨 **6** 大纪元。
+**当前收录**：共 **127** 条主线节点（其中纪元拐点 S 级 **48** 条），横跨 **6** 大纪元。
 
 ## 纪元断代总脉络
 
@@ -14,7 +14,7 @@ flowchart LR
     E2["第二纪·对话破圈与百模大战纪\n(2022-11 ~ 2024-04 · 24节点)"]
     E3["第三纪·多模态、价格战与慢思考纪\n(2024-05 ~ 2024-12 · 12节点)"]
     E4["第四纪·开源平权与智能体纪\n(2025-01 ~ 2025-12 · 25节点)"]
-    E5["第五纪·超级智能体与万亿资本纪\n(2026-01 ~ 2026-12 · 49节点)"]
+    E5["第五纪·超级智能体与万亿资本纪\n(2026-01 ~ 2026-12 · 51节点)"]
     E0 --> E1 --> E2 --> E3 --> E4 --> E5
 ```
 
@@ -1193,5 +1193,23 @@ DeepSeek-R1 以 MIT 开源引爆全球震动，Qwen3、Kimi K2、DeepSeek-V3.2 �
 > **史评**：生成式 AI 深度嵌入搜索入口后，用户选择权与产品默认设置之间的张力上升。
 
 - **信源**：[EFF calls on Google to let everyone turn off AI in Search, launches an AI-removing extension](https://techcrunch.com/2026/12/18/eff-calls-on-google-to-let-everyone-turn-off-ai-in-search-launches-an-ai-removing-extension/)
+
+#### `2026-12-19` ｜ Anthropic 扩大 AI 研究保障措施，引发科学自由争议
+- **定位**：⭐ **A级 · 重要里程碑** · `破圈与法规`
+- **相关主体**：Anthropic
+- **史实**：Anthropic 发布《Expanding our safeguards on AI research》，宣布扩大对 AI 研究相关访问与用途的保障限制；相关讨论在 Hacker News 获逾 2000 分，批评者指其威胁科研自由。
+
+> **史评**：当安全政策触及科研准入，模型厂商事实上获得了对学术议程的裁量权；这场争论将成为 2027 年 AI 治理与科研开放关系的预演。
+
+- **信源**：[Expanding our safeguards on AI research](https://www.anthropic.com/news/expanding-safeguards-ai-research) · [Hacker News 讨论：Anthropic is becoming one of the greatest threats to scientific freedom](https://news.ycombinator.com/item?id=50965083)
+
+#### `2026-12-19` ｜ MITNC-1.0：MIT 许可附加“禁止 Claude”条款
+- **定位**：📌 **B级 · 常规记录** · `破圈与法规`
+- **相关主体**：全球开源社区（llama.cpp / vLLM 等）
+- **史实**：开源社区发布 MITNC-1.0（MIT + No Claude）许可证，在 MIT 条款上附加禁止将代码用于 Claude 相关用途的限制，仓库在 Hacker News 获 1700 余分。
+
+> **史评**：许可证从法律工具变为立场表达；若此类条款扩散，模型厂商的训练数据与代码生态将面临新的合规摩擦。
+
+- **信源**：[MIT + NO CLAUDE License (MITNC-1.0)](https://github.com/the-shop/mitnc)
 
 ---

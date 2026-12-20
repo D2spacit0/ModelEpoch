@@ -1,3 +1,5 @@
+# Auto-curated models added by ModelEpoch Radar
+
 - id: google/magenta-realtime-3
   name: Magenta Realtime 3
   org: google-deepmind
@@ -142,3 +144,18 @@
     url: https://openrouter.ai/google/gemini-helium
   - title: Introducing Gemini Helium
     url: https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/
+- id: oss-community/flito
+  name: FLiTo
+  org: oss-community
+  family: FLiTo
+  track: beyond-llm
+  modality: image
+  openness: open-weights
+  status: active
+  lifecycle:
+    released: '2026-12-14'
+  highlights: Apple 在 Hugging Face 发布的图像转 3D 生成模型，开放权重，单周获 545 赞。
+  commentary: 3D 生成仍是开源权重竞争的新前沿；Apple 以社区渠道低调入场，使图像到 3D 资产的能力进入公开可复现阶段。
+  sources:
+  - title: apple/FLiTo on Hugging Face
+    url: https://huggingface.co/apple/FLiTo

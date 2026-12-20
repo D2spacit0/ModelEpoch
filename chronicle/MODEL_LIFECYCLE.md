@@ -3,8 +3,8 @@
 > 追踪标志性基础模型从「预告/开源/上线」到「宣布弃用」直至「正式停服退役」的完整生命轨迹。
 > 返回导航：[README 总序](../README.md) ｜ [本纪 · 大模型主线](./LLM_TIMELINE.md) ｜ [外篇 · 跨模态与科学](./BEYOND_LLM.md) ｜ [世家 · 全球厂商志](./ORGS_CHRONICLE.md)
 
-**全库概览**：共收录 **117** 款代表性模型 —— 🟢 现役 **79** ｜ 🟡 弃用过渡 **20** ｜ 🪦 已退役 **16** ｜ 🔵 预览 **2**  
-**开放度分布**：闭源商用 **64** ｜ 开放权重 **30** ｜ 标准开源 **23**
+**全库概览**：共收录 **118** 款代表性模型 —— 🟢 现役 **80** ｜ 🟡 弃用过渡 **20** ｜ 🪦 已退役 **16** ｜ 🔵 预览 **2**  
+**开放度分布**：闭源商用 **64** ｜ 开放权重 **31** ｜ 标准开源 **23**
 
 ## 标志性模型服役周期全景（Mermaid 甘特图）
 
@@ -19,23 +19,23 @@ gantt
     GPT-4o （Omni） :done, 2024-05-13, 2026-02-13
     GPT-4.5 Preview （Orion） :done, 2025-02-27, 2025-07-14
     Sora / Sora 2 :done, 2024-12-09, 2026-09-24
-    GPT-5 :crit, 2025-08-07, 2026-12-19
-    GPT-6 （Astra / Sol / Luna / Cyber） :active, 2026-09-04, 2026-12-19
+    GPT-5 :crit, 2025-08-07, 2026-12-20
+    GPT-6 （Astra / Sol / Luna / Cyber） :active, 2026-09-04, 2026-12-20
     section Anthropic
     Claude 1 :done, 2023-03-14, 2024-11-06
     Claude 2 / 2.1 :done, 2023-07-11, 2025-07-21
     Claude 3 Opus :done, 2024-03-04, 2026-01-05
     Claude 3.5 Sonnet :done, 2024-06-20, 2025-10-22
-    Claude Mythos 5 & Fable 5 :active, 2026-06-09, 2026-12-19
-    Claude 5.5 （Opus / Sonnet / Haiku） :active, 2026-09-22, 2026-12-19
+    Claude Mythos 5 & Fable 5 :active, 2026-06-09, 2026-12-20
+    Claude 5.5 （Opus / Sonnet / Haiku） :active, 2026-09-22, 2026-12-20
     section Google & 开源旗舰
     Gemini 1.0 （Ultra / Pro / Nano） :done, 2023-12-06, 2025-04-29
     Gemini 1.5 Pro :done, 2024-04-09, 2025-09-29
     Gemini 4 Argon :done, 2026-10-13, 2026-11-10
-    Gemini 4 （Carbon / Hydrogen / Neon） :active, 2026-11-10, 2026-12-19
-    DeepSeek-V4 （Flash 284B / Pro 1.6T） :active, 2026-07-31, 2026-12-19
-    Kimi K3 （2.8T） & K3.1 Pro :active, 2026-07-16, 2026-12-19
-    Qwen4-35B-A3B :active, 2026-12-03, 2026-12-19
+    Gemini 4 （Carbon / Hydrogen / Neon） :active, 2026-11-10, 2026-12-20
+    DeepSeek-V4 （Flash 284B / Pro 1.6T） :active, 2026-07-31, 2026-12-20
+    Kimi K3 （2.8T） & K3.1 Pro :active, 2026-07-16, 2026-12-20
+    Qwen4-35B-A3B :active, 2026-12-03, 2026-12-20
 ```
 
 ---
@@ -305,6 +305,7 @@ gantt
 | **Dexter-1 0.8B** | 全球开源社区（llama.cpp / vLLM 等） | 外篇 | 世界模型 | 开放权重（含自定义许可） | 🟢 现役 | `2026-12-10` | `—` | `—` | — |
 | **GPT-6.3 Astra** | OpenAI | 本纪 | 原生多模态 | 闭源商用 | 🟢 现役 | `2026-12-11` | `—` | `—` | — |
 | **ACE-Music V1 Flash** | 全球开源社区（llama.cpp / vLLM 等） | 外篇 | 语音/音乐 | 开放权重（含自定义许可） | 🟢 现役 | `2026-12-11` | `—` | `—` | — |
+| **FLiTo** | 全球开源社区（llama.cpp / vLLM 等） | 外篇 | 图像生成 | 开放权重（含自定义许可） | 🟢 现役 | `2026-12-14` | `—` | `—` | — |
 | **Lyria 4** | Google DeepMind | 外篇 | 语音/音乐 | 闭源商用 | 🟢 现役 | `2026-12-15` | `—` | `—` | — |
 | **Gemini Titanium** | Google DeepMind | 本纪 | 深度推理 | 闭源商用 | 🟢 现役 | `2026-12-16` | `—` | `—` | — |
 | **NemoChonk Nano 95B-A7B / Flash 422B-A24B (Preview)** | Mistral AI | 本纪 | 文本语言 | 开放权重（含自定义许可） | 🔵 研究预览 | `2026-12-16` | `—` | `—` | — |
