@@ -6,7 +6,7 @@
       "zh-CN",
       "en"
     ],
-    "latest_date": "2026-12-19",
+    "latest_date": "2026-12-21",
     "latest_ym": "2026-12",
     "build_date": "2026-12-21",
     "min_year": 2017,
@@ -14,9 +14,9 @@
     "counts": {
       "epochs": 6,
       "orgs": 31,
-      "models": 120,
-      "events": 160,
-      "llm_events": 131,
+      "models": 121,
+      "events": 162,
+      "llm_events": 133,
       "beyond_events": 41,
       "sunset_models": 16
     }
@@ -2803,13 +2803,26 @@
         "released": "2026-09-22"
       },
       "highlights": "Opus 5.5（9 月 22 日）、Sonnet 5.5（9 月 28 日）与 Haiku 5.5（10 月 7 日）密集列装，在代码、前端与复杂智能体推理上全面对标 GPT-6。",
-      "commentary": "在登陆纳斯达克前夜交出的王牌阵容，用极致执行力撑起了 1.5 万亿美元的资本市场定价。",
+      "commentary": "Claude 5.6（Opus 5.6 / Sonnet 5.6）发布，成为 Claude 5.5 的继任旗舰。",
       "sources": [
         {
           "title": "Claude (AI) - Claude 5.5",
           "url": "https://en.wikipedia.org/wiki/Claude_(AI)"
+        },
+        {
+          "title": "TechCrunch: Anthropic releases new Sonnet and Opus models with enhanced 3D skills",
+          "url": "https://techcrunch.com/2026/12/21/anthropic-releases-new-sonnet-and-opus-models-with-enhanced-3d-skills/"
+        },
+        {
+          "title": "OpenRouter: Anthropic Claude Opus 5.6",
+          "url": "https://openrouter.ai/anthropic/claude-opus-5.6"
+        },
+        {
+          "title": "OpenRouter: Anthropic Claude Sonnet 5.6",
+          "url": "https://openrouter.ai/anthropic/claude-sonnet-5.6"
         }
       ],
+      "successor": "anthropic/claude-5-6",
       "lifespan_days": null,
       "sort_date": "2026-09-22"
     },
@@ -3473,6 +3486,41 @@
       ],
       "lifespan_days": null,
       "sort_date": "2026-12-18"
+    },
+    {
+      "id": "anthropic/claude-5-6",
+      "name": "Claude 5.6 (Opus 5.6 / Sonnet 5.6)",
+      "org": "anthropic",
+      "family": "Claude",
+      "track": "llm",
+      "modality": "multimodal",
+      "openness": "closed",
+      "status": "active",
+      "lifecycle": {
+        "released": "2026-12-21"
+      },
+      "highlights": "Claude 5.6 世代双旗舰：Opus 5.6 面向复杂软件工程、文档分析、视觉与空间推理，Sonnet 5.6 面向编码与智能体工作流；均支持 100 万 token 上下文。",
+      "commentary": "接棒 Claude 5.5，能力重心继续向 3D/空间推理与工程场景延伸；但随发布附带的研究用途限制引发大规模社区反弹，使该代模型同时成为能力与治理争议的节点。",
+      "sources": [
+        {
+          "title": "TechCrunch: Anthropic releases new Sonnet and Opus models with enhanced 3D skills",
+          "url": "https://techcrunch.com/2026/12/21/anthropic-releases-new-sonnet-and-opus-models-with-enhanced-3d-skills/"
+        },
+        {
+          "title": "OpenRouter: Anthropic Claude Opus 5.6",
+          "url": "https://openrouter.ai/anthropic/claude-opus-5.6"
+        },
+        {
+          "title": "OpenRouter: Anthropic Claude Sonnet 5.6",
+          "url": "https://openrouter.ai/anthropic/claude-sonnet-5.6"
+        },
+        {
+          "title": "The Verge: Anthropic debuts new models with controversial restrictions on AI research",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1060317/claude-opus-sonnet-5-6-ai-restrictions"
+        }
+      ],
+      "lifespan_days": null,
+      "sort_date": "2026-12-21"
     }
   ],
   "events": [
@@ -7761,6 +7809,74 @@
       ],
       "epoch_id": "epoch-5",
       "sort_date": "2026-12-19"
+    },
+    {
+      "id": "2026-12-21-anthropic-research-restrictions",
+      "date": "2026-12-21",
+      "tracks": [
+        "llm"
+      ],
+      "category": "society",
+      "tier": "S",
+      "title": "Anthropic 研究使用限制引爆社区抵制",
+      "orgs": [
+        "anthropic"
+      ],
+      "models": [
+        "anthropic/claude-5-6"
+      ],
+      "summary": "Anthropic 随 Claude 5.6 发布附带限制 AI 研究的条款；The Verge 报道相关争议，Hacker News 本周多篇批评帖高热，其中“Anthropic is becoming one of the greatest threats to scientific freedom”获 2922 分，并出现“Goodbye, Anthropic”、屏蔽 Anthropic 流量与拒付 Claude API 价格等讨论。",
+      "commentary": "安全治理与科研开放性的冲突公开化；开发者与学术社区以高分帖和抵制表达不信任，将影响 Anthropic 的生态口碑，也把“AI 研究用途限制”推入监管与伦理辩论中心。",
+      "sources": [
+        {
+          "title": "The Verge: Anthropic debuts new models with controversial restrictions on AI research",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1060317/claude-opus-sonnet-5-6-ai-restrictions"
+        },
+        {
+          "title": "Hacker News: Anthropic is becoming one of the greatest threats to scientific freedom",
+          "url": "https://news.ycombinator.com/item?id=50965083"
+        },
+        {
+          "title": "Goodbye, Anthropic",
+          "url": "https://verne.sh/goodbye-anthropic/"
+        }
+      ],
+      "epoch_id": "epoch-5",
+      "sort_date": "2026-12-21"
+    },
+    {
+      "id": "2026-12-21-claude-5-6-release",
+      "date": "2026-12-21",
+      "tracks": [
+        "llm"
+      ],
+      "category": "model",
+      "tier": "A",
+      "title": "Anthropic 发布 Claude Opus 5.6 / Sonnet 5.6",
+      "orgs": [
+        "anthropic"
+      ],
+      "models": [
+        "anthropic/claude-5-6"
+      ],
+      "summary": "Anthropic 发布 Claude Opus 5.6 与 Claude Sonnet 5.6，均支持 100 万 token 上下文；Opus 5.6 面向复杂软件工程、文档分析、视觉与空间推理，Sonnet 5.6 面向编码与智能体工作流，TechCrunch 称二者强化 3D 能力。",
+      "commentary": "作为 Claude 5.5 的接棒版本，能力继续向 3D/空间与工程场景延伸；但同日爆发的限制研究争议，让技术升级与治理反弹同时成为本周记忆点。",
+      "sources": [
+        {
+          "title": "TechCrunch: Anthropic releases new Sonnet and Opus models with enhanced 3D skills",
+          "url": "https://techcrunch.com/2026/12/21/anthropic-releases-new-sonnet-and-opus-models-with-enhanced-3d-skills/"
+        },
+        {
+          "title": "OpenRouter: Anthropic Claude Opus 5.6",
+          "url": "https://openrouter.ai/anthropic/claude-opus-5.6"
+        },
+        {
+          "title": "OpenRouter: Anthropic Claude Sonnet 5.6",
+          "url": "https://openrouter.ai/anthropic/claude-sonnet-5.6"
+        }
+      ],
+      "epoch_id": "epoch-5",
+      "sort_date": "2026-12-21"
     }
   ],
   "locales": {
@@ -8739,7 +8855,7 @@
       "anthropic/claude-5-5": {
         "name": "Claude 5.5 (Opus / Sonnet / Haiku)",
         "highlights": "Full million-context 5.5 lineup shipped Sept–Oct 2026 to rival GPT-6 across coding, reasoning, and autonomous agents.",
-        "commentary": "Delivered right ahead of Anthropic's historic IPO—proving the execution behind a $1.5 trillion valuation."
+        "commentary": "Claude 5.6 (Opus 5.6 / Sonnet 5.6) has arrived as the successor flagship to Claude 5.5."
       },
       "anthropic/claude-fable-5-2": {
         "name": "Claude Fable 5.2",
@@ -9423,66 +9539,100 @@
         "title": "Anthropic launches Rattle language project",
         "summary": "Anthropic published the Rattle language repository on GitHub; the project reached Hacker News with 811 points and 466 comments.",
         "commentary": "Model vendors are extending competition into programming languages and developer tooling; Rattle's positioning, open license, and ecosystem impact await further public information."
+      },
+      "anthropic/claude-5-6": {
+        "name": "Claude 5.6 (Opus 5.6 / Sonnet 5.6)",
+        "highlights": "Dual flagship models in the Claude 5.6 generation: Opus 5.6 targets complex software engineering, document analysis, vision and spatial reasoning, while Sonnet 5.6 targets coding and agentic workflows; both support a 1M-token context window.",
+        "commentary": "Succeeding Claude 5.5, it pushes capabilities further into 3D/spatial reasoning and engineering scenarios; however, the research-use restrictions attached to the release triggered a large-scale community backlash, making this generation a milestone for both capability and governance controversy."
+      },
+      "2026-12-21-claude-5-6-release": {
+        "title": "Anthropic releases Claude Opus 5.6 / Sonnet 5.6",
+        "summary": "Anthropic launched Claude Opus 5.6 and Claude Sonnet 5.6, both with a 1M-token context window; Opus 5.6 targets complex software engineering, document analysis, vision and spatial reasoning, while Sonnet 5.6 targets coding and agentic workflows. TechCrunch noted enhanced 3D capabilities.",
+        "commentary": "As the successor to Claude 5.5, the release extends capabilities deeper into 3D/spatial and engineering scenarios; yet the research-restriction controversy that erupted the same day made both the upgrade and the governance backlash defining memories of the week."
+      },
+      "2026-12-21-anthropic-research-restrictions": {
+        "title": "Anthropic's research-use restrictions trigger community backlash",
+        "summary": "Anthropic attached restrictions on AI research to the Claude 5.6 launch; The Verge reported on the controversy, and multiple critical Hacker News threads went hot this week, including \"Anthropic is becoming one of the greatest threats to scientific freedom\" at 2,922 points, alongside \"Goodbye, Anthropic\", calls to block Anthropic traffic, and refusals to pay Claude API rates.",
+        "commentary": "The clash between safety governance and scientific openness is now out in the open; developers and academia are expressing distrust through upvotes and boycotts, which will shape Anthropic's ecosystem reputation and push AI research-use restrictions into the center of regulatory and ethical debate."
       }
     }
   },
   "radar": {
     "date": "2026-12-21",
-    "headline": "开源 MoE 热度领跑年末，Anthropic 社区争议升温",
+    "headline": "Anthropic 发布 Claude 5.6，研究限制引发社区反弹",
     "signals": [
       {
-        "title": "NemoChonk 预览领跑 HF",
-        "insight": "Mistral 422B-A24B 预览版在 HF 获 769 likes，本周开源权重热度第一；大参数稀疏 MoE 仍受关注。",
+        "title": "Claude 5.6 双旗舰发布",
+        "insight": "Anthropic 发布 Opus/Sonnet 5.6，百万上下文，强化 3D 与空间推理；旗舰竞争延伸至三维空间能力。",
+        "url": "https://techcrunch.com/2026/12/21/anthropic-releases-new-sonnet-and-opus-models-with-enhanced-3d-skills/"
+      },
+      {
+        "title": "Anthropic 限制研究引众怒",
+        "insight": "Anthropic 新模型限制 AI 研究，The Verge 报道引争议；HN 批评帖破 2900 分，科研自由讨论升温。",
+        "url": "https://www.theverge.com/ai-artificial-intelligence/1060317/claude-opus-sonnet-5-6-ai-restrictions"
+      },
+      {
+        "title": "NemoChonk 开源热度走高",
+        "insight": "Mistral 422B-A24B 预览版在 Hugging Face 获 788 赞，开放权重超大 MoE 仍受社区关注。",
         "url": "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview"
       },
       {
-        "title": "Nemotron 30B 获关注",
-        "insight": "Nemotron Cascade 30B 两日获 564 likes，开源小激活 MoE 热度再起；基准与许可仍待验证。",
-        "url": "https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B"
+        "title": "Gemini 聊天标题泄露风波",
+        "insight": "开发者称可实时获取 Gemini 用户聊天标题，文章登 HN 获 839 分，AI 助手隐私隔离再受质疑。",
+        "url": "https://paul.koeck.dev/writeups/gemini-chat-titles"
       },
       {
-        "title": "Anthropic 社区争议升温",
-        "insight": "Anthropic 因 API 定价、网页抓取与科研自由争议遭开发者集中批评，多帖占据 HN 热榜，最高 2898 分。",
-        "url": "https://news.ycombinator.com/item?id=50965083"
-      },
-      {
-        "title": "GPT-6.3 Astra 创作受赞",
-        "insight": "Simon Willison 称 GPT-6.3 Astra 视频与 3D 能力突出，帖文获 951 分；多模态创作竞争升温。",
-        "url": "https://simonwillison.net/2026/Dec/13/astra-is-a-beast/"
-      },
-      {
-        "title": "Google 生物医学嵌入模型发布",
-        "insight": "Google 发布 EmbeddingGemma 生物医学版，面向专业检索与科研；通用嵌入模型加速向垂直领域下沉。",
-        "url": "https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/"
+        "title": "Pi Roam 开源智能体 OS",
+        "insight": "Earendil 发布开源智能体操作系统 Pi Roam，把代理运行环境下沉到系统层，Agent 基础设施再添变量。",
+        "url": "https://techcrunch.com/2026/12/21/earendil-releases-pi-roam-an-open-source-agentic-operating-system/"
       }
     ],
     "stats": {
-      "openrouter": 0,
-      "huggingface": 6,
+      "openrouter": 2,
+      "huggingface": 5,
       "rss": 18,
-      "hackernews": 10
+      "hackernews": 9
     },
     "added_models": 1,
-    "added_events": 1,
-    "updated_entities": 0,
+    "added_events": 2,
+    "updated_entities": 1,
     "reviewed_keys": [
+      "or:anthropic/claude-sonnet-5.6",
+      "or:anthropic/claude-opus-5.6",
       "hf:mistralai/NemoChonk-Flash-422B-A24B-Preview",
-      "hf:nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
       "hf:GeneralReasoning/Relic-Y2K-20B-Chat",
       "hf:google/gmr-v4",
       "hf:google/gnm-v4",
       "hf:google/glr-v4",
+      "rss:https://openai.com/index/voyager",
+      "rss:https://openai.com/index/gpt-ada-physics",
+      "rss:https://openai.com/index/next-generation-game-development",
+      "rss:https://huggingface.co/blog/LiquidAI/lfm3-dflash2",
+      "rss:https://huggingface.co/blog/nvidia/from-prompt-to-action-agentic-control-of-microduck",
+      "rss:https://techcrunch.com/2026/12/21/anthropic-releases-new-sonnet-and-opus-models-with-enhanced-3d-skills",
+      "rss:https://techcrunch.com/2026/12/21/earendil-releases-pi-roam-an-open-source-agentic-operating-system",
+      "rss:https://www.theverge.com/ai-artificial-intelligence/1060317/claude-opus-sonnet-5-6-ai-restrictions",
       "rss:https://openai.com/index/how-we-built-intelligent-ui",
+      "rss:https://openai.com/index/market-beyond-your-means",
       "rss:https://openai.com/business/customer-stories/abundance-wealth-counselors",
       "rss:https://openai.com/business/customer-stories/qodo",
-      "rss:https://openai.com/index/market-beyond-your-means",
       "rss:https://blog.google/innovation-and-ai/technology/ai/2026-google-year-in-review",
-      "rss:https://huggingface.co/blog/nvidia/nemotron-transcribe-arabic-prompts",
       "rss:https://huggingface.co/blog/qwen4-harness-adapters",
       "rss:https://openai.com/index/global-post-election-report",
       "rss:https://openai.com/business/customer-stories/perfectted",
       "rss:https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed",
       "rss:https://blog.google/products-and-platforms/products/search/google-finance-ios-app",
+      "hn:https://news.ycombinator.com/item?id=50965083",
+      "hn:https://news.ycombinator.com/item?id=50927814",
+      "hn:https://news.ycombinator.com/item?id=50983207",
+      "hn:https://news.ycombinator.com/item?id=50976255",
+      "hn:https://news.ycombinator.com/item?id=50971112",
+      "hn:https://news.ycombinator.com/item?id=50899404",
+      "hn:https://news.ycombinator.com/item?id=50980867",
+      "hn:https://news.ycombinator.com/item?id=50991352",
+      "hn:https://news.ycombinator.com/item?id=50957517",
+      "hf:nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
+      "rss:https://huggingface.co/blog/nvidia/nemotron-transcribe-arabic-prompts",
       "rss:https://blog.google/innovation-and-ai/technology/ai/ai-creativity-artists-lessons-2026",
       "rss:https://huggingface.co/blog/allenai/molmo3-vllm",
       "rss:https://huggingface.co/blog/ibm-granite/granite-switch-4-1-2",
@@ -9490,16 +9640,8 @@
       "rss:https://huggingface.co/blog/smolswarm",
       "rss:https://openai.com/business/customer-stories/deutsche-telekom-iaw",
       "rss:https://openai.com/business/customer-stories/brex-daybreak-security-reviews",
-      "hn:https://news.ycombinator.com/item?id=50965083",
-      "hn:https://news.ycombinator.com/item?id=50927814",
       "hn:https://news.ycombinator.com/item?id=50888574",
-      "hn:https://news.ycombinator.com/item?id=50976255",
-      "hn:https://news.ycombinator.com/item?id=50983207",
-      "hn:https://news.ycombinator.com/item?id=50971112",
-      "hn:https://news.ycombinator.com/item?id=50899404",
       "hn:https://news.ycombinator.com/item?id=50953345",
-      "hn:https://news.ycombinator.com/item?id=50980867",
-      "hn:https://news.ycombinator.com/item?id=50957517",
       "rss:https://techcrunch.com/2026/12/17/pocket-says-it-has-sold-600k-devices-as-it-preps-to-launch-an-agent-for-work-automation",
       "hf:LoyalAI/loyal-6gb",
       "rss:https://openai.com/index/human-oversight-of-ai-research",

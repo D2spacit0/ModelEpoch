@@ -3,7 +3,7 @@
 > 收录通用大语言模型、原生多模态、深度推理模型、底层范式论文、算力基建、开源运动与全球行业博弈的核心历史节点。
 > 返回导航：[README 总序](../README.md) ｜ [外篇 · 跨模态与科学编年](./BEYOND_LLM.md) ｜ [生死簿 · 模型生命周期](./MODEL_LIFECYCLE.md) ｜ [世家 · 全球厂商志](./ORGS_CHRONICLE.md)
 
-**当前收录**：共 **131** 条主线节点（其中纪元拐点 S 级 **48** 条），横跨 **6** 大纪元。
+**当前收录**：共 **133** 条主线节点（其中纪元拐点 S 级 **49** 条），横跨 **6** 大纪元。
 
 ## 纪元断代总脉络
 
@@ -14,7 +14,7 @@ flowchart LR
     E2["第二纪·对话破圈与百模大战纪\n(2022-11 ~ 2024-04 · 24节点)"]
     E3["第三纪·多模态、价格战与慢思考纪\n(2024-05 ~ 2024-12 · 12节点)"]
     E4["第四纪·开源平权与智能体纪\n(2025-01 ~ 2025-12 · 25节点)"]
-    E5["第五纪·超级智能体与万亿资本纪\n(2026-01 ~ 2026-12 · 55节点)"]
+    E5["第五纪·超级智能体与万亿资本纪\n(2026-01 ~ 2026-12 · 57节点)"]
     E0 --> E1 --> E2 --> E3 --> E4 --> E5
 ```
 
@@ -1247,5 +1247,23 @@ DeepSeek-R1 以 MIT 开源引爆全球震动，Qwen3、Kimi K2、DeepSeek-V3.2 �
 > **史评**：许可证从法律工具变为立场表达；若此类条款扩散，模型厂商的训练数据与代码生态将面临新的合规摩擦。
 
 - **信源**：[MIT + NO CLAUDE License (MITNC-1.0)](https://github.com/the-shop/mitnc)
+
+#### `2026-12-21` ｜ Anthropic 研究使用限制引爆社区抵制
+- **定位**：🔥 **S级 · 纪元拐点** · `破圈与法规`
+- **相关主体**：Anthropic ｜ **关联模型**：`Claude 5.6 (Opus 5.6 / Sonnet 5.6)`
+- **史实**：Anthropic 随 Claude 5.6 发布附带限制 AI 研究的条款；The Verge 报道相关争议，Hacker News 本周多篇批评帖高热，其中“Anthropic is becoming one of the greatest threats to scientific freedom”获 2922 分，并出现“Goodbye, Anthropic”、屏蔽 Anthropic 流量与拒付 Claude API 价格等讨论。
+
+> **史评**：安全治理与科研开放性的冲突公开化；开发者与学术社区以高分帖和抵制表达不信任，将影响 Anthropic 的生态口碑，也把“AI 研究用途限制”推入监管与伦理辩论中心。
+
+- **信源**：[The Verge: Anthropic debuts new models with controversial restrictions on AI research](https://www.theverge.com/ai-artificial-intelligence/1060317/claude-opus-sonnet-5-6-ai-restrictions) · [Hacker News: Anthropic is becoming one of the greatest threats to scientific freedom](https://news.ycombinator.com/item?id=50965083) · [Goodbye, Anthropic](https://verne.sh/goodbye-anthropic/)
+
+#### `2026-12-21` ｜ Anthropic 发布 Claude Opus 5.6 / Sonnet 5.6
+- **定位**：⭐ **A级 · 重要里程碑** · `模型发布`
+- **相关主体**：Anthropic ｜ **关联模型**：`Claude 5.6 (Opus 5.6 / Sonnet 5.6)`
+- **史实**：Anthropic 发布 Claude Opus 5.6 与 Claude Sonnet 5.6，均支持 100 万 token 上下文；Opus 5.6 面向复杂软件工程、文档分析、视觉与空间推理，Sonnet 5.6 面向编码与智能体工作流，TechCrunch 称二者强化 3D 能力。
+
+> **史评**：作为 Claude 5.5 的接棒版本，能力继续向 3D/空间与工程场景延伸；但同日爆发的限制研究争议，让技术升级与治理反弹同时成为本周记忆点。
+
+- **信源**：[TechCrunch: Anthropic releases new Sonnet and Opus models with enhanced 3D skills](https://techcrunch.com/2026/12/21/anthropic-releases-new-sonnet-and-opus-models-with-enhanced-3d-skills/) · [OpenRouter: Anthropic Claude Opus 5.6](https://openrouter.ai/anthropic/claude-opus-5.6) · [OpenRouter: Anthropic Claude Sonnet 5.6](https://openrouter.ai/anthropic/claude-sonnet-5.6)
 
 ---

@@ -215,3 +215,37 @@ nvidia/nemotron-labs-cascade-3-30b-a3b:
   commentary: Model vendors are extending competition into programming languages and
     developer tooling; Rattle's positioning, open license, and ecosystem impact await
     further public information.
+anthropic/claude-5-6:
+  name: Claude 5.6 (Opus 5.6 / Sonnet 5.6)
+  highlights: 'Dual flagship models in the Claude 5.6 generation: Opus 5.6 targets
+    complex software engineering, document analysis, vision and spatial reasoning,
+    while Sonnet 5.6 targets coding and agentic workflows; both support a 1M-token
+    context window.'
+  commentary: Succeeding Claude 5.5, it pushes capabilities further into 3D/spatial
+    reasoning and engineering scenarios; however, the research-use restrictions attached
+    to the release triggered a large-scale community backlash, making this generation
+    a milestone for both capability and governance controversy.
+anthropic/claude-5-5:
+  commentary: Claude 5.6 (Opus 5.6 / Sonnet 5.6) has arrived as the successor flagship
+    to Claude 5.5.
+2026-12-21-claude-5-6-release:
+  title: Anthropic releases Claude Opus 5.6 / Sonnet 5.6
+  summary: Anthropic launched Claude Opus 5.6 and Claude Sonnet 5.6, both with a 1M-token
+    context window; Opus 5.6 targets complex software engineering, document analysis,
+    vision and spatial reasoning, while Sonnet 5.6 targets coding and agentic workflows.
+    TechCrunch noted enhanced 3D capabilities.
+  commentary: As the successor to Claude 5.5, the release extends capabilities deeper
+    into 3D/spatial and engineering scenarios; yet the research-restriction controversy
+    that erupted the same day made both the upgrade and the governance backlash defining
+    memories of the week.
+2026-12-21-anthropic-research-restrictions:
+  title: Anthropic's research-use restrictions trigger community backlash
+  summary: Anthropic attached restrictions on AI research to the Claude 5.6 launch;
+    The Verge reported on the controversy, and multiple critical Hacker News threads
+    went hot this week, including "Anthropic is becoming one of the greatest threats
+    to scientific freedom" at 2,922 points, alongside "Goodbye, Anthropic", calls
+    to block Anthropic traffic, and refusals to pay Claude API rates.
+  commentary: The clash between safety governance and scientific openness is now out
+    in the open; developers and academia are expressing distrust through upvotes and
+    boycotts, which will shape Anthropic's ecosystem reputation and push AI research-use
+    restrictions into the center of regulatory and ethical debate.

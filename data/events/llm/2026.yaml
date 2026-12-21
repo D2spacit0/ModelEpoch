@@ -1015,3 +1015,49 @@
     url: https://github.com/anthropics/rattle
   - title: Anthropic's Rattle Language (Hacker News)
     url: https://news.ycombinator.com/item?id=50953345
+- id: 2026-12-21-claude-5-6-release
+  date: '2026-12-21'
+  tracks:
+  - llm
+  category: model
+  tier: A
+  title: Anthropic 发布 Claude Opus 5.6 / Sonnet 5.6
+  orgs:
+  - anthropic
+  models:
+  - anthropic/claude-5-6
+  summary: Anthropic 发布 Claude Opus 5.6 与 Claude Sonnet 5.6，均支持 100 万 token 上下文；Opus
+    5.6 面向复杂软件工程、文档分析、视觉与空间推理，Sonnet 5.6 面向编码与智能体工作流，TechCrunch 称二者强化 3D 能力。
+  commentary: 作为 Claude 5.5 的接棒版本，能力继续向 3D/空间与工程场景延伸；但同日爆发的限制研究争议，让技术升级与治理反弹同时成为本周记忆点。
+  sources:
+  - title: 'TechCrunch: Anthropic releases new Sonnet and Opus models with enhanced
+      3D skills'
+    url: https://techcrunch.com/2026/12/21/anthropic-releases-new-sonnet-and-opus-models-with-enhanced-3d-skills/
+  - title: 'OpenRouter: Anthropic Claude Opus 5.6'
+    url: https://openrouter.ai/anthropic/claude-opus-5.6
+  - title: 'OpenRouter: Anthropic Claude Sonnet 5.6'
+    url: https://openrouter.ai/anthropic/claude-sonnet-5.6
+- id: 2026-12-21-anthropic-research-restrictions
+  date: '2026-12-21'
+  tracks:
+  - llm
+  category: society
+  tier: S
+  title: Anthropic 研究使用限制引爆社区抵制
+  orgs:
+  - anthropic
+  models:
+  - anthropic/claude-5-6
+  summary: Anthropic 随 Claude 5.6 发布附带限制 AI 研究的条款；The Verge 报道相关争议，Hacker News 本周多篇批评帖高热，其中“Anthropic
+    is becoming one of the greatest threats to scientific freedom”获 2922 分，并出现“Goodbye,
+    Anthropic”、屏蔽 Anthropic 流量与拒付 Claude API 价格等讨论。
+  commentary: 安全治理与科研开放性的冲突公开化；开发者与学术社区以高分帖和抵制表达不信任，将影响 Anthropic 的生态口碑，也把“AI 研究用途限制”推入监管与伦理辩论中心。
+  sources:
+  - title: 'The Verge: Anthropic debuts new models with controversial restrictions
+      on AI research'
+    url: https://www.theverge.com/ai-artificial-intelligence/1060317/claude-opus-sonnet-5-6-ai-restrictions
+  - title: 'Hacker News: Anthropic is becoming one of the greatest threats to scientific
+      freedom'
+    url: https://news.ycombinator.com/item?id=50965083
+  - title: Goodbye, Anthropic
+    url: https://verne.sh/goodbye-anthropic/
