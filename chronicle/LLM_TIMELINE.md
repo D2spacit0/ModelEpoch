@@ -3,7 +3,7 @@
 > 收录通用大语言模型、原生多模态、深度推理模型、底层范式论文、算力基建、开源运动与全球行业博弈的核心历史节点。
 > 返回导航：[README 总序](../README.md) ｜ [外篇 · 跨模态与科学编年](./BEYOND_LLM.md) ｜ [生死簿 · 模型生命周期](./MODEL_LIFECYCLE.md) ｜ [世家 · 全球厂商志](./ORGS_CHRONICLE.md)
 
-**当前收录**：共 **130** 条主线节点（其中纪元拐点 S 级 **48** 条），横跨 **6** 大纪元。
+**当前收录**：共 **131** 条主线节点（其中纪元拐点 S 级 **48** 条），横跨 **6** 大纪元。
 
 ## 纪元断代总脉络
 
@@ -14,7 +14,7 @@ flowchart LR
     E2["第二纪·对话破圈与百模大战纪\n(2022-11 ~ 2024-04 · 24节点)"]
     E3["第三纪·多模态、价格战与慢思考纪\n(2024-05 ~ 2024-12 · 12节点)"]
     E4["第四纪·开源平权与智能体纪\n(2025-01 ~ 2025-12 · 25节点)"]
-    E5["第五纪·超级智能体与万亿资本纪\n(2026-01 ~ 2026-12 · 54节点)"]
+    E5["第五纪·超级智能体与万亿资本纪\n(2026-01 ~ 2026-12 · 55节点)"]
     E0 --> E1 --> E2 --> E3 --> E4 --> E5
 ```
 
@@ -1194,6 +1194,15 @@ DeepSeek-R1 以 MIT 开源引爆全球震动，Qwen3、Kimi K2、DeepSeek-V3.2 �
 > **史评**：实时交互模型成为新竞争维度，但有限预览阶段仍需观察可用性与安全边界。
 
 - **信源**：[Thinking Machines launches its real-time AI model in limited preview](https://techcrunch.com/2026/12/17/thinking-machines-launches-its-real-time-ai-model-in-limited-preview-about-seven-months-after-first-showing-it/)
+
+#### `2026-12-18` ｜ Anthropic 发布 Rattle 语言项目
+- **定位**：📌 **B级 · 常规记录** · `算力与基建`
+- **相关主体**：Anthropic
+- **史实**：Anthropic 在 GitHub 发布 Rattle 语言仓库，项目登上 Hacker News 热榜，获 811 分、466 条评论。
+
+> **史评**：模型厂商正把竞争延伸至编程语言与开发者工具层；Rattle 的定位、开放许可与生态影响仍待更多公开信息。
+
+- **信源**：[Anthropic's Rattle Language (GitHub)](https://github.com/anthropics/rattle) · [Anthropic's Rattle Language (Hacker News)](https://news.ycombinator.com/item?id=50953345)
 
 #### `2026-12-18` ｜ EFF 呼吁 Google 允许关闭搜索中的 AI
 - **定位**：📌 **B级 · 常规记录** · `破圈与法规`

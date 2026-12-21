@@ -174,3 +174,19 @@
   sources:
   - title: LoyalAI/loyal-6gb — Hugging Face
     url: https://huggingface.co/LoyalAI/loyal-6gb
+- id: nvidia/nemotron-labs-cascade-3-30b-a3b
+  name: Nemotron-Labs-Cascade-3-30B-A3B
+  org: nvidia
+  family: Nemotron
+  track: llm
+  modality: text
+  openness: open-weights
+  status: active
+  lifecycle:
+    released: '2026-12-18'
+  highlights: NVIDIA 推出的 Nemotron-Labs-Cascade-3-30B-A3B 稀疏 MoE 开源权重文本模型，12 月 18 日
+    Hugging Face likes 达 564。
+  commentary: 年末开源热潮中，小激活参数 MoE 继续获得社区高关注；其长期价值仍取决于基准表现、许可证与生态采用。
+  sources:
+  - title: 'Hugging Face: nvidia/Nemotron-Labs-Cascade-3-30B-A3B'
+    url: https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B

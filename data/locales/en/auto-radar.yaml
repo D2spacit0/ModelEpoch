@@ -201,3 +201,17 @@ oss-community/loyal-6gb:
   commentary: A sparse MoE pushing open weights to the 422B scale, continuing the
     European lab's differentiated open-model strategy; benchmark validation awaits
     its full release.
+nvidia/nemotron-labs-cascade-3-30b-a3b:
+  name: Nemotron-Labs-Cascade-3-30B-A3B
+  highlights: NVIDIA's Nemotron-Labs-Cascade-3-30B-A3B sparse MoE open-weights text
+    model reached 564 Hugging Face likes on December 18.
+  commentary: In the year-end open-source wave, small-active-parameter MoE models
+    continue to attract strong community interest; long-term value will depend on
+    benchmark performance, licensing, and ecosystem adoption.
+2026-12-18-anthropic-rattle:
+  title: Anthropic launches Rattle language project
+  summary: Anthropic published the Rattle language repository on GitHub; the project
+    reached Hacker News with 811 points and 466 comments.
+  commentary: Model vendors are extending competition into programming languages and
+    developer tooling; Rattle's positioning, open license, and ecosystem impact await
+    further public information.

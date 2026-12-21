@@ -220,7 +220,7 @@ flowchart TD
 
 > **史评**：哪怕 DeepSeek 曾一度引发华尔街对算力需求的剧烈质疑，Vera Rubin 机柜的一抢而空再次证明：模型越聪明，人类对算力的胃口越大。
 
-**旗下收录模型（1）**：`NVIDIA Nemotron 3 Ultra & 3.5 Super VL` (🟢)
+**旗下收录模型（2）**：`NVIDIA Nemotron 3 Ultra & 3.5 Super VL` (🟢) · `Nemotron-Labs-Cascade-3-30B-A3B` (🟢)
 
 **关联历史节点（8）**：
 - `2020-05-14` [A级] **NVIDIA 发布 Ampere 架构 A100 GPU，奠定万卡大模型算力基石** — 黄仁勋在 GTC 2020 推出 7nm 制程的 A100 Tensor Core GPU，引入 TF32 与稀疏加速特性，成为早期 GPT-3/ChatGPT 训练与全球 AI 集群的核心算力卡。
@@ -244,7 +244,7 @@ flowchart TD
 
 **旗下收录模型（12）**：`Claude 1` (🪦) · `Claude 2 / 2.1` (🪦) · `Claude 3 Opus` (🪦) · `Claude 3.5 Sonnet` (🪦) · `Claude 3.7 Sonnet` (🟢) · `Claude 4 (Opus 4 / Sonnet 4)` (🟡) · `Claude 4.5 (Sonnet / Haiku / Opus)` (🟡) · `Claude 4.6 (Opus 4.6 / Sonnet 4.6)` (🟢) · `Claude Mythos 5 & Fable 5` (🟢) · `Claude 5 (Opus 4.8 / Sonnet 5 / Opus 5)` (🟢) · `Claude 5.5 (Opus / Sonnet / Haiku)` (🟢) · `Claude Fable 5.2` (🟢)
 
-**关联历史节点（20）**：
+**关联历史节点（21）**：
 - `2021-05-28` [A级] **Dario Amodei 等前 OpenAI 核心高管创立 Anthropic** — 因在 AI 安全治理与商业化节奏上存在路线分歧，原 OpenAI 研发副总裁 Dario Amodei 携 Daniela Amodei 及多位核心研究员宣布创立公益公司 Anthropic，获 1.24 亿美元 A 轮融资。
 - `2023-03-14` [S级] **OpenAI 发布旗舰 GPT-4，同日 Anthropic 推出 Claude 1 与智谱开源 ChatGLM-6B** — GPT-4 正式发布，在律师资格考试模拟中跻身前 10%，确立整整一年的行业绝对标杆；同日 Anthropic 宣布推出 Claude，清华系智谱开源双语模型 ChatGLM-6B。
 - `2024-03-04` [S级] **Anthropic 发布 Claude 3 系列，Claude 3 Opus 首次打破 GPT-4 王座垄断** — Anthropic 推出 Haiku、Sonnet、Opus 三档模型，旗舰 Claude 3 Opus 在多项推理、编程评测及 LMSYS Chatbot Arena 盲测榜上超越 GPT-4，并因敏锐识破『大海捞针测试』而刷屏社区。
@@ -264,6 +264,7 @@ flowchart TD
 - `2026-11-10` [S级] **2026 年终旗舰总决战：Gemini 4 元素矩阵、Qwen4-Max、Claude Fable 5.2 与 GPT-6.2 齐发** — 11 月中旬全球四大巨头十天内全线亮剑：Anthropic 发布 Fable 5.2（9 日）；Google 接连推出 Gemini 4 Carbon（10 日）、Hydrogen（12 日）与 Neon（18 日）；阿里云发布原生多模态旗舰 Qwen4-Max（16 日）；OpenAI 推出降价 20% 的 GPT-6.2 Astra & Sol（17 日）。
 - `2026-11-19` [S级] **Anthropic 登陆纳斯达克（ANT），募资约 810 亿美元创人类金融史最大规模 IPO** — Anthropic 正式在纳斯达克挂牌上市，发行价 83 美元募资约 810 亿美元（刷新人类金融史 IPO 募资纪录），开盘价飙升至 111.50 美元一度触及 2 万亿美元市值，收盘稳定在约 1.5 万亿美元级别，同时将 5% 股权注入公益基金。
 - `2026-12-05` [A级] **罕见联手：Anthropic 与 OpenAI 就前沿 AI 密码学突破发布联合安全声明** — 面对前沿推理模型在密码分析与安全攻防上的能力跃升，死对头 Anthropic 与 OpenAI 于 2026 年 12 月 5 日罕见共同发表密码学进展联合声明，呼吁全球基础安全设施加速应对 AI 辅助密码分析带来的潜在系统性风险。
+- `2026-12-18` [B级] **Anthropic 发布 Rattle 语言项目** — Anthropic 在 GitHub 发布 Rattle 语言仓库，项目登上 Hacker News 热榜，获 811 分、466 条评论。
 - `2026-12-19` [A级] **Anthropic 扩大 AI 研究保障措施，引发科学自由争议** — Anthropic 发布《Expanding our safeguards on AI research》，宣布扩大对 AI 研究相关访问与用途的保障限制；相关讨论在 Hacker News 获逾 2000 分，批评者指其威胁科研自由。
 
 ---

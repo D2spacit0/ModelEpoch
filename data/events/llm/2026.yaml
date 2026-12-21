@@ -998,3 +998,20 @@
   sources:
   - title: NemoChonk-Flash-422B-A24B-Preview
     url: https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview
+- id: 2026-12-18-anthropic-rattle
+  date: '2026-12-18'
+  tracks:
+  - llm
+  category: infra
+  tier: B
+  title: Anthropic 发布 Rattle 语言项目
+  orgs:
+  - anthropic
+  models: []
+  summary: Anthropic 在 GitHub 发布 Rattle 语言仓库，项目登上 Hacker News 热榜，获 811 分、466 条评论。
+  commentary: 模型厂商正把竞争延伸至编程语言与开发者工具层；Rattle 的定位、开放许可与生态影响仍待更多公开信息。
+  sources:
+  - title: Anthropic's Rattle Language (GitHub)
+    url: https://github.com/anthropics/rattle
+  - title: Anthropic's Rattle Language (Hacker News)
+    url: https://news.ycombinator.com/item?id=50953345

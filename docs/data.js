@@ -15,9 +15,9 @@ window.MODEL_EPOCH_DATA = {
     "counts": {
       "epochs": 6,
       "orgs": 31,
-      "models": 119,
-      "events": 159,
-      "llm_events": 130,
+      "models": 120,
+      "events": 160,
+      "llm_events": 131,
       "beyond_events": 41,
       "sunset_models": 16
     }
@@ -3424,6 +3424,29 @@ window.MODEL_EPOCH_DATA = {
         {
           "title": "Introducing Gemini Helium",
           "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/"
+        }
+      ],
+      "lifespan_days": null,
+      "sort_date": "2026-12-18"
+    },
+    {
+      "id": "nvidia/nemotron-labs-cascade-3-30b-a3b",
+      "name": "Nemotron-Labs-Cascade-3-30B-A3B",
+      "org": "nvidia",
+      "family": "Nemotron",
+      "track": "llm",
+      "modality": "text",
+      "openness": "open-weights",
+      "status": "active",
+      "lifecycle": {
+        "released": "2026-12-18"
+      },
+      "highlights": "NVIDIA 推出的 Nemotron-Labs-Cascade-3-30B-A3B 稀疏 MoE 开源权重文本模型，12 月 18 日 Hugging Face likes 达 564。",
+      "commentary": "年末开源热潮中，小激活参数 MoE 继续获得社区高关注；其长期价值仍取决于基准表现、许可证与生态采用。",
+      "sources": [
+        {
+          "title": "Hugging Face: nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
+          "url": "https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B"
         }
       ],
       "lifespan_days": null,
@@ -7591,6 +7614,34 @@ window.MODEL_EPOCH_DATA = {
       "sort_date": "2026-12-18"
     },
     {
+      "id": "2026-12-18-anthropic-rattle",
+      "date": "2026-12-18",
+      "tracks": [
+        "llm"
+      ],
+      "category": "infra",
+      "tier": "B",
+      "title": "Anthropic 发布 Rattle 语言项目",
+      "orgs": [
+        "anthropic"
+      ],
+      "models": [],
+      "summary": "Anthropic 在 GitHub 发布 Rattle 语言仓库，项目登上 Hacker News 热榜，获 811 分、466 条评论。",
+      "commentary": "模型厂商正把竞争延伸至编程语言与开发者工具层；Rattle 的定位、开放许可与生态影响仍待更多公开信息。",
+      "sources": [
+        {
+          "title": "Anthropic's Rattle Language (GitHub)",
+          "url": "https://github.com/anthropics/rattle"
+        },
+        {
+          "title": "Anthropic's Rattle Language (Hacker News)",
+          "url": "https://news.ycombinator.com/item?id=50953345"
+        }
+      ],
+      "epoch_id": "epoch-5",
+      "sort_date": "2026-12-18"
+    },
+    {
       "id": "2026-12-18-eff-google-ai-search-toggle",
       "date": "2026-12-18",
       "tracks": [
@@ -9363,51 +9414,62 @@ window.MODEL_EPOCH_DATA = {
         "title": "Mistral releases NemoChonk Flash 422B-A24B Preview",
         "summary": "Mistral published NemoChonk Flash 422B-A24B Preview open weights on Hugging Face, an image-text-to-text model that drew nearly 700 likes within two days.",
         "commentary": "A sparse MoE pushing open weights to the 422B scale, continuing the European lab's differentiated open-model strategy; benchmark validation awaits its full release."
+      },
+      "nvidia/nemotron-labs-cascade-3-30b-a3b": {
+        "name": "Nemotron-Labs-Cascade-3-30B-A3B",
+        "highlights": "NVIDIA's Nemotron-Labs-Cascade-3-30B-A3B sparse MoE open-weights text model reached 564 Hugging Face likes on December 18.",
+        "commentary": "In the year-end open-source wave, small-active-parameter MoE models continue to attract strong community interest; long-term value will depend on benchmark performance, licensing, and ecosystem adoption."
+      },
+      "2026-12-18-anthropic-rattle": {
+        "title": "Anthropic launches Rattle language project",
+        "summary": "Anthropic published the Rattle language repository on GitHub; the project reached Hacker News with 811 points and 466 comments.",
+        "commentary": "Model vendors are extending competition into programming languages and developer tooling; Rattle's positioning, open license, and ecosystem impact await further public information."
       }
     }
   },
   "radar": {
-    "date": "2026-12-20",
-    "headline": "Mistral 422B 开源预览登顶 HF，多模态生成成竞争焦点",
+    "date": "2026-12-21",
+    "headline": "开源 MoE 热度领跑年末，Anthropic 社区争议升温",
     "signals": [
       {
-        "title": "NemoChonk Flash 预览登顶 HF",
-        "insight": "Mistral 在 HF 发布 NemoChonk Flash 422B-A24B 预览版，上线两日获约 700 likes，显示社区对开源大 MoE 的高度关注。",
+        "title": "NemoChonk 预览领跑 HF",
+        "insight": "Mistral 422B-A24B 预览版在 HF 获 769 likes，本周开源权重热度第一；大参数稀疏 MoE 仍受关注。",
         "url": "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview"
       },
       {
-        "title": "GPT-6.3 Astra 视频与 3D 引热议",
-        "insight": "开发者实测 GPT-6.3 Astra 在视频创作与 3D 建模上表现突出，HN 讨论近千分，反映通用模型向多模态创作延伸。",
+        "title": "Nemotron 30B 获关注",
+        "insight": "Nemotron Cascade 30B 两日获 564 likes，开源小激活 MoE 热度再起；基准与许可仍待验证。",
+        "url": "https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B"
+      },
+      {
+        "title": "Anthropic 社区争议升温",
+        "insight": "Anthropic 因 API 定价、网页抓取与科研自由争议遭开发者集中批评，多帖占据 HN 热榜，最高 2898 分。",
+        "url": "https://news.ycombinator.com/item?id=50965083"
+      },
+      {
+        "title": "GPT-6.3 Astra 创作受赞",
+        "insight": "Simon Willison 称 GPT-6.3 Astra 视频与 3D 能力突出，帖文获 951 分；多模态创作竞争升温。",
         "url": "https://simonwillison.net/2026/Dec/13/astra-is-a-beast/"
       },
       {
-        "title": "Anthropic Rattle 项目引关注",
-        "insight": "Anthropic 上线 GitHub 项目 Rattle，获 800+ 讨论分，显示头部实验室正把影响力延伸到开发语言与工具链层。",
-        "url": "https://github.com/anthropics/rattle"
-      },
-      {
-        "title": "Meta Muse Glimmer 1.5 更新",
-        "insight": "Meta 推出 Muse Glimmer 1.5，HN 热度 750+，开源系继续小步迭代，但属版本更新而非能力范式变化。",
-        "url": "https://dev.meta.ai/models/muse-glimmer"
-      },
-      {
-        "title": "谷歌推生物医学 EmbeddingGemma",
-        "insight": "Google 发布面向生物医学的 EmbeddingGemma，把 Gemma 嵌入模型扩展到专业科研检索场景。",
+        "title": "Google 生物医学嵌入模型发布",
+        "insight": "Google 发布 EmbeddingGemma 生物医学版，面向专业检索与科研；通用嵌入模型加速向垂直领域下沉。",
         "url": "https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/"
       }
     ],
     "stats": {
       "openrouter": 0,
-      "huggingface": 5,
+      "huggingface": 6,
       "rss": 18,
-      "hackernews": 8
+      "hackernews": 10
     },
-    "added_models": 0,
+    "added_models": 1,
     "added_events": 1,
     "updated_entities": 0,
     "reviewed_keys": [
       "hf:mistralai/NemoChonk-Flash-422B-A24B-Preview",
       "hf:nvidia/Nemotron-Labs-Cascade-3-30B-A3B",
+      "hf:GeneralReasoning/Relic-Y2K-20B-Chat",
       "hf:google/gmr-v4",
       "hf:google/gnm-v4",
       "hf:google/glr-v4",
@@ -9427,16 +9489,19 @@ window.MODEL_EPOCH_DATA = {
       "rss:https://huggingface.co/blog/ibm-granite/granite-switch-4-1-2",
       "rss:https://huggingface.co/blog/mapping-evaluation-ecosystem",
       "rss:https://huggingface.co/blog/smolswarm",
-      "rss:https://techcrunch.com/2026/12/17/pocket-says-it-has-sold-600k-devices-as-it-preps-to-launch-an-agent-for-work-automation",
       "rss:https://openai.com/business/customer-stories/deutsche-telekom-iaw",
+      "rss:https://openai.com/business/customer-stories/brex-daybreak-security-reviews",
       "hn:https://news.ycombinator.com/item?id=50965083",
       "hn:https://news.ycombinator.com/item?id=50927814",
       "hn:https://news.ycombinator.com/item?id=50888574",
-      "hn:https://news.ycombinator.com/item?id=50899404",
-      "hn:https://news.ycombinator.com/item?id=50971112",
-      "hn:https://news.ycombinator.com/item?id=50953345",
       "hn:https://news.ycombinator.com/item?id=50976255",
+      "hn:https://news.ycombinator.com/item?id=50983207",
+      "hn:https://news.ycombinator.com/item?id=50971112",
+      "hn:https://news.ycombinator.com/item?id=50899404",
+      "hn:https://news.ycombinator.com/item?id=50953345",
+      "hn:https://news.ycombinator.com/item?id=50980867",
       "hn:https://news.ycombinator.com/item?id=50957517",
+      "rss:https://techcrunch.com/2026/12/17/pocket-says-it-has-sold-600k-devices-as-it-preps-to-launch-an-agent-for-work-automation",
       "hf:LoyalAI/loyal-6gb",
       "rss:https://openai.com/index/human-oversight-of-ai-research",
       "rss:https://openai.com/index/faster-inference-with-etched",
@@ -9454,7 +9519,6 @@ window.MODEL_EPOCH_DATA = {
       "or:google/gemini-helium",
       "hf:fishaudio/realtime1-mini-thinker",
       "rss:https://openai.com/index/introducing-gpt-live-1-2",
-      "rss:https://openai.com/business/customer-stories/brex-daybreak-security-reviews",
       "rss:https://huggingface.co/blog/huggingface/hugging-face-memo-series-security",
       "rss:https://huggingface.co/blog/tokenizers-v1-release",
       "hn:https://news.ycombinator.com/item?id=50869724",
@@ -9477,7 +9541,7 @@ window.MODEL_EPOCH_DATA = {
       "rss:https://huggingface.co/blog/nvidia/nvidia-kumo-labs-tabular-language-prediction-model",
       "rss:https://huggingface.co/blog/MultiverseComputingCAI/ash-on-a-real-robot-arm"
     ],
-    "report_url": "https://github.com/D2spacit0/ModelEpoch/blob/main/data/radar/2026-12-20.md"
+    "report_url": "https://github.com/D2spacit0/ModelEpoch/blob/main/data/radar/2026-12-21.md"
   },
   "benchmarks": {
     "meta": {
