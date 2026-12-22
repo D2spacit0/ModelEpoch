@@ -1801,6 +1801,61 @@
     const paretoPoints = paretoVisible.map((m) => `${xOf(m.cost).toFixed(1)},${yOf(m.score).toFixed(1)}`).join(" ");
 
     const isLight = document.documentElement.getAttribute("data-theme") === "light";
+    // 8 方位包围盒自动防碰撞排版（帕累托前沿优先 → 高分优先，彻底消灭任何标签重叠）
+    const occupied = filtered.map((m) => {
+      const cx = xOf(m.cost);
+      const cy = yOf(m.score);
+      return { x1: cx - 7, y1: cy - 7, x2: cx + 7, y2: cy + 7 };
+    });
+
+    const estTextW = (txt) => {
+      let w = 0;
+      for (const ch of txt) w += /[\u4e00-\u9fff]/.test(ch) ? 10.5 : 6.1;
+      return w + 6;
+    };
+    const overlaps = (box) =>
+      occupied.some((o) => box.x1 < o.x2 && box.x2 > o.x1 && box.y1 < o.y2 && box.y2 > o.y1);
+
+    const orderedIdx = filtered
+      .map((m, idx) => ({ idx, isPareto: paretoNames.has(m.name), score: m.score }))
+      .sort((a, b) => Number(b.isPareto) - Number(a.isPareto) || b.score - a.score);
+
+    const labelPlacements = new Map();
+    for (const item of orderedIdx) {
+      const m = filtered[item.idx];
+      const cx = xOf(m.cost);
+      const cy = yOf(m.score);
+      const tw = estTextW(m.name);
+      const th = 13.5;
+
+      const candidates = [
+        { lx: cx + 9, ly: cy + 0.5, anchor: "start", x1: cx + 8, x2: cx + 8 + tw, y1: cy - th / 2, y2: cy + th / 2 },
+        { lx: cx - 9, ly: cy + 0.5, anchor: "end", x1: cx - 8 - tw, x2: cx - 8, y1: cy - th / 2, y2: cy + th / 2 },
+        { lx: cx + 7, ly: cy - 11, anchor: "start", x1: cx + 6, x2: cx + 6 + tw, y1: cy - 11 - th / 2, y2: cy - 11 + th / 2 },
+        { lx: cx - 7, ly: cy - 11, anchor: "end", x1: cx - 6 - tw, x2: cx - 6, y1: cy - 11 - th / 2, y2: cy - 11 + th / 2 },
+        { lx: cx + 7, ly: cy + 12, anchor: "start", x1: cx + 6, x2: cx + 6 + tw, y1: cy + 12 - th / 2, y2: cy + 12 + th / 2 },
+        { lx: cx - 7, ly: cy + 12, anchor: "end", x1: cx - 6 - tw, x2: cx - 6, y1: cy + 12 - th / 2, y2: cy + 12 + th / 2 },
+        { lx: cx, ly: cy - 13, anchor: "middle", x1: cx - tw / 2, x2: cx + tw / 2, y1: cy - 13 - th / 2, y2: cy - 13 + th / 2 },
+        { lx: cx, ly: cy + 15, anchor: "middle", x1: cx - tw / 2, x2: cx + tw / 2, y1: cy + 15 - th / 2, y2: cy + 15 + th / 2 },
+      ];
+
+      let chosen = null;
+      for (const c of candidates) {
+        if (c.x1 < padL + 2 || c.x2 > W - padR - 2 || c.y1 < padT + 1 || c.y2 > H - padB - 2) continue;
+        if (!overlaps(c)) {
+          chosen = c;
+          break;
+        }
+      }
+      if (!chosen && item.isPareto) {
+        chosen = candidates.find((c) => c.x1 >= padL && c.x2 <= W - padR && c.y1 >= padT && c.y2 <= H - padB) || candidates[0];
+      }
+      if (chosen) {
+        occupied.push({ x1: chosen.x1 - 2, y1: chosen.y1 - 1, x2: chosen.x2 + 2, y2: chosen.y2 + 1 });
+        labelPlacements.set(item.idx, chosen);
+      }
+    }
+
     const nodesSvg = filtered
       .map((m, idx) => {
         const cx = xOf(m.cost);
@@ -1810,19 +1865,7 @@
         if (m.org === "openai" && isLight) fill = "#18181b";
         const r = isPareto ? 6.2 : 5.2;
 
-        const pos = m.label_pos || "right";
-        let lx = cx + 9;
-        let ly = cy + 0.5;
-        let anchor = "start";
-        if (pos === "left") { lx = cx - 9; anchor = "end"; }
-        else if (pos === "left-top") { lx = cx - 8; ly = cy - 9; anchor = "end"; }
-        else if (pos === "left-bottom") { lx = cx - 8; ly = cy + 12; anchor = "end"; }
-        else if (pos === "right-top") { lx = cx + 8; ly = cy - 9; anchor = "start"; }
-        else if (pos === "right-bottom") { lx = cx + 8; ly = cy + 12; anchor = "start"; }
-        else if (pos === "bottom") { lx = cx; ly = cy + 16; anchor = "middle"; }
-        else if (pos === "top") { lx = cx; ly = cy - 12; anchor = "middle"; }
-        if (lx > W - padR - 18 && anchor === "start") { lx = cx - 9; anchor = "end"; }
-
+        const lp = labelPlacements.get(idx);
         const hasModel = m.model_id && MODELS_MAP[m.model_id];
         const liveStatus = (hasModel ? MODELS_MAP[m.model_id].status : m.status) || "active";
         return `
@@ -1837,7 +1880,7 @@
              ${hasModel ? `data-open-model="${escapeHtml(m.model_id)}"` : ""}>
             ${isPareto ? `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${(r + 4.5).toFixed(1)}" fill="${fill}" opacity="0.18" class="bench-halo" />` : ""}
             <circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${r}" fill="${fill}" class="bench-dot" />
-            <text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="${anchor}" dominant-baseline="middle" class="bench-label ${isPareto ? "is-pareto" : ""}">${escapeHtml(m.name)}</text>
+            ${lp ? `<text x="${lp.lx.toFixed(1)}" y="${lp.ly.toFixed(1)}" text-anchor="${lp.anchor}" dominant-baseline="middle" class="bench-label ${isPareto ? "is-pareto" : ""}">${escapeHtml(m.name)}</text>` : ""}
           </g>
         `;
       })

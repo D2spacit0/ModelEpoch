@@ -1114,83 +1114,211 @@ def archive_radar_report(
     return md_path
 
 
+def match_archive_model_id(name: str, org_id: str, archive_models: list[dict[str, Any]]) -> str | None:
+    """将排行榜模型名匹配到仓库已收录的 model.id，便于前端点击节点直达详情抽屉。"""
+    clean = re.sub(r"\s*\([^)]*\)\s*", " ", name).strip()
+    norm = normalize_token(clean)
+    if not norm:
+        return None
+    # 针对家族合一录入的常见特例映射
+    alias_rules = [
+        ("claudeopus56", "anthropic/claude-5-6"),
+        ("claudesonnet56", "anthropic/claude-5-6"),
+        ("claudeopus55", "anthropic/claude-5-5"),
+        ("claudesonnet55", "anthropic/claude-5-5"),
+        ("claudehaiku55", "anthropic/claude-5-5"),
+        ("gpt62sol", "openai/gpt-6.2"),
+        ("gpt61terra", "openai/gpt-6.1"),
+        ("gpt6luna", "openai/gpt-6-astra"),
+        ("mistral5flash", "mistral/mistral-5"),
+        ("mistral5nano", "mistral/mistral-5"),
+        ("kimik31pro", "moonshot/kimi-k3"),
+        ("nemotron35supervl", "nvidia/nemotron-3-5-vl"),
+        ("inkling2small", "thinking-machines/inkling"),
+    ]
+    archive_ids = {m["id"] for m in archive_models}
+    for prefix, target_id in alias_rules:
+        if norm.startswith(prefix) and target_id in archive_ids:
+            return target_id
+
+    best_id: str | None = None
+    best_score = 0
+    for m in archive_models:
+        if org_id != "oss-community" and m.get("org") != org_id:
+            continue
+        slug_norm = normalize_token(m["id"].split("/")[-1])
+        name_norm = normalize_token(m.get("name", ""))
+        for cand in (slug_norm, name_norm):
+            if not cand or len(cand) < 4:
+                continue
+            if cand == norm:
+                return m["id"]
+            if cand in norm or norm in cand:
+                sc = min(len(cand), len(norm))
+                if sc > best_score and sc >= 6:
+                    best_score = sc
+                    best_id = m["id"]
+    return best_id
+
+
 def sync_artificial_analysis_benchmarks() -> bool:
-    """若配置了 AA_API_KEY，自动从 Artificial Analysis v2 API 拉取最新智能指数与成本快照。"""
-    aa_key = os.environ.get("AA_API_KEY", "").strip()
-    if not aa_key:
-        return False
-
-    req = urllib.request.Request(
-        "https://artificialanalysis.ai/api/v2/data/llms/models",
-        headers={"x-api-key": aa_key, "Authorization": f"Bearer {aa_key}", "User-Agent": HEADERS["User-Agent"]},
-    )
-    try:
-        with urllib.request.urlopen(req, timeout=25) as resp:
-            payload = json.loads(resp.read().decode("utf-8"))
-    except Exception as exc:
-        print(f"[WARN] Artificial Analysis 跑分同步跳过: {mask_secret(str(exc), aa_key)}", file=sys.stderr)
-        return False
-
-    raw_models = payload.get("data") if isinstance(payload, dict) else payload
-    if not isinstance(raw_models, list) or not raw_models:
-        return False
-
+    """自动同步 Artificial Analysis 智能指数 vs 单任务成本帕累托前沿快照（支持 AA_API_KEY 或免 Key 公开实时榜）。"""
     creator_map = {
         "openai": "openai", "anthropic": "anthropic", "google": "google-deepmind",
         "deepseek": "deepseek", "alibaba": "alibaba-qwen", "qwen": "alibaba-qwen",
-        "moonshot": "moonshot", "zhipu": "zhipu", "z-ai": "zhipu", "minimax": "minimax",
-        "meta": "meta", "xai": "xai", "mistral": "mistral", "amazon": "amazon",
-        "nvidia": "nvidia", "tencent": "tencent", "thinking": "thinking-machines",
+        "moonshot": "moonshot", "kimi": "moonshot", "zhipu": "zhipu", "z.ai": "zhipu",
+        "z-ai": "zhipu", "minimax": "minimax", "meta": "meta", "xai": "xai",
+        "spacexai": "xai", "mistral": "mistral", "amazon": "amazon", "nvidia": "nvidia",
+        "tencent": "tencent", "baidu": "baidu", "stepfun": "stepfun",
+        "thinking": "thinking-machines",
     }
 
-    parsed: list[dict[str, Any]] = []
-    for item in raw_models:
-        if not isinstance(item, dict):
-            continue
-        evals = item.get("evaluations") or {}
-        pricing = item.get("pricing") or {}
-        score = evals.get("artificial_analysis_intelligence_index") or item.get("intelligence_index")
-        cost = pricing.get("price_1m_blended_3_to_1") or pricing.get("blended_price")
-        if not isinstance(score, (int, float)) or not isinstance(cost, (int, float)) or score <= 0 or cost <= 0:
-            continue
-        creator = item.get("model_creator") or {}
-        c_name = str(creator.get("name") or creator.get("slug") or "Other").strip()
+    def map_org(c_name: str) -> str:
         c_low = c_name.lower()
-        org_id = next((v for k, v in creator_map.items() if k in c_low), "oss-community")
-        parsed.append({
-            "name": str(item.get("name") or item.get("slug") or "").strip(),
-            "org": org_id,
-            "org_label": c_name,
-            "score": round(float(score), 1),
-            "cost": round(float(cost), 3),
-            "openness": "open-weights" if item.get("is_open_weights") else "closed",
-        })
+        return next((v for k, v in creator_map.items() if k in c_low), "oss-community")
+
+    parsed: list[dict[str, Any]] = []
+    metric_x = "单任务成本（美元，对数刻度）"
+    metric_x_en = "Cost per Task (USD, Log Scale)"
+
+    # 1. 优先尝试公开实时排行榜（含精确 intelligenceIndexCostPerTask，与官网帕累托图完全同源）
+    try:
+        pub_req = urllib.request.Request(
+            "https://artificialanalysis.ai/leaderboards/models",
+            headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"},
+        )
+        with urllib.request.urlopen(pub_req, timeout=25) as resp:
+            html = resp.read().decode("utf-8", errors="ignore")
+        chunks = [
+            json.loads('"' + m.group(1) + '"')
+            for m in re.finditer(r'self\.__next_f\.push\(\[1,"((?:\\.|[^"\\])*)"\]\)', html)
+        ]
+        full = "".join(chunks)
+        idx = full.find("intelligenceIndexCostPerTask")
+        if idx != -1:
+            arr_start = full.rfind('[{"id":', 0, idx)
+            if arr_start != -1:
+                arr, _ = json.JSONDecoder().raw_decode(full, arr_start)
+                best_by_rel: dict[str, dict[str, Any]] = {}
+                for item in arr:
+                    if not isinstance(item, dict) or item.get("deprecated"):
+                        continue
+                    score = item.get("intelligenceIndex")
+                    cost = item.get("intelligenceIndexCostPerTask")
+                    if not isinstance(score, (int, float)) or not isinstance(cost, (int, float)) or score <= 0 or cost <= 0:
+                        continue
+                    rel_slug = (item.get("release") or {}).get("slug") or item.get("shortName") or item.get("name")
+                    if rel_slug not in best_by_rel or score > best_by_rel[rel_slug]["intelligenceIndex"]:
+                        best_by_rel[rel_slug] = item
+                for item in best_by_rel.values():
+                    c_name = str(item.get("modelCreatorName") or "Other").strip()
+                    parsed.append({
+                        "name": str(item.get("shortName") or item.get("name") or "").strip(),
+                        "org": map_org(c_name),
+                        "org_label": c_name,
+                        "score": round(float(item["intelligenceIndex"]), 1),
+                        "cost": round(float(item["intelligenceIndexCostPerTask"]), 3),
+                        "openness": "open-weights" if item.get("isOpenWeights") else "closed",
+                    })
+    except Exception as exc:
+        print(f"[WARN] Artificial Analysis 公开榜抓取跳过: {exc}", file=sys.stderr)
+
+    # 2. 若公开榜解析失败且配置了 AA_API_KEY，回退到官方 v2 API
+    aa_key = os.environ.get("AA_API_KEY", "").strip()
+    if len(parsed) < 8 and aa_key:
+        req = urllib.request.Request(
+            "https://artificialanalysis.ai/api/v2/data/llms/models",
+            headers={"x-api-key": aa_key, "Authorization": f"Bearer {aa_key}", "User-Agent": HEADERS["User-Agent"]},
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=25) as resp:
+                payload = json.loads(resp.read().decode("utf-8"))
+            raw_models = payload.get("data") if isinstance(payload, dict) else payload
+            if isinstance(raw_models, list):
+                metric_x = "混合调用成本（美元/百万 Token，对数刻度）"
+                metric_x_en = "Blended Price (USD / 1M Tokens, Log Scale)"
+                for item in raw_models:
+                    if not isinstance(item, dict):
+                        continue
+                    evals = item.get("evaluations") or {}
+                    pricing = item.get("pricing") or {}
+                    score = evals.get("artificial_analysis_intelligence_index") or item.get("intelligence_index")
+                    cost = pricing.get("price_1m_blended_3_to_1") or pricing.get("blended_price")
+                    if not isinstance(score, (int, float)) or not isinstance(cost, (int, float)) or score <= 0 or cost <= 0:
+                        continue
+                    creator = item.get("model_creator") or {}
+                    c_name = str(creator.get("name") or creator.get("slug") or "Other").strip()
+                    parsed.append({
+                        "name": str(item.get("name") or item.get("slug") or "").strip(),
+                        "org": map_org(c_name),
+                        "org_label": c_name,
+                        "score": round(float(score), 1),
+                        "cost": round(float(cost), 3),
+                        "openness": "open-weights" if item.get("is_open_weights") else "closed",
+                    })
+        except Exception as exc:
+            print(f"[WARN] Artificial Analysis API 同步跳过: {mask_secret(str(exc), aa_key)}", file=sys.stderr)
 
     if len(parsed) < 8:
         return False
 
+    # 保留所有帕累托前沿模型 + 高分前 28 款（合计约 28~30 款，画面精致不拥挤）
+    by_cost = sorted(parsed, key=lambda x: (x["cost"], -x["score"]))
+    pareto_names: set[str] = set()
+    best_s = -1.0
+    for m in by_cost:
+        if m["score"] > best_s:
+            pareto_names.add(m["name"])
+            best_s = m["score"]
+
     parsed.sort(key=lambda x: x["score"], reverse=True)
-    top_items = parsed[:30]
+    selected: list[dict[str, Any]] = []
+    seen_names: set[str] = set()
+    for m in parsed:
+        if len(selected) < 28 or m["name"] in pareto_names:
+            if m["name"] not in seen_names:
+                selected.append(m)
+                seen_names.add(m["name"])
+    selected.sort(key=lambda x: x["score"], reverse=True)
+
+    # 自动匹配仓库已有 model_id，确保前端节点点击直达详情抽屉
+    archive_models: list[dict[str, Any]] = []
+    for mf in sorted((DATA_DIR / "models").glob("*.yaml")):
+        for m in (yaml.safe_load(mf.read_text(encoding="utf-8")) or []):
+            if isinstance(m, dict) and m.get("id"):
+                archive_models.append(m)
+    for m in selected:
+        mid = match_archive_model_id(m["name"], m["org"], archive_models)
+        if mid:
+            m["model_id"] = mid
+
     bench_dir = DATA_DIR / "benchmarks"
     bench_dir.mkdir(parents=True, exist_ok=True)
+    bench_path = bench_dir / "frontier-scores.yaml"
+    if bench_path.exists():
+        old_data = yaml.safe_load(bench_path.read_text(encoding="utf-8")) or {}
+        if old_data.get("models") == selected:
+            print("[INFO] Artificial Analysis 跑分与本地一致，无需改写")
+            return False
+
     out = {
         "meta": {
             "source": "Artificial Analysis",
             "source_url": "https://artificialanalysis.ai/leaderboards/models",
             "updated": dt.date.today().isoformat(),
             "metric_y": "Artificial Analysis Intelligence Index",
-            "metric_x": "混合调用成本（美元/百万 Token，对数刻度）",
-            "metric_x_en": "Blended Price (USD / 1M Tokens, Log Scale)",
+            "metric_x": metric_x,
+            "metric_x_en": metric_x_en,
             "sweet_spot": {"min_score": 35, "max_cost": 1.8},
         },
-        "models": top_items,
+        "models": selected,
     }
-    (bench_dir / "frontier-scores.yaml").write_text(
-        "# Auto-synced from Artificial Analysis API v2\n\n"
+    bench_path.write_text(
+        "# Auto-synced from Artificial Analysis Leaderboard\n\n"
         + yaml.safe_dump(out, allow_unicode=True, sort_keys=False),
         encoding="utf-8",
     )
-    print(f"[OK] 已从 Artificial Analysis 同步 {len(top_items)} 款前沿模型跑分")
+    print(f"[OK] 已从 Artificial Analysis 同步 {len(selected)} 款前沿模型最新跑分")
     return True
 
 
