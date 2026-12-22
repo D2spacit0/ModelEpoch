@@ -86,6 +86,13 @@ models:
   cost: 4.594
   openness: open-weights
   model_id: moonshot/kimi-k3
+- name: Kimi K3.2 Flash
+  org: moonshot
+  org_label: Kimi
+  score: 42.9
+  cost: 1.542
+  openness: closed
+  model_id: moonshot/kimi-k3
 - name: MiniMax-M4 (max)
   org: minimax
   org_label: MiniMax
@@ -118,7 +125,7 @@ models:
   org: oss-community
   org_label: Subquadratic
   score: 37.4
-  cost: 0.907
+  cost: 0.89
   openness: closed
 - name: GLM-5.4 (max)
   org: zhipu
@@ -193,13 +200,6 @@ models:
   cost: 1.293
   openness: open-weights
   model_id: baidu/ernie-5-5
-- name: Inkling 2 Small
-  org: thinking-machines
-  org_label: Thinking Machines
-  score: 27.8
-  cost: 1.373
-  openness: open-weights
-  model_id: thinking-machines/inkling
 - name: Tencent Hy4 Flash
   org: tencent
   org_label: Tencent

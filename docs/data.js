@@ -7,7 +7,7 @@ window.MODEL_EPOCH_DATA = {
       "zh-CN",
       "en"
     ],
-    "latest_date": "2026-12-21",
+    "latest_date": "2026-12-22",
     "latest_ym": "2026-12",
     "build_date": "2026-12-22",
     "min_year": 2017,
@@ -15,9 +15,9 @@ window.MODEL_EPOCH_DATA = {
     "counts": {
       "epochs": 6,
       "orgs": 31,
-      "models": 124,
-      "events": 174,
-      "llm_events": 143,
+      "models": 125,
+      "events": 177,
+      "llm_events": 146,
       "beyond_events": 43,
       "sunset_models": 16
     }
@@ -3433,6 +3433,29 @@ window.MODEL_EPOCH_DATA = {
         {
           "title": "Mistral 5 Nano and Flash",
           "url": "https://mistral.ai/news/mistral-5/"
+        }
+      ],
+      "lifespan_days": null,
+      "sort_date": "2026-12-17"
+    },
+    {
+      "id": "oss-community/relic-y2k-20b-chat",
+      "name": "Relic-Y2K-20B-Chat",
+      "org": "oss-community",
+      "family": "Relic-Y2K",
+      "track": "llm",
+      "modality": "text",
+      "openness": "open-weights",
+      "status": "active",
+      "lifecycle": {
+        "released": "2026-12-17"
+      },
+      "highlights": "开源社区 20B 文本对话模型，2026-12-17 登上 Hugging Face 趋势榜，获 405 likes。",
+      "commentary": "在实验室巨头之外，社区 20B 级开源权重仍能以热度跨过 400 likes 门槛，印证开源生态的长尾活力。",
+      "sources": [
+        {
+          "title": "GeneralReasoning/Relic-Y2K-20B-Chat",
+          "url": "https://huggingface.co/GeneralReasoning/Relic-Y2K-20B-Chat"
         }
       ],
       "lifespan_days": null,
@@ -7759,6 +7782,32 @@ window.MODEL_EPOCH_DATA = {
       "sort_date": "2026-12-17"
     },
     {
+      "id": "2026-12-17-relic-y2k-20b",
+      "date": "2026-12-17",
+      "tracks": [
+        "llm"
+      ],
+      "category": "model",
+      "tier": "B",
+      "title": "Relic-Y2K-20B 社区模型登 HF 趋势榜",
+      "orgs": [
+        "oss-community"
+      ],
+      "models": [
+        "oss-community/relic-y2k-20b-chat"
+      ],
+      "summary": "社区发布的 Relic-Y2K-20B-Chat（20B 文本对话模型）在 Hugging Face 获 405 likes 并进入趋势榜，是本周少数达到热度门槛的非衍生开源权重模型。",
+      "commentary": "以可见的社区热度而非实验室背书进入视野，说明开源模型的长尾供给仍在持续产出值得记录的节点。",
+      "sources": [
+        {
+          "title": "GeneralReasoning/Relic-Y2K-20B-Chat",
+          "url": "https://huggingface.co/GeneralReasoning/Relic-Y2K-20B-Chat"
+        }
+      ],
+      "epoch_id": "epoch-5",
+      "sort_date": "2026-12-17"
+    },
+    {
       "id": "2026-12-18-gemini-helium-release",
       "date": "2026-12-18",
       "tracks": [
@@ -8261,6 +8310,58 @@ window.MODEL_EPOCH_DATA = {
       ],
       "epoch_id": "epoch-5",
       "sort_date": "2026-12-21"
+    },
+    {
+      "id": "2026-12-22-mistral-discovery",
+      "date": "2026-12-22",
+      "tracks": [
+        "llm"
+      ],
+      "category": "science",
+      "tier": "A",
+      "title": "Mistral 推出 Discovery 面向科学家",
+      "orgs": [
+        "mistral"
+      ],
+      "models": [],
+      "summary": "Mistral 发布 Discovery，官方以『把前沿 AI 交到科学家手中』为定位，相关讨论在 Hacker News 获得逾千点赞。",
+      "commentary": "在通用模型竞赛之外，Mistral 选择以科研主场景切入，凸显垂直科学需求与前沿模型可及性之间的张力。",
+      "sources": [
+        {
+          "title": "Mistral Discovery: Frontier AI in the hands of scientists",
+          "url": "https://mistral.ai/news/mistral-discovery/"
+        },
+        {
+          "title": "Hacker News discussion",
+          "url": "https://news.ycombinator.com/item?id=51008586"
+        }
+      ],
+      "epoch_id": "epoch-5",
+      "sort_date": "2026-12-22"
+    },
+    {
+      "id": "2026-12-22-openai-safety-cases",
+      "date": "2026-12-22",
+      "tracks": [
+        "llm"
+      ],
+      "category": "society",
+      "tier": "B",
+      "title": "OpenAI 更新安全案例评估方法",
+      "orgs": [
+        "openai"
+      ],
+      "models": [],
+      "summary": "OpenAI 公开其安全案例（safety cases）方法：团队在启动或暂停训练运行前评估对齐、围栏与监控，说明训练前的风险决策流程。",
+      "commentary": "安全案例从论文概念走向工程流程公开，标志前沿实验室开始把『可论证的安全』制度化，而非仅靠事后评测。",
+      "sources": [
+        {
+          "title": "An update on OpenAI's approach to safety cases",
+          "url": "https://openai.com/index/openai-safety-cases-update"
+        }
+      ],
+      "epoch_id": "epoch-5",
+      "sort_date": "2026-12-22"
     }
   ],
   "locales": {
@@ -10039,67 +10140,87 @@ window.MODEL_EPOCH_DATA = {
             "url": "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview"
           }
         ]
+      },
+      "oss-community/relic-y2k-20b-chat": {
+        "name": "Relic-Y2K-20B-Chat",
+        "highlights": "A 20B text-generation chat model from the open-source community; reached 405 likes on Hugging Face and entered the trending list on 2026-12-17.",
+        "commentary": "Beyond the big labs, community 20B open-weight models can still clear the 400-like threshold on momentum alone, confirming the long-tail vitality of the open ecosystem."
+      },
+      "2026-12-17-relic-y2k-20b": {
+        "title": "Community model Relic-Y2K-20B hits HF trending",
+        "summary": "The community-released Relic-Y2K-20B-Chat, a 20B text chat model, reached 405 likes and entered Hugging Face's trending list, among the few non-derivative open-weight models to clear the popularity bar this week.",
+        "commentary": "Entering the spotlight through visible community momentum rather than lab backing shows the open ecosystem keeps producing nodes worth recording."
+      },
+      "2026-12-22-mistral-discovery": {
+        "title": "Mistral launches Discovery for scientists",
+        "summary": "Mistral released Discovery, officially positioned as putting frontier AI in the hands of scientists; the announcement drew over a thousand upvotes on Hacker News.",
+        "commentary": "Beyond the general-purpose race, Mistral is targeting scientific workflows as its main scenario, highlighting the tension between domain needs and frontier access."
+      },
+      "2026-12-22-openai-safety-cases": {
+        "title": "OpenAI updates its safety-case approach",
+        "summary": "OpenAI detailed its safety-case methodology: teams assess alignment, containment, and monitoring before starting or pausing a training run.",
+        "commentary": "Safety cases are moving from paper concept to published engineering process, as frontier labs institutionally require demonstrable safety rather than post-hoc evaluation alone."
       }
     }
   },
   "radar": {
     "date": "2026-12-22",
-    "headline": "Claude 5.6 双档上线，社区因访问限制争议兴起抵制潮",
+    "headline": "Claude 5.6 同价双档上架，Mistral 向科学家开放前沿 AI",
     "signals": [
       {
-        "title": "Claude 5.6 双档同价上线",
-        "insight": "Anthropic 将 Opus 与 Sonnet 5.6 上架 OpenRouter，均支持 100 万 token 上下文，价格与 5.5 持平，主打高负载编码与长程智能体任务。",
+        "title": "Claude 5.6 双档同价接棒",
+        "insight": "OpenRouter 上架 Claude Sonnet 与 Opus 5.6，均与前代同价接棒，提供 100 万 token 上下文，主打高并发编码与长程智能体任务。",
         "url": "https://openrouter.ai/anthropic/claude-sonnet-5.6"
       },
       {
-        "title": "Anthropic 陷科学自由争议",
-        "insight": "一篇称 Anthropic 威胁科学自由的帖子在 HN 获 2935 分、965 条评论，显示开发者对 Claude 访问与合规分层政策的不满集中爆发。",
-        "url": "https://news.ycombinator.com/item?id=50965083"
+        "title": "Mistral Discovery 面向科学家",
+        "insight": "Mistral 发布 Discovery，主张把前沿 AI 交到科学家手中，Hacker News 讨论超千点，反映科研群体对前沿模型可及性的强烈需求。",
+        "url": "https://mistral.ai/news/mistral-discovery/"
       },
       {
-        "title": "开发者发起屏蔽其流量",
-        "insight": "开源仓库号召在站点层屏蔽 Anthropic 流量，HN 得 1649 分；另有用户称 Claude 须“Defense Access”才肯做 XSS 审计，争议指向权限门槛。",
-        "url": "https://github.com/LEXUGE/robotic"
+        "title": "OpenAI 更新安全案例机制",
+        "insight": "OpenAI 公开其安全案例方法，用其决定是否启动或暂停训练，细化对齐、围栏与监控评估，为前沿训练的风险前置判断提供工程范式。",
+        "url": "https://openai.com/index/openai-safety-cases-update"
       },
       {
-        "title": "NemoChonk Flash 热度 842",
-        "insight": "Mistral 的 NemoChonk-Flash-422B-A24B-Preview 在 Hugging Face 获 842 赞，为本周开源权重模型最高，预览阶段即被社区围睹。",
-        "url": "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview"
+        "title": "开源权重 Relic-Y2K 登榜",
+        "insight": "社区 20B 对话模型 Relic-Y2K 在 Hugging Face 获 405 likes 进入趋势榜，显示中小规模开源权重仍能凭热度进入主流视野。",
+        "url": "https://huggingface.co/GeneralReasoning/Relic-Y2K-20B-Chat"
       },
       {
-        "title": "DeepSeek 价格挤压效应",
-        "insight": "技术博客认为 DeepSeek 低价正挤压 Anthropic 定价与叙事空间，并衍生后者影响监管的猜测，该帖在 HN 获 967 分广泛传播。",
+        "title": "Anthropic 定价争议升温",
+        "insight": "社区围绕 DeepSeek 低价对 Anthropic 的定价压力展开热议，并质疑其监管游说；多篇取消 Claude 订阅的讨论登上 Hacker News 首页。",
         "url": "https://mutable.cc/blog/deepseek-is-crushing-anthropic/"
       }
     ],
     "stats": {
       "openrouter": 2,
-      "huggingface": 6,
+      "huggingface": 5,
       "rss": 18,
       "hackernews": 10
     },
-    "added_models": 0,
-    "added_events": 4,
-    "updated_entities": 1,
+    "added_models": 1,
+    "added_events": 3,
+    "updated_entities": 0,
     "reviewed_keys": [
       "or:anthropic/claude-sonnet-5.6",
       "or:anthropic/claude-opus-5.6",
       "hf:mistralai/NemoChonk-Flash-422B-A24B-Preview",
       "hf:GeneralReasoning/Relic-Y2K-20B-Chat",
-      "hf:DataifyResearch/Minimax-h3_Singularity_V3",
       "hf:google/gmr-v4",
       "hf:google/gnm-v4",
       "hf:google/glr-v4",
+      "rss:https://openai.com/index/chatgpt-financial-services-updates",
+      "rss:https://openai.com/index/openai-safety-cases-update",
       "rss:https://openai.com/index/opening-an-openai-office-in-canada",
       "rss:https://openai.com/index/next-generation-game-development",
       "rss:https://openai.com/business/customer-stories/hebbia-gpt-6-3-astra",
       "rss:https://blog.google/innovation-and-ai/technology/ai/google-ai-tips-2026",
       "rss:https://huggingface.co/blog/LiquidAI/lfm3-dflash2",
       "rss:https://huggingface.co/blog/nvidia/from-prompt-to-action-agentic-control-of-microduck",
-      "rss:https://techcrunch.com/2026/12/21/earendil-releases-pi-roam-an-open-source-agentic-operating-system",
       "rss:https://openai.com/index/how-we-built-intelligent-ui",
-      "rss:https://openai.com/business/customer-stories/abundance-wealth-counselors",
       "rss:https://openai.com/index/market-beyond-your-means",
+      "rss:https://openai.com/business/customer-stories/abundance-wealth-counselors",
       "rss:https://openai.com/business/customer-stories/qodo",
       "rss:https://blog.google/innovation-and-ai/technology/ai/2026-google-year-in-review",
       "rss:https://huggingface.co/blog/qwen4-harness-adapters",
@@ -10107,17 +10228,21 @@ window.MODEL_EPOCH_DATA = {
       "rss:https://openai.com/business/customer-stories/perfectted",
       "rss:https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed",
       "rss:https://blog.google/products-and-platforms/products/search/google-finance-ios-app",
-      "rss:https://blog.google/innovation-and-ai/technology/ai/ai-creativity-artists-lessons-2026",
       "hn:https://news.ycombinator.com/item?id=50965083",
       "hn:https://news.ycombinator.com/item?id=50927814",
+      "hn:https://news.ycombinator.com/item?id=51002983",
+      "hn:https://news.ycombinator.com/item?id=51004044",
+      "hn:https://news.ycombinator.com/item?id=51000839",
+      "hn:https://news.ycombinator.com/item?id=51002896",
+      "hn:https://news.ycombinator.com/item?id=51008586",
+      "hn:https://news.ycombinator.com/item?id=50971112",
+      "hn:https://news.ycombinator.com/item?id=50996047",
+      "hn:https://news.ycombinator.com/item?id=50991352",
+      "hf:DataifyResearch/Minimax-h3_Singularity_V3",
+      "rss:https://techcrunch.com/2026/12/21/earendil-releases-pi-roam-an-open-source-agentic-operating-system",
+      "rss:https://blog.google/innovation-and-ai/technology/ai/ai-creativity-artists-lessons-2026",
       "hn:https://news.ycombinator.com/item?id=50976255",
       "hn:https://news.ycombinator.com/item?id=51002442",
-      "hn:https://news.ycombinator.com/item?id=50971112",
-      "hn:https://news.ycombinator.com/item?id=51000839",
-      "hn:https://news.ycombinator.com/item?id=51002983",
-      "hn:https://news.ycombinator.com/item?id=50991352",
-      "hn:https://news.ycombinator.com/item?id=50996047",
-      "hn:https://news.ycombinator.com/item?id=51004044",
       "hf:naklecha/caramel-2",
       "rss:https://huggingface.co/blog/allenai/molmo3-vllm",
       "hn:https://news.ycombinator.com/item?id=50980867",
@@ -10303,6 +10428,16 @@ window.MODEL_EPOCH_DATA = {
         "status": "active"
       },
       {
+        "name": "Kimi K3.2 Flash",
+        "org": "moonshot",
+        "org_label": "Kimi",
+        "score": 42.9,
+        "cost": 1.542,
+        "openness": "open-weights",
+        "model_id": "moonshot/kimi-k3",
+        "status": "active"
+      },
+      {
         "name": "MiniMax-M4 (max)",
         "org": "minimax",
         "org_label": "MiniMax",
@@ -10347,7 +10482,7 @@ window.MODEL_EPOCH_DATA = {
         "org": "oss-community",
         "org_label": "Subquadratic",
         "score": 37.4,
-        "cost": 0.907,
+        "cost": 0.89,
         "openness": "closed",
         "status": "active"
       },
@@ -10455,16 +10590,6 @@ window.MODEL_EPOCH_DATA = {
         "cost": 1.293,
         "openness": "open-weights",
         "model_id": "baidu/ernie-5-5",
-        "status": "active"
-      },
-      {
-        "name": "Inkling 2 Small",
-        "org": "thinking-machines",
-        "org_label": "Thinking Machines",
-        "score": 27.8,
-        "cost": 1.373,
-        "openness": "open-source",
-        "model_id": "thinking-machines/inkling",
         "status": "active"
       },
       {

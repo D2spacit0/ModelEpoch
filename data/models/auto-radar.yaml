@@ -259,3 +259,18 @@
   sources:
   - title: naklecha/caramel-2
     url: https://huggingface.co/naklecha/caramel-2
+- id: oss-community/relic-y2k-20b-chat
+  name: Relic-Y2K-20B-Chat
+  org: oss-community
+  family: Relic-Y2K
+  track: llm
+  modality: text
+  openness: open-weights
+  status: active
+  lifecycle:
+    released: '2026-12-17'
+  highlights: 开源社区 20B 文本对话模型，2026-12-17 登上 Hugging Face 趋势榜，获 405 likes。
+  commentary: 在实验室巨头之外，社区 20B 级开源权重仍能以热度跨过 400 likes 门槛，印证开源生态的长尾活力。
+  sources:
+  - title: GeneralReasoning/Relic-Y2K-20B-Chat
+    url: https://huggingface.co/GeneralReasoning/Relic-Y2K-20B-Chat

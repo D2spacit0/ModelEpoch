@@ -1225,3 +1225,51 @@
   sources:
   - title: mistralai/NemoChonk-Flash-422B-A24B-Preview
     url: https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview
+- id: 2026-12-17-relic-y2k-20b
+  date: '2026-12-17'
+  tracks:
+  - llm
+  category: model
+  tier: B
+  title: Relic-Y2K-20B 社区模型登 HF 趋势榜
+  orgs:
+  - oss-community
+  models:
+  - oss-community/relic-y2k-20b-chat
+  summary: 社区发布的 Relic-Y2K-20B-Chat（20B 文本对话模型）在 Hugging Face 获 405 likes 并进入趋势榜，是本周少数达到热度门槛的非衍生开源权重模型。
+  commentary: 以可见的社区热度而非实验室背书进入视野，说明开源模型的长尾供给仍在持续产出值得记录的节点。
+  sources:
+  - title: GeneralReasoning/Relic-Y2K-20B-Chat
+    url: https://huggingface.co/GeneralReasoning/Relic-Y2K-20B-Chat
+- id: 2026-12-22-mistral-discovery
+  date: '2026-12-22'
+  tracks:
+  - llm
+  category: science
+  tier: A
+  title: Mistral 推出 Discovery 面向科学家
+  orgs:
+  - mistral
+  models: []
+  summary: Mistral 发布 Discovery，官方以『把前沿 AI 交到科学家手中』为定位，相关讨论在 Hacker News 获得逾千点赞。
+  commentary: 在通用模型竞赛之外，Mistral 选择以科研主场景切入，凸显垂直科学需求与前沿模型可及性之间的张力。
+  sources:
+  - title: 'Mistral Discovery: Frontier AI in the hands of scientists'
+    url: https://mistral.ai/news/mistral-discovery/
+  - title: Hacker News discussion
+    url: https://news.ycombinator.com/item?id=51008586
+- id: 2026-12-22-openai-safety-cases
+  date: '2026-12-22'
+  tracks:
+  - llm
+  category: society
+  tier: B
+  title: OpenAI 更新安全案例评估方法
+  orgs:
+  - openai
+  models: []
+  summary: OpenAI 公开其安全案例（safety cases）方法：团队在启动或暂停训练运行前评估对齐、围栏与监控，说明训练前的风险决策流程。
+  commentary: 安全案例从论文概念走向工程流程公开，标志前沿实验室开始把『可论证的安全』制度化，而非仅靠事后评测。
+  sources:
+  - title: An update on OpenAI's approach to safety cases
+    url: https://openai.com/index/openai-safety-cases-update

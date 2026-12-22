@@ -3,7 +3,7 @@
 > 收录通用大语言模型、原生多模态、深度推理模型、底层范式论文、算力基建、开源运动与全球行业博弈的核心历史节点。
 > 返回导航：[README 总序](../README.md) ｜ [外篇 · 跨模态与科学编年](./BEYOND_LLM.md) ｜ [生死簿 · 模型生命周期](./MODEL_LIFECYCLE.md) ｜ [世家 · 全球厂商志](./ORGS_CHRONICLE.md)
 
-**当前收录**：共 **143** 条主线节点（其中纪元拐点 S 级 **49** 条），横跨 **6** 大纪元。
+**当前收录**：共 **146** 条主线节点（其中纪元拐点 S 级 **49** 条），横跨 **6** 大纪元。
 
 ## 纪元断代总脉络
 
@@ -14,7 +14,7 @@ flowchart LR
     E2["第二纪·对话破圈与百模大战纪\n(2022-11 ~ 2024-04 · 24节点)"]
     E3["第三纪·多模态、价格战与慢思考纪\n(2024-05 ~ 2024-12 · 12节点)"]
     E4["第四纪·开源平权与智能体纪\n(2025-01 ~ 2025-12 · 25节点)"]
-    E5["第五纪·超级智能体与万亿资本纪\n(2026-01 ~ 2026-12 · 67节点)"]
+    E5["第五纪·超级智能体与万亿资本纪\n(2026-01 ~ 2026-12 · 70节点)"]
     E0 --> E1 --> E2 --> E3 --> E4 --> E5
 ```
 
@@ -1195,6 +1195,15 @@ DeepSeek-R1 以 MIT 开源引爆全球震动，Qwen3、Kimi K2、DeepSeek-V3.2 �
 
 - **信源**：[OpenRouter: Mistral 5 Nano](https://openrouter.ai/mistralai/mistral-5-nano) · [OpenRouter: Mistral 5 Flash](https://openrouter.ai/mistralai/mistral-5-flash)
 
+#### `2026-12-17` ｜ Relic-Y2K-20B 社区模型登 HF 趋势榜
+- **定位**：📌 **B级 · 常规记录** · `模型发布`
+- **相关主体**：全球开源社区（llama.cpp / vLLM 等） ｜ **关联模型**：`Relic-Y2K-20B-Chat`
+- **史实**：社区发布的 Relic-Y2K-20B-Chat（20B 文本对话模型）在 Hugging Face 获 405 likes 并进入趋势榜，是本周少数达到热度门槛的非衍生开源权重模型。
+
+> **史评**：以可见的社区热度而非实验室背书进入视野，说明开源模型的长尾供给仍在持续产出值得记录的节点。
+
+- **信源**：[GeneralReasoning/Relic-Y2K-20B-Chat](https://huggingface.co/GeneralReasoning/Relic-Y2K-20B-Chat)
+
 #### `2026-12-18` ｜ Gemini Helium 发布
 - **定位**：⭐ **A级 · 重要里程碑** · `模型发布`
 - **相关主体**：Google DeepMind ｜ **关联模型**：`Gemini Helium`
@@ -1354,5 +1363,23 @@ DeepSeek-R1 以 MIT 开源引爆全球震动，Qwen3、Kimi K2、DeepSeek-V3.2 �
 > **史评**：智能体运行时正被当作操作系统层来争夺；开源加早期资本的双押，可能改写代理生态的分发入口与互操作标准。
 
 - **信源**：[Earendil releases Pi Roam, an open source agentic operating system](https://techcrunch.com/2026/12/21/earendil-releases-pi-roam-an-open-source-agentic-operating-system/)
+
+#### `2026-12-22` ｜ Mistral 推出 Discovery 面向科学家
+- **定位**：⭐ **A级 · 重要里程碑** · `科学智能`
+- **相关主体**：Mistral AI
+- **史实**：Mistral 发布 Discovery，官方以『把前沿 AI 交到科学家手中』为定位，相关讨论在 Hacker News 获得逾千点赞。
+
+> **史评**：在通用模型竞赛之外，Mistral 选择以科研主场景切入，凸显垂直科学需求与前沿模型可及性之间的张力。
+
+- **信源**：[Mistral Discovery: Frontier AI in the hands of scientists](https://mistral.ai/news/mistral-discovery/) · [Hacker News discussion](https://news.ycombinator.com/item?id=51008586)
+
+#### `2026-12-22` ｜ OpenAI 更新安全案例评估方法
+- **定位**：📌 **B级 · 常规记录** · `破圈与法规`
+- **相关主体**：OpenAI
+- **史实**：OpenAI 公开其安全案例（safety cases）方法：团队在启动或暂停训练运行前评估对齐、围栏与监控，说明训练前的风险决策流程。
+
+> **史评**：安全案例从论文概念走向工程流程公开，标志前沿实验室开始把『可论证的安全』制度化，而非仅靠事后评测。
+
+- **信源**：[An update on OpenAI's approach to safety cases](https://openai.com/index/openai-safety-cases-update)
 
 ---

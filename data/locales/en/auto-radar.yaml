@@ -375,3 +375,32 @@ oss-community/caramel-2:
   sources:
   - title: mistralai/NemoChonk-Flash-422B-A24B-Preview
     url: https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview
+oss-community/relic-y2k-20b-chat:
+  name: Relic-Y2K-20B-Chat
+  highlights: A 20B text-generation chat model from the open-source community; reached
+    405 likes on Hugging Face and entered the trending list on 2026-12-17.
+  commentary: Beyond the big labs, community 20B open-weight models can still clear
+    the 400-like threshold on momentum alone, confirming the long-tail vitality of
+    the open ecosystem.
+2026-12-17-relic-y2k-20b:
+  title: Community model Relic-Y2K-20B hits HF trending
+  summary: The community-released Relic-Y2K-20B-Chat, a 20B text chat model, reached
+    405 likes and entered Hugging Face's trending list, among the few non-derivative
+    open-weight models to clear the popularity bar this week.
+  commentary: Entering the spotlight through visible community momentum rather than
+    lab backing shows the open ecosystem keeps producing nodes worth recording.
+2026-12-22-mistral-discovery:
+  title: Mistral launches Discovery for scientists
+  summary: Mistral released Discovery, officially positioned as putting frontier AI
+    in the hands of scientists; the announcement drew over a thousand upvotes on Hacker
+    News.
+  commentary: Beyond the general-purpose race, Mistral is targeting scientific workflows
+    as its main scenario, highlighting the tension between domain needs and frontier
+    access.
+2026-12-22-openai-safety-cases:
+  title: OpenAI updates its safety-case approach
+  summary: 'OpenAI detailed its safety-case methodology: teams assess alignment, containment,
+    and monitoring before starting or pausing a training run.'
+  commentary: Safety cases are moving from paper concept to published engineering
+    process, as frontier labs institutionally require demonstrable safety rather than
+    post-hoc evaluation alone.
