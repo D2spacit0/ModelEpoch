@@ -1328,6 +1328,7 @@
           else {
             uiState.selectedKey = null;
             renderInspector();
+            if (hooks.onSelectNode) hooks.onSelectNode(null);
           }
         }
       });
@@ -1368,6 +1369,7 @@
         document.getElementById("uniOrgSelect").value = "ALL";
         if (window.ModelEpochSyncSelects) window.ModelEpochSyncSelects();
         renderInspector();
+        if (hooks.onSelectNode) hooks.onSelectNode(null);
         fitViewport(true);
       });
 

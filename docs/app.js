@@ -2133,7 +2133,6 @@
       }
     `;
     activeDrawerHash = `model=${encodeURIComponent(m.id)}`;
-    updateUrlHash(activeDrawerHash);
     showDrawer();
   }
 
@@ -2177,7 +2176,6 @@
       ${sourcesHtml ? `<h4 style="margin:20px 0 8px;font-size:13px;color:var(--text-muted);letter-spacing:0.06em;text-transform:uppercase;">${escapeHtml(ui("drawer_sources"))}</h4><div class="ev-sources">${sourcesHtml}</div>` : ""}
     `;
     activeDrawerHash = `event=${encodeURIComponent(ev.id)}`;
-    updateUrlHash(activeDrawerHash);
     showDrawer();
   }
 
@@ -2187,7 +2185,6 @@
     document.getElementById("drawerKicker").textContent = ui("drawer_org_kicker");
     document.getElementById("drawerBody").innerHTML = renderOrgDetailHtml(org);
     activeDrawerHash = `org=${encodeURIComponent(org.id)}`;
-    updateUrlHash(activeDrawerHash);
     showDrawer();
   }
 
@@ -2204,6 +2201,7 @@
     drawer.classList.add("hidden");
     drawer.setAttribute("aria-hidden", "true");
     activeDrawerHash = null;
+    if (window.location.hash) updateUrlHash("");
   }
 
   /* ================= 全局快捷搜索指令面板（/ 或 Ctrl/⌘+K） ================= */
@@ -2378,18 +2376,22 @@
       switchView(val);
     } else if (kind === "model" && MODELS_MAP[val]) {
       switchView("universe");
+      updateUrlHash("");
       requestAnimationFrame(() => {
         if (universeCtrl) universeCtrl.selectNode(`md:${val}`);
       });
     } else if (kind === "event" && EVENTS_MAP[val]) {
       switchView("universe");
+      updateUrlHash("");
       requestAnimationFrame(() => {
         if (universeCtrl) universeCtrl.selectNode(`ev:${val}`);
       });
     } else if (kind === "org" && ORGS_MAP[val]) {
       state.selectedOrgId = val;
+      updateUrlHash("");
       switchView("orgs");
     } else {
+      updateUrlHash("");
       switchView("universe");
     }
   }
@@ -2838,13 +2840,7 @@
           statusDot,
           onJumpChronicle: jumpFromUniverseToChronicle,
           onSelectNode: (key) => {
-            if (!key) {
-              updateUrlHash("");
-            } else if (key.startsWith("md:")) {
-              updateUrlHash(`model=${encodeURIComponent(key.slice(3))}`);
-            } else if (key.startsWith("ev:")) {
-              updateUrlHash(`event=${encodeURIComponent(key.slice(3))}`);
-            }
+            if (!key && window.location.hash) updateUrlHash("");
           },
           onShareNode: (key) => {
             if (key.startsWith("md:")) copyDirectLink(`model=${encodeURIComponent(key.slice(3))}`);
