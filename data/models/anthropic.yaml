@@ -189,7 +189,7 @@
     released: '2026-09-22'
   highlights: Opus 5.5（9 月 22 日）、Sonnet 5.5（9 月 28 日）与 Haiku 5.5（10 月 7 日）密集列装，在代码、前端与复杂智能体推理上全面对标
     GPT-6。
-  commentary: Claude 5.6（Opus 5.6 / Sonnet 5.6）发布，成为 Claude 5.5 的继任旗舰。
+  commentary: Claude Sonnet 5.6 与 Opus 5.6 上架 OpenRouter，描述明确接棒 5.5 且维持原价；5.5 仍在役，属代际并存而非退役。
   sources:
   - title: Claude (AI) - Claude 5.5
     url: https://en.wikipedia.org/wiki/Claude_(AI)

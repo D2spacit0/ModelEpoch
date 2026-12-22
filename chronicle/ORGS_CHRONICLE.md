@@ -61,7 +61,7 @@ flowchart TD
 
 **旗下收录模型（22）**：`BERT` (🪦) · `AlphaFold 2` (🟢) · `Gemini 1.0 (Ultra / Pro / Nano)` (🪦) · `Gemini 1.5 Pro` (🪦) · `AlphaFold 3` (🟢) · `Gemini 2.0 Flash` (🟢) · `AlphaEvolve` (🟢) · `Veo 3` (🟢) · `Gemini 2.5 Pro` (🟢) · `Genie 2 / Genie 3` (🔵) · `Nano Banana (1 → 2.1)` (🟢) · `Gemini 3 (Pro / Deep Think / Flash)` (🟢) · `AlphaGenome` (🟢) · `Gemini 3.1 Pro & 3.5–3.8 Flash` (🟢) · `Google Lyria 3 Pro` (🟢) · `Gemma 4 (E2B / E4B / 12B / 26B MoE / 31B)` (🟢) · `Gemini 4 Argon` (🪦) · `Gemini 4 (Carbon / Hydrogen / Neon)` (🟢) · `Magenta Realtime 3` (🟢) · `Lyria 4` (🟢) · `Gemini Titanium` (🟢) · `Gemini Helium` (🟢)
 
-**关联历史节点（25）**：
+**关联历史节点（26）**：
 - `2017-06-12` [S级] **Google 发表《Attention Is All You Need》，提出 Transformer 架构** — Google Brain 与 Google Research 的八位研究者发表论文，摒弃循环神经网络（RNN）与卷积结构，完全依靠自注意力机制实现高度并行化序列建模，成为后续几乎全部大语言模型与现代多模态模型的共同地基。
 - `2018-10-11` [A级] **Google 发布 BERT，横扫 11 项自然语言处理基准** — Google 提出双向编码器表征模型 BERT，通过掩码语言建模刷新多项 NLP 评测纪录，迅速被部署至 Google 搜索核心系统并引领了数年的预训练微调浪潮。
 - `2020-11-30` [S级] **DeepMind 凭借 AlphaFold 2 攻克困扰学界 50 年的蛋白质折叠难题** — AlphaFold 2 在 CASP14 蛋白质结构预测竞赛中达到接近实验测定的原子级精度，随后于 2021 年 7 月发表 Nature 论文并开源代码与数据库；2024 年 10 月，Demis Hassabis 与 John Jumper 因此荣获诺贝尔化学奖。
@@ -87,6 +87,7 @@ flowchart TD
 - `2026-11-10` [S级] **2026 年终旗舰总决战：Gemini 4 元素矩阵、Qwen4-Max、Claude Fable 5.2 与 GPT-6.2 齐发** — 11 月中旬全球四大巨头十天内全线亮剑：Anthropic 发布 Fable 5.2（9 日）；Google 接连推出 Gemini 4 Carbon（10 日）、Hydrogen（12 日）与 Neon（18 日）；阿里云发布原生多模态旗舰 Qwen4-Max（16 日）；OpenAI 推出降价 20% 的 GPT-6.2 Astra & Sol（17 日）。
 - `2026-12-16` [A级] **Google DeepMind 发布前沿网络防御模型 Gemini Titanium** — Google DeepMind 推出面向前沿网络防御的专用模型 Gemini Titanium，聚焦威胁分析、漏洞排查与自动化安全响应。
 - `2026-12-18` [A级] **Gemini Helium 发布** — Google 发布 Gemini Helium，官方博客介绍新 Gemini 模型；HN 热度约 690 点。
+- `2026-12-20` [A级] **Gemini 聊天标题可被实时读取** — 研究者披露可实时获取 Gemini 用户聊天标题的漏洞，Hacker News 讨论达 847 分，引发对 AI 助手元数据隐私的担忧。
 
 ---
 
@@ -168,7 +169,7 @@ flowchart TD
 
 **旗下收录模型（7）**：`LLaMA (LLaMA 1)` (🪦) · `Llama 2 (7B / 13B / 70B)` (🟡) · `Llama 3 & Llama 3.1 (最高 405B)` (🟢) · `Llama 4 (Scout / Maverick)` (🟡) · `SAM 3 (Segment Anything 3)` (🟢) · `Muse Spark / Muse Wonder` (🟢) · `Muse Glimmer (30B) & Muse Spark Open (816B)` (🟢)
 
-**关联历史节点（8）**：
+**关联历史节点（9）**：
 - `2023-02-24` [S级] **Meta 发布 LLaMA 1，权重外泄意外点燃全球开源大模型革命** — Meta 发布 7B 至 65B 参数的高效语言模型 LLaMA，原定仅限学术机构申请；一周后权重在 4chan 通过磁力链接流出，随即引发 Alpaca、Vicuna 等指令微调爆发，催生整个开源 LLM 社区。
 - `2023-07-18` [A级] **Meta 联合微软发布可商用开放权重模型 Llama 2** — Meta 推出 7B/13B/70B 三款开放权重模型并放开商业使用许可（月活超 7 亿大型平台除外），同年 8 月阿里云亦开源 Qwen-7B，9 月法国新锐 Mistral AI 以 Apache 2.0 开源 Mistral 7B，全球开源生态进入多强并立期。
 - `2024-07-23` [A级] **Meta 发布 Llama 3.1 405B，开放权重首次正面追平闭源旗舰** — Meta 发布支持 128K 上下文的 Llama 3.1 系列，其 4050 亿参数版本成为首个在综合基准上与 GPT-4o、Claude 3.5 Sonnet 同台竞技的开放权重旗舰，且首次放开合成数据蒸馏限制。
@@ -177,6 +178,7 @@ flowchart TD
 - `2026-04-08` [A级] **Meta 发布百万上下文旗舰 Muse Spark，正式宣告『Muse 时代』接替 Llama** — Meta Superintelligence Labs 交出重组后首份正式答卷 Muse Spark，全面接管 Meta 全系产品并主打多模态推理与软件工程；8 月同步推出终端编程智能体 Muse Code 与 Apache 2.0 端侧模型 Muse Glimmer。
 - `2026-10-13` [S级] **百万输出与欧美万亿开源：Google 发 Gemini 4 Argon，Meta 开源 816B Muse、Mistral 开源 1T Large 4** — 10 月 13 日 Google DeepMind 公开发布 Gemini 4 首作 Argon，将单次输出上限暴力拉升至 100 万 Token（四周后即由 Carbon 迭代停产）；10 月 15 日 Meta 开源 816B MoE Muse Spark Open；10 月 29 日法国 Mistral 正式释放欧洲首个万亿开源旗舰 Mistral Large 4（1T-A52B）。
 - `2026-11` [S级] **叩击数学圣杯与失控警钟：Claude 协作提交黎曼猜想 Lean 证明，Meta 呼吁禁绝递归自我改进** — 2026 年下半年 AI 密集闯入纯数学最深水区：Anthropic 数学家 Levent Alpöge 借助 Claude 先后发表雅可比猜想反例（7 月）、霍普夫问题构造（8 月），并于 11 月公布黎曼猜想 Lean 形式化证明（引发学界严格核验）；同期 OpenAI 亦宣布外力 N-S 方程进展及 372 道难题解答。同月，METR 评估 Anthropic 能力增速近乎翻倍，Meta 首席 AI 官 Alexandr Wang 公开警示失控风险并呼吁立即禁止递归自我改进。
+- `2026-12-18` [B级] **Meta 发布 Muse Glimmer 1.5** — Meta 上线开源模型 Muse Glimmer 1.5 版本，Hacker News 讨论热度达 778 分。
 
 ---
 
@@ -687,9 +689,9 @@ flowchart TD
 
 > **史评**：如果说巨头造出了核反应堆，开源社区就是把电力拉进千家万户的电网工程师——没有他们，万亿权重只是一堆冰冷的二进制文件。
 
-**旗下收录模型（6）**：`Kokoro-82M (开源轻量语音)` (🟢) · `Lightricks LTX-2.5 (开源视频爆款)` (🟢) · `Dexter-1 0.8B` (🟢) · `ACE-Music V1 Flash` (🟢) · `FLiTo` (🟢) · `Loyal-6GB` (🟢)
+**旗下收录模型（7）**：`Kokoro-82M (开源轻量语音)` (🟢) · `Lightricks LTX-2.5 (开源视频爆款)` (🟢) · `Dexter-1 0.8B` (🟢) · `ACE-Music V1 Flash` (🟢) · `FLiTo` (🟢) · `Caramel 2` (🟢) · `Loyal-6GB` (🟢)
 
-**关联历史节点（14）**：
+**关联历史节点（15）**：
 - `2022-05-27` [A级] **Tri Dao 等发表 FlashAttention，通过 IO 感知算法突破 Transformer 长上下文显存墙** — 斯坦福大学 Tri Dao 等人提出面向 GPU 显存层级优化的精确注意力算法 FlashAttention，将显存复杂度由平方级降至线性级并大幅提速训练与推理，为后来 128K 直至 1M 超长上下文模型扫清硬件瓶颈。
 - `2022-08-22` [S级] **Stability AI 公开释放 Stable Diffusion 权重，点燃全球开源视觉生态** — 基于慕尼黑大学与 Runway 提出的潜扩散模型（Latent Diffusion），Stability AI 向全球公开发布 Stable Diffusion 1.4 权重，首次让普通玩家在消费级显卡上自由生成高清图像，衍生出 WebUI、LoRA、ControlNet 与 ComfyUI 等庞大社区。
 - `2023-03-10` [A级] **Georgi Gerganov 开源 llama.cpp，大模型首次跑进普通人笔记本** — 仅用纯 C/C++ 实现无依赖推理并引入 4-bit 量化技术，让 7B 大模型无需昂贵数据中心 GPU，直接在个人 MacBook CPU 上流畅吐字，随后衍生出 Ollama 等端侧工具生态。
@@ -703,6 +705,7 @@ flowchart TD
 - `2026-07-23` [S级] **Lightricks 开源 LTX-2.5 视频大模型，以 14,500+ 星标登顶全球开源视频赞榜** — 以色列视觉科技公司 Lightricks 开源高效视频模型 LTX-2.5 及系列 IC-LoRA 精细控制插件（慢动作、重打光、布局转渲染与 HDR 转换），在 Hugging Face 狂揽 14,500+ Likes 冲入全站历史总榜前三，甚至超过 DeepSeek-R1。
 - `2026-12-11` [A级] **OpenFace推出开源AI模型永久存档平台** — OpenFace上线了一个永久存档开源AI模型的平台，旨在保护模型免受删除或下线影响。
 - `2026-12-16` [A级] **开放权重联盟呼吁国会保护开源 AI** — Open Intelligence Foundation 发起公开呼吁，要求美国国会保护开源与开放权重 AI；该帖在 Hacker News 获 1185 分、399 条讨论。
+- `2026-12-16` [B级] **Caramel 2 开源语音模型发布** — 开源文本转语音模型 Caramel 2 发布，Hugging Face likes 达 423，进入当周趋势榜。
 - `2026-12-19` [B级] **MITNC-1.0：MIT 许可附加“禁止 Claude”条款** — 开源社区发布 MITNC-1.0（MIT + No Claude）许可证，在 MIT 条款上附加禁止将代码用于 Claude 相关用途的限制，仓库在 Hacker News 获 1700 余分。
 
 ---

@@ -244,3 +244,18 @@
   sources:
   - title: 'OpenAI: Introducing GPT-6.2 Cyber and cyber-critical models in Daybreak'
     url: https://openai.com/index/introducing-gpt-6-2-cyber
+- id: oss-community/caramel-2
+  name: Caramel 2
+  org: oss-community
+  family: Caramel
+  track: beyond-llm
+  modality: audio
+  openness: open-weights
+  status: active
+  lifecycle:
+    released: '2026-12-16'
+  highlights: 开源文本转语音（TTS）模型，发布后 Hugging Face likes 达 423，进入当周趋势榜前列。
+  commentary: 语音合成正从云 API 转向可下载权重；Caramel 2 为低延迟、可私有化语音提供社区选项，热度显示需求真实存在。
+  sources:
+  - title: naklecha/caramel-2
+    url: https://huggingface.co/naklecha/caramel-2

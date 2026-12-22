@@ -226,8 +226,10 @@ anthropic/claude-5-6:
     to the release triggered a large-scale community backlash, making this generation
     a milestone for both capability and governance controversy.
 anthropic/claude-5-5:
-  commentary: Claude 5.6 (Opus 5.6 / Sonnet 5.6) has arrived as the successor flagship
-    to Claude 5.5.
+  commentary: Claude Sonnet 5.6 and Opus 5.6 launched on OpenRouter, explicitly succeeding
+    5.5 at the same price; 5.5 remains active, marking generational overlap rather
+    than retirement.
+  name: Claude 5.5 (Opus / Sonnet / Haiku)
 2026-12-21-claude-5-6-release:
   title: Anthropic releases Claude Opus 5.6 / Sonnet 5.6
   summary: Anthropic launched Claude Opus 5.6 and Claude Sonnet 5.6, both with a 1M-token
@@ -297,3 +299,29 @@ openai/gpt-6-2-cyber:
     cybersecurity defense, threat analysis, and security response.
   commentary: Embedding frontier reasoning models directly into cyber defense marks
     security as a dedicated battleground for leading AI labs.
+oss-community/caramel-2:
+  name: Caramel 2
+  highlights: Open-weight text-to-speech model that reached 423 likes on Hugging Face
+    after release, ranking among the week's trending models.
+  commentary: Speech synthesis is shifting from cloud APIs to downloadable weights;
+    Caramel 2 offers a community option for low-latency, self-hostable voice, and
+    its traction shows real demand.
+2026-12-16-caramel-2:
+  title: Caramel 2 open speech model released
+  summary: Open text-to-speech model Caramel 2 was released and reached 423 likes
+    on Hugging Face, entering the weekly trending list.
+  commentary: TTS open weights gain another option; as voice becomes an agent interface,
+    community models offer alternatives for low latency and private deployment.
+2026-12-18-muse-glimmer-1-5:
+  title: Meta releases Muse Glimmer 1.5
+  summary: Meta released Muse Glimmer 1.5, an update to its open model, drawing 778
+    points on Hacker News.
+  commentary: While closed frontier models iterate rapidly, Meta continues to supply
+    open weights through Glimmer; version 1.5 reinforces its open-source presence.
+2026-12-20-gemini-chat-titles:
+  title: Gemini chat titles exposed in real time
+  summary: A researcher disclosed a flaw allowing real-time access to Gemini users'
+    chat titles, drawing 847 points on Hacker News and raising metadata privacy concerns.
+  commentary: Chat titles are often treated as low-sensitivity, yet they can reveal
+    intent and relationships; AI products need stricter default privacy boundaries
+    for shareable and searchable features.

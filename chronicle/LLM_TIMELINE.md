@@ -3,7 +3,7 @@
 > 收录通用大语言模型、原生多模态、深度推理模型、底层范式论文、算力基建、开源运动与全球行业博弈的核心历史节点。
 > 返回导航：[README 总序](../README.md) ｜ [外篇 · 跨模态与科学编年](./BEYOND_LLM.md) ｜ [生死簿 · 模型生命周期](./MODEL_LIFECYCLE.md) ｜ [世家 · 全球厂商志](./ORGS_CHRONICLE.md)
 
-**当前收录**：共 **137** 条主线节点（其中纪元拐点 S 级 **49** 条），横跨 **6** 大纪元。
+**当前收录**：共 **139** 条主线节点（其中纪元拐点 S 级 **49** 条），横跨 **6** 大纪元。
 
 ## 纪元断代总脉络
 
@@ -14,7 +14,7 @@ flowchart LR
     E2["第二纪·对话破圈与百模大战纪\n(2022-11 ~ 2024-04 · 24节点)"]
     E3["第三纪·多模态、价格战与慢思考纪\n(2024-05 ~ 2024-12 · 12节点)"]
     E4["第四纪·开源平权与智能体纪\n(2025-01 ~ 2025-12 · 25节点)"]
-    E5["第五纪·超级智能体与万亿资本纪\n(2026-01 ~ 2026-12 · 61节点)"]
+    E5["第五纪·超级智能体与万亿资本纪\n(2026-01 ~ 2026-12 · 63节点)"]
     E0 --> E1 --> E2 --> E3 --> E4 --> E5
 ```
 
@@ -1230,6 +1230,15 @@ DeepSeek-R1 以 MIT 开源引爆全球震动，Qwen3、Kimi K2、DeepSeek-V3.2 �
 
 - **信源**：[EFF calls on Google to let everyone turn off AI in Search, launches an AI-removing extension](https://techcrunch.com/2026/12/18/eff-calls-on-google-to-let-everyone-turn-off-ai-in-search-launches-an-ai-removing-extension/)
 
+#### `2026-12-18` ｜ Meta 发布 Muse Glimmer 1.5
+- **定位**：📌 **B级 · 常规记录** · `模型发布`
+- **相关主体**：Meta（Superintelligence Labs） ｜ **关联模型**：`Muse Glimmer (30B) & Muse Spark Open (816B)`
+- **史实**：Meta 上线开源模型 Muse Glimmer 1.5 版本，Hacker News 讨论热度达 778 分。
+
+> **史评**：在闭源前沿模型密集迭代的周期里，Meta 以 Glimmer 系列持续供给开放权重，1.5 版本强化其在开源阵营的存在感。
+
+- **信源**：[Muse Glimmer 1.5](https://dev.meta.ai/models/muse-glimmer)
+
 #### `2026-12-18` ｜ OpenAI 提出智能体研究的人类监督度量
 - **定位**：📌 **B级 · 常规记录** · `范式论文`
 - **相关主体**：OpenAI
@@ -1265,6 +1274,15 @@ DeepSeek-R1 以 MIT 开源引爆全球震动，Qwen3、Kimi K2、DeepSeek-V3.2 �
 > **史评**：许可证从法律工具变为立场表达；若此类条款扩散，模型厂商的训练数据与代码生态将面临新的合规摩擦。
 
 - **信源**：[MIT + NO CLAUDE License (MITNC-1.0)](https://github.com/the-shop/mitnc)
+
+#### `2026-12-20` ｜ Gemini 聊天标题可被实时读取
+- **定位**：⭐ **A级 · 重要里程碑** · `破圈与法规`
+- **相关主体**：Google DeepMind
+- **史实**：研究者披露可实时获取 Gemini 用户聊天标题的漏洞，Hacker News 讨论达 847 分，引发对 AI 助手元数据隐私的担忧。
+
+> **史评**：对话标题常被视为低敏感信息，却可能暴露用户意图与社会关系；AI 产品在可分享、可检索设计上需要更严格的默认隐私边界。
+
+- **信源**：[I got a live feed of everyone's Gemini chat titles](https://paul.koeck.dev/writeups/gemini-chat-titles)
 
 #### `2026-12-21` ｜ Anthropic 研究使用限制引爆社区抵制
 - **定位**：🔥 **S级 · 纪元拐点** · `破圈与法规`

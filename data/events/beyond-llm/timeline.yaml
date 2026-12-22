@@ -570,3 +570,19 @@
   sources:
   - title: 'OpenAI: GPT-Ada helps physicists make progress on decades-old problems'
     url: https://openai.com/index/gpt-ada-physics
+- id: 2026-12-16-caramel-2
+  date: '2026-12-16'
+  tracks:
+  - beyond-llm
+  category: audio
+  tier: B
+  title: Caramel 2 开源语音模型发布
+  orgs:
+  - oss-community
+  models:
+  - oss-community/caramel-2
+  summary: 开源文本转语音模型 Caramel 2 发布，Hugging Face likes 达 423，进入当周趋势榜。
+  commentary: 语音合成正从云 API 转向可下载权重；Caramel 2 的热度说明开发者对低延迟、可私有化语音栈的需求在上升。
+  sources:
+  - title: naklecha/caramel-2
+    url: https://huggingface.co/naklecha/caramel-2
