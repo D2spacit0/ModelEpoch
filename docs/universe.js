@@ -47,12 +47,15 @@
     "ev:2024-05-13-gpt-4o",
     "ev:2024-06-20-claude-3-5-sonnet",
     "ev:2024-09-12-openai-o1",
+    "ev:2024-09-19-qwen2-5",
     "ev:2024-10-08-nobel-prizes-ai",
     "ev:2024-12-26-deepseek-v3",
     "ev:2025-01-20-deepseek-r1",
+    "ev:2025-04-29-qwen3",
     "ev:2025-05-14-alphaevolve",
     "ev:2025-05-20-veo-3",
     "ev:2025-07-19-imo-2025-gold",
+    "ev:2025-07-28-wan-2-2-open-video",
     "ev:2025-08-07-gpt-5",
     "ev:2025-09-29-claude-4-5",
     "ev:2026-01-08-china-llm-ipo-wave",
@@ -63,10 +66,14 @@
     "ev:2026-07-15-thinking-machines-inkling",
     "ev:2026-07-16-kimi-k3-2-8t",
     "ev:2026-07-23-ltx-2-5-open-video",
+    "ev:2026-08-03-qwen3-8-and-glm-5-3",
     "ev:2026-09-04-gpt-6-astra",
     "ev:2026-11-10-gemini-4-qwen4-gpt6-2",
     "ev:2026-11-19-anthropic-historic-ipo",
     "ev:2026-12-03-minimax-m4-and-qwen4-35b",
+    "ev:2026-12-11-gpt-6-3-astra",
+    "ev:2026-12-21-claude-5-6-release",
+    "ev:2026-12-21-openai-gpt-ada-physics",
   ]);
 
   // 灯塔极简星名（避免长新闻标题破坏天文图美感）
@@ -83,12 +90,15 @@
     "ev:2024-05-13-gpt-4o":                     { zh: "GPT-4o",             en: "GPT-4o" },
     "ev:2024-06-20-claude-3-5-sonnet":          { zh: "Claude 3.5 Sonnet",  en: "Claude 3.5 Sonnet" },
     "ev:2024-09-12-openai-o1":                  { zh: "OpenAI o1",          en: "OpenAI o1" },
+    "ev:2024-09-19-qwen2-5":                    { zh: "Qwen2.5 开源家族",    en: "Qwen2.5" },
     "ev:2024-10-08-nobel-prizes-ai":            { zh: "2024 诺贝尔物理/化学双奖", en: "2024 AI Nobel Sweep" },
     "ev:2024-12-26-deepseek-v3":                { zh: "DeepSeek-V3",        en: "DeepSeek-V3" },
     "ev:2025-01-20-deepseek-r1":                { zh: "DeepSeek-R1",        en: "DeepSeek-R1" },
+    "ev:2025-04-29-qwen3":                      { zh: "Qwen3 混合推理",      en: "Qwen3" },
     "ev:2025-05-14-alphaevolve":                { zh: "AlphaEvolve",        en: "AlphaEvolve" },
     "ev:2025-05-20-veo-3":                      { zh: "Veo 3 音画同出",      en: "Veo 3" },
     "ev:2025-07-19-imo-2025-gold":              { zh: "IMO 2025 金牌",       en: "IMO 2025 Gold" },
+    "ev:2025-07-28-wan-2-2-open-video":         { zh: "通义万相 Wan2.2",     en: "Wan 2.2 Open Video" },
     "ev:2025-08-07-gpt-5":                      { zh: "GPT-5",              en: "GPT-5" },
     "ev:2025-09-29-claude-4-5":                 { zh: "Claude 4.5",         en: "Claude 4.5" },
     "ev:2026-01-08-china-llm-ipo-wave":         { zh: "智谱 / MiniMax 上市", en: "Z.ai & MiniMax IPO" },
@@ -99,10 +109,14 @@
     "ev:2026-07-15-thinking-machines-inkling":  { zh: "Inkling (975B)",     en: "Inkling (975B)" },
     "ev:2026-07-16-kimi-k3-2-8t":               { zh: "Kimi K3 (2.8T)",     en: "Kimi K3 (2.8T)" },
     "ev:2026-07-23-ltx-2-5-open-video":         { zh: "LTX-2.5 开源视频",    en: "LTX-2.5 Open Video" },
+    "ev:2026-08-03-qwen3-8-and-glm-5-3":        { zh: "Qwen3.8-Max / GLM",  en: "Qwen3.8-Max / GLM" },
     "ev:2026-09-04-gpt-6-astra":                { zh: "GPT-6 Astra",        en: "GPT-6 Astra" },
-    "ev:2026-11-10-gemini-4-qwen4-gpt6-2":      { zh: "Gemini 4 / GPT-6.2", en: "Gemini 4 / GPT-6.2" },
+    "ev:2026-11-10-gemini-4-qwen4-gpt6-2":      { zh: "Gemini 4 / Qwen4",   en: "Gemini 4 / Qwen4" },
     "ev:2026-11-19-anthropic-historic-ipo":     { zh: "Anthropic 纳斯达克上市", en: "Anthropic $81B IPO" },
     "ev:2026-12-03-minimax-m4-and-qwen4-35b":   { zh: "MiniMax M4 / Qwen4", en: "MiniMax M4 / Qwen4" },
+    "ev:2026-12-11-gpt-6-3-astra":              { zh: "GPT-6.3 Astra",      en: "GPT-6.3 Astra" },
+    "ev:2026-12-21-claude-5-6-release":         { zh: "Claude 5.6",         en: "Claude 5.6" },
+    "ev:2026-12-21-openai-gpt-ada-physics":     { zh: "GPT-Ada 物理科研",    en: "GPT-Ada Physics" },
   };
 
   const CHINA_ORGS = new Set([
@@ -230,7 +244,7 @@
 
     const uiState = {
       active: true,
-      mode: "turning",
+      mode: "all",
       orgFilter: "ALL",
       selectedKey: null,
       hoveredKey: null,
@@ -334,6 +348,20 @@
         nodesMap.set(key, node);
       });
 
+      // 动态识别各大核心厂商最新一代活跃旗舰模型，保证无论雷达新增任何模型都能自动在星盘露名
+      const flagshipOrgs = new Set([
+        "openai", "anthropic", "google-deepmind", "deepseek", "alibaba-qwen",
+        "moonshot", "zhipu", "minimax", "meta", "xai", "mistral", "bytedance", "nvidia",
+      ]);
+      const latestModelByOrg = new Map();
+      DATA.models.forEach((m) => {
+        if (!flagshipOrgs.has(m.org) || m.status === "sunset") return;
+        const ms = parseMs(m.lifecycle.released);
+        const prev = latestModelByOrg.get(m.org);
+        if (!prev || ms >= prev.ms) latestModelByOrg.set(m.org, { id: m.id, ms });
+      });
+      const flagshipModelIds = new Set([...latestModelByOrg.values()].map((x) => x.id));
+
       // 2. 模型节点
       DATA.models.forEach((m) => {
         const ms = parseMs(m.lifecycle.released);
@@ -341,6 +369,7 @@
         const r = Math.max(48, msToRadius(ms));
         const theta = computeAngleRad([m.track], [m.org], m.id);
         const isBeyondOnly = m.track === "beyond-llm";
+        const isFlagship = flagshipModelIds.has(m.id);
 
         const key = `md:${m.id}`;
         const node = {
@@ -354,12 +383,13 @@
           theta,
           x: Math.cos(theta) * r,
           y: Math.sin(theta) * r,
-          radius: m.status === "sunset" ? 4.4 : 3.4,
+          radius: m.status === "sunset" ? 4.4 : isFlagship ? 4.2 : 3.3,
           orgs: [m.org],
           tracks: [m.track],
           tier: "M",
           isSunset: m.status === "sunset",
           isBeyondOnly,
+          isFlagship,
           isBeacon: false,
         };
         nodes.push(node);
@@ -903,8 +933,8 @@
         ctx.moveTo(a.x, a.y);
         ctx.quadraticCurveTo(mx, my, b.x, b.y);
         ctx.strokeStyle = isHlEdge ? pal.edgeHl : pal.edgeBase;
-        ctx.globalAlpha = isHlEdge ? 0.92 : hlSet ? 0.05 : edge.kind === "lineage" ? 0.52 : 0.35;
-        ctx.lineWidth = (isHlEdge ? 1.85 : 0.95) / Math.sqrt(uiState.scale);
+        ctx.globalAlpha = isHlEdge ? 0.92 : hlSet ? 0.05 : edge.kind === "lineage" ? (uiState.mode === "lineage" ? 0.56 : 0.28) : 0.25;
+        ctx.lineWidth = (isHlEdge ? 1.85 : 0.88) / Math.sqrt(uiState.scale);
         ctx.stroke();
 
         // 沿金丝缓缓滑行的星尘光粒
@@ -1010,11 +1040,11 @@
           ctx.fillStyle = pal.gold;
           ctx.fill();
         } else {
-          // 次级事件与模型星点：纯净小巧圆星
+          // 景深分层：旗舰模型亮银/天蓝、常规模型清透小圆星、次级事件轻盈衬托
           ctx.beginPath();
-          ctx.arc(n.x, n.y, r * 0.85, 0, Math.PI * 2);
+          ctx.arc(n.x, n.y, r * (n.isFlagship ? 0.96 : 0.82), 0, Math.PI * 2);
           ctx.fillStyle = col;
-          ctx.globalAlpha = baseVis * (n.kind === "model" ? 0.78 : 0.65);
+          ctx.globalAlpha = baseVis * (n.isFlagship ? 0.92 : n.kind === "model" ? 0.72 : 0.48);
           ctx.fill();
         }
 
@@ -1029,65 +1059,95 @@
 
         ctx.restore();
 
-        // 标签筛选优先级（极简留白：默认只呈现核心灯塔星，放大或选中再细展开）
+        // 标签筛选优先级（全星盘下均衡展示核心灯塔 + 各厂商最新旗舰 + 全部 S 级；选具体厂商或放大时全面展开）
         if (baseVis > 0.45) {
           let prio = 0;
           if (isSel || isHov) prio = 100;
           else if (hlSet && hlSet.has(n.key)) prio = 85;
-          else if (n.isBeacon) prio = 60;
-          else if (uiState.mode === "retired" && retiredNow) prio = 50;
-          else if (uiState.mode === "lineage" && n.kind === "model" && uiState.scale > 0.95) prio = 38;
-          else if (uiState.scale > 1.35 && n.tier === "S") prio = 42;
-          else if (uiState.scale > 1.85 && (n.tier === "A" || n.kind === "model")) prio = 22;
+          else if (uiState.orgFilter !== "ALL") prio = n.kind === "model" ? 76 : n.tier === "S" ? 74 : 68;
+          else if (n.isBeacon) prio = 64;
+          else if (n.isFlagship) prio = 58;
+          else if (n.tier === "S") prio = 54;
+          else if (uiState.mode === "retired" && retiredNow) prio = 52;
+          else if (uiState.mode === "lineage" && n.kind === "model") prio = uiState.scale > 0.95 ? 46 : 36;
+          else if (uiState.scale > 1.25 && (n.tier === "A" || n.kind === "model")) prio = 30;
+          else if (uiState.scale > 1.65) prio = 20;
           if (prio > 0) labelCandidates.push({ node: n, prio });
         }
       });
 
       ctx.restore();
 
-      // 11. 屏幕空间绘制纯净无框天文星图直排文字（零丑黑条！带柔和描边防背景穿插）
-      labelCandidates.sort((a, b) => b.prio - a.prio);
+      // 11. 屏幕空间绘制纯净无框天文星图直排文字（6 方位智能避让，尽量不留“亮星无名”）
+      labelCandidates.sort((a, b) => b.prio - a.prio || b.node.ms - a.node.ms);
       const placedBoxes = [];
       ctx.textBaseline = "middle";
+
+      const isBoxFree = (bx, by, tw, th) => {
+        if (bx < 12 || bx + tw > W - 12 || by < 66 || by + th > H - 134) return false;
+        for (const box of placedBoxes) {
+          if (!(bx + tw + 6 < box.x || bx > box.x + box.w + 6 || by + th + 3 < box.y || by > box.y + box.h + 3)) {
+            return false;
+          }
+        }
+        return true;
+      };
 
       for (const item of labelCandidates) {
         const n = item.node;
         const sc = worldToScreen(n.x, n.y);
-        if (sc.x < 18 || sc.x > W - 18 || sc.y < 18 || sc.y > H - 72) continue;
+        if (sc.x < 16 || sc.x > W - 16 || sc.y < 64 || sc.y > H - 130) continue;
 
         const txt = getShortLabel(n);
         const isBig = item.prio >= 80 || n.r === 0;
-        ctx.font = `${isBig ? 600 : 500} ${isBig ? 12 : 11}px "Plus Jakarta Sans", "Noto Sans SC", sans-serif`;
+        const isSub = item.prio < 50 && !isBig;
+        ctx.font = `${isBig ? 600 : 500} ${isBig ? 12 : isSub ? 10.5 : 11}px "Plus Jakarta Sans", "Noto Sans SC", sans-serif`;
         const tw = ctx.measureText(txt).width;
-        const th = 16;
+        const th = 15;
 
-        // 按所在左右半圆决定文字偏向外侧展开，极其自然优雅
-        const alignRight = n.r > 0 && n.x < -12;
-        const lx = n.r === 0 ? sc.x : alignRight ? sc.x - 10 : sc.x + 10;
-        const ly = n.r === 0 ? sc.y + 22 : sc.y;
-        const bx = n.r === 0 ? lx - tw / 2 : alignRight ? lx - tw : lx;
-        const by = ly - th / 2;
+        const preferLeft = n.r > 0 && n.x < -12;
+        const candidates = n.r === 0
+          ? [{ lx: sc.x, ly: sc.y + 22, align: "center", bx: sc.x - tw / 2, by: sc.y + 22 - th / 2 }]
+          : preferLeft
+            ? [
+                { lx: sc.x - 10, ly: sc.y, align: "right", bx: sc.x - 10 - tw, by: sc.y - th / 2 },
+                { lx: sc.x - 8, ly: sc.y - 12, align: "right", bx: sc.x - 8 - tw, by: sc.y - 12 - th / 2 },
+                { lx: sc.x - 8, ly: sc.y + 12, align: "right", bx: sc.x - 8 - tw, by: sc.y + 12 - th / 2 },
+                { lx: sc.x + 10, ly: sc.y, align: "left", bx: sc.x + 10, by: sc.y - th / 2 },
+                { lx: sc.x, ly: sc.y - 14, align: "center", bx: sc.x - tw / 2, by: sc.y - 14 - th / 2 },
+                { lx: sc.x, ly: sc.y + 14, align: "center", bx: sc.x - tw / 2, by: sc.y + 14 - th / 2 },
+              ]
+            : [
+                { lx: sc.x + 10, ly: sc.y, align: "left", bx: sc.x + 10, by: sc.y - th / 2 },
+                { lx: sc.x + 8, ly: sc.y - 12, align: "left", bx: sc.x + 8, by: sc.y - 12 - th / 2 },
+                { lx: sc.x + 8, ly: sc.y + 12, align: "left", bx: sc.x + 8, by: sc.y + 12 - th / 2 },
+                { lx: sc.x - 10, ly: sc.y, align: "right", bx: sc.x - 10 - tw, by: sc.y - th / 2 },
+                { lx: sc.x, ly: sc.y - 14, align: "center", bx: sc.x - tw / 2, by: sc.y - 14 - th / 2 },
+                { lx: sc.x, ly: sc.y + 14, align: "center", bx: sc.x - tw / 2, by: sc.y + 14 - th / 2 },
+              ];
 
-        let collides = false;
-        if (item.prio < 95) {
-          for (const box of placedBoxes) {
-            if (!(bx + tw + 8 < box.x || bx > box.x + box.w + 8 || by + th + 4 < box.y || by > box.y + box.h + 4)) {
-              collides = true;
+        let chosen = null;
+        if (item.prio >= 95) {
+          chosen = candidates[0];
+        } else {
+          for (const c of candidates) {
+            if (isBoxFree(c.bx, c.by, tw, th)) {
+              chosen = c;
               break;
             }
           }
         }
-        if (collides) continue;
-        placedBoxes.push({ x: bx, y: by, w: tw, h: th });
+        if (!chosen) continue;
+        placedBoxes.push({ x: chosen.bx, y: chosen.by, w: tw, h: th });
 
-        ctx.textAlign = n.r === 0 ? "center" : alignRight ? "right" : "left";
+        ctx.textAlign = chosen.align;
         ctx.lineWidth = 3.5;
         ctx.strokeStyle = pal.labelHalo;
         ctx.lineJoin = "round";
-        ctx.strokeText(txt, lx, ly);
+        ctx.strokeText(txt, chosen.lx, chosen.ly);
 
         ctx.fillStyle = item.prio >= 80 || n.r === 0 ? pal.gold : pal.labelColor;
-        ctx.fillText(txt, lx, ly);
+        ctx.fillText(txt, chosen.lx, chosen.ly);
       }
 
       rafId = requestAnimationFrame(draw);

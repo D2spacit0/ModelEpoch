@@ -590,6 +590,7 @@
       });
 
       menu.addEventListener("click", (e) => {
+        e.stopPropagation();
         const optBtn = e.target.closest(".cselect-option");
         if (!optBtn) return;
         const val = optBtn.dataset.value;
@@ -2786,7 +2787,9 @@
 
     document.getElementById("drawerCloseBtn").addEventListener("click", closeDrawer);
     document.getElementById("drawerBackdrop").addEventListener("click", closeDrawer);
-    document.addEventListener("click", () => closeAllCustomSelects(null));
+    document.addEventListener("click", (e) => {
+      if (!e.target.closest(".cselect")) closeAllCustomSelects(null);
+    });
     document.addEventListener("keydown", (e) => {
       const tag = (e.target && e.target.tagName) || "";
       const isTyping = tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT";
