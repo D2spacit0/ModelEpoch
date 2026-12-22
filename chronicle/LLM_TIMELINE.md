@@ -3,7 +3,7 @@
 > 收录通用大语言模型、原生多模态、深度推理模型、底层范式论文、算力基建、开源运动与全球行业博弈的核心历史节点。
 > 返回导航：[README 总序](../README.md) ｜ [外篇 · 跨模态与科学编年](./BEYOND_LLM.md) ｜ [生死簿 · 模型生命周期](./MODEL_LIFECYCLE.md) ｜ [世家 · 全球厂商志](./ORGS_CHRONICLE.md)
 
-**当前收录**：共 **133** 条主线节点（其中纪元拐点 S 级 **49** 条），横跨 **6** 大纪元。
+**当前收录**：共 **137** 条主线节点（其中纪元拐点 S 级 **49** 条），横跨 **6** 大纪元。
 
 ## 纪元断代总脉络
 
@@ -14,7 +14,7 @@ flowchart LR
     E2["第二纪·对话破圈与百模大战纪\n(2022-11 ~ 2024-04 · 24节点)"]
     E3["第三纪·多模态、价格战与慢思考纪\n(2024-05 ~ 2024-12 · 12节点)"]
     E4["第四纪·开源平权与智能体纪\n(2025-01 ~ 2025-12 · 25节点)"]
-    E5["第五纪·超级智能体与万亿资本纪\n(2026-01 ~ 2026-12 · 57节点)"]
+    E5["第五纪·超级智能体与万亿资本纪\n(2026-01 ~ 2026-12 · 61节点)"]
     E0 --> E1 --> E2 --> E3 --> E4 --> E5
 ```
 
@@ -1124,6 +1124,15 @@ DeepSeek-R1 以 MIT 开源引爆全球震动，Qwen3、Kimi K2、DeepSeek-V3.2 �
 
 - **信源**：[DeepSeek API 更新日志](https://api-docs.deepseek.com/zh-cn/updates/) · [Hacker News 讨论](https://news.ycombinator.com/item?id=50889013)
 
+#### `2026-12-16` ｜ Google DeepMind 发布前沿网络防御模型 Gemini Titanium
+- **定位**：⭐ **A级 · 重要里程碑** · `模型发布`
+- **相关主体**：Google DeepMind ｜ **关联模型**：`Gemini Titanium`
+- **史实**：Google DeepMind 推出面向前沿网络防御的专用模型 Gemini Titanium，聚焦威胁分析、漏洞排查与自动化安全响应。
+
+> **史评**：将前沿推理模型直接用于关键网络基础设施防御，标志着安全攻防成为大模型竞争的新主线。
+
+- **信源**：[Google: Advancing frontier cyber defense with Gemini Titanium](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/)
+
 #### `2026-12-16` ｜ 开放权重联盟呼吁国会保护开源 AI
 - **定位**：⭐ **A级 · 重要里程碑** · `破圈与法规`
 - **相关主体**：全球开源社区（llama.cpp / vLLM 等）
@@ -1185,6 +1194,15 @@ DeepSeek-R1 以 MIT 开源引爆全球震动，Qwen3、Kimi K2、DeepSeek-V3.2 �
 > **史评**：Gemini 以元素命名扩展模型矩阵，Helium 的发布强化 Google 在多档位前沿模型上的持续迭代。
 
 - **信源**：[Introducing Gemini Helium](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/)
+
+#### `2026-12-18` ｜ OpenAI 发布 GPT-Live-1.2，支持全双工实时视频交互
+- **定位**：⭐ **A级 · 重要里程碑** · `模型发布`
+- **相关主体**：OpenAI ｜ **关联模型**：`GPT-Live-1.2`
+- **史实**：OpenAI 发布实时多模态模型 GPT-Live-1.2，新增全双工视频交互能力，把低延迟音视频双向对话推向产品化。
+
+> **史评**：实时多模态交互正从全双工语音延伸至全双工视频，重塑端到端人机交互体验。
+
+- **信源**：[OpenAI: Introducing GPT-Live-1.2 with full-duplex video](https://openai.com/index/introducing-gpt-live-1-2)
 
 #### `2026-12-18` ｜ Thinking Machines 实时 AI 模型进入有限预览
 - **定位**：⭐ **A级 · 重要里程碑** · `模型发布`
@@ -1265,5 +1283,23 @@ DeepSeek-R1 以 MIT 开源引爆全球震动，Qwen3、Kimi K2、DeepSeek-V3.2 �
 > **史评**：作为 Claude 5.5 的接棒版本，能力继续向 3D/空间与工程场景延伸；但同日爆发的限制研究争议，让技术升级与治理反弹同时成为本周记忆点。
 
 - **信源**：[TechCrunch: Anthropic releases new Sonnet and Opus models with enhanced 3D skills](https://techcrunch.com/2026/12/21/anthropic-releases-new-sonnet-and-opus-models-with-enhanced-3d-skills/) · [OpenRouter: Anthropic Claude Opus 5.6](https://openrouter.ai/anthropic/claude-opus-5.6) · [OpenRouter: Anthropic Claude Sonnet 5.6](https://openrouter.ai/anthropic/claude-sonnet-5.6)
+
+#### `2026-12-21` ｜ OpenAI 发布网络安全专用模型 GPT-6.2 Cyber 并开放 Daybreak Red
+- **定位**：⭐ **A级 · 重要里程碑** · `模型发布`
+- **相关主体**：OpenAI ｜ **关联模型**：`GPT-6.2 Cyber`
+- **史实**：OpenAI 发布面向漏洞研究与二进制逆向工程的新一代网络安全模型 GPT-6.2 Cyber，并通过 Daybreak Red 计划向受控安全团队开放早期访问。
+
+> **史评**：继几天前 Google 发布 Gemini Titanium 后，头部实验室纷纷推出网络攻防专模，AI 网络安全正式进入专用化与分级管控期。
+
+- **信源**：[OpenAI: Introducing GPT-6.2 Cyber and cyber-critical models in Daybreak](https://openai.com/index/introducing-gpt-6-2-cyber)
+
+#### `2026-12-21` ｜ OpenAI 启动 Voyager 计划，开放下一代前沿能力早鸟访问
+- **定位**：⭐ **A级 · 重要里程碑** · `厂商沉浮`
+- **相关主体**：OpenAI
+- **史实**：OpenAI 推出 Voyager 计划，面向选定企业与研究机构开放下一阶段跨越式 AI 能力，用于攻克长期悬而未决的科研与工程难题。
+
+> **史评**：在通用 API 之外，头部实验室正通过定向前沿早鸟计划将最尖端模型优先交付高价值科研与产业伙伴。
+
+- **信源**：[OpenAI: Introducing OpenAI Voyager](https://openai.com/index/voyager)
 
 ---

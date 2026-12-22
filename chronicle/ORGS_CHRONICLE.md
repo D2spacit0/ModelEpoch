@@ -61,7 +61,7 @@ flowchart TD
 
 **旗下收录模型（22）**：`BERT` (🪦) · `AlphaFold 2` (🟢) · `Gemini 1.0 (Ultra / Pro / Nano)` (🪦) · `Gemini 1.5 Pro` (🪦) · `AlphaFold 3` (🟢) · `Gemini 2.0 Flash` (🟢) · `AlphaEvolve` (🟢) · `Veo 3` (🟢) · `Gemini 2.5 Pro` (🟢) · `Genie 2 / Genie 3` (🔵) · `Nano Banana (1 → 2.1)` (🟢) · `Gemini 3 (Pro / Deep Think / Flash)` (🟢) · `AlphaGenome` (🟢) · `Gemini 3.1 Pro & 3.5–3.8 Flash` (🟢) · `Google Lyria 3 Pro` (🟢) · `Gemma 4 (E2B / E4B / 12B / 26B MoE / 31B)` (🟢) · `Gemini 4 Argon` (🪦) · `Gemini 4 (Carbon / Hydrogen / Neon)` (🟢) · `Magenta Realtime 3` (🟢) · `Lyria 4` (🟢) · `Gemini Titanium` (🟢) · `Gemini Helium` (🟢)
 
-**关联历史节点（24）**：
+**关联历史节点（25）**：
 - `2017-06-12` [S级] **Google 发表《Attention Is All You Need》，提出 Transformer 架构** — Google Brain 与 Google Research 的八位研究者发表论文，摒弃循环神经网络（RNN）与卷积结构，完全依靠自注意力机制实现高度并行化序列建模，成为后续几乎全部大语言模型与现代多模态模型的共同地基。
 - `2018-10-11` [A级] **Google 发布 BERT，横扫 11 项自然语言处理基准** — Google 提出双向编码器表征模型 BERT，通过掩码语言建模刷新多项 NLP 评测纪录，迅速被部署至 Google 搜索核心系统并引领了数年的预训练微调浪潮。
 - `2020-11-30` [S级] **DeepMind 凭借 AlphaFold 2 攻克困扰学界 50 年的蛋白质折叠难题** — AlphaFold 2 在 CASP14 蛋白质结构预测竞赛中达到接近实验测定的原子级精度，随后于 2021 年 7 月发表 Nature 论文并开源代码与数据库；2024 年 10 月，Demis Hassabis 与 John Jumper 因此荣获诺贝尔化学奖。
@@ -85,6 +85,7 @@ flowchart TD
 - `2026-04-02` [A级] **Google 以纯 Apache 2.0 开源全模态 Gemma 4，31B 稠密版杀入全球盲测前三** — Google DeepMind 改采彻底宽松的 Apache 2.0 协议开源 Gemma 4（E2B/E4B/26B MoE/31B Dense，6 月补齐 12B），全系支持图文视频输入且端侧版支持原生音频，31B 版本直接冲上 Arena 文本榜第三名。
 - `2026-10-13` [S级] **百万输出与欧美万亿开源：Google 发 Gemini 4 Argon，Meta 开源 816B Muse、Mistral 开源 1T Large 4** — 10 月 13 日 Google DeepMind 公开发布 Gemini 4 首作 Argon，将单次输出上限暴力拉升至 100 万 Token（四周后即由 Carbon 迭代停产）；10 月 15 日 Meta 开源 816B MoE Muse Spark Open；10 月 29 日法国 Mistral 正式释放欧洲首个万亿开源旗舰 Mistral Large 4（1T-A52B）。
 - `2026-11-10` [S级] **2026 年终旗舰总决战：Gemini 4 元素矩阵、Qwen4-Max、Claude Fable 5.2 与 GPT-6.2 齐发** — 11 月中旬全球四大巨头十天内全线亮剑：Anthropic 发布 Fable 5.2（9 日）；Google 接连推出 Gemini 4 Carbon（10 日）、Hydrogen（12 日）与 Neon（18 日）；阿里云发布原生多模态旗舰 Qwen4-Max（16 日）；OpenAI 推出降价 20% 的 GPT-6.2 Astra & Sol（17 日）。
+- `2026-12-16` [A级] **Google DeepMind 发布前沿网络防御模型 Gemini Titanium** — Google DeepMind 推出面向前沿网络防御的专用模型 Gemini Titanium，聚焦威胁分析、漏洞排查与自动化安全响应。
 - `2026-12-18` [A级] **Gemini Helium 发布** — Google 发布 Gemini Helium，官方博客介绍新 Gemini 模型；HN 热度约 690 点。
 
 ---
@@ -97,9 +98,9 @@ flowchart TD
 
 > **史评**：从非营利开源理想走上万亿美元算力豪赌之路，它每一次产品破圈、安全失误与战略收缩，都在实时改写全球 AI 产业的坐标。
 
-**旗下收录模型（24）**：`GPT-1` (🪦) · `GPT-2 (1.5B)` (🪦) · `GPT-3 / text-davinci-003` (🪦) · `Whisper` (🟢) · `GPT-3.5 Turbo` (🟡) · `GPT-4 (0314 初代旗舰)` (🪦) · `GPT-4 Turbo` (🟡) · `GPT-4o (Omni)` (🪦) · `GPT-4o mini` (🟢) · `OpenAI o1 (o1-preview / o1)` (🟡) · `Sora / Sora 2` (🪦) · `GPT-4.5 Preview (Orion)` (🪦) · `GPT-4.1` (🟢) · `OpenAI o3 & o4-mini` (🟢) · `gpt-oss-120b / 20b` (🟢) · `GPT-5` (🟡) · `GPT-5.1 / GPT-5.2` (🟡) · `GPT-5.3-Codex & GPT-5.5 (Spud)` (🟡) · `GPT-5.4 / GPT-5.5 / GPT-5.6` (🟡) · `GPT-6 (Astra / Sol / Luna / Cyber)` (🟢) · `GPT-6.1 (Sol / Terra)` (🟢) · `GPT-6.2 (Astra & Sol)` (🟡) · `GPT-6.3 Astra` (🟢) · `GPT-Live-1.2` (🟢)
+**旗下收录模型（26）**：`GPT-1` (🪦) · `GPT-2 (1.5B)` (🪦) · `GPT-3 / text-davinci-003` (🪦) · `Whisper` (🟢) · `GPT-3.5 Turbo` (🟡) · `GPT-4 (0314 初代旗舰)` (🪦) · `GPT-4 Turbo` (🟡) · `GPT-4o (Omni)` (🪦) · `GPT-4o mini` (🟢) · `OpenAI o1 (o1-preview / o1)` (🟡) · `Sora / Sora 2` (🪦) · `GPT-4.5 Preview (Orion)` (🪦) · `GPT-4.1` (🟢) · `OpenAI o3 & o4-mini` (🟢) · `gpt-oss-120b / 20b` (🟢) · `GPT-5` (🟡) · `GPT-5.1 / GPT-5.2` (🟡) · `GPT-5.3-Codex & GPT-5.5 (Spud)` (🟡) · `GPT-5.4 / GPT-5.5 / GPT-5.6` (🟡) · `GPT-6 (Astra / Sol / Luna / Cyber)` (🟢) · `GPT-6.1 (Sol / Terra)` (🟢) · `GPT-6.2 (Astra & Sol)` (🟡) · `GPT-6.3 Astra` (🟢) · `GPT-Live-1.2` (🟢) · `GPT-6.2 Cyber` (🔵) · `GPT-Ada` (🔵)
 
-**关联历史节点（50）**：
+**关联历史节点（54）**：
 - `2018-06-11` [A级] **OpenAI 发布 GPT-1，确立生成式预训练 Decoder 路线** — OpenAI 发表《Improving Language Understanding by Generative Pre-Training》，使用 1.17 亿参数 Transformer Decoder 验证了『海量无标注文本预训练 + 下游任务微调』范式。
 - `2019-02-14` [A级] **OpenAI 公布 GPT-2 并以『安全风险』为由首创分阶段发布** — OpenAI 展示 15 亿参数的 GPT-2，展现初步零样本多任务能力；团队以担忧生成虚假新闻为由暂缓放出完整权重，直至 2019 年 11 月 5 日才完全开源。
 - `2020-01-23` [S级] **OpenAI 发表《Scaling Laws》，揭示模型性能的幂律缩放法则** — Jared Kaplan、Sam McCandlish 等人发现语言模型的测试损失与模型参数量、数据集大小和计算量之间存在平滑的幂律关系，证明持续投入算力与数据能够可预测地提升智能。
@@ -148,8 +149,12 @@ flowchart TD
 - `2026-12-05` [A级] **罕见联手：Anthropic 与 OpenAI 就前沿 AI 密码学突破发布联合安全声明** — 面对前沿推理模型在密码分析与安全攻防上的能力跃升，死对头 Anthropic 与 OpenAI 于 2026 年 12 月 5 日罕见共同发表密码学进展联合声明，呼吁全球基础安全设施加速应对 AI 辅助密码分析带来的潜在系统性风险。
 - `2026-12-10` [A级] **OpenAI发布AI重构分子结构工具** — OpenAI发布了使用AI重构分子结构的工具，该工具能从现有数据中预测分子行为。
 - `2026-12-11` [S级] **OpenAI 发布原生音视频旗舰 GPT-6.3 Astra，同日披露 GPT-6 Cyber 助 Mozilla 发现 146 个漏洞** — OpenAI 正式推出 1050K 上下文旗舰 GPT-6.3 Astra，首次在 GPT-6 架构上实现原生视频与音频联合理解，强化自主编码与物理工程能力；同日披露 Mozilla 借助安全专用模型 GPT-6 Cyber 在 Firefox 浏览器中发现了 146 个安全漏洞。
+- `2026-12-18` [A级] **OpenAI 发布 GPT-Live-1.2，支持全双工实时视频交互** — OpenAI 发布实时多模态模型 GPT-Live-1.2，新增全双工视频交互能力，把低延迟音视频双向对话推向产品化。
 - `2026-12-18` [B级] **OpenAI 提出智能体研究的人类监督度量** — OpenAI 发布《Staying in the loop: Measuring human oversight of agent-mediated AI research》，提出衡量人类对智能体中介科研过程监督程度的度量方法。
 - `2026-12-18` [B级] **OpenAI 与 Etched 探索更快推理** — OpenAI 官方博客发布《From better models to faster inference with Etched》，介绍借助推理芯片公司 Etched 提升推理速度的路径。
+- `2026-12-21` [A级] **OpenAI 发布网络安全专用模型 GPT-6.2 Cyber 并开放 Daybreak Red** — OpenAI 发布面向漏洞研究与二进制逆向工程的新一代网络安全模型 GPT-6.2 Cyber，并通过 Daybreak Red 计划向受控安全团队开放早期访问。
+- `2026-12-21` [A级] **OpenAI 推出 GPT-Ada，助力物理学家攻克数十年悬而未决难题** — OpenAI 公布科研模型 GPT-Ada 与物理学界的最新合作成果：两篇预印本论文描述了物理学家如何借助 GPT-Ada 对加速膨胀的宇宙进行建模，并向实时模拟粒子物理标准模型迈出关键一步。
+- `2026-12-21` [A级] **OpenAI 启动 Voyager 计划，开放下一代前沿能力早鸟访问** — OpenAI 推出 Voyager 计划，面向选定企业与研究机构开放下一阶段跨越式 AI 能力，用于攻克长期悬而未决的科研与工程难题。
 
 ---
 

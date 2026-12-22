@@ -1061,3 +1061,66 @@
     url: https://news.ycombinator.com/item?id=50965083
   - title: Goodbye, Anthropic
     url: https://verne.sh/goodbye-anthropic/
+- id: 2026-12-21-openai-gpt-6-2-cyber
+  date: '2026-12-21'
+  tracks:
+  - llm
+  category: model
+  tier: A
+  title: OpenAI 发布网络安全专用模型 GPT-6.2 Cyber 并开放 Daybreak Red
+  orgs:
+  - openai
+  models:
+  - openai/gpt-6-2-cyber
+  summary: OpenAI 发布面向漏洞研究与二进制逆向工程的新一代网络安全模型 GPT-6.2 Cyber，并通过 Daybreak Red 计划向受控安全团队开放早期访问。
+  commentary: 继几天前 Google 发布 Gemini Titanium 后，头部实验室纷纷推出网络攻防专模，AI 网络安全正式进入专用化与分级管控期。
+  sources:
+  - title: 'OpenAI: Introducing GPT-6.2 Cyber and cyber-critical models in Daybreak'
+    url: https://openai.com/index/introducing-gpt-6-2-cyber
+- id: 2026-12-21-openai-voyager
+  date: '2026-12-21'
+  tracks:
+  - llm
+  category: org
+  tier: A
+  title: OpenAI 启动 Voyager 计划，开放下一代前沿能力早鸟访问
+  orgs:
+  - openai
+  models: []
+  summary: OpenAI 推出 Voyager 计划，面向选定企业与研究机构开放下一阶段跨越式 AI 能力，用于攻克长期悬而未决的科研与工程难题。
+  commentary: 在通用 API 之外，头部实验室正通过定向前沿早鸟计划将最尖端模型优先交付高价值科研与产业伙伴。
+  sources:
+  - title: 'OpenAI: Introducing OpenAI Voyager'
+    url: https://openai.com/index/voyager
+- id: 2026-12-18-openai-gpt-live-1-2
+  date: '2026-12-18'
+  tracks:
+  - llm
+  category: model
+  tier: A
+  title: OpenAI 发布 GPT-Live-1.2，支持全双工实时视频交互
+  orgs:
+  - openai
+  models:
+  - openai/gpt-live-1-2
+  summary: OpenAI 发布实时多模态模型 GPT-Live-1.2，新增全双工视频交互能力，把低延迟音视频双向对话推向产品化。
+  commentary: 实时多模态交互正从全双工语音延伸至全双工视频，重塑端到端人机交互体验。
+  sources:
+  - title: 'OpenAI: Introducing GPT-Live-1.2 with full-duplex video'
+    url: https://openai.com/index/introducing-gpt-live-1-2
+- id: 2026-12-16-google-gemini-titanium
+  date: '2026-12-16'
+  tracks:
+  - llm
+  category: model
+  tier: A
+  title: Google DeepMind 发布前沿网络防御模型 Gemini Titanium
+  orgs:
+  - google-deepmind
+  models:
+  - google-deepmind/gemini-titanium
+  summary: Google DeepMind 推出面向前沿网络防御的专用模型 Gemini Titanium，聚焦威胁分析、漏洞排查与自动化安全响应。
+  commentary: 将前沿推理模型直接用于关键网络基础设施防御，标志着安全攻防成为大模型竞争的新主线。
+  sources:
+  - title: 'Google: Advancing frontier cyber defense with Gemini Titanium'
+    url: https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/

@@ -554,3 +554,19 @@
   sources:
   - title: Reconstructing molecular structures with AI
     url: https://openai.com/index/reconstructing-molecular-structures-with-ai
+- id: 2026-12-21-openai-gpt-ada-physics
+  date: '2026-12-21'
+  tracks:
+  - beyond-llm
+  category: science
+  tier: A
+  title: OpenAI 推出 GPT-Ada，助力物理学家攻克数十年悬而未决难题
+  orgs:
+  - openai
+  models:
+  - openai/gpt-ada
+  summary: OpenAI 公布科研模型 GPT-Ada 与物理学界的最新合作成果：两篇预印本论文描述了物理学家如何借助 GPT-Ada 对加速膨胀的宇宙进行建模，并向实时模拟粒子物理标准模型迈出关键一步。
+  commentary: 继数学竞赛与蛋白质折叠之后，理论物理成为前沿模型验证高阶科学推理能力的新试金石。
+  sources:
+  - title: 'OpenAI: GPT-Ada helps physicists make progress on decades-old problems'
+    url: https://openai.com/index/gpt-ada-physics

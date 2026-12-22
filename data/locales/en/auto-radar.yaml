@@ -249,3 +249,51 @@ anthropic/claude-5-5:
     in the open; developers and academia are expressing distrust through upvotes and
     boycotts, which will shape Anthropic's ecosystem reputation and push AI research-use
     restrictions into the center of regulatory and ethical debate.
+openai/gpt-ada:
+  name: GPT-Ada
+  highlights: OpenAI's specialized scientific reasoning model for physics; in two
+    preprints, physicists used GPT-Ada to model an accelerating universe and move
+    closer to simulating the Standard Model in real time.
+  commentary: Named after Ada Lovelace and validated directly in theoretical physics
+    preprints, signaling frontier models' shift from literature assistants to active
+    scientific modeling collaborators.
+openai/gpt-6-2-cyber:
+  name: GPT-6.2 Cyber
+  highlights: OpenAI's specialized cybersecurity model for vulnerability research
+    and binary reverse engineering, offered with early access through Daybreak Red.
+  commentary: Going head-to-head with Google's Gemini Titanium, high-stakes cyber
+    capabilities are entering production as dedicated models behind tiered access
+    programs.
+2026-12-21-openai-gpt-ada-physics:
+  title: OpenAI unveils GPT-Ada, helping physicists tackle decades-old problems
+  summary: OpenAI shared two physics preprints showing how researchers used GPT-Ada
+    to model an accelerating universe and advance toward real-time Standard Model
+    simulations.
+  commentary: Following math Olympiads and protein folding, theoretical physics is
+    emerging as the next proving ground for frontier scientific reasoning.
+2026-12-21-openai-gpt-6-2-cyber:
+  title: OpenAI launches GPT-6.2 Cyber for vulnerability research via Daybreak Red
+  summary: OpenAI introduced GPT-6.2 Cyber, a cybersecurity model focused on vulnerability
+    research and binary reverse engineering, available in early access through Daybreak
+    Red.
+  commentary: Days after Google's Gemini Titanium, frontier labs are formalizing specialized
+    cyber defense models under controlled access tiers.
+2026-12-21-openai-voyager:
+  title: OpenAI launches Voyager program for early access to next-leap AI
+  summary: OpenAI introduced the Voyager program, granting selected enterprises and
+    researchers early access to next-generation AI capabilities to tackle longstanding
+    hard problems.
+  commentary: Beyond general APIs, frontier labs are increasingly routing bleeding-edge
+    capabilities to select research and enterprise partners first.
+2026-12-18-openai-gpt-live-1-2:
+  title: OpenAI releases GPT-Live-1.2 with full-duplex video
+  summary: OpenAI launched GPT-Live-1.2, adding full-duplex real-time video interaction
+    to its live multimodal lineup.
+  commentary: Low-latency multimodal interaction is expanding from full-duplex voice
+    to full-duplex video, redefining live human-AI interfaces.
+2026-12-16-google-gemini-titanium:
+  title: Google DeepMind launches Gemini Titanium for frontier cyber defense
+  summary: Google DeepMind introduced Gemini Titanium, a dedicated model for frontier
+    cybersecurity defense, threat analysis, and security response.
+  commentary: Embedding frontier reasoning models directly into cyber defense marks
+    security as a dedicated battleground for leading AI labs.

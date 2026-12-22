@@ -9,16 +9,16 @@ window.MODEL_EPOCH_DATA = {
     ],
     "latest_date": "2026-12-21",
     "latest_ym": "2026-12",
-    "build_date": "2026-12-21",
+    "build_date": "2026-12-22",
     "min_year": 2017,
     "max_year": 2026,
     "counts": {
       "epochs": 6,
       "orgs": 31,
-      "models": 121,
-      "events": 162,
-      "llm_events": 133,
-      "beyond_events": 41,
+      "models": 123,
+      "events": 167,
+      "llm_events": 137,
+      "beyond_events": 42,
       "sunset_models": 16
     }
   },
@@ -3518,6 +3518,52 @@ window.MODEL_EPOCH_DATA = {
         {
           "title": "The Verge: Anthropic debuts new models with controversial restrictions on AI research",
           "url": "https://www.theverge.com/ai-artificial-intelligence/1060317/claude-opus-sonnet-5-6-ai-restrictions"
+        }
+      ],
+      "lifespan_days": null,
+      "sort_date": "2026-12-21"
+    },
+    {
+      "id": "openai/gpt-6-2-cyber",
+      "name": "GPT-6.2 Cyber",
+      "org": "openai",
+      "family": "GPT-6",
+      "track": "llm",
+      "modality": "reasoning",
+      "openness": "closed",
+      "status": "preview",
+      "lifecycle": {
+        "released": "2026-12-21"
+      },
+      "highlights": "OpenAI 最新网络安全专用模型，聚焦漏洞研究与二进制逆向工程，通过 Daybreak Red 计划提供早期受控访问。",
+      "commentary": "与 Google Gemini Titanium 形成正面对标，高危网络攻防能力正以独立专用模型和分级准入机制进入商业化阶段。",
+      "sources": [
+        {
+          "title": "OpenAI: Introducing GPT-6.2 Cyber and cyber-critical models in Daybreak",
+          "url": "https://openai.com/index/introducing-gpt-6-2-cyber"
+        }
+      ],
+      "lifespan_days": null,
+      "sort_date": "2026-12-21"
+    },
+    {
+      "id": "openai/gpt-ada",
+      "name": "GPT-Ada",
+      "org": "openai",
+      "family": "GPT-Ada",
+      "track": "beyond-llm",
+      "modality": "science",
+      "openness": "closed",
+      "status": "preview",
+      "lifecycle": {
+        "released": "2026-12-21"
+      },
+      "highlights": "OpenAI 面向前沿物理与科研推理推出的专用模型；两篇预印本论文展示了物理学家借助 GPT-Ada 构建加速膨胀宇宙模型，并推动粒子物理标准模型的实时模拟取得进展。",
+      "commentary": "以计算机先驱 Ada 命名并直接切入理论物理预印本合作，标志大模型正从辅助查文献跃迁为前沿科学建模的合作者。",
+      "sources": [
+        {
+          "title": "OpenAI: GPT-Ada helps physicists make progress on decades-old problems",
+          "url": "https://openai.com/index/gpt-ada-physics"
         }
       ],
       "lifespan_days": null,
@@ -7456,6 +7502,32 @@ window.MODEL_EPOCH_DATA = {
       "sort_date": "2026-12-14"
     },
     {
+      "id": "2026-12-16-google-gemini-titanium",
+      "date": "2026-12-16",
+      "tracks": [
+        "llm"
+      ],
+      "category": "model",
+      "tier": "A",
+      "title": "Google DeepMind 发布前沿网络防御模型 Gemini Titanium",
+      "orgs": [
+        "google-deepmind"
+      ],
+      "models": [
+        "google-deepmind/gemini-titanium"
+      ],
+      "summary": "Google DeepMind 推出面向前沿网络防御的专用模型 Gemini Titanium，聚焦威胁分析、漏洞排查与自动化安全响应。",
+      "commentary": "将前沿推理模型直接用于关键网络基础设施防御，标志着安全攻防成为大模型竞争的新主线。",
+      "sources": [
+        {
+          "title": "Google: Advancing frontier cyber defense with Gemini Titanium",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/"
+        }
+      ],
+      "epoch_id": "epoch-5",
+      "sort_date": "2026-12-16"
+    },
+    {
       "id": "2026-12-16-protect-open-weight-ai",
       "date": "2026-12-16",
       "tracks": [
@@ -7632,6 +7704,32 @@ window.MODEL_EPOCH_DATA = {
         {
           "title": "Introducing Gemini Helium",
           "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/"
+        }
+      ],
+      "epoch_id": "epoch-5",
+      "sort_date": "2026-12-18"
+    },
+    {
+      "id": "2026-12-18-openai-gpt-live-1-2",
+      "date": "2026-12-18",
+      "tracks": [
+        "llm"
+      ],
+      "category": "model",
+      "tier": "A",
+      "title": "OpenAI 发布 GPT-Live-1.2，支持全双工实时视频交互",
+      "orgs": [
+        "openai"
+      ],
+      "models": [
+        "openai/gpt-live-1-2"
+      ],
+      "summary": "OpenAI 发布实时多模态模型 GPT-Live-1.2，新增全双工视频交互能力，把低延迟音视频双向对话推向产品化。",
+      "commentary": "实时多模态交互正从全双工语音延伸至全双工视频，重塑端到端人机交互体验。",
+      "sources": [
+        {
+          "title": "OpenAI: Introducing GPT-Live-1.2 with full-duplex video",
+          "url": "https://openai.com/index/introducing-gpt-live-1-2"
         }
       ],
       "epoch_id": "epoch-5",
@@ -7874,6 +7972,82 @@ window.MODEL_EPOCH_DATA = {
         {
           "title": "OpenRouter: Anthropic Claude Sonnet 5.6",
           "url": "https://openrouter.ai/anthropic/claude-sonnet-5.6"
+        }
+      ],
+      "epoch_id": "epoch-5",
+      "sort_date": "2026-12-21"
+    },
+    {
+      "id": "2026-12-21-openai-gpt-6-2-cyber",
+      "date": "2026-12-21",
+      "tracks": [
+        "llm"
+      ],
+      "category": "model",
+      "tier": "A",
+      "title": "OpenAI 发布网络安全专用模型 GPT-6.2 Cyber 并开放 Daybreak Red",
+      "orgs": [
+        "openai"
+      ],
+      "models": [
+        "openai/gpt-6-2-cyber"
+      ],
+      "summary": "OpenAI 发布面向漏洞研究与二进制逆向工程的新一代网络安全模型 GPT-6.2 Cyber，并通过 Daybreak Red 计划向受控安全团队开放早期访问。",
+      "commentary": "继几天前 Google 发布 Gemini Titanium 后，头部实验室纷纷推出网络攻防专模，AI 网络安全正式进入专用化与分级管控期。",
+      "sources": [
+        {
+          "title": "OpenAI: Introducing GPT-6.2 Cyber and cyber-critical models in Daybreak",
+          "url": "https://openai.com/index/introducing-gpt-6-2-cyber"
+        }
+      ],
+      "epoch_id": "epoch-5",
+      "sort_date": "2026-12-21"
+    },
+    {
+      "id": "2026-12-21-openai-gpt-ada-physics",
+      "date": "2026-12-21",
+      "tracks": [
+        "beyond-llm"
+      ],
+      "category": "science",
+      "tier": "A",
+      "title": "OpenAI 推出 GPT-Ada，助力物理学家攻克数十年悬而未决难题",
+      "orgs": [
+        "openai"
+      ],
+      "models": [
+        "openai/gpt-ada"
+      ],
+      "summary": "OpenAI 公布科研模型 GPT-Ada 与物理学界的最新合作成果：两篇预印本论文描述了物理学家如何借助 GPT-Ada 对加速膨胀的宇宙进行建模，并向实时模拟粒子物理标准模型迈出关键一步。",
+      "commentary": "继数学竞赛与蛋白质折叠之后，理论物理成为前沿模型验证高阶科学推理能力的新试金石。",
+      "sources": [
+        {
+          "title": "OpenAI: GPT-Ada helps physicists make progress on decades-old problems",
+          "url": "https://openai.com/index/gpt-ada-physics"
+        }
+      ],
+      "epoch_id": "epoch-5",
+      "sort_date": "2026-12-21"
+    },
+    {
+      "id": "2026-12-21-openai-voyager",
+      "date": "2026-12-21",
+      "tracks": [
+        "llm"
+      ],
+      "category": "org",
+      "tier": "A",
+      "title": "OpenAI 启动 Voyager 计划，开放下一代前沿能力早鸟访问",
+      "orgs": [
+        "openai"
+      ],
+      "models": [],
+      "summary": "OpenAI 推出 Voyager 计划，面向选定企业与研究机构开放下一阶段跨越式 AI 能力，用于攻克长期悬而未决的科研与工程难题。",
+      "commentary": "在通用 API 之外，头部实验室正通过定向前沿早鸟计划将最尖端模型优先交付高价值科研与产业伙伴。",
+      "sources": [
+        {
+          "title": "OpenAI: Introducing OpenAI Voyager",
+          "url": "https://openai.com/index/voyager"
         }
       ],
       "epoch_id": "epoch-5",
@@ -9555,6 +9729,41 @@ window.MODEL_EPOCH_DATA = {
         "title": "Anthropic's research-use restrictions trigger community backlash",
         "summary": "Anthropic attached restrictions on AI research to the Claude 5.6 launch; The Verge reported on the controversy, and multiple critical Hacker News threads went hot this week, including \"Anthropic is becoming one of the greatest threats to scientific freedom\" at 2,922 points, alongside \"Goodbye, Anthropic\", calls to block Anthropic traffic, and refusals to pay Claude API rates.",
         "commentary": "The clash between safety governance and scientific openness is now out in the open; developers and academia are expressing distrust through upvotes and boycotts, which will shape Anthropic's ecosystem reputation and push AI research-use restrictions into the center of regulatory and ethical debate."
+      },
+      "openai/gpt-ada": {
+        "name": "GPT-Ada",
+        "highlights": "OpenAI's specialized scientific reasoning model for physics; in two preprints, physicists used GPT-Ada to model an accelerating universe and move closer to simulating the Standard Model in real time.",
+        "commentary": "Named after Ada Lovelace and validated directly in theoretical physics preprints, signaling frontier models' shift from literature assistants to active scientific modeling collaborators."
+      },
+      "openai/gpt-6-2-cyber": {
+        "name": "GPT-6.2 Cyber",
+        "highlights": "OpenAI's specialized cybersecurity model for vulnerability research and binary reverse engineering, offered with early access through Daybreak Red.",
+        "commentary": "Going head-to-head with Google's Gemini Titanium, high-stakes cyber capabilities are entering production as dedicated models behind tiered access programs."
+      },
+      "2026-12-21-openai-gpt-ada-physics": {
+        "title": "OpenAI unveils GPT-Ada, helping physicists tackle decades-old problems",
+        "summary": "OpenAI shared two physics preprints showing how researchers used GPT-Ada to model an accelerating universe and advance toward real-time Standard Model simulations.",
+        "commentary": "Following math Olympiads and protein folding, theoretical physics is emerging as the next proving ground for frontier scientific reasoning."
+      },
+      "2026-12-21-openai-gpt-6-2-cyber": {
+        "title": "OpenAI launches GPT-6.2 Cyber for vulnerability research via Daybreak Red",
+        "summary": "OpenAI introduced GPT-6.2 Cyber, a cybersecurity model focused on vulnerability research and binary reverse engineering, available in early access through Daybreak Red.",
+        "commentary": "Days after Google's Gemini Titanium, frontier labs are formalizing specialized cyber defense models under controlled access tiers."
+      },
+      "2026-12-21-openai-voyager": {
+        "title": "OpenAI launches Voyager program for early access to next-leap AI",
+        "summary": "OpenAI introduced the Voyager program, granting selected enterprises and researchers early access to next-generation AI capabilities to tackle longstanding hard problems.",
+        "commentary": "Beyond general APIs, frontier labs are increasingly routing bleeding-edge capabilities to select research and enterprise partners first."
+      },
+      "2026-12-18-openai-gpt-live-1-2": {
+        "title": "OpenAI releases GPT-Live-1.2 with full-duplex video",
+        "summary": "OpenAI launched GPT-Live-1.2, adding full-duplex real-time video interaction to its live multimodal lineup.",
+        "commentary": "Low-latency multimodal interaction is expanding from full-duplex voice to full-duplex video, redefining live human-AI interfaces."
+      },
+      "2026-12-16-google-gemini-titanium": {
+        "title": "Google DeepMind launches Gemini Titanium for frontier cyber defense",
+        "summary": "Google DeepMind introduced Gemini Titanium, a dedicated model for frontier cybersecurity defense, threat analysis, and security response.",
+        "commentary": "Embedding frontier reasoning models directly into cyber defense marks security as a dedicated battleground for leading AI labs."
       }
     }
   },

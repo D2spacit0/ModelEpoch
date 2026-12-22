@@ -3,7 +3,7 @@
 > 大语言模型并非 AI 时代的唯一叙事。本卷独立记录图像生成、视频生成、语音与音乐、AI for Science（生命与物质科学）以及交互式世界模型的演进脉络，并标注与通用大模型合流共振的历史拐点。
 > 返回导航：[README 总序](../README.md) ｜ [本纪 · 大模型主线](./LLM_TIMELINE.md) ｜ [生死簿 · 模型生命周期](./MODEL_LIFECYCLE.md) ｜ [世家 · 全球厂商志](./ORGS_CHRONICLE.md)
 
-**当前收录**：共 **41** 条跨模态与科学节点（视频生成 **9** ｜ 图像生成 **8** ｜ 科学智能 **7** ｜ 世界模型与具身 **5** ｜ 语音与音乐 **4** ｜ 模型发布 **3** ｜ 范式论文 **2** ｜ 破圈与法规 **1** ｜ 能力标尺 **1** ｜ 模型退役 **1**）。
+**当前收录**：共 **42** 条跨模态与科学节点（视频生成 **9** ｜ 科学智能 **8** ｜ 图像生成 **8** ｜ 世界模型与具身 **5** ｜ 语音与音乐 **4** ｜ 模型发布 **3** ｜ 范式论文 **2** ｜ 破圈与法规 **1** ｜ 能力标尺 **1** ｜ 模型退役 **1**）。
 
 ## 多模态与科学前沿演进脉络
 
@@ -415,5 +415,14 @@ flowchart TD
 > **史评**：三周前 GPT-6.2 还被吐槽微调敷衍，三周后 OpenAI 便用原生音视频理解与 146 个真实浏览器漏洞战绩强势回击。
 
 - **信源**：[Introducing GPT-6.3 Astra - OpenAI](https://openai.com/index/introducing-gpt-6-3-astra) · [How Mozilla used GPT-6 Cyber to find 146 Firefox bugs](https://openai.com/business/customer-stories/mozilla-firefox-security)
+
+#### `2026-12-21` ｜ OpenAI 推出 GPT-Ada，助力物理学家攻克数十年悬而未决难题
+- **定位**：⭐ **A级 · 重要里程碑** · `科学智能`
+- **相关主体**：OpenAI ｜ **关联模型**：`GPT-Ada`
+- **史实**：OpenAI 公布科研模型 GPT-Ada 与物理学界的最新合作成果：两篇预印本论文描述了物理学家如何借助 GPT-Ada 对加速膨胀的宇宙进行建模，并向实时模拟粒子物理标准模型迈出关键一步。
+
+> **史评**：继数学竞赛与蛋白质折叠之后，理论物理成为前沿模型验证高阶科学推理能力的新试金石。
+
+- **信源**：[OpenAI: GPT-Ada helps physicists make progress on decades-old problems](https://openai.com/index/gpt-ada-physics)
 
 ---

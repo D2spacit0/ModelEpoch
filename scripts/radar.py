@@ -318,10 +318,12 @@ def scan_rss_feeds(since_dt: dt.datetime, known_urls: set[str]) -> list[dict]:
                 link_el = entry.find(f"{ns}link")
                 link = (link_el.attrib.get("href", "") if link_el is not None else "").strip()
                 pub_raw = entry.findtext(f"{ns}published") or entry.findtext(f"{ns}updated")
+                desc_raw = entry.findtext(f"{ns}summary") or entry.findtext(f"{ns}content") or ""
             else:
                 title = (entry.findtext("title") or "").strip()
                 link = (entry.findtext("link") or "").strip()
                 pub_raw = entry.findtext("pubDate") or entry.findtext("{http://purl.org/dc/elements/1.1/}date")
+                desc_raw = entry.findtext("description") or ""
 
             if not title or not link:
                 continue
@@ -339,11 +341,14 @@ def scan_rss_feeds(since_dt: dt.datetime, known_urls: set[str]) -> list[dict]:
                 if not (AI_EVENT_KEYWORDS.search(title) and HIGH_SIGNAL_ACTION_RE.search(title)):
                     continue
 
+            desc_clean = re.sub(r"<[^>]+>", " ", desc_raw)
+            desc_clean = re.sub(r"\s+", " ", desc_clean).strip()[:180]
             seen_links.add(clean_link)
             articles.append({
                 "date": (pub_dt or dt.datetime.now(dt.timezone.utc)).strftime("%Y-%m-%d"),
                 "source": feed_name,
                 "title": re.sub(r"\s+", " ", title),
+                "desc": desc_clean,
                 "url": link,
             })
 
@@ -528,10 +533,11 @@ def generate_ai_curated_entries(
         "1) headline：一句话概括本周 AI 世界最值得记住的事（中文，35 字以内；若无重大事件，写本周技术主线）。\n"
         "2) signals：挑选 3~5 条本周关键信号。每条含 title(中文 18 字内)、insight(中文 35~65 字，说明『发生了什么 + 为什么重要』)、"
         "url(必须原样取自输入，禁止编造)。优先：新模型/能力跃迁、开源与价格策略、安全与监管、算力与基础设施、里程碑论文。\n"
-        "3) 新增史料（models / events）：严格甄选 0~3 个真正值得载入编年史的新节点。判据：\n"
-        "   - 主流厂商发布新模型或重要版本、模型退役/下线/被并购、IPO/巨额融资/重大诉讼/安全事件；\n"
+        "3) 新增史料（models / events）：按质量甄选真正值得载入编年史的新节点（单轮最多 8 项，多厂同日发布绝不互相挤掉）。判据：\n"
+        "   - 主流厂商发布新模型或重要版本、前沿科研/安全专用模型、模型退役/下线/被并购、IPO/巨额融资/重大诉讼/安全事件；\n"
         "   - Hugging Face 热度硬指标（likes ≥ 400）且非微调/量化衍生的开源权重，可作为模型条目或事件收录；\n"
-        "   - 普通小版本更新、教程、观点文、营销软文、纯八卦一律不收。确无值得入库的节点时，输出空数组。\n"
+        "   - 凡在 models 中新增的模型，必须同步在 events 中配套生成一条对应的发布编年事件（并在 models 字段关联该模型 id），保证时间线与模型库同步；\n"
+        "   - 普通小版本更新、教程、客户案例、观点文、营销软文、纯八卦一律不收。确无值得入库的节点时，输出空数组。\n"
         "4) 存量实体原地更新（model_updates / org_updates，必须有明确一手信源，禁止猜测）：\n"
         "   - model_updates 覆盖 5 类变更：预览转正式(preview→active)、正式弃用(deprecated+日期)、正式下线(sunset+日期)、闭源转开源(openness)、代际接棒(给前代回填 successor)。\n"
         "     每项含: id(必须在 tracked_models 中), 可选 status, openness, successor, lifecycle({released/deprecated/sunset}), highlights, commentary, sources([{title,url}])\n"
@@ -833,6 +839,29 @@ def apply_curated_entries(curated: dict[str, Any]) -> tuple[int, int, int]:
             orgs_path.write_text(yaml.safe_dump(orgs_data, allow_unicode=True, sort_keys=False), encoding="utf-8")
 
     # 4. 追加新事件到对应年份文件
+    en_map = curated.get("en_locales") if isinstance(curated.get("en_locales"), dict) else {}
+    orgs_name_map = {o["id"]: o.get("name", o["id"]) for o in orgs_data if isinstance(o, dict) and o.get("id")}
+    covered_model_ids: set[str] = set()
+
+    def write_event(item: dict[str, Any]) -> None:
+        nonlocal added_events
+        ev_id = item["id"]
+        tracks = item["tracks"]
+        year = item["date"][:4]
+        target_ef = (
+            DATA_DIR / "events" / "beyond-llm" / "timeline.yaml"
+            if tracks == ["beyond-llm"]
+            else DATA_DIR / "events" / "llm" / f"{year}.yaml"
+        )
+        target_ef.parent.mkdir(parents=True, exist_ok=True)
+        cur_evs = yaml.safe_load(target_ef.read_text(encoding="utf-8")) if target_ef.exists() else []
+        cur_evs = cur_evs or []
+        cur_evs.append(item)
+        target_ef.write_text(yaml.safe_dump(cur_evs, allow_unicode=True, sort_keys=False), encoding="utf-8")
+        existing_event_ids.add(ev_id)
+        touched_ids.add(ev_id)
+        added_events += 1
+
     for ev in curated.get("events") or []:
         ev_id = str(ev.get("id") or "").strip()
         ev_date = str(ev.get("date") or "").strip()
@@ -849,24 +878,46 @@ def apply_curated_entries(curated: dict[str, Any]) -> tuple[int, int, int]:
         item["orgs"] = [o for o in (item.get("orgs") or []) if o in valid_orgs]
         item["models"] = [mid for mid in (item.get("models") or []) if mid in existing_model_ids]
         item["sources"] = sources
+        covered_model_ids.update(item["models"])
+        write_event(item)
 
-        year = ev_date[:4]
-        target_ef = (
-            DATA_DIR / "events" / "beyond-llm" / "timeline.yaml"
-            if tracks == ["beyond-llm"]
-            else DATA_DIR / "events" / "llm" / f"{year}.yaml"
-        )
-        target_ef.parent.mkdir(parents=True, exist_ok=True)
-        cur_evs = yaml.safe_load(target_ef.read_text(encoding="utf-8")) if target_ef.exists() else []
-        cur_evs = cur_evs or []
-        cur_evs.append(item)
-        target_ef.write_text(yaml.safe_dump(cur_evs, allow_unicode=True, sort_keys=False), encoding="utf-8")
-        existing_event_ids.add(ev_id)
-        touched_ids.add(ev_id)
-        added_events += 1
+    # 4b. 代码级强联动兜底：若本次新增了模型但 AI 未给它建编年事件，自动配套生成，确保全站栏目 100% 同步
+    mod_to_cat = {"image": "image", "video": "video", "audio": "audio", "science": "science", "world": "embodied"}
+    for m in new_models:
+        mid = m["id"]
+        if mid in covered_model_ids:
+            continue
+        rel_date = str((m.get("lifecycle") or {}).get("released") or dt.date.today().isoformat()).strip()
+        slug = re.sub(r"[^a-z0-9]+", "-", mid.split("/")[-1].lower()).strip("-") or "model"
+        ev_id = f"{rel_date}-{slug}-release"
+        if ev_id in existing_event_ids:
+            continue
+        org_id = m["org"]
+        org_zh = orgs_name_map.get(org_id, org_id)
+        track = m.get("track") or "llm"
+        cat = mod_to_cat.get(m.get("modality", ""), "model") if track == "beyond-llm" else "model"
+        auto_ev = {
+            "id": ev_id,
+            "date": rel_date,
+            "tracks": [track],
+            "category": cat,
+            "tier": "A" if org_id != "oss-community" else "B",
+            "title": f"{org_zh} 发布 {m['name']}",
+            "orgs": [org_id] if org_id in valid_orgs else [],
+            "models": [mid],
+            "summary": m.get("highlights") or f"{org_zh} 发布 {m['name']}。",
+            "commentary": m.get("commentary") or "",
+            "sources": m["sources"],
+        }
+        write_event(auto_ev)
+        en_m = en_map.get(mid) if isinstance(en_map.get(mid), dict) else {}
+        en_map[ev_id] = {
+            "title": f"{org_zh} releases {en_m.get('name') or m['name']}",
+            "summary": en_m.get("highlights") or m.get("highlights") or "",
+            "commentary": en_m.get("commentary") or m.get("commentary") or "",
+        }
 
     # 5. 追加/更新英文译文到 data/locales/en/auto-radar.yaml（仅写入本次实际新增或更新的 ID）
-    en_map = curated.get("en_locales") or {}
     filtered_en = {k: v for k, v in en_map.items() if k in touched_ids and isinstance(v, dict)} if isinstance(en_map, dict) else {}
     if filtered_en:
         en_file = DATA_DIR / "locales" / "en" / "auto-radar.yaml"

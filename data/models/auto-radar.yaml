@@ -214,3 +214,33 @@
   - title: 'The Verge: Anthropic debuts new models with controversial restrictions
       on AI research'
     url: https://www.theverge.com/ai-artificial-intelligence/1060317/claude-opus-sonnet-5-6-ai-restrictions
+- id: openai/gpt-ada
+  name: GPT-Ada
+  org: openai
+  family: GPT-Ada
+  track: beyond-llm
+  modality: science
+  openness: closed
+  status: preview
+  lifecycle:
+    released: '2026-12-21'
+  highlights: OpenAI 面向前沿物理与科研推理推出的专用模型；两篇预印本论文展示了物理学家借助 GPT-Ada 构建加速膨胀宇宙模型，并推动粒子物理标准模型的实时模拟取得进展。
+  commentary: 以计算机先驱 Ada 命名并直接切入理论物理预印本合作，标志大模型正从辅助查文献跃迁为前沿科学建模的合作者。
+  sources:
+  - title: 'OpenAI: GPT-Ada helps physicists make progress on decades-old problems'
+    url: https://openai.com/index/gpt-ada-physics
+- id: openai/gpt-6-2-cyber
+  name: GPT-6.2 Cyber
+  org: openai
+  family: GPT-6
+  track: llm
+  modality: reasoning
+  openness: closed
+  status: preview
+  lifecycle:
+    released: '2026-12-21'
+  highlights: OpenAI 最新网络安全专用模型，聚焦漏洞研究与二进制逆向工程，通过 Daybreak Red 计划提供早期受控访问。
+  commentary: 与 Google Gemini Titanium 形成正面对标，高危网络攻防能力正以独立专用模型和分级准入机制进入商业化阶段。
+  sources:
+  - title: 'OpenAI: Introducing GPT-6.2 Cyber and cyber-critical models in Daybreak'
+    url: https://openai.com/index/introducing-gpt-6-2-cyber
