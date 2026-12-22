@@ -184,7 +184,7 @@ models:
   org: oss-community
   org_label: InclusionAI
   score: 29.5
-  cost: 1.048
+  cost: 4.197
   openness: open-weights
 - name: ERNIE 5.5 Flash Preview
   org: baidu

@@ -226,10 +226,13 @@ anthropic/claude-5-6:
     to the release triggered a large-scale community backlash, making this generation
     a milestone for both capability and governance controversy.
 anthropic/claude-5-5:
-  commentary: Claude Sonnet 5.6 and Opus 5.6 launched on OpenRouter, explicitly succeeding
-    5.5 at the same price; 5.5 remains active, marking generational overlap rather
-    than retirement.
+  commentary: Refreshing a model at an unchanged per-token price is the standard move
+    for closed vendors hedging against open-model cost pressure; but this week's backlash
+    over tiered access shows performance narratives alone now meet a trust discount.
   name: Claude 5.5 (Opus / Sonnet / Haiku)
+  highlights: Claude 5.5 has been succeeded by Claude Sonnet 5.6 / Opus 5.6, positioned
+    by Anthropic as a same-price upgrade with a 1M-token context window for high-volume
+    coding and long-horizon agentic work.
 2026-12-21-claude-5-6-release:
   title: Anthropic releases Claude Opus 5.6 / Sonnet 5.6
   summary: Anthropic launched Claude Opus 5.6 and Claude Sonnet 5.6, both with a 1M-token
@@ -325,3 +328,50 @@ oss-community/caramel-2:
   commentary: Chat titles are often treated as low-sensitivity, yet they can reveal
     intent and relationships; AI products need stricter default privacy boundaries
     for shareable and searchable features.
+2026-12-21-claude-5-6-api:
+  title: Claude 5.6 Opus and Sonnet go live
+  summary: Anthropic listed Claude Sonnet 5.6 and Claude Opus 5.6 on OpenRouter, both
+    with a 1M-token context window; Anthropic says coding, reasoning and long-horizon
+    agentic performance improve markedly at the same price as 5.5.
+  commentary: Same-price generation turnover shows closed flagship competition has
+    shifted from raising prices to defending value; it is also Anthropic's direct
+    response to open-model price pressure.
+2026-12-19-anthropic-access-backlash:
+  title: Developer community pushes back on Anthropic
+  summary: 'Hacker News ran a cluster of critical posts within days: one calling Anthropic
+    "one of the greatest threats to scientific freedom" scored 2,935 points with 965
+    comments; an open-source repo urging sites to block Anthropic crawlers scored
+    1,649; a user reported Claude refusing to finish an XSS audit on their own site
+    without "Defense Access".'
+  commentary: This is the first large-scale, self-organized developer boycott, pushing
+    tiered model access into public debate over research ethics and security auditing;
+    the claims remain unverified, but the spillover of distrust is already a governance
+    issue.
+  sources:
+  - title: Anthropic is becoming one of the greatest threats to scientific freedom
+    url: https://news.ycombinator.com/item?id=50965083
+  - title: Block Anthropic traffic from your websites
+    url: https://github.com/LEXUGE/robotic
+  - title: Claude won't finish an XSS audit without “Defense Access”
+    url: https://www.comentr.com/aiml/01MAE52ZVHW781P059B8JC3B27
+2026-12-21-earendil-pi-roam:
+  title: Earendil open-sources agentic OS Pi Roam
+  summary: Earendil, maker of the coding harness Pi, raised a $25M seed round and
+    launched Pi Roam, an open-source agentic operating system.
+  commentary: Agent runtimes are being contested at the operating-system layer; a
+    combined bet on open source and early capital could reshape distribution entry
+    points and interoperability standards in the agent ecosystem.
+  sources:
+  - title: Earendil releases Pi Roam, an open source agentic operating system
+    url: https://techcrunch.com/2026/12/21/earendil-releases-pi-roam-an-open-source-agentic-operating-system/
+2026-12-16-nemochonk-flash-hf:
+  title: NemoChonk Flash preview tops HF interest
+  summary: Mistral's NemoChonk-Flash-422B-A24B-Preview reached 842 likes on Hugging
+    Face, the highest for an open-weights model that week; it is a sparse MoE large-parameter
+    preview release.
+  commentary: In a week of dense closed-flagship refresh cycles, community attention
+    still centered on a downloadable 422B-class sparse model, showing API iteration
+    has not cancelled the momentum of open weights.
+  sources:
+  - title: mistralai/NemoChonk-Flash-422B-A24B-Preview
+    url: https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview

@@ -16,8 +16,8 @@ window.MODEL_EPOCH_DATA = {
       "epochs": 6,
       "orgs": 31,
       "models": 124,
-      "events": 170,
-      "llm_events": 139,
+      "events": 174,
+      "llm_events": 143,
       "beyond_events": 43,
       "sunset_models": 16
     }
@@ -2803,8 +2803,8 @@ window.MODEL_EPOCH_DATA = {
       "lifecycle": {
         "released": "2026-09-22"
       },
-      "highlights": "Opus 5.5（9 月 22 日）、Sonnet 5.5（9 月 28 日）与 Haiku 5.5（10 月 7 日）密集列装，在代码、前端与复杂智能体推理上全面对标 GPT-6。",
-      "commentary": "Claude Sonnet 5.6 与 Opus 5.6 上架 OpenRouter，描述明确接棒 5.5 且维持原价；5.5 仍在役，属代际并存而非退役。",
+      "highlights": "Claude 5.5 已被 Claude Sonnet 5.6 / Opus 5.6 接棒；官方口径为同价位升级，100 万 token 上下文，面向高并发编码与长程智能体。",
+      "commentary": "在单价不变的前提下换代，是闭源厂商对冲开源模型成本压力的标准动作；但本周社区对访问权限分层的抵触，也让“性能叙事”开始遭遇信任折价。",
       "sources": [
         {
           "title": "Claude (AI) - Claude 5.5",
@@ -7653,6 +7653,32 @@ window.MODEL_EPOCH_DATA = {
       "sort_date": "2026-12-16"
     },
     {
+      "id": "2026-12-16-nemochonk-flash-hf",
+      "date": "2026-12-16",
+      "tracks": [
+        "llm"
+      ],
+      "category": "model",
+      "tier": "B",
+      "title": "NemoChonk Flash 预览热度登顶",
+      "orgs": [
+        "mistral"
+      ],
+      "models": [
+        "mistral/nemochonk-nano-95b-a7b"
+      ],
+      "summary": "Mistral 的 NemoChonk-Flash-422B-A24B-Preview 在 Hugging Face 获得 842 次点赞，为该周开源权重模型热度最高，属稀疏 MoE 大参数预览版本。",
+      "commentary": "在闭源旗舰密集换代的一周，社区注意力仍集中在可下载的 422B 级稀疏模型上，说明开源权重的势能并未被 API 迭代抵消。",
+      "sources": [
+        {
+          "title": "mistralai/NemoChonk-Flash-422B-A24B-Preview",
+          "url": "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview"
+        }
+      ],
+      "epoch_id": "epoch-5",
+      "sort_date": "2026-12-16"
+    },
+    {
       "id": "2026-12-17-mistral-5-release",
       "date": "2026-12-17",
       "tracks": [
@@ -7933,6 +7959,38 @@ window.MODEL_EPOCH_DATA = {
       "sort_date": "2026-12-18"
     },
     {
+      "id": "2026-12-19-anthropic-access-backlash",
+      "date": "2026-12-19",
+      "tracks": [
+        "llm"
+      ],
+      "category": "society",
+      "tier": "A",
+      "title": "开发者社区抵制 Anthropic",
+      "orgs": [
+        "anthropic"
+      ],
+      "models": [],
+      "summary": "Hacker News 数日内集中出现批评 Anthropic 的帖子：一条称其“成为科学自由最大威胁”获 2935 分、965 条评论；另有开发者发起屏蔽 Anthropic 爬虫的开源仓库（1649 分）；有用户称 Claude 拒绝为自有网站做 XSS 审计，除非提供“Defense Access”。",
+      "commentary": "这是首次由开发者自发的规模化抵制，把模型访问权限分层推向科研伦理与安全审计的公共议题；指控是否成立尚待核实，但信任外溢已构成治理问题。",
+      "sources": [
+        {
+          "title": "Anthropic is becoming one of the greatest threats to scientific freedom",
+          "url": "https://news.ycombinator.com/item?id=50965083"
+        },
+        {
+          "title": "Block Anthropic traffic from your websites",
+          "url": "https://github.com/LEXUGE/robotic"
+        },
+        {
+          "title": "Claude won't finish an XSS audit without “Defense Access”",
+          "url": "https://www.comentr.com/aiml/01MAE52ZVHW781P059B8JC3B27"
+        }
+      ],
+      "epoch_id": "epoch-5",
+      "sort_date": "2026-12-19"
+    },
+    {
       "id": "2026-12-19-anthropic-research-safeguards",
       "date": "2026-12-19",
       "tracks": [
@@ -8147,6 +8205,58 @@ window.MODEL_EPOCH_DATA = {
         {
           "title": "OpenAI: Introducing OpenAI Voyager",
           "url": "https://openai.com/index/voyager"
+        }
+      ],
+      "epoch_id": "epoch-5",
+      "sort_date": "2026-12-21"
+    },
+    {
+      "id": "2026-12-21-claude-5-6-api",
+      "date": "2026-12-21",
+      "tracks": [
+        "llm"
+      ],
+      "category": "model",
+      "tier": "B",
+      "title": "Claude 5.6 双档开放 API",
+      "orgs": [
+        "anthropic"
+      ],
+      "models": [
+        "anthropic/claude-5-6"
+      ],
+      "summary": "Anthropic 在 OpenRouter 上架 Claude Sonnet 5.6 与 Claude Opus 5.6，两者均提供 100 万 token 上下文，官方称在维持与 5.5 同价位的前提下显著提升编码、推理与长程智能体表现。",
+      "commentary": "同价换代说明闭源旗舰的竞争已从“拉高单价”转向“守住性价比”；这也是 Anthropic 在开源模型价格压力下的一次直接回应。",
+      "sources": [
+        {
+          "title": "Anthropic: Claude Sonnet 5.6",
+          "url": "https://openrouter.ai/anthropic/claude-sonnet-5.6"
+        },
+        {
+          "title": "Anthropic: Claude Opus 5.6",
+          "url": "https://openrouter.ai/anthropic/claude-opus-5.6"
+        }
+      ],
+      "epoch_id": "epoch-5",
+      "sort_date": "2026-12-21"
+    },
+    {
+      "id": "2026-12-21-earendil-pi-roam",
+      "date": "2026-12-21",
+      "tracks": [
+        "llm"
+      ],
+      "category": "infra",
+      "tier": "B",
+      "title": "Earendil 开源智能体操作系统",
+      "orgs": [],
+      "models": [],
+      "summary": "编码工具 Pi 的开发者 Earendil 宣布完成 2500 万美元种子轮融资，并发布开源智能体操作系统 Pi Roam。",
+      "commentary": "智能体运行时正被当作操作系统层来争夺；开源加早期资本的双押，可能改写代理生态的分发入口与互操作标准。",
+      "sources": [
+        {
+          "title": "Earendil releases Pi Roam, an open source agentic operating system",
+          "url": "https://techcrunch.com/2026/12/21/earendil-releases-pi-roam-an-open-source-agentic-operating-system/"
         }
       ],
       "epoch_id": "epoch-5",
@@ -9128,8 +9238,8 @@ window.MODEL_EPOCH_DATA = {
       },
       "anthropic/claude-5-5": {
         "name": "Claude 5.5 (Opus / Sonnet / Haiku)",
-        "highlights": "Full million-context 5.5 lineup shipped Sept–Oct 2026 to rival GPT-6 across coding, reasoning, and autonomous agents.",
-        "commentary": "Claude Sonnet 5.6 and Opus 5.6 launched on OpenRouter, explicitly succeeding 5.5 at the same price; 5.5 remains active, marking generational overlap rather than retirement."
+        "highlights": "Claude 5.5 has been succeeded by Claude Sonnet 5.6 / Opus 5.6, positioned by Anthropic as a same-price upgrade with a 1M-token context window for high-volume coding and long-horizon agentic work.",
+        "commentary": "Refreshing a model at an unchanged per-token price is the standard move for closed vendors hedging against open-model cost pressure; but this week's backlash over tiered access shows performance narratives alone now meet a trust discount."
       },
       "anthropic/claude-fable-5-2": {
         "name": "Claude Fable 5.2",
@@ -9883,57 +9993,104 @@ window.MODEL_EPOCH_DATA = {
         "title": "Gemini chat titles exposed in real time",
         "summary": "A researcher disclosed a flaw allowing real-time access to Gemini users' chat titles, drawing 847 points on Hacker News and raising metadata privacy concerns.",
         "commentary": "Chat titles are often treated as low-sensitivity, yet they can reveal intent and relationships; AI products need stricter default privacy boundaries for shareable and searchable features."
+      },
+      "2026-12-21-claude-5-6-api": {
+        "title": "Claude 5.6 Opus and Sonnet go live",
+        "summary": "Anthropic listed Claude Sonnet 5.6 and Claude Opus 5.6 on OpenRouter, both with a 1M-token context window; Anthropic says coding, reasoning and long-horizon agentic performance improve markedly at the same price as 5.5.",
+        "commentary": "Same-price generation turnover shows closed flagship competition has shifted from raising prices to defending value; it is also Anthropic's direct response to open-model price pressure."
+      },
+      "2026-12-19-anthropic-access-backlash": {
+        "title": "Developer community pushes back on Anthropic",
+        "summary": "Hacker News ran a cluster of critical posts within days: one calling Anthropic \"one of the greatest threats to scientific freedom\" scored 2,935 points with 965 comments; an open-source repo urging sites to block Anthropic crawlers scored 1,649; a user reported Claude refusing to finish an XSS audit on their own site without \"Defense Access\".",
+        "commentary": "This is the first large-scale, self-organized developer boycott, pushing tiered model access into public debate over research ethics and security auditing; the claims remain unverified, but the spillover of distrust is already a governance issue.",
+        "sources": [
+          {
+            "title": "Anthropic is becoming one of the greatest threats to scientific freedom",
+            "url": "https://news.ycombinator.com/item?id=50965083"
+          },
+          {
+            "title": "Block Anthropic traffic from your websites",
+            "url": "https://github.com/LEXUGE/robotic"
+          },
+          {
+            "title": "Claude won't finish an XSS audit without “Defense Access”",
+            "url": "https://www.comentr.com/aiml/01MAE52ZVHW781P059B8JC3B27"
+          }
+        ]
+      },
+      "2026-12-21-earendil-pi-roam": {
+        "title": "Earendil open-sources agentic OS Pi Roam",
+        "summary": "Earendil, maker of the coding harness Pi, raised a $25M seed round and launched Pi Roam, an open-source agentic operating system.",
+        "commentary": "Agent runtimes are being contested at the operating-system layer; a combined bet on open source and early capital could reshape distribution entry points and interoperability standards in the agent ecosystem.",
+        "sources": [
+          {
+            "title": "Earendil releases Pi Roam, an open source agentic operating system",
+            "url": "https://techcrunch.com/2026/12/21/earendil-releases-pi-roam-an-open-source-agentic-operating-system/"
+          }
+        ]
+      },
+      "2026-12-16-nemochonk-flash-hf": {
+        "title": "NemoChonk Flash preview tops HF interest",
+        "summary": "Mistral's NemoChonk-Flash-422B-A24B-Preview reached 842 likes on Hugging Face, the highest for an open-weights model that week; it is a sparse MoE large-parameter preview release.",
+        "commentary": "In a week of dense closed-flagship refresh cycles, community attention still centered on a downloadable 422B-class sparse model, showing API iteration has not cancelled the momentum of open weights.",
+        "sources": [
+          {
+            "title": "mistralai/NemoChonk-Flash-422B-A24B-Preview",
+            "url": "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview"
+          }
+        ]
       }
     }
   },
   "radar": {
     "date": "2026-12-22",
-    "headline": "Claude 5.6 同价接棒，Anthropic 成争议中心",
+    "headline": "Claude 5.6 双档上线，社区因访问限制争议兴起抵制潮",
     "signals": [
       {
-        "title": "Claude 5.6 同价上架",
-        "insight": "Anthropic 在 OpenRouter 上线 Claude 5.6 双型号，均支持百万 token 上下文，并维持与 5.5 相同的价格，前沿模型竞争正转向加量不加价。",
+        "title": "Claude 5.6 双档同价上线",
+        "insight": "Anthropic 将 Opus 与 Sonnet 5.6 上架 OpenRouter，均支持 100 万 token 上下文，价格与 5.5 持平，主打高负载编码与长程智能体任务。",
         "url": "https://openrouter.ai/anthropic/claude-sonnet-5.6"
       },
       {
-        "title": "Anthropic 遭社区反弹",
-        "insight": "Hacker News 本周多篇高赞帖围绕 Anthropic 的科学自由、网站抓取与 API 定价展开批评，最高帖 2932 分；头部实验室的开放边界正遭遇开发者信任反弹。",
+        "title": "Anthropic 陷科学自由争议",
+        "insight": "一篇称 Anthropic 威胁科学自由的帖子在 HN 获 2935 分、965 条评论，显示开发者对 Claude 访问与合规分层政策的不满集中爆发。",
         "url": "https://news.ycombinator.com/item?id=50965083"
       },
       {
-        "title": "Gemini 聊天标题泄露",
-        "insight": "研究者披露可实时读取 Gemini 用户聊天标题的漏洞，HN 讨论达 847 分；AI 助手元数据常被忽视，却可能暴露用户意图与隐私。",
-        "url": "https://paul.koeck.dev/writeups/gemini-chat-titles"
+        "title": "开发者发起屏蔽其流量",
+        "insight": "开源仓库号召在站点层屏蔽 Anthropic 流量，HN 得 1649 分；另有用户称 Claude 须“Defense Access”才肯做 XSS 审计，争议指向权限门槛。",
+        "url": "https://github.com/LEXUGE/robotic"
       },
       {
-        "title": "Muse Glimmer 1.5 发布",
-        "insight": "Meta 将开源模型 Muse Glimmer 更新至 1.5，HN 讨论热度达 778 分；在闭源前沿竞赛之外，Meta 继续以开放权重维持开发者生态。",
-        "url": "https://dev.meta.ai/models/muse-glimmer"
+        "title": "NemoChonk Flash 热度 842",
+        "insight": "Mistral 的 NemoChonk-Flash-422B-A24B-Preview 在 Hugging Face 获 842 赞，为本周开源权重模型最高，预览阶段即被社区围睹。",
+        "url": "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview"
       },
       {
-        "title": "Pi Roam 开源智能体 OS",
-        "insight": "Earendil 发布开源智能体操作系统 Pi Roam，并完成 2500 万美元种子轮；Agent 基础设施竞争从框架走向操作系统层。",
-        "url": "https://techcrunch.com/2026/12/21/earendil-releases-pi-roam-an-open-source-agentic-operating-system/"
+        "title": "DeepSeek 价格挤压效应",
+        "insight": "技术博客认为 DeepSeek 低价正挤压 Anthropic 定价与叙事空间，并衍生后者影响监管的猜测，该帖在 HN 获 967 分广泛传播。",
+        "url": "https://mutable.cc/blog/deepseek-is-crushing-anthropic/"
       }
     ],
     "stats": {
       "openrouter": 2,
       "huggingface": 6,
       "rss": 18,
-      "hackernews": 8
+      "hackernews": 10
     },
-    "added_models": 1,
-    "added_events": 3,
+    "added_models": 0,
+    "added_events": 4,
     "updated_entities": 1,
     "reviewed_keys": [
       "or:anthropic/claude-sonnet-5.6",
       "or:anthropic/claude-opus-5.6",
       "hf:mistralai/NemoChonk-Flash-422B-A24B-Preview",
-      "hf:naklecha/caramel-2",
       "hf:GeneralReasoning/Relic-Y2K-20B-Chat",
+      "hf:DataifyResearch/Minimax-h3_Singularity_V3",
       "hf:google/gmr-v4",
       "hf:google/gnm-v4",
       "hf:google/glr-v4",
+      "rss:https://openai.com/index/opening-an-openai-office-in-canada",
       "rss:https://openai.com/index/next-generation-game-development",
       "rss:https://openai.com/business/customer-stories/hebbia-gpt-6-3-astra",
       "rss:https://blog.google/innovation-and-ai/technology/ai/google-ai-tips-2026",
@@ -9941,9 +10098,9 @@ window.MODEL_EPOCH_DATA = {
       "rss:https://huggingface.co/blog/nvidia/from-prompt-to-action-agentic-control-of-microduck",
       "rss:https://techcrunch.com/2026/12/21/earendil-releases-pi-roam-an-open-source-agentic-operating-system",
       "rss:https://openai.com/index/how-we-built-intelligent-ui",
-      "rss:https://openai.com/business/customer-stories/qodo",
       "rss:https://openai.com/business/customer-stories/abundance-wealth-counselors",
       "rss:https://openai.com/index/market-beyond-your-means",
+      "rss:https://openai.com/business/customer-stories/qodo",
       "rss:https://blog.google/innovation-and-ai/technology/ai/2026-google-year-in-review",
       "rss:https://huggingface.co/blog/qwen4-harness-adapters",
       "rss:https://openai.com/index/global-post-election-report",
@@ -9951,12 +10108,18 @@ window.MODEL_EPOCH_DATA = {
       "rss:https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed",
       "rss:https://blog.google/products-and-platforms/products/search/google-finance-ios-app",
       "rss:https://blog.google/innovation-and-ai/technology/ai/ai-creativity-artists-lessons-2026",
-      "rss:https://huggingface.co/blog/allenai/molmo3-vllm",
       "hn:https://news.ycombinator.com/item?id=50965083",
       "hn:https://news.ycombinator.com/item?id=50927814",
       "hn:https://news.ycombinator.com/item?id=50976255",
+      "hn:https://news.ycombinator.com/item?id=51002442",
       "hn:https://news.ycombinator.com/item?id=50971112",
+      "hn:https://news.ycombinator.com/item?id=51000839",
+      "hn:https://news.ycombinator.com/item?id=51002983",
       "hn:https://news.ycombinator.com/item?id=50991352",
+      "hn:https://news.ycombinator.com/item?id=50996047",
+      "hn:https://news.ycombinator.com/item?id=51004044",
+      "hf:naklecha/caramel-2",
+      "rss:https://huggingface.co/blog/allenai/molmo3-vllm",
       "hn:https://news.ycombinator.com/item?id=50980867",
       "hn:https://news.ycombinator.com/item?id=50957517",
       "hn:https://news.ycombinator.com/item?id=50997088",
@@ -10280,7 +10443,7 @@ window.MODEL_EPOCH_DATA = {
         "org": "oss-community",
         "org_label": "InclusionAI",
         "score": 29.5,
-        "cost": 1.048,
+        "cost": 4.197,
         "openness": "open-weights",
         "status": "active"
       },
