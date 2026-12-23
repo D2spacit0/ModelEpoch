@@ -717,6 +717,18 @@ def load_benchmarks(models_by_id: dict[str, dict] | None = None) -> dict[str, An
     return data
 
 
+def load_apocrypha() -> list[dict[str, Any]]:
+    """读入独立的 AI 模型野史与秘闻录（与正史分离，带可信度评级）。"""
+    path = DATA_DIR / "apocrypha.yaml"
+    if not path.exists():
+        return []
+    try:
+        data = yaml.safe_load(path.read_text(encoding="utf-8"))
+    except Exception:
+        return []
+    return data if isinstance(data, list) else []
+
+
 def build_frontend_payload(
     epochs: list[dict],
     orgs: list[dict],
@@ -776,6 +788,7 @@ def build_frontend_payload(
         "locales": locales,
         "radar": load_radar_latest(),
         "benchmarks": load_benchmarks({m["id"]: m for m in clean_models}),
+        "apocrypha": load_apocrypha(),
     }
 
 

@@ -2557,37 +2557,429 @@ body.chrono-stage-active .chrono-spotlight-pane {
 .tomb-dates { font-family: "JetBrains Mono", monospace; font-size: 11.5px; color: var(--text-muted); margin-bottom: 8px; }
 .tomb-epitaph { margin: 10px 0 0; padding-top: 10px; border-top: 1px dashed var(--border-subtle); font-size: 13px; line-height: 1.65; color: var(--text-commentary); }
 
-/* ================= 视图 3：厂商与谱系 ================= */
-.lineage-graph-card { background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: 14px; padding: 16px; margin-bottom: 24px; overflow-x: auto; }
-.lineage-svg-wrap { min-width: 920px; }
-.lineage-svg { width: 100%; height: auto; display: block; }
-.orgs-master-detail { display: grid; grid-template-columns: 1.05fr 1fr; gap: 22px; align-items: start; }
-.orgs-list-col { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+/* ================= 视图 3：厂商与谱系（同屏双栏工作台 + 纯净血脉图 + 模型野史录） ================= */
+.orgs-hero-bar {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding-bottom: 18px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid var(--border-subtle);
+}
 
-.org-mini-card {
+.orgs-workbench {
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+  gap: 22px;
+  align-items: start;
+}
+
+.orgs-workbench.mode-lineage {
+  grid-template-columns: minmax(440px, 1.05fr) minmax(0, 1fr);
+}
+
+.orgs-dir-col,
+.orgs-lineage-col {
+  position: sticky;
+  top: 84px;
   background: var(--bg-surface);
   border: 1px solid var(--border-subtle);
-  border-radius: 12px;
-  padding: 14px 15px;
+  border-radius: 14px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100vh - 110px);
+}
+
+.orgs-dir-controls {
+  padding: 12px;
+  border-bottom: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.orgs-dir-search {
+  flex: none;
+  width: 100%;
+}
+
+.orgs-region-pills {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.orgs-region-pills .seg-btn {
+  padding: 4.5px 6px;
+  text-align: center;
+}
+
+.orgs-dir-list {
+  overflow-y: auto;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.org-dir-row {
+  width: 100%;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: inherit;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 11px;
+  border-radius: 9px;
   cursor: pointer;
   text-align: left;
-  color: inherit;
-  font-family: inherit;
-  transition: all 0.14s ease;
+  transition: background 0.14s ease, color 0.14s ease, border-color 0.14s ease;
 }
-.org-mini-card:hover, .org-mini-card.selected { border-color: var(--accent-gold); background: var(--bg-elevated); }
-.org-mini-top { display: flex; justify-content: space-between; font-family: "JetBrains Mono", monospace; font-size: 11px; color: var(--text-muted); margin-bottom: 4px; }
-.org-mini-name { font-weight: 600; font-size: 14.5px; color: var(--text-primary); margin-bottom: 4px; }
+
+.org-dir-row:hover {
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+}
+
+.org-dir-row.selected {
+  background: var(--accent-gold-soft);
+  border-color: color-mix(in srgb, var(--accent-gold) 42%, transparent);
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.org-dir-name {
+  font-size: 13.5px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.org-dir-meta {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px;
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.org-dir-row.selected .org-dir-meta {
+  color: var(--accent-gold);
+}
+
+.orgs-lineage-col {
+  padding: 16px 18px;
+}
+
+.lineage-col-hint {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+}
+
+.lineage-svg-wrap {
+  width: 100%;
+  overflow: auto;
+}
+
+.lineage-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.lineage-tree-svg {
+  min-width: 440px;
+}
 
 .org-detail-col {
-  position: sticky;
-  top: 78px;
   background: var(--bg-surface);
-  border: 1px solid var(--border-strong);
+  border: 1px solid var(--border-subtle);
   border-radius: 14px;
-  padding: 24px;
-  max-height: calc(100vh - 104px);
-  overflow-y: auto;
+  padding: 24px 26px;
+  box-shadow: var(--shadow-card);
+}
+
+.org-detail-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.org-detail-name {
+  margin: 8px 0 0;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+
+.org-pedigree-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  padding: 11px 14px;
+  margin-bottom: 14px;
+  border-radius: 10px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+}
+
+.pedigree-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.pedigree-lbl {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-right: 2px;
+}
+
+.org-detail-desc {
+  font-size: 14px;
+  line-height: 1.75;
+  color: var(--text-secondary);
+  margin: 0 0 12px;
+}
+
+.org-sub-hdr {
+  margin: 22px 0 10px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--text-primary);
+  letter-spacing: 0.01em;
+}
+
+.org-ev-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.org-ev-row {
+  display: grid;
+  grid-template-columns: 88px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 8px;
+  border-bottom: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.14s ease;
+}
+
+.org-ev-row:hover {
+  background: var(--bg-elevated);
+}
+
+.org-ev-date {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.org-ev-title {
+  font-size: 13.8px;
+  font-weight: 500;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* 机构详情内的关联野史小卡 */
+.org-apoc-mini-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 10px;
+}
+
+.org-apoc-mini {
+  padding: 11px 13px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--accent-milestone) 6%, var(--bg-elevated));
+  border: 1px solid color-mix(in srgb, var(--accent-milestone) 26%, var(--border-subtle));
+  cursor: pointer;
+  transition: border-color 0.16s ease, transform 0.16s ease;
+}
+
+.org-apoc-mini:hover {
+  border-color: var(--accent-milestone);
+  transform: translateY(-1px);
+}
+
+.org-apoc-mini-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 5px;
+}
+
+.org-apoc-mini-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 3px;
+}
+
+.org-apoc-mini-out {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+/* ================= 模型野史录（Apocrypha Stage） ================= */
+.apoc-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.apoc-notice {
+  flex: 1 1 360px;
+  font-size: 12.8px;
+  color: var(--text-secondary);
+  padding: 9px 14px;
+  border-radius: 10px;
+  background: var(--accent-milestone-soft);
+  border: 1px solid color-mix(in srgb, var(--accent-milestone) 32%, transparent);
+}
+
+.apoc-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.apoc-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+  padding: 20px 22px;
+  box-shadow: var(--shadow-card);
+  transition: border-color 0.18s ease, transform 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.apoc-card:hover {
+  border-color: var(--border-strong);
+  transform: translateY(-1.5px);
+}
+
+.apoc-card.cred-rumor {
+  border-style: dashed;
+  border-color: color-mix(in srgb, var(--accent-milestone) 46%, var(--border-subtle));
+}
+
+.apoc-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.apoc-code {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent-milestone-bright);
+  letter-spacing: 0.02em;
+}
+
+.pill-cred-confirmed {
+  background: var(--accent-emerald-soft);
+  color: var(--accent-emerald);
+}
+
+.pill-cred-reported {
+  background: var(--accent-gold-soft);
+  color: var(--accent-gold);
+}
+
+.pill-cred-rumor {
+  background: var(--accent-milestone-soft);
+  color: var(--accent-milestone-bright);
+  border: 1px solid color-mix(in srgb, var(--accent-milestone) 38%, transparent);
+}
+
+.apoc-card-title {
+  margin: 0 0 10px;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.42;
+  color: var(--text-primary);
+}
+
+.apoc-card-story {
+  margin: 0 0 14px;
+  font-size: 13.8px;
+  line-height: 1.76;
+  color: var(--text-secondary);
+  flex: 1;
+}
+
+.apoc-outcome {
+  padding: 9px 13px;
+  margin-bottom: 14px;
+  border-radius: 9px;
+  background: var(--bg-elevated);
+  border-left: 2.5px solid var(--accent-gold);
+  font-size: 12.8px;
+  color: var(--text-commentary);
+}
+
+.apoc-card.cred-rumor .apoc-outcome {
+  border-left-color: var(--accent-milestone);
+}
+
+.apoc-outcome strong {
+  color: var(--text-primary);
+}
+
+.apoc-card-foot {
+  padding-top: 10px;
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.apoc-meta-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+@media (max-width: 1020px) {
+  .orgs-workbench,
+  .orgs-workbench.mode-lineage,
+  .apoc-grid {
+    grid-template-columns: 1fr;
+  }
+  .orgs-dir-col,
+  .orgs-lineage-col {
+    position: static;
+    max-height: 360px;
+  }
 }
 
 /* ================= 视图 4：演进洞察 ================= */

@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" />
-  <link rel="stylesheet" href="./styles.css?v=36e664c9" />
+  <link rel="stylesheet" href="./styles.css?v=c6c96898" />
 </head>
 <body data-active-view="universe">
   <div class="ambient-bg" aria-hidden="true"></div>
@@ -265,28 +265,62 @@
       </div>
     </section>
 
-    <!-- 视图 3：厂商与谱系 -->
+    <!-- 视图 3：厂商与谱系（同屏双栏工作台：机构档案库 / 血脉谱系图 / 模型野史录） -->
     <section id="view-orgs" class="view-panel" role="tabpanel">
-      <div class="section-header-bar">
+      <div class="orgs-hero-bar">
         <div>
+          <div class="hero-kicker">LABS · LINEAGE · APOCRYPHA</div>
           <h3 class="section-title" data-i18n="orgs_title">全球实验室与派系谱系</h3>
-          <p class="section-sub" data-i18n="orgs_sub">箭头标示核心创始团队的裂变渊源，点击节点查阅全史与模型矩阵</p>
         </div>
-        <div class="segmented-group" id="regionFilterGroup">
-          <button type="button" class="seg-btn active" data-region="ALL" data-i18n="reg_all">全球</button>
-          <button type="button" class="seg-btn" data-region="us" data-i18n="reg_us">北美</button>
-          <button type="button" class="seg-btn" data-region="cn" data-i18n="reg_cn">中国</button>
-          <button type="button" class="seg-btn" data-region="eu-uk" data-i18n="reg_eu">欧洲与英国</button>
+        <div class="segmented-group" id="orgsViewModeGroup" role="group">
+          <button type="button" class="seg-btn active" data-omode="directory" data-i18n="orgs_tab_dir">机构档案库</button>
+          <button type="button" class="seg-btn" data-omode="lineage" data-i18n="orgs_tab_lineage">血脉谱系图</button>
+          <button type="button" class="seg-btn" data-omode="apocrypha" data-i18n="orgs_tab_apoc">模型野史录</button>
         </div>
       </div>
 
-      <div class="lineage-graph-card">
-        <div id="lineageGraphWrap" class="lineage-svg-wrap"></div>
-      </div>
+      <!-- 模式 1 & 2 共用的同屏双栏工作台（一点即见右侧详情，彻底告别上下翻屏） -->
+      <div id="orgsWorkspace" class="orgs-workbench">
+        <!-- 左栏 A：紧凑分组机构目录 -->
+        <div id="orgsDirColumn" class="orgs-dir-col">
+          <div class="orgs-dir-controls">
+            <div class="search-box orgs-dir-search">
+              <svg class="search-icon-svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7.5"/><path d="m20 20-3.8-3.8"/></svg>
+              <input id="orgSearchInput" type="search" placeholder="快搜实验室…" />
+            </div>
+            <div class="segmented-group orgs-region-pills" id="regionFilterGroup">
+              <button type="button" class="seg-btn active" data-region="ALL" data-i18n="reg_all">全球</button>
+              <button type="button" class="seg-btn" data-region="us" data-i18n="reg_us">北美</button>
+              <button type="button" class="seg-btn" data-region="cn" data-i18n="reg_cn">中国</button>
+              <button type="button" class="seg-btn" data-region="eu-uk" data-i18n="reg_eu">欧英</button>
+            </div>
+          </div>
+          <div id="orgsListGrid" class="orgs-dir-list"></div>
+        </div>
 
-      <div class="orgs-master-detail">
-        <div id="orgsListGrid" class="orgs-list-col"></div>
+        <!-- 左栏 B：纯净 11 家真实血脉裂变图 -->
+        <div id="orgsLineageColumn" class="orgs-lineage-col hidden">
+          <div class="lineage-col-hint" data-i18n="orgs_lineage_hint">仅收录存在真实创始团队裂变渊源的 11 家核心派系 · 点击任意节点右侧同屏查看档案</div>
+          <div id="lineageGraphWrap" class="lineage-svg-wrap"></div>
+        </div>
+
+        <!-- 右栏：同屏机构完整档案台 -->
         <aside id="orgDetailPane" class="org-detail-col"></aside>
+      </div>
+
+      <!-- 模式 3：独立的 AI 模型野史与秘闻录 -->
+      <div id="orgsApocryphaStage" class="apoc-stage hidden">
+        <div class="apoc-toolbar">
+          <div class="apoc-notice" data-i18n="apoc_notice">⚠️ 野史录严格与正史分离：收录 AI 圈流传的神秘代号、竞技场马甲、取消搁置模型与未证实社区秘闻，均明确标注可信度等级。</div>
+          <div class="segmented-group" id="apocFilterGroup" role="group">
+            <button type="button" class="seg-btn active" data-akind="all" data-i18n="apoc_all">全部</button>
+            <button type="button" class="seg-btn" data-akind="codename" data-i18n="apoc_codename">神秘代号</button>
+            <button type="button" class="seg-btn" data-akind="stealth" data-i18n="apoc_stealth">竞技场马甲</button>
+            <button type="button" class="seg-btn" data-akind="canceled" data-i18n="apoc_canceled">取消/搁置</button>
+            <button type="button" class="seg-btn" data-akind="leak_rumor" data-i18n="apoc_leak_rumor">泄露与秘闻</button>
+          </div>
+        </div>
+        <div id="apocGrid" class="apoc-grid"></div>
       </div>
     </section>
 
@@ -340,8 +374,8 @@
   <div id="radarTooltip" class="radar-tooltip hidden" role="tooltip"></div>
   <div id="copyToast" class="copy-toast hidden" role="status" aria-live="polite"></div>
 
-  <script src="./data.js?v=dfb9ae99"></script>
+  <script src="./data.js?v=acb7d275"></script>
   <script src="./universe.js?v=7c7a2bbd"></script>
-  <script src="./app.js?v=a2793d74"></script>
+  <script src="./app.js?v=f1e91763"></script>
 </body>
 </html>

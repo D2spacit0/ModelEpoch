@@ -188,6 +188,23 @@
       cruise_resume: "继续滚动",
       cruise_exit: "回到顶部",
       card_full_dossier: "完整档案 →",
+      orgs_tab_dir: "机构档案库",
+      orgs_tab_lineage: "血脉谱系图",
+      orgs_tab_apoc: "模型野史录",
+      orgs_lineage_hint: "仅展示存在真实创始团队裂变渊源的 11 家核心派系 · 点击任意节点，右侧同屏即刻展开全史",
+      orgs_pedigree_from: "源出",
+      orgs_pedigree_to: "裂变出",
+      orgs_apoc_hdr: (n) => `相关野史秘闻（${n}）`,
+      apoc_notice: "野史录严格与正史分离：收录 AI 圈流传的神秘代号、竞技场马甲、取消搁置模型与未证实社区秘闻，均明确标注可信度。",
+      apoc_all: "全部",
+      apoc_codename: "神秘代号",
+      apoc_stealth: "竞技场马甲",
+      apoc_canceled: "取消/搁置",
+      apoc_leak_rumor: "泄露与秘闻",
+      apoc_cred_confirmed: "官方/实锤已证实",
+      apoc_cred_reported: "权威媒体披露",
+      apoc_cred_rumor: "未证实社区秘闻",
+      apoc_outcome_label: "最终去向：",
       drawer_model_kicker: "MODEL ARCHIVE · 模型生命周期档案",
       drawer_org_kicker: "LAB DOSSIER · 全球机构档案",
       drawer_org_label: "研发机构：",
@@ -412,6 +429,23 @@
       cruise_resume: "Resume",
       cruise_exit: "Top",
       card_full_dossier: "Full Dossier →",
+      orgs_tab_dir: "Labs Directory",
+      orgs_tab_lineage: "Bloodline Tree",
+      orgs_tab_apoc: "AI Apocrypha",
+      orgs_lineage_hint: "Showing only the 11 labs with verified founder-spinout lineage · Click any node to inspect on the right",
+      orgs_pedigree_from: "Origin",
+      orgs_pedigree_to: "Spinoffs",
+      orgs_apoc_hdr: (n) => `Related Lore & Mysteries (${n})`,
+      apoc_notice: "Strictly separated from canonical history: tracks stealth Arena codenames, canceled flagships, leaks, and unverified rumors with explicit credibility tiers.",
+      apoc_all: "All",
+      apoc_codename: "Codenames",
+      apoc_stealth: "Stealth Arena",
+      apoc_canceled: "Canceled",
+      apoc_leak_rumor: "Leaks & Lore",
+      apoc_cred_confirmed: "Confirmed",
+      apoc_cred_reported: "Press Reported",
+      apoc_cred_rumor: "Unverified Rumor",
+      apoc_outcome_label: "Outcome: ",
       drawer_model_kicker: "MODEL ARCHIVE · LIFECYCLE DOSSIER",
       drawer_org_kicker: "LAB DOSSIER · ORGANIZATION PROFILE",
       drawer_org_label: "Developer: ",
@@ -473,6 +507,9 @@
     lcStatus: "ALL",
     lcOpenness: "ALL",
     orgRegion: "ALL",
+    orgsMode: "directory",
+    orgSearch: "",
+    apocFilter: "all",
     selectedOrgId: "openai",
   };
 
@@ -1718,159 +1755,85 @@
       .join("");
   }
 
-  /* ================= 视图 3：厂商与派系谱系（27 家机构全入图） ================= */
+  /* ================= 视图 3：厂商与谱系（同屏双栏工作台 + 纯净 11 家血脉图 + 模型野史录） ================= */
 
   function renderLineageSvg() {
     const wrap = document.getElementById("lineageGraphWrap");
+    if (!wrap) return;
 
+    // 仅绘制真正存在师承裂变关系的 11 家核心派系（左→右：源头宗门 → 二代核心裂变 → 三代新锐）
     const layout = {
-      // SECTOR A 第 1 排：欧美源头宗门与算力巨头（6 家）
-      "google-deepmind": { x: 96,  y: 54, color: "rgba(217,184,114,0.5)" },
-      "openai":          { x: 274, y: 54, color: "rgba(217,184,114,0.68)" },
-      "meta":            { x: 452, y: 54, color: "rgba(217,184,114,0.5)" },
-      "stability-ai":    { x: 630, y: 54, color: "rgba(144,180,206,0.5)" },
-      "microsoft":       { x: 808, y: 54, color: "rgba(154,145,128,0.45)" },
-      "nvidia":          { x: 986, y: 54, color: "rgba(154,145,128,0.52)" },
+      // 第 1 列：源头宗门（4 家）
+      "google-deepmind": { x: 112, y: 84,  col: "var(--accent-blue)" },
+      "openai":          { x: 112, y: 238, col: "var(--accent-gold)" },
+      "meta":            { x: 112, y: 392, col: "var(--accent-emerald)" },
+      "stability-ai":    { x: 112, y: 500, col: "var(--accent-milestone)" },
 
-      // SECTOR A 第 2 排：宗门裂变新锐（7 家：全覆盖 Google/OpenAI/Meta/Stability 裂变）
-      "cohere":            { x: 78,  y: 156, color: "rgba(217,184,114,0.5)" },
-      "xai":               { x: 232, y: 156, color: "rgba(217,184,114,0.5)" },
-      "anthropic":         { x: 386, y: 156, color: "rgba(217,184,114,0.65)" },
-      "ssi":               { x: 540, y: 156, color: "rgba(217,184,114,0.42)" },
-      "thinking-machines": { x: 694, y: 156, color: "rgba(217,184,114,0.55)" },
-      "mistral":           { x: 848, y: 156, color: "rgba(144,180,206,0.5)" },
-      "black-forest-labs": { x: 1002, y: 156, color: "rgba(144,180,206,0.5)" },
-
-      // SECTOR A 第 3 排：欧美云巨头、具身与垂直先锋（6 家）
-      "amazon":            { x: 96,  y: 232, color: "rgba(154,145,128,0.45)" },
-      "cursor":            { x: 274, y: 232, color: "rgba(217,184,114,0.42)" },
-      "figure-ai":         { x: 452, y: 232, color: "rgba(144,180,206,0.48)" },
-      "midjourney":        { x: 630, y: 232, color: "rgba(144,180,206,0.45)" },
-      "runway":            { x: 808, y: 232, color: "rgba(144,180,206,0.45)" },
-      "suno":              { x: 986, y: 232, color: "rgba(144,180,206,0.45)" },
-
-      // SECTOR B 第 4 排：中国核心模型矩阵上排（6 家）
-      "deepseek":      { x: 96,  y: 332, color: "rgba(125,181,161,0.55)" },
-      "alibaba-qwen":  { x: 274, y: 332, color: "rgba(125,181,161,0.55)" },
-      "moonshot":      { x: 452, y: 332, color: "rgba(125,181,161,0.55)" },
-      "zhipu":         { x: 630, y: 332, color: "rgba(125,181,161,0.5)" },
-      "minimax":       { x: 808, y: 332, color: "rgba(125,181,161,0.5)" },
-      "bytedance":     { x: 986, y: 332, color: "rgba(125,181,161,0.48)" },
-
-      // SECTOR B 第 5 排：中国模型/具身下排 + 全球开源生态（6 家，6×2 绝对对称！）
-      "tencent":       { x: 96,  y: 404, color: "rgba(125,181,161,0.45)" },
-      "baidu":         { x: 274, y: 404, color: "rgba(125,181,161,0.45)" },
-      "stepfun":       { x: 452, y: 404, color: "rgba(125,181,161,0.45)" },
-      "kuaishou":      { x: 630, y: 404, color: "rgba(125,181,161,0.45)" },
-      "unitree":       { x: 808, y: 404, color: "rgba(125,181,161,0.45)" },
-      "oss-community": { x: 986, y: 404, color: "rgba(217,184,114,0.48)" },
+      // 第 2 列：核心裂变新锐（7 家，按父源有序错落排开，零杂乱交叉）
+      "cohere":            { x: 430, y: 56,  col: "var(--accent-blue)" },
+      "xai":               { x: 430, y: 132, col: "var(--accent-gold)" },
+      "anthropic":         { x: 430, y: 208, col: "var(--accent-gold)" },
+      "ssi":               { x: 430, y: 284, col: "var(--accent-gold)" },
+      "thinking-machines": { x: 430, y: 360, col: "var(--accent-gold)" },
+      "mistral":           { x: 430, y: 434, col: "var(--accent-emerald)" },
+      "black-forest-labs": { x: 430, y: 506, col: "var(--accent-milestone)" },
     };
 
-    const boxW = 136;
-    const boxH = 44;
+    const boxW = 186;
+    const boxH = 48;
 
     let edgesSvg = "";
-    DATA.orgs.forEach((child) => {
-      const cPos = layout[child.id];
-      if (!cPos) return;
+    Object.keys(layout).forEach((cid) => {
+      const child = ORGS_MAP[cid];
+      if (!child) return;
+      const cPos = layout[cid];
       (child.parents || []).forEach((pid) => {
         const pPos = layout[pid];
         if (!pPos) return;
-        const x1 = pPos.x;
-        const y1 = pPos.y + boxH / 2;
-        const x2 = cPos.x;
-        const y2 = cPos.y - boxH / 2 - 4;
-        const midY = (y1 + y2) / 2;
-        const isHighlighted = state.selectedOrgId === child.id || state.selectedOrgId === pid;
-        const stroke = isHighlighted ? "var(--accent-gold)" : "var(--svg-edge-muted)";
-        const marker = isHighlighted ? "url(#arrowActive)" : "url(#arrowMuted)";
-        const width = isHighlighted ? 2.0 : 1.25;
-        edgesSvg += `<path d="M ${x1} ${y1} C ${x1} ${midY}, ${x2} ${midY}, ${x2} ${y2}" fill="none" stroke="${stroke}" stroke-width="${width}" marker-end="${marker}" />`;
+        const x1 = pPos.x + boxW / 2;
+        const y1 = pPos.y;
+        const x2 = cPos.x - boxW / 2 - 5;
+        const y2 = cPos.y;
+        const midX = (x1 + x2) / 2;
+        const isHl = state.selectedOrgId === cid || state.selectedOrgId === pid;
+        const stroke = isHl ? "var(--accent-gold)" : "var(--svg-edge-muted)";
+        const marker = isHl ? "url(#arrowActive)" : "url(#arrowMuted)";
+        const width = isHl ? 2.2 : 1.2;
+        const opacity = isHl ? 0.96 : 0.55;
+        edgesSvg += `<path d="M ${x1} ${y1} C ${midX} ${y1}, ${midX} ${y2}, ${x2} ${y2}" fill="none" stroke="${stroke}" stroke-width="${width}" opacity="${opacity}" marker-end="${marker}" />`;
       });
     });
-
-    const SVG_SHORT_NAMES = {
-      "zh-CN": {
-        ssi: "SSI",
-        "thinking-machines": "Thinking Machines",
-        cohere: "Cohere",
-        "figure-ai": "Figure AI",
-        unitree: "宇树科技",
-        "google-deepmind": "Google DeepMind",
-        "black-forest-labs": "Black Forest Labs",
-        "oss-community": "全球开源社区",
-        xai: "SpaceXSI (xAI)",
-        cursor: "Cursor / Grok Build",
-        amazon: "Amazon (AWS)",
-        "alibaba-qwen": "阿里云 Qwen",
-        moonshot: "月之暗面 Kimi",
-        zhipu: "智谱 Z.ai",
-        bytedance: "字节 Seed",
-        tencent: "腾讯混元",
-        baidu: "百度 ERNIE",
-        stepfun: "阶跃星辰",
-        kuaishou: "快手可灵",
-      },
-      en: {
-        ssi: "SSI",
-        "thinking-machines": "Thinking Machines",
-        cohere: "Cohere",
-        "figure-ai": "Figure AI",
-        unitree: "Unitree Robotics",
-        "google-deepmind": "Google DeepMind",
-        "black-forest-labs": "Black Forest Labs",
-        "oss-community": "Open-Source Eco",
-        xai: "SpaceXSI (xAI)",
-        meta: "Meta (MSL)",
-        cursor: "Cursor / Grok Build",
-        amazon: "Amazon (AWS)",
-        "alibaba-qwen": "Alibaba Qwen",
-        moonshot: "Moonshot Kimi",
-        zhipu: "Z.ai (GLM)",
-        bytedance: "ByteDance Seed",
-        tencent: "Tencent Hy",
-        baidu: "Baidu ERNIE",
-        kuaishou: "Kuaishou Kling",
-      },
-    };
-
-    const SVG_SHORT_REGION = {
-      "美 / 英": "美·英",
-      "法国 / 欧盟": "法国·欧盟",
-      "德国 / 欧盟": "德国·欧盟",
-      "加拿大 / 北美": "加拿大",
-      "US / UK": "US·UK",
-      "France / EU": "FR·EU",
-      "Germany / EU": "DE·EU",
-      "Canada / NA": "CA·NA",
-    };
 
     let nodesSvg = "";
     Object.entries(layout).forEach(([oid, pos]) => {
       const org = ORGS_MAP[oid];
       if (!org) return;
       const isSel = state.selectedOrgId === oid;
+      const isRelated =
+        isSel ||
+        (org.parents || []).includes(state.selectedOrgId) ||
+        ((ORGS_MAP[state.selectedOrgId]?.parents) || []).includes(oid);
       const rx = pos.x - boxW / 2;
       const ry = pos.y - boxH / 2;
-      const nameDict = SVG_SHORT_NAMES[state.locale] || SVG_SHORT_NAMES["zh-CN"];
-      const shortName = nameDict[oid] || tField(org, "name").split("（")[0].split(" (")[0];
-      const rawRegion = tField(org, "region_label");
-      const shortRegion = SVG_SHORT_REGION[rawRegion] || rawRegion;
-      const fontSize = shortName.length > 15 ? "10.5" : "11.5";
+      const shortName = tField(org, "name").split("（")[0].split(" (")[0];
+      const mCnt = DATA.models.filter((m) => m.org === oid).length;
       nodesSvg += `
-        <g class="svg-org-node" data-select-org="${escapeHtml(oid)}" style="cursor:pointer;">
-          <rect x="${rx}" y="${ry}" width="${boxW}" height="${boxH}" rx="9"
+        <g class="svg-org-node ${isSel ? "is-selected" : ""}" data-select-org="${escapeHtml(oid)}" style="cursor:pointer;opacity:${isRelated ? 1 : 0.72};">
+          <rect x="${rx}" y="${ry}" width="${boxW}" height="${boxH}" rx="11"
             fill="${isSel ? "var(--accent-gold-soft)" : "var(--bg-elevated)"}"
-            stroke="${isSel ? "var(--accent-gold)" : pos.color}"
-            stroke-width="${isSel ? 1.8 : 1}" />
-          <text x="${pos.x}" y="${pos.y - 2}" text-anchor="middle" fill="var(--text-primary)" font-size="${fontSize}" font-weight="700">${escapeHtml(shortName)}</text>
-          <text x="${pos.x}" y="${pos.y + 13}" text-anchor="middle" fill="var(--text-secondary)" font-size="9.5" font-family="JetBrains Mono, monospace">${escapeHtml(shortRegion)} · ${escapeHtml(org.founded)}</text>
+            stroke="${isSel ? "var(--accent-gold)" : pos.col}"
+            stroke-width="${isSel ? 2 : 1}" />
+          <text x="${rx + 14}" y="${pos.y - 3}" text-anchor="start" fill="var(--text-primary)" font-size="12.5" font-weight="600">${escapeHtml(shortName)}</text>
+          <text x="${rx + 14}" y="${pos.y + 13}" text-anchor="start" fill="var(--text-muted)" font-size="10" font-family="JetBrains Mono, monospace">${escapeHtml(org.founded)} · ${mCnt} models</text>
         </g>
       `;
     });
 
+    const col1Lbl = state.locale === "en" ? "GEN 1 · FOUNDING LABS" : "第一代 · 源头宗门";
+    const col2Lbl = state.locale === "en" ? "GEN 2 · FOUNDER SPINOFFS" : "第二代 · 核心团队裂变新锐";
+
     wrap.innerHTML = `
-      <svg class="lineage-svg" viewBox="0 0 1080 448" role="img" aria-label="Global Labs Lineage Graph">
+      <svg class="lineage-svg lineage-tree-svg" viewBox="0 0 560 554" role="img" aria-label="AI Labs Bloodline Tree">
         <defs>
           <marker id="arrowActive" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
             <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--accent-gold)" />
@@ -1879,9 +1842,8 @@
             <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-edge-muted)" />
           </marker>
         </defs>
-        <text x="16" y="20" fill="var(--accent-gold)" font-size="11" font-weight="600">${escapeHtml(ui("svg_sec_a"))}</text>
-        <line x1="16" y1="278" x2="1064" y2="278" stroke="var(--svg-grid-line)" stroke-dasharray="4 4" />
-        <text x="16" y="298" fill="var(--accent-emerald)" font-size="11" font-weight="600">${escapeHtml(ui("svg_sec_b"))}</text>
+        <text x="20" y="20" fill="var(--text-muted)" font-size="10.5" font-family="JetBrains Mono, monospace" letter-spacing="0.08em">${escapeHtml(col1Lbl)}</text>
+        <text x="338" y="20" fill="var(--text-muted)" font-size="10.5" font-family="JetBrains Mono, monospace" letter-spacing="0.08em">${escapeHtml(col2Lbl)}</text>
         ${edgesSvg}
         ${nodesSvg}
       </svg>
@@ -1890,90 +1852,196 @@
 
   function renderOrgDetailHtml(org) {
     const oModels = DATA.models.filter((m) => m.org === org.id);
-    const oEvents = DATA.events.filter((e) => (e.orgs || []).includes(org.id));
-    const sep = state.locale === "en" ? ", " : "、";
-    const parentsText = (org.parents || []).map((pid) => (ORGS_MAP[pid] ? tField(ORGS_MAP[pid], "name") : pid)).join(sep) || ui("org_independent");
+    const oEvents = [...DATA.events.filter((e) => (e.orgs || []).includes(org.id))].reverse();
+    const oApoc = (DATA.apocrypha || []).filter((a) => a.org === org.id);
+    const parents = (org.parents || []).map((pid) => ORGS_MAP[pid]).filter(Boolean);
+    const children = DATA.orgs.filter((o) => (o.parents || []).includes(org.id));
+
+    const pedigreeHtml =
+      parents.length || children.length
+        ? `
+          <div class="org-pedigree-bar">
+            ${parents.length ? `<div class="pedigree-group"><span class="pedigree-lbl">${escapeHtml(ui("orgs_pedigree_from"))}</span>${parents.map((p) => `<button type="button" class="chip-btn" data-select-org="${escapeHtml(p.id)}">← ${escapeHtml(tField(p, "name").split("（")[0])}</button>`).join("")}</div>` : ""}
+            ${children.length ? `<div class="pedigree-group"><span class="pedigree-lbl">${escapeHtml(ui("orgs_pedigree_to"))}</span>${children.map((c) => `<button type="button" class="chip-btn" data-select-org="${escapeHtml(c.id)}">${escapeHtml(tField(c, "name").split("（")[0])} →</button>`).join("")}</div>` : ""}
+          </div>
+        `
+        : "";
 
     const modelsHtml = oModels.length
       ? oModels
           .map(
             (m) => `
             <button type="button" class="chip-btn" data-open-model="${escapeHtml(m.id)}">
-              ${statusDot(m.status)} ${escapeHtml(tField(m, "name"))} (${escapeHtml(m.lifecycle.released)})
+              ${statusDot(m.status)} ${escapeHtml(tField(m, "name"))} <span style="opacity:.6;font-family:JetBrains Mono,monospace;">${escapeHtml(m.lifecycle.released.slice(0, 7))}</span>
             </button>`
           )
           .join("")
       : `<span style="color:var(--text-muted);font-size:13px;">${escapeHtml(ui("org_no_models"))}</span>`;
 
+    const apocHtml = oApoc.length
+      ? `
+        <h4 class="org-sub-hdr">${escapeHtml(ui("orgs_apoc_hdr", oApoc.length))}</h4>
+        <div class="org-apoc-mini-list">
+          ${oApoc
+            .map((a) => {
+              const title = state.locale === "en" && a.title_en ? a.title_en : a.title;
+              const outcome = state.locale === "en" && a.outcome_en ? a.outcome_en : a.outcome;
+              return `
+                <div class="org-apoc-mini" data-jump-apoc="${escapeHtml(a.id)}">
+                  <div class="org-apoc-mini-top">
+                    <span class="apoc-code">${escapeHtml(a.codename)}</span>
+                    <span class="pill pill-cred-${escapeHtml(a.credibility)}">${escapeHtml(ui("apoc_cred_" + a.credibility))}</span>
+                  </div>
+                  <div class="org-apoc-mini-title">${escapeHtml(title)}</div>
+                  <div class="org-apoc-mini-out">${escapeHtml(outcome)}</div>
+                </div>
+              `;
+            })
+            .join("")}
+        </div>
+      `
+      : "";
+
     const eventsHtml = oEvents
       .map(
         (e) => `
-        <div style="padding:10px 0;border-bottom:1px dashed var(--border-subtle);">
-          <div style="font-size:12px;font-family:JetBrains Mono,monospace;color:var(--accent-blue);font-weight:700;">${escapeHtml(e.date)} · ${escapeHtml(tierLabel(e.tier))}</div>
-          <div style="font-weight:600;font-size:14.5px;margin:3px 0;color:var(--text-primary);">${escapeHtml(tField(e, "title"))}</div>
-          <div style="font-size:13.5px;color:var(--text-secondary);">${escapeHtml(tField(e, "summary"))}</div>
+        <div class="org-ev-row" data-open-event="${escapeHtml(e.id)}" role="button" tabindex="0">
+          <span class="org-ev-date">${escapeHtml(e.date)}</span>
+          <span class="org-ev-title">${escapeHtml(tField(e, "title"))}</span>
+          <span class="pill pill-${escapeHtml(e.tier)}">${escapeHtml(e.tier)}</span>
         </div>
       `
       )
       .join("");
 
     return `
-      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;">
+      <div class="org-detail-head">
         <div>
           <span class="pill pill-A">${escapeHtml(tField(org, "region_label"))} · ${escapeHtml(ui("org_founded", org.founded))}</span>
-          <h3 style="margin:8px 0 4px;font-size:21px;color:var(--text-primary);">${escapeHtml(tField(org, "name"))}</h3>
+          <h3 class="org-detail-name">${escapeHtml(tField(org, "name"))}</h3>
         </div>
-        <a href="${escapeHtml(org.website)}" target="_blank" rel="noopener noreferrer" class="ghost-btn" style="text-decoration:none;">${escapeHtml(ui("org_website"))}</a>
+        <a href="${escapeHtml(org.website)}" target="_blank" rel="noopener noreferrer" class="ghost-btn" style="text-decoration:none;flex-shrink:0;">${escapeHtml(ui("org_website"))}</a>
       </div>
-      <p style="font-size:14px;color:var(--text-secondary);margin:10px 0;">${escapeHtml(tField(org, "description"))}</p>
-      <div style="font-size:13.5px;color:var(--text-secondary);margin-bottom:10px;"><strong style="color:var(--text-primary);">${escapeHtml(ui("org_lineage"))}</strong>${escapeHtml(parentsText)} — ${escapeHtml(tField(org, "lineage_note"))}</div>
+      ${pedigreeHtml}
+      <p class="org-detail-desc">${escapeHtml(tField(org, "description"))}</p>
       <div class="ev-commentary"><strong>${escapeHtml(ui("org_commentary"))}</strong>${escapeHtml(tField(org, "commentary"))}</div>
 
-      <h4 style="margin:18px 0 8px;font-size:14.5px;color:var(--text-primary);">${escapeHtml(ui("org_models_hdr", oModels.length))}</h4>
+      <h4 class="org-sub-hdr">${escapeHtml(ui("org_models_hdr", oModels.length))}</h4>
       <div class="entity-chips">${modelsHtml}</div>
 
-      <h4 style="margin:20px 0 6px;font-size:14.5px;color:var(--text-primary);">${escapeHtml(ui("org_events_hdr", oEvents.length))}</h4>
-      <div>${eventsHtml || `<div style="color:var(--text-muted);font-size:13px;">${escapeHtml(ui("org_no_events"))}</div>`}</div>
+      ${apocHtml}
+
+      <h4 class="org-sub-hdr">${escapeHtml(ui("org_events_hdr", oEvents.length))}</h4>
+      <div class="org-ev-list">${eventsHtml || `<div style="color:var(--text-muted);font-size:13px;">${escapeHtml(ui("org_no_events"))}</div>`}</div>
     `;
   }
 
-  function renderOrgsView() {
-    renderLineageSvg();
-
-    const filteredOrgs = DATA.orgs.filter((o) => {
-      if (state.orgRegion === "ALL") return true;
-      if (state.orgRegion === "us") return o.region === "us" || o.region === "us-uk";
-      if (state.orgRegion === "cn") return o.region === "cn";
-      if (state.orgRegion === "eu-uk") return o.region === "eu" || o.region === "uk" || o.region === "us-uk";
-      return true;
+  function renderApocryphaView() {
+    const grid = document.getElementById("apocGrid");
+    if (!grid) return;
+    const all = DATA.apocrypha || [];
+    const list = all.filter((a) => {
+      if (state.apocFilter === "all") return true;
+      if (state.apocFilter === "leak_rumor") return a.kind === "leak" || a.kind === "rumor";
+      return a.kind === state.apocFilter;
     });
 
-    if (!filteredOrgs.some((o) => o.id === state.selectedOrgId) && filteredOrgs.length) {
-      state.selectedOrgId = filteredOrgs[0].id;
-    }
-
-    const listEl = document.getElementById("orgsListGrid");
-    listEl.innerHTML = filteredOrgs
-      .map((o) => {
-        const mCnt = DATA.models.filter((m) => m.org === o.id).length;
-        const eCnt = DATA.events.filter((e) => (e.orgs || []).includes(o.id)).length;
-        const sel = o.id === state.selectedOrgId ? "selected" : "";
+    grid.innerHTML = list
+      .map((a) => {
+        const isEn = state.locale === "en";
+        const title = isEn && a.title_en ? a.title_en : a.title;
+        const story = isEn && a.story_en ? a.story_en : a.story;
+        const outcome = isEn && a.outcome_en ? a.outcome_en : a.outcome;
+        const org = ORGS_MAP[a.org];
+        const orgName = org ? tField(org, "name").split("（")[0] : a.org;
+        const srcs = (a.sources || [])
+          .map((s) => `<a href="${escapeHtml(s.url)}" target="_blank" rel="noopener noreferrer">↗ ${escapeHtml(s.title)}</a>`)
+          .join("");
         return `
-          <button type="button" class="org-mini-card ${sel}" data-select-org="${escapeHtml(o.id)}">
-            <div class="org-mini-top">
-              <span>${escapeHtml(tField(o, "region_label"))}</span>
-              <span>${escapeHtml(o.founded)}</span>
+          <article id="apoc-${escapeHtml(a.id)}" class="apoc-card cred-${escapeHtml(a.credibility)}">
+            <div class="apoc-card-top">
+              <span class="apoc-code">${escapeHtml(a.codename)}</span>
+              <span class="pill pill-cred-${escapeHtml(a.credibility)}">${escapeHtml(ui("apoc_cred_" + a.credibility))}</span>
             </div>
-            <div class="org-mini-name">${escapeHtml(tField(o, "name"))}</div>
-            <div style="font-size:12px;color:var(--text-secondary);">${escapeHtml(ui("org_card_meta", eCnt, mCnt))}</div>
-          </button>
+            <h4 class="apoc-card-title">${escapeHtml(title)}</h4>
+            <p class="apoc-card-story">${escapeHtml(story)}</p>
+            <div class="apoc-outcome"><strong>${escapeHtml(ui("apoc_outcome_label"))}</strong>${escapeHtml(outcome)}</div>
+            <div class="apoc-card-foot">
+              <div class="apoc-meta-left">
+                <span class="ev-date">${escapeHtml(a.date)}</span>
+                ${org ? `<button type="button" class="chip-btn" data-open-org="${escapeHtml(org.id)}">${escapeHtml(orgName)}</button>` : ""}
+              </div>
+              <div class="ev-sources">${srcs}</div>
+            </div>
+          </article>
         `;
       })
       .join("");
+  }
+
+  function renderOrgsView() {
+    const ws = document.getElementById("orgsWorkspace");
+    const dirCol = document.getElementById("orgsDirColumn");
+    const linCol = document.getElementById("orgsLineageColumn");
+    const apocStage = document.getElementById("orgsApocryphaStage");
+
+    const isApoc = state.orgsMode === "apocrypha";
+    const isLineage = state.orgsMode === "lineage";
+
+    if (ws) ws.classList.toggle("hidden", isApoc);
+    if (apocStage) apocStage.classList.toggle("hidden", !isApoc);
+    if (dirCol) dirCol.classList.toggle("hidden", isLineage);
+    if (linCol) linCol.classList.toggle("hidden", !isLineage);
+    if (ws) ws.classList.toggle("mode-lineage", isLineage);
+
+    document.querySelectorAll("#orgsViewModeGroup .seg-btn").forEach((b) => {
+      b.classList.toggle("active", b.dataset.omode === state.orgsMode);
+    });
+
+    if (isApoc) {
+      renderApocryphaView();
+      return;
+    }
+
+    if (isLineage) {
+      renderLineageSvg();
+    } else {
+      const q = normalizeSearch(state.orgSearch);
+      const filteredOrgs = DATA.orgs.filter((o) => {
+        if (state.orgRegion === "us" && !(o.region === "us" || o.region === "us-uk")) return false;
+        if (state.orgRegion === "cn" && o.region !== "cn") return false;
+        if (state.orgRegion === "eu-uk" && !(o.region === "eu" || o.region === "uk" || o.region === "us-uk")) return false;
+        if (q) {
+          const enO = DATA.locales?.en?.[o.id] || {};
+          const hay = normalizeSearch(`${o.id} ${o.name} ${enO.name || ""}`);
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      if (!filteredOrgs.some((o) => o.id === state.selectedOrgId) && filteredOrgs.length) {
+        state.selectedOrgId = filteredOrgs[0].id;
+      }
+
+      const listEl = document.getElementById("orgsListGrid");
+      listEl.innerHTML = filteredOrgs
+        .map((o) => {
+          const mCnt = DATA.models.filter((m) => m.org === o.id).length;
+          const sel = o.id === state.selectedOrgId ? "selected" : "";
+          const shortName = tField(o, "name").split("（")[0];
+          return `
+            <button type="button" class="org-dir-row ${sel}" data-select-org="${escapeHtml(o.id)}">
+              <span class="org-dir-name">${escapeHtml(shortName)}</span>
+              <span class="org-dir-meta">${escapeHtml(o.founded.slice(0, 4))} · ${mCnt}</span>
+            </button>
+          `;
+        })
+        .join("");
+    }
 
     const detailEl = document.getElementById("orgDetailPane");
     const activeOrg = ORGS_MAP[state.selectedOrgId] || DATA.orgs[0];
-    detailEl.innerHTML = renderOrgDetailHtml(activeOrg);
+    if (detailEl && activeOrg) detailEl.innerHTML = renderOrgDetailHtml(activeOrg);
   }
 
   /* ================= 视图 4：演进洞察 ================= */
@@ -3033,6 +3101,35 @@
       });
     });
 
+    const orgsModeGroup = document.getElementById("orgsViewModeGroup");
+    if (orgsModeGroup) {
+      orgsModeGroup.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-omode]");
+        if (!btn) return;
+        state.orgsMode = btn.dataset.omode;
+        renderOrgsView();
+      });
+    }
+
+    const orgSearchInput = document.getElementById("orgSearchInput");
+    if (orgSearchInput) {
+      orgSearchInput.addEventListener("input", (e) => {
+        state.orgSearch = e.target.value;
+        renderOrgsView();
+      });
+    }
+
+    const apocFilterGroup = document.getElementById("apocFilterGroup");
+    if (apocFilterGroup) {
+      apocFilterGroup.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-akind]");
+        if (!btn) return;
+        state.apocFilter = btn.dataset.akind;
+        apocFilterGroup.querySelectorAll(".seg-btn").forEach((b) => b.classList.toggle("active", b === btn));
+        renderApocryphaView();
+      });
+    }
+
     document.getElementById("regionFilterGroup").addEventListener("click", (e) => {
       const btn = e.target.closest("[data-region]");
       if (!btn) return;
@@ -3098,6 +3195,20 @@
       if (benchFilterBtn) {
         state.benchFilter = benchFilterBtn.dataset.benchFilter;
         renderInsights();
+        return;
+      }
+      const jumpApoc = e.target.closest("[data-jump-apoc]");
+      if (jumpApoc) {
+        state.orgsMode = "apocrypha";
+        state.apocFilter = "all";
+        renderOrgsView();
+        const target = document.getElementById(`apoc-${jumpApoc.dataset.jumpApoc}`);
+        if (target) {
+          target.scrollIntoView({ behavior: "smooth", block: "center" });
+          target.classList.remove("flash-highlight");
+          void target.offsetWidth;
+          target.classList.add("flash-highlight");
+        }
         return;
       }
       const orgSelectTrigger = e.target.closest("[data-select-org]");
