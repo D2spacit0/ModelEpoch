@@ -404,3 +404,17 @@ oss-community/relic-y2k-20b-chat:
   commentary: Safety cases are moving from paper concept to published engineering
     process, as frontier labs institutionally require demonstrable safety rather than
     post-hoc evaluation alone.
+openai/gpt-6.3-astra:
+  name: GPT-6.2 (Astra & Sol) / GPT-6.3 Astra
+  highlights: GPT-6.3 Astra powers ChatGPT for Financial Services, expanding financial
+    reasoning, financial search, company screening tools, and financial data coverage.
+  commentary: The flagship model extends deeper into regulated vertical scenarios,
+    where reasoning reliability and data integration become key differentiators.
+2026-12-22-grammarly-ai-settlement:
+  title: Grammarly Settles Lawsuit Over AI Expert Review Feature
+  summary: Grammarly's parent company Superhuman agreed to pay roughly $3-3.5 million
+    to settle a lawsuit over its Expert Review AI feature using journalists' names
+    without authorization; the plaintiffs were Verge staff members.
+  commentary: An AI product's unauthorized use of real people's names and identities
+    has resulted in a multi-million-dollar settlement for the first time, offering
+    an early reference for right-of-publicity boundaries in generative AI.

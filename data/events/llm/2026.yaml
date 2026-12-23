@@ -1273,3 +1273,18 @@
   sources:
   - title: An update on OpenAI's approach to safety cases
     url: https://openai.com/index/openai-safety-cases-update
+- id: 2026-12-22-grammarly-ai-settlement
+  date: '2026-12-22'
+  tracks:
+  - llm
+  category: society
+  tier: B
+  title: Grammarly 就 AI 专家评审擅用姓名和解
+  orgs: []
+  models: []
+  summary: Grammarly 母公司 Superhuman 同意支付约300万至350万美元，和解其 Expert Review 功能未经授权使用记者姓名一事，原告为
+    The Verge 相关工作人员。
+  commentary: AI 产品擅用真人姓名与身份素材首次以百万美元级和解收场，为生成式 AI 的公开权与署名边界提供早期判例参照。
+  sources:
+  - title: Grammarly settles lawsuit from authors over its AI 'expert review' feature
+    url: https://www.theverge.com/ai-artificial-intelligence/1061790/grammarly-expert-review-ai-lawsuit-settlement

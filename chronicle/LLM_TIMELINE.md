@@ -3,7 +3,7 @@
 > 收录通用大语言模型、原生多模态、深度推理模型、底层范式论文、算力基建、开源运动与全球行业博弈的核心历史节点。
 > 返回导航：[README 总序](../README.md) ｜ [外篇 · 跨模态与科学编年](./BEYOND_LLM.md) ｜ [生死簿 · 模型生命周期](./MODEL_LIFECYCLE.md) ｜ [世家 · 全球厂商志](./ORGS_CHRONICLE.md)
 
-**当前收录**：共 **146** 条主线节点（其中纪元拐点 S 级 **49** 条），横跨 **6** 大纪元。
+**当前收录**：共 **147** 条主线节点（其中纪元拐点 S 级 **49** 条），横跨 **6** 大纪元。
 
 ## 纪元断代总脉络
 
@@ -14,7 +14,7 @@ flowchart LR
     E2["第二纪·对话破圈与百模大战纪\n(2022-11 ~ 2024-04 · 24节点)"]
     E3["第三纪·多模态、价格战与慢思考纪\n(2024-05 ~ 2024-12 · 12节点)"]
     E4["第四纪·开源平权与智能体纪\n(2025-01 ~ 2025-12 · 25节点)"]
-    E5["第五纪·超级智能体与万亿资本纪\n(2026-01 ~ 2026-12 · 70节点)"]
+    E5["第五纪·超级智能体与万亿资本纪\n(2026-01 ~ 2026-12 · 71节点)"]
     E0 --> E1 --> E2 --> E3 --> E4 --> E5
 ```
 
@@ -1372,6 +1372,14 @@ DeepSeek-R1 以 MIT 开源引爆全球震动，Qwen3、Kimi K2、DeepSeek-V3.2 �
 > **史评**：在通用模型竞赛之外，Mistral 选择以科研主场景切入，凸显垂直科学需求与前沿模型可及性之间的张力。
 
 - **信源**：[Mistral Discovery: Frontier AI in the hands of scientists](https://mistral.ai/news/mistral-discovery/) · [Hacker News discussion](https://news.ycombinator.com/item?id=51008586)
+
+#### `2026-12-22` ｜ Grammarly 就 AI 专家评审擅用姓名和解
+- **定位**：📌 **B级 · 常规记录** · `破圈与法规`
+- **史实**：Grammarly 母公司 Superhuman 同意支付约300万至350万美元，和解其 Expert Review 功能未经授权使用记者姓名一事，原告为 The Verge 相关工作人员。
+
+> **史评**：AI 产品擅用真人姓名与身份素材首次以百万美元级和解收场，为生成式 AI 的公开权与署名边界提供早期判例参照。
+
+- **信源**：[Grammarly settles lawsuit from authors over its AI 'expert review' feature](https://www.theverge.com/ai-artificial-intelligence/1061790/grammarly-expert-review-ai-lawsuit-settlement)
 
 #### `2026-12-22` ｜ OpenAI 更新安全案例评估方法
 - **定位**：📌 **B级 · 常规记录** · `破圈与法规`

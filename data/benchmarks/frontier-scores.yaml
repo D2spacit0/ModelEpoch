@@ -3,7 +3,7 @@
 meta:
   source: Artificial Analysis
   source_url: https://artificialanalysis.ai/leaderboards/models
-  updated: '2026-12-22'
+  updated: '2026-12-23'
   metric_y: Artificial Analysis Intelligence Index
   metric_x: 单任务成本（美元，对数刻度）
   metric_x_en: Cost per Task (USD, Log Scale)
@@ -86,7 +86,7 @@ models:
   cost: 4.594
   openness: open-weights
   model_id: moonshot/kimi-k3
-- name: Kimi K3.2 Flash
+- name: Kimi K3.2 Flash (Max)
   org: moonshot
   org_label: Kimi
   score: 42.9
@@ -187,19 +187,18 @@ models:
   score: 32.2
   cost: 1.188
   openness: open-weights
+- name: Muse Glimmer 1.5 (xhigh)
+  org: meta
+  org_label: Meta
+  score: 31.0
+  cost: 2.771
+  openness: open-weights
 - name: Ling 3.2 Flash
   org: oss-community
   org_label: InclusionAI
   score: 29.5
   cost: 4.197
   openness: open-weights
-- name: ERNIE 5.5 Flash Preview
-  org: baidu
-  org_label: Baidu
-  score: 28.9
-  cost: 1.293
-  openness: open-weights
-  model_id: baidu/ernie-5-5
 - name: Tencent Hy4 Flash
   org: tencent
   org_label: Tencent

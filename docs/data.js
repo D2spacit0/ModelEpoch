@@ -16,8 +16,8 @@ window.MODEL_EPOCH_DATA = {
       "epochs": 6,
       "orgs": 31,
       "models": 125,
-      "events": 177,
-      "llm_events": 146,
+      "events": 178,
+      "llm_events": 147,
       "beyond_events": 43,
       "sunset_models": 16
     }
@@ -3227,8 +3227,8 @@ window.MODEL_EPOCH_DATA = {
       "lifecycle": {
         "released": "2026-12-11"
       },
-      "highlights": "OpenAI GPT-6.3 系列旗舰（1050K 上下文），首次原生支持视频与音频联合理解，主打高难度自主编程、前端与物理工程及专业科研。",
-      "commentary": "距 GPT-6.2 仅隔三周便火速端出原生音视频理解旗舰，正面回应外界对 6.2 挤牙膏的质疑。",
+      "highlights": "ChatGPT 金融服务版接入 GPT-6.3 Astra，金融推理、金融搜索、公司筛选与金融数据范围同步扩展。",
+      "commentary": "旗舰模型向行业垂直场景纵深落地，金融等高监管场景的推理可靠性与数据接入成为差异化战场。",
       "sources": [
         {
           "title": "Introducing GPT-6.3 Astra - OpenAI",
@@ -3237,6 +3237,10 @@ window.MODEL_EPOCH_DATA = {
         {
           "title": "OpenAI: GPT-6.3 Astra - OpenRouter",
           "url": "https://openrouter.ai/openai/gpt-6.3-astra"
+        },
+        {
+          "title": "The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra",
+          "url": "https://openai.com/index/chatgpt-financial-services-updates"
         }
       ],
       "lifespan_days": null,
@@ -8340,6 +8344,28 @@ window.MODEL_EPOCH_DATA = {
       "sort_date": "2026-12-22"
     },
     {
+      "id": "2026-12-22-grammarly-ai-settlement",
+      "date": "2026-12-22",
+      "tracks": [
+        "llm"
+      ],
+      "category": "society",
+      "tier": "B",
+      "title": "Grammarly 就 AI 专家评审擅用姓名和解",
+      "orgs": [],
+      "models": [],
+      "summary": "Grammarly 母公司 Superhuman 同意支付约300万至350万美元，和解其 Expert Review 功能未经授权使用记者姓名一事，原告为 The Verge 相关工作人员。",
+      "commentary": "AI 产品擅用真人姓名与身份素材首次以百万美元级和解收场，为生成式 AI 的公开权与署名边界提供早期判例参照。",
+      "sources": [
+        {
+          "title": "Grammarly settles lawsuit from authors over its AI 'expert review' feature",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1061790/grammarly-expert-review-ai-lawsuit-settlement"
+        }
+      ],
+      "epoch_id": "epoch-5",
+      "sort_date": "2026-12-22"
+    },
+    {
       "id": "2026-12-22-openai-safety-cases",
       "date": "2026-12-22",
       "tracks": [
@@ -9861,9 +9887,9 @@ window.MODEL_EPOCH_DATA = {
         "commentary": "Creator demand spoke loudly: fast, LoRA-controllable open video weights beat closed black-box credit generators."
       },
       "openai/gpt-6.3-astra": {
-        "name": "GPT-6.3 Astra",
-        "highlights": "OpenAI's 1.05M-context GPT-6.3 flagship (Dec 11, 2026) introducing native video and audio understanding alongside frontier coding and physical engineering.",
-        "commentary": "Shipped just three weeks after GPT-6.2's mixed reception, answering critics with native omni-media comprehension."
+        "name": "GPT-6.2 (Astra & Sol) / GPT-6.3 Astra",
+        "highlights": "GPT-6.3 Astra powers ChatGPT for Financial Services, expanding financial reasoning, financial search, company screening tools, and financial data coverage.",
+        "commentary": "The flagship model extends deeper into regulated vertical scenarios, where reasoning reliability and data integration become key differentiators."
       },
       "2026-12-05-anthropic-openai-cryptography": {
         "title": "Rare Truce: Anthropic & OpenAI Issue Joint Statement on AI Cryptography Advances",
@@ -10160,59 +10186,58 @@ window.MODEL_EPOCH_DATA = {
         "title": "OpenAI updates its safety-case approach",
         "summary": "OpenAI detailed its safety-case methodology: teams assess alignment, containment, and monitoring before starting or pausing a training run.",
         "commentary": "Safety cases are moving from paper concept to published engineering process, as frontier labs institutionally require demonstrable safety rather than post-hoc evaluation alone."
+      },
+      "2026-12-22-grammarly-ai-settlement": {
+        "title": "Grammarly Settles Lawsuit Over AI Expert Review Feature",
+        "summary": "Grammarly's parent company Superhuman agreed to pay roughly $3-3.5 million to settle a lawsuit over its Expert Review AI feature using journalists' names without authorization; the plaintiffs were Verge staff members.",
+        "commentary": "An AI product's unauthorized use of real people's names and identities has resulted in a multi-million-dollar settlement for the first time, offering an early reference for right-of-publicity boundaries in generative AI."
       }
     }
   },
   "radar": {
-    "date": "2026-12-22",
-    "headline": "Claude 5.6 同价双档上架，Mistral 向科学家开放前沿 AI",
+    "date": "2026-12-23",
+    "headline": "本周主线：Claude 5.6 同价双档上线，订阅与定价争议集中爆发",
     "signals": [
       {
-        "title": "Claude 5.6 双档同价接棒",
-        "insight": "OpenRouter 上架 Claude Sonnet 与 Opus 5.6，均与前代同价接棒，提供 100 万 token 上下文，主打高并发编码与长程智能体任务。",
-        "url": "https://openrouter.ai/anthropic/claude-sonnet-5.6"
+        "title": "克劳德订阅退订潮登顶 HN",
+        "insight": "12月22日两条退订帖合计超2500分，开发者对限流与订阅政策不满集中爆发，折射头部闭源厂商用户信任的松动。",
+        "url": "https://news.ycombinator.com/item?id=51002983"
       },
       {
-        "title": "Mistral Discovery 面向科学家",
-        "insight": "Mistral 发布 Discovery，主张把前沿 AI 交到科学家手中，Hacker News 讨论超千点，反映科研群体对前沿模型可及性的强烈需求。",
-        "url": "https://mistral.ai/news/mistral-discovery/"
+        "title": "关闭率争议升级为政策质疑",
+        "insight": "HN热度近3000分的文章直指 Anthropic 威胁科学自由，将商业定价争议抬升至科研开放与监管层面。",
+        "url": "https://twitter.com/mark_k/status/2134189805395120497"
       },
       {
-        "title": "OpenAI 更新安全案例机制",
-        "insight": "OpenAI 公开其安全案例方法，用其决定是否启动或暂停训练，细化对齐、围栏与监控评估，为前沿训练的风险前置判断提供工程范式。",
-        "url": "https://openai.com/index/openai-safety-cases-update"
-      },
-      {
-        "title": "开源权重 Relic-Y2K 登榜",
-        "insight": "社区 20B 对话模型 Relic-Y2K 在 Hugging Face 获 405 likes 进入趋势榜，显示中小规模开源权重仍能凭热度进入主流视野。",
-        "url": "https://huggingface.co/GeneralReasoning/Relic-Y2K-20B-Chat"
-      },
-      {
-        "title": "Anthropic 定价争议升温",
-        "insight": "社区围绕 DeepSeek 低价对 Anthropic 的定价压力展开热议，并质疑其监管游说；多篇取消 Claude 订阅的讨论登上 Hacker News 首页。",
+        "title": "低价模型被指影响监管",
+        "insight": "极客社区热议 DeepSeek 低价策略与 Anthropic 政策游说的关联，显示价格战正溢出为政策博弈议题。",
         "url": "https://mutable.cc/blog/deepseek-is-crushing-anthropic/"
+      },
+      {
+        "title": "Grammarly 和解 AI 署名诉讼",
+        "insight": "母公司 Superhuman 同意支付约300-350万美元和解 Expert Review 擅用记者姓名一案，为 AI 引用真人身份划出法律边界。",
+        "url": "https://www.theverge.com/ai-artificial-intelligence/1061790/grammarly-expert-review-ai-lawsuit-settlement"
       }
     ],
     "stats": {
       "openrouter": 2,
-      "huggingface": 5,
+      "huggingface": 4,
       "rss": 18,
       "hackernews": 10
     },
-    "added_models": 1,
-    "added_events": 3,
-    "updated_entities": 0,
+    "added_models": 0,
+    "added_events": 1,
+    "updated_entities": 1,
     "reviewed_keys": [
       "or:anthropic/claude-sonnet-5.6",
       "or:anthropic/claude-opus-5.6",
       "hf:mistralai/NemoChonk-Flash-422B-A24B-Preview",
-      "hf:GeneralReasoning/Relic-Y2K-20B-Chat",
+      "hf:DataifyResearch/Minimax-h3_Singularity_V3",
       "hf:google/gmr-v4",
-      "hf:google/gnm-v4",
       "hf:google/glr-v4",
       "rss:https://openai.com/index/chatgpt-financial-services-updates",
-      "rss:https://openai.com/index/openai-safety-cases-update",
       "rss:https://openai.com/index/opening-an-openai-office-in-canada",
+      "rss:https://www.theverge.com/ai-artificial-intelligence/1061790/grammarly-expert-review-ai-lawsuit-settlement",
       "rss:https://openai.com/index/next-generation-game-development",
       "rss:https://openai.com/business/customer-stories/hebbia-gpt-6-3-astra",
       "rss:https://blog.google/innovation-and-ai/technology/ai/google-ai-tips-2026",
@@ -10230,15 +10255,18 @@ window.MODEL_EPOCH_DATA = {
       "rss:https://blog.google/products-and-platforms/products/search/google-finance-ios-app",
       "hn:https://news.ycombinator.com/item?id=50965083",
       "hn:https://news.ycombinator.com/item?id=50927814",
+      "hn:https://news.ycombinator.com/item?id=51002896",
       "hn:https://news.ycombinator.com/item?id=51002983",
       "hn:https://news.ycombinator.com/item?id=51004044",
       "hn:https://news.ycombinator.com/item?id=51000839",
-      "hn:https://news.ycombinator.com/item?id=51002896",
-      "hn:https://news.ycombinator.com/item?id=51008586",
       "hn:https://news.ycombinator.com/item?id=50971112",
       "hn:https://news.ycombinator.com/item?id=50996047",
       "hn:https://news.ycombinator.com/item?id=50991352",
-      "hf:DataifyResearch/Minimax-h3_Singularity_V3",
+      "hn:https://news.ycombinator.com/item?id=51000756",
+      "hf:GeneralReasoning/Relic-Y2K-20B-Chat",
+      "hf:google/gnm-v4",
+      "rss:https://openai.com/index/openai-safety-cases-update",
+      "hn:https://news.ycombinator.com/item?id=51008586",
       "rss:https://techcrunch.com/2026/12/21/earendil-releases-pi-roam-an-open-source-agentic-operating-system",
       "rss:https://blog.google/innovation-and-ai/technology/ai/ai-creativity-artists-lessons-2026",
       "hn:https://news.ycombinator.com/item?id=50976255",
@@ -10303,13 +10331,13 @@ window.MODEL_EPOCH_DATA = {
       "rss:https://huggingface.co/blog/nvidia/nvidia-kumo-labs-tabular-language-prediction-model",
       "rss:https://huggingface.co/blog/MultiverseComputingCAI/ash-on-a-real-robot-arm"
     ],
-    "report_url": "https://github.com/D2spacit0/ModelEpoch/blob/main/data/radar/2026-12-22.md"
+    "report_url": "https://github.com/D2spacit0/ModelEpoch/blob/main/data/radar/2026-12-23.md"
   },
   "benchmarks": {
     "meta": {
       "source": "Artificial Analysis",
       "source_url": "https://artificialanalysis.ai/leaderboards/models",
-      "updated": "2026-12-22",
+      "updated": "2026-12-23",
       "metric_y": "Artificial Analysis Intelligence Index",
       "metric_x": "单任务成本（美元，对数刻度）",
       "metric_x_en": "Cost per Task (USD, Log Scale)",
@@ -10428,7 +10456,7 @@ window.MODEL_EPOCH_DATA = {
         "status": "active"
       },
       {
-        "name": "Kimi K3.2 Flash",
+        "name": "Kimi K3.2 Flash (Max)",
         "org": "moonshot",
         "org_label": "Kimi",
         "score": 42.9,
@@ -10574,22 +10602,21 @@ window.MODEL_EPOCH_DATA = {
         "status": "active"
       },
       {
+        "name": "Muse Glimmer 1.5 (xhigh)",
+        "org": "meta",
+        "org_label": "Meta",
+        "score": 31.0,
+        "cost": 2.771,
+        "openness": "open-weights",
+        "status": "active"
+      },
+      {
         "name": "Ling 3.2 Flash",
         "org": "oss-community",
         "org_label": "InclusionAI",
         "score": 29.5,
         "cost": 4.197,
         "openness": "open-weights",
-        "status": "active"
-      },
-      {
-        "name": "ERNIE 5.5 Flash Preview",
-        "org": "baidu",
-        "org_label": "Baidu",
-        "score": 28.9,
-        "cost": 1.293,
-        "openness": "open-weights",
-        "model_id": "baidu/ernie-5-5",
         "status": "active"
       },
       {
