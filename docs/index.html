@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" />
-  <link rel="stylesheet" href="./styles.css?v=a975d4d6" />
+  <link rel="stylesheet" href="./styles.css?v=694939c2" />
 </head>
 <body data-active-view="universe">
   <div class="ambient-bg" aria-hidden="true"></div>
@@ -151,9 +151,9 @@
             <span data-i18n="filter_btn_label">筛选</span>
             <span id="activeFilterDot" class="filter-active-dot hidden"></span>
           </button>
-          <button id="chronoCruiseBtn" type="button" class="cruise-trigger-btn" aria-pressed="false">
-            <span class="cruise-ico" aria-hidden="true">▶</span>
-            <span data-i18n="cruise_play">逐条推演</span>
+          <button id="chronoCruiseBtn" type="button" class="cruise-trigger-btn active" aria-pressed="true">
+            <span class="cruise-ico" aria-hidden="true">❚❚</span>
+            <span data-i18n="cruise_pause">暂停滚动</span>
           </button>
           <button id="sortOrderBtn" type="button" class="ghost-btn" data-order="desc"></button>
         </div>
@@ -220,7 +220,10 @@
           <span data-i18n="sb_expand">展开导览</span>
         </button>
 
-        <div id="timelineContainer" class="timeline-stage"></div>
+        <div class="chronicle-stage-split">
+          <div id="timelineContainer" class="timeline-stage"></div>
+          <aside id="chronoSpotlightPane" class="chrono-spotlight-pane" aria-live="polite"></aside>
+        </div>
       </div>
     </section>
 
@@ -331,22 +334,12 @@
     </div>
   </footer>
 
-  <!-- 逐条弹出推演悬浮播控胶囊（仅推演模式浮现） -->
-  <div id="chronoCruiseDock" class="chrono-cruise-dock hidden" aria-hidden="true">
-    <button id="cruiseDockToggle" type="button" class="gold-play-btn cruise-dock-btn">❚❚ <span data-i18n="cruise_pause">暂停</span></button>
-    <button id="cruiseDockSpeed" type="button" class="glass-icon-btn" title="切换弹出速度">1×</button>
-    <div class="cruise-dock-meta">
-      <span id="cruiseDockDate" class="uni-date-readout">2017-06</span>
-      <span id="cruiseDockCount" class="cruise-dock-count">0 / 0</span>
-      <div class="cruise-progress-track"><div id="cruiseProgressFill" class="cruise-progress-fill"></div></div>
-    </div>
-    <button id="cruiseDockExit" type="button" class="glass-icon-btn" title="退出推演并恢复全览">✕</button>
-  </div>
+  <!-- 比例时间轴悬停提示浮层 & 复制提示 -->
   <div id="radarTooltip" class="radar-tooltip hidden" role="tooltip"></div>
   <div id="copyToast" class="copy-toast hidden" role="status" aria-live="polite"></div>
 
   <script src="./data.js?v=dfb9ae99"></script>
   <script src="./universe.js?v=7c7a2bbd"></script>
-  <script src="./app.js?v=3d4157f4"></script>
+  <script src="./app.js?v=3647b90b"></script>
 </body>
 </html>

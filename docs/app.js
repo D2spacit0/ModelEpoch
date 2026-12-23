@@ -183,10 +183,11 @@
       bench_sweet: "高性价比甜点区",
       bench_pareto_tag: "帕累托前沿",
       bench_click_hint: "点击查看模型完整档案 ↗",
-      cruise_play: "逐条推演",
-      cruise_pause: "暂停",
-      cruise_resume: "继续",
-      cruise_exit: "退出推演",
+      cruise_play: "继续滚动",
+      cruise_pause: "暂停滚动",
+      cruise_resume: "继续滚动",
+      cruise_exit: "回到顶部",
+      card_full_dossier: "完整档案 →",
       drawer_model_kicker: "MODEL ARCHIVE · 模型生命周期档案",
       drawer_org_kicker: "LAB DOSSIER · 全球机构档案",
       drawer_org_label: "研发机构：",
@@ -406,10 +407,11 @@
       bench_sweet: "Value Sweet Spot",
       bench_pareto_tag: "Pareto Frontier",
       bench_click_hint: "Click to inspect model dossier ↗",
-      cruise_play: "Live Feed",
+      cruise_play: "Auto Scroll",
       cruise_pause: "Pause",
       cruise_resume: "Resume",
-      cruise_exit: "Exit",
+      cruise_exit: "Top",
+      card_full_dossier: "Full Dossier →",
       drawer_model_kicker: "MODEL ARCHIVE · LIFECYCLE DOSSIER",
       drawer_org_kicker: "LAB DOSSIER · ORGANIZATION PROFILE",
       drawer_org_label: "Developer: ",
@@ -1077,35 +1079,69 @@
     const isBeyondOnly = !inLlm && inBeyond;
 
     const primaryOrg = (ev.orgs || []).length && ORGS_MAP[ev.orgs[0]] ? tField(ORGS_MAP[ev.orgs[0]], "name") : "";
-    const isFeatured = ev.tier === "S";
+    const isTurning = ev.tier === "S";
     const dateShort = ev.date.length >= 10 ? ev.date.slice(5) : ev.date;
 
-    if (isFeatured) {
-      return `
-        <article id="ev-card-${escapeHtml(ev.id)}" data-event-id="${escapeHtml(ev.id)}" data-open-event="${escapeHtml(ev.id)}" data-event-date="${escapeHtml(ev.sort_date)}" role="button" tabindex="0" class="event-card ev-featured tier-S ${isSunset ? "sunset-card" : ""} ${isBeyondOnly ? "beyond-only-card" : ""}">
-          <div class="ev-feat-top">
-            <span class="ev-date">${escapeHtml(ev.date)}</span>
-            ${primaryOrg ? `<span class="ev-feat-org">${escapeHtml(primaryOrg)}</span>` : ""}
-            <span class="pill pill-S">${escapeHtml(tierLabel(ev.tier))}</span>
-            <span class="pill ${isSunset ? "pill-sunset" : isBeyondOnly ? "pill-beyond" : "pill-cat"}">${escapeHtml(catName)}</span>
-            <span class="ev-row-arrow" aria-hidden="true">→</span>
-          </div>
-          <h4 class="ev-feat-title">${escapeHtml(tField(ev, "title"))}</h4>
-          <p class="ev-summary ev-summary-clamp">${escapeHtml(tField(ev, "summary"))}</p>
-        </article>
-      `;
-    }
+    // 滚动轨内所有条目严格等高紧凑（含重大拐点），彻底杜绝展开/收起引起的高度跳动
+    return `
+      <article id="ev-card-${escapeHtml(ev.id)}" data-event-id="${escapeHtml(ev.id)}" data-event-date="${escapeHtml(ev.sort_date)}" data-focus-event="${escapeHtml(ev.id)}" role="button" tabindex="0" class="event-card ev-rail-item tier-${escapeHtml(ev.tier)} ${isTurning ? "is-turning" : ""} ${isSunset ? "sunset-card" : ""} ${isBeyondOnly ? "beyond-only-card" : ""}">
+        <span class="ev-rail-dot" aria-hidden="true"></span>
+        <span class="ev-date">${escapeHtml(dateShort)}</span>
+        <span class="ev-rail-title">${escapeHtml(tField(ev, "title"))}</span>
+        <span class="ev-rail-org">${escapeHtml(primaryOrg || catName)}</span>
+      </article>
+    `;
+  }
+
+  function renderSpotlightCardContent(ev) {
+    const catName = getCategoryLabel(ev.category);
+    const isSunset = ev.category === "sunset";
+    const inLlm = ev.tracks.includes("llm");
+    const inBeyond = ev.tracks.includes("beyond-llm");
+    const isBeyondOnly = !inLlm && inBeyond;
+    const isTurning = ev.tier === "S";
+    const commentary = tField(ev, "commentary");
+
+    const orgChips = (ev.orgs || [])
+      .map((oid) => {
+        const o = ORGS_MAP[oid];
+        return o ? `<button type="button" class="chip-btn" data-open-org="${escapeHtml(oid)}">${escapeHtml(tField(o, "name"))}</button>` : "";
+      })
+      .join("");
+
+    const modelChips = (ev.models || [])
+      .map((mid) => {
+        const m = MODELS_MAP[mid];
+        return m ? `<button type="button" class="chip-btn" data-open-model="${escapeHtml(mid)}">${statusDot(m.status)} ${escapeHtml(tField(m, "name"))}</button>` : "";
+      })
+      .join("");
+
+    const sourcesHtml = (ev.sources || [])
+      .slice(0, 3)
+      .map((s) => `<a href="${escapeHtml(s.url)}" target="_blank" rel="noopener noreferrer">↗ ${escapeHtml(s.title)}</a>`)
+      .join("");
 
     return `
-      <article id="ev-card-${escapeHtml(ev.id)}" data-event-id="${escapeHtml(ev.id)}" data-open-event="${escapeHtml(ev.id)}" data-event-date="${escapeHtml(ev.sort_date)}" role="button" tabindex="0" class="event-card ev-compact tier-${escapeHtml(ev.tier)} ${isSunset ? "sunset-card" : ""} ${isBeyondOnly ? "beyond-only-card" : ""}">
-        <span class="ev-date">${escapeHtml(dateShort)}</span>
-        <span class="ev-compact-title">${escapeHtml(tField(ev, "title"))}</span>
-        <span class="ev-compact-meta">
-          ${primaryOrg ? `<span class="ev-row-org">${escapeHtml(primaryOrg)}</span>` : ""}
-          <span class="pill ${isSunset ? "pill-sunset" : isBeyondOnly ? "pill-beyond" : "pill-cat"}">${escapeHtml(catName)}</span>
-        </span>
-        <span class="ev-row-arrow" aria-hidden="true">→</span>
-      </article>
+      <div class="spot-card-inner spot-fade-in">
+        <div class="spot-top-meta">
+          <span class="spot-date">${escapeHtml(ev.date)}</span>
+          <div class="spot-badges">
+            ${isTurning ? `<span class="pill pill-turning">${escapeHtml(tierLabel(ev.tier))}</span>` : `<span class="pill pill-A">${escapeHtml(tierLabel(ev.tier))}</span>`}
+            <span class="pill ${isSunset ? "pill-sunset" : isBeyondOnly ? "pill-beyond" : "pill-cat"}">${escapeHtml(catName)}</span>
+          </div>
+        </div>
+        <h3 class="spot-title">${escapeHtml(tField(ev, "title"))}</h3>
+        <p class="spot-summary">${escapeHtml(tField(ev, "summary"))}</p>
+        ${commentary ? `<div class="ev-commentary spot-commentary"><strong>${escapeHtml(ui("commentary_prefix"))}</strong>${escapeHtml(commentary)}</div>` : ""}
+        ${orgChips || modelChips ? `<div class="entity-chips spot-chips">${orgChips}${modelChips}</div>` : ""}
+        <div class="spot-foot">
+          <div class="ev-sources">${sourcesHtml}</div>
+          <div class="spot-foot-actions">
+            <button type="button" class="mini-hud-btn" data-locate-universe="ev:${escapeHtml(ev.id)}">${escapeHtml(ui("uni_focus_in_universe"))}</button>
+            <button type="button" class="mini-hud-btn ev-dossier-btn" data-open-event="${escapeHtml(ev.id)}">${escapeHtml(ui("card_full_dossier"))}</button>
+          </div>
+        </div>
+      </div>
     `;
   }
 
@@ -1201,7 +1237,7 @@
   }
 
   function renderChronicle() {
-    if (cruiseState.active) stopChronoCruise(false);
+    pauseChronoCruise();
     renderEpochRibbon();
     const events = getFilteredEvents();
     currentFilteredEvents = events;
@@ -1230,197 +1266,212 @@
     }
 
     stage.innerHTML = state.trackMode === "split" ? renderSplitTimeline(events) : renderSingleTimeline(events);
-    setupChronicleReveal();
-    requestAnimationFrame(syncScrollSpy);
+    initSpotlightStage();
   }
 
-  /* ================= 编年时间线：固定头部 + 逐条向上弹出推演流 ================= */
+  /* ================= 编年时间线：固定头部 + 默认滚动 + 中央自动展开聚焦舞台 ================= */
 
   const cruiseState = {
-    active: false,   // 是否处于固定视口逐条弹出模式
-    playing: false,  // 是否正在自动弹出下一条
+    playing: true,
     speed: 1,
-    timerId: null,
-    queue: [],
-    index: 0,
-    lastYear: "",
+    rafId: null,
+    lastTs: 0,
+    accumPx: 0,
+    spotlightId: null,
+    lockedId: null,
+    scrollRaf: false,
   };
 
-  function setupChronicleReveal() {
-    // 静态模式直接全量清晰呈现，避免闪动
-  }
-
-  function getCruiseIntervalMs() {
-    return cruiseState.speed === 1 ? 1050 : cruiseState.speed === 2 ? 520 : 240;
+  function getChronoStageEl() {
+    return document.getElementById("timelineContainer");
   }
 
   function syncCruiseUi() {
     const btn = document.getElementById("chronoCruiseBtn");
-    const dock = document.getElementById("chronoCruiseDock");
-    const dockBtn = document.getElementById("cruiseDockToggle");
-    const spdBtn = document.getElementById("cruiseDockSpeed");
-    const cntEl = document.getElementById("cruiseDockCount");
-    const fillEl = document.getElementById("cruiseProgressFill");
-
     if (btn) {
-      btn.classList.toggle("active", cruiseState.active);
-      btn.setAttribute("aria-pressed", String(cruiseState.active));
-      btn.innerHTML = cruiseState.active
-        ? `<span class="cruise-ico" aria-hidden="true">✕</span><span>${escapeHtml(ui("cruise_exit"))}</span>`
+      btn.classList.toggle("active", cruiseState.playing);
+      btn.setAttribute("aria-pressed", String(cruiseState.playing));
+      btn.innerHTML = cruiseState.playing
+        ? `<span class="cruise-ico" aria-hidden="true">❚❚</span><span>${escapeHtml(ui("cruise_pause"))}</span>`
         : `<span class="cruise-ico" aria-hidden="true">▶</span><span>${escapeHtml(ui("cruise_play"))}</span>`;
     }
-    if (dock) {
-      const showDock = cruiseState.active && state.view === "chronicle";
-      dock.classList.toggle("hidden", !showDock);
-      dock.setAttribute("aria-hidden", String(!showDock));
+  }
+
+  function setSpotlightCard(cardEl) {
+    if (!cardEl) return;
+    const stage = getChronoStageEl();
+    const id = cardEl.dataset.eventId;
+    if (id && id !== cruiseState.spotlightId) {
+      const prevSpot = cruiseState.spotlightId ? document.getElementById(`ev-card-${cruiseState.spotlightId}`) : null;
+      if (prevSpot) prevSpot.classList.remove("is-spotlight");
+      cardEl.classList.add("is-spotlight");
+      cruiseState.spotlightId = id;
+
+      const ev = EVENTS_MAP[id];
+      if (ev) {
+        const pane = document.getElementById("chronoSpotlightPane");
+        if (pane) {
+          pane.classList.toggle("is-turning", ev.tier === "S");
+          pane.innerHTML = renderSpotlightCardContent(ev);
+        }
+        const dockDate = document.getElementById("cruiseDockDate");
+        if (dockDate) dockDate.textContent = ev.date;
+        const progEl = document.getElementById("sidebarProgressText");
+        if (progEl) progEl.textContent = ev.date.slice(0, 7);
+        const yr = ev.date.slice(0, 4);
+        document.querySelectorAll("#timelineContainer .year-chapter").forEach((sec) => {
+          sec.classList.toggle("is-active-year", sec.dataset.yearAnchor === yr);
+        });
+      }
     }
-    if (dockBtn) {
-      dockBtn.innerHTML = cruiseState.playing
-        ? `❚❚ <span>${escapeHtml(ui("cruise_pause"))}</span>`
-        : `▶ <span>${escapeHtml(ui("cruise_resume"))}</span>`;
+
+    const cards = Array.from(document.querySelectorAll("#timelineContainer .event-card"));
+    const idx = cards.indexOf(cardEl);
+    const cntEl = document.getElementById("cruiseDockCount");
+    if (cntEl && cards.length) cntEl.textContent = `${idx + 1} / ${cards.length}`;
+    const fillEl = document.getElementById("cruiseProgressFill");
+    if (fillEl && stage) {
+      const maxS = Math.max(1, stage.scrollHeight - stage.clientHeight);
+      fillEl.style.width = `${Math.max(0, Math.min(100, (stage.scrollTop / maxS) * 100)).toFixed(1)}%`;
     }
-    if (spdBtn) spdBtn.textContent = `${cruiseState.speed}×`;
-    const total = cruiseState.queue.length;
-    if (cntEl) cntEl.textContent = `${cruiseState.index} / ${total}`;
-    if (fillEl && total > 0) {
-      fillEl.style.width = `${Math.min(100, (cruiseState.index / total) * 100).toFixed(1)}%`;
+  }
+
+  function updateCenterSpotlight() {
+    cruiseState.scrollRaf = false;
+    if (state.view !== "chronicle") return;
+    const stage = getChronoStageEl();
+    if (!stage) return;
+    const cards = Array.from(stage.querySelectorAll(".event-card"));
+    if (!cards.length) return;
+
+    // 若用户点击锁定了某一条，暂停态下不再抢走焦点
+    if (cruiseState.lockedId && !cruiseState.playing) {
+      const locked = document.getElementById(`ev-card-${cruiseState.lockedId}`);
+      if (locked) {
+        setSpotlightCard(locked, true);
+        return;
+      }
     }
+
+    const sRect = stage.getBoundingClientRect();
+    const centerY = sRect.top + sRect.height * 0.44;
+    let bestCard = cards[0];
+    let bestDist = Infinity;
+    for (const c of cards) {
+      const r = c.getBoundingClientRect();
+      const mid = (r.top + r.bottom) * 0.5;
+      const dist = Math.abs(mid - centerY);
+      if (dist < bestDist) {
+        bestDist = dist;
+        bestCard = c;
+      }
+    }
+    setSpotlightCard(bestCard, false);
   }
 
   function pauseChronoCruise() {
     cruiseState.playing = false;
-    if (cruiseState.timerId) {
-      clearTimeout(cruiseState.timerId);
-      cruiseState.timerId = null;
+    cruiseState.lastTs = 0;
+    cruiseState.accumPx = 0;
+    if (cruiseState.rafId) {
+      cancelAnimationFrame(cruiseState.rafId);
+      cruiseState.rafId = null;
     }
     syncCruiseUi();
   }
 
-  function stopChronoCruise(restoreList = true) {
-    const wasActive = cruiseState.active;
-    cruiseState.active = false;
-    cruiseState.playing = false;
-    if (cruiseState.timerId) {
-      clearTimeout(cruiseState.timerId);
-      cruiseState.timerId = null;
-    }
-    document.body.classList.remove("chrono-feed-mode");
-    syncCruiseUi();
-    if (wasActive && restoreList && state.view === "chronicle") {
-      renderChronicle();
-    }
+  function stopChronoCruise() {
+    pauseChronoCruise();
+    cruiseState.lockedId = null;
   }
 
-  function pushNextFeedItem() {
-    if (!cruiseState.active || !cruiseState.playing || state.view !== "chronicle") return;
-    if (cruiseState.index >= cruiseState.queue.length) {
+  function cruiseTick(ts) {
+    if (!cruiseState.playing || state.view !== "chronicle") {
       pauseChronoCruise();
       return;
     }
-    const streamEl = document.getElementById("chronoFeedStream");
-    const viewportEl = document.getElementById("chronoFeedViewport");
-    if (!streamEl || !viewportEl) {
-      stopChronoCruise(false);
+    const stage = getChronoStageEl();
+    if (!stage) {
+      pauseChronoCruise();
       return;
     }
-
-    const ev = cruiseState.queue[cruiseState.index++];
-    const yr = ev.date.slice(0, 4);
-    const frag = document.createDocumentFragment();
-
-    if (yr !== cruiseState.lastYear) {
-      cruiseState.lastYear = yr;
-      const ep = DATA.epochs.find((x) => x.id === ev.epoch_id);
-      const sep = document.createElement("div");
-      sep.className = "feed-year-divider feed-pop-in";
-      sep.innerHTML = `<span class="feed-year-badge">${escapeHtml(yr)}</span>${ep ? `<span class="feed-year-ep">${escapeHtml(tField(ep, "name"))}</span>` : ""}`;
-      frag.appendChild(sep);
-    }
-
-    const holder = document.createElement("div");
-    holder.innerHTML = renderEventCardHtml(ev).trim();
-    const cardEl = holder.firstElementChild;
-    if (cardEl) {
-      cardEl.classList.add("feed-pop-in");
-      frag.appendChild(cardEl);
-    }
-
-    streamEl.appendChild(frag);
-    // 固定视口内部顺滑滚到底部，旧条目自然向上推移，网页头部纹丝不动
-    requestAnimationFrame(() => {
-      viewportEl.scrollTo({ top: viewportEl.scrollHeight, behavior: "smooth" });
-    });
-
-    const dockDate = document.getElementById("cruiseDockDate");
-    if (dockDate) dockDate.textContent = ev.date.slice(0, 7);
-    syncCruiseUi();
-
-    if (cruiseState.index < cruiseState.queue.length && cruiseState.playing) {
-      cruiseState.timerId = setTimeout(pushNextFeedItem, getCruiseIntervalMs());
-    } else {
+    const maxS = Math.max(0, stage.scrollHeight - stage.clientHeight);
+    if (stage.scrollTop >= maxS - 2) {
       pauseChronoCruise();
+      return;
     }
+    const dtSec = cruiseState.lastTs ? Math.min(0.05, (ts - cruiseState.lastTs) / 1000) : 0.016;
+    cruiseState.lastTs = ts;
+    const pxPerSec = cruiseState.speed === 1 ? 26 : cruiseState.speed === 2 ? 56 : 112;
+    cruiseState.accumPx += dtSec * pxPerSec;
+    const step = Math.floor(cruiseState.accumPx);
+    if (step >= 1) {
+      cruiseState.accumPx -= step;
+      stage.scrollTop += step;
+    }
+    cruiseState.rafId = requestAnimationFrame(cruiseTick);
   }
 
   function startChronoCruise() {
     if (state.view !== "chronicle") return;
-    const baseEvents = currentFilteredEvents.length ? currentFilteredEvents : getFilteredEvents();
-    if (!baseEvents.length) return;
-
-    // 推演流默认按历史正序（2017 → 2026）逐条演进；若用户刚切了升序则原样播放
-    const ordered = [...baseEvents].sort((a, b) => a.sort_date.localeCompare(b.sort_date));
-
-    // 收起筛选抽屉，锁住页面顶部，保持网页头部完全静止
-    const filterPanel = document.getElementById("chronicleFilterPanel");
-    if (filterPanel) filterPanel.classList.add("hidden");
-    const toggleFilterBtn = document.getElementById("toggleFilterDrawerBtn");
-    if (toggleFilterBtn) {
-      toggleFilterBtn.classList.remove("active");
-      toggleFilterBtn.setAttribute("aria-expanded", "false");
-    }
-    window.scrollTo({ top: 0, behavior: "auto" });
-
-    cruiseState.active = true;
-    cruiseState.playing = true;
-    cruiseState.queue = ordered;
-    cruiseState.index = 0;
-    cruiseState.lastYear = "";
-    document.body.classList.add("chrono-feed-mode");
-
-    const stage = document.getElementById("timelineContainer");
+    const stage = getChronoStageEl();
     if (stage) {
-      stage.innerHTML = `
-        <div id="chronoFeedViewport" class="chrono-feed-viewport">
-          <div id="chronoFeedStream" class="chrono-feed-stream"></div>
-        </div>
-      `;
-      const vp = document.getElementById("chronoFeedViewport");
-      if (vp) {
-        // 手动滚轮或触摸回看历史条目时自动暂停，绝不把画面拉走
-        vp.addEventListener("wheel", () => { if (cruiseState.playing) pauseChronoCruise(); }, { passive: true });
-        vp.addEventListener("touchstart", () => { if (cruiseState.playing) pauseChronoCruise(); }, { passive: true });
-      }
+      const maxS = Math.max(0, stage.scrollHeight - stage.clientHeight);
+      if (stage.scrollTop >= maxS - 8) stage.scrollTop = 0;
     }
+    cruiseState.lockedId = null;
+    cruiseState.playing = true;
+    cruiseState.lastTs = 0;
+    cruiseState.accumPx = 0;
     syncCruiseUi();
-    pushNextFeedItem();
+    if (!cruiseState.rafId) {
+      cruiseState.rafId = requestAnimationFrame(cruiseTick);
+    }
   }
 
-  function resumeChronoCruise() {
-    if (!cruiseState.active) {
-      startChronoCruise();
-      return;
+  function initSpotlightStage() {
+    const stage = getChronoStageEl();
+    if (!stage) return;
+    cruiseState.spotlightId = null;
+    cruiseState.lockedId = null;
+    stage.scrollTop = 0;
+
+    // 双轨对比视图隐藏右侧展台，单轴/全部视图展示零跳动焦点展台
+    const splitWrap = stage.closest(".chronicle-stage-split");
+    if (splitWrap) splitWrap.classList.toggle("is-split-mode", state.trackMode === "split");
+
+    if (!stage._spotlightBound) {
+      stage._spotlightBound = true;
+      stage.addEventListener("scroll", () => {
+        if (!cruiseState.scrollRaf) {
+          cruiseState.scrollRaf = true;
+          requestAnimationFrame(updateCenterSpotlight);
+        }
+      }, { passive: true });
+      // 手动滚轮或触摸滚动时暂停自动滚动，但仍实时随中央位置自动展开卡片
+      stage.addEventListener("wheel", () => {
+        cruiseState.lockedId = null;
+        if (cruiseState.playing) pauseChronoCruise();
+      }, { passive: true });
+      stage.addEventListener("touchstart", () => {
+        cruiseState.lockedId = null;
+        if (cruiseState.playing) pauseChronoCruise();
+      }, { passive: true });
     }
-    if (cruiseState.index >= cruiseState.queue.length) {
+
+    const firstCard = stage.querySelector(".event-card");
+    if (firstCard) setSpotlightCard(firstCard, true);
+
+    const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (state.view === "chronicle" && !reduceMotion) {
       startChronoCruise();
-      return;
+    } else {
+      syncCruiseUi();
     }
-    cruiseState.playing = true;
-    syncCruiseUi();
-    pushNextFeedItem();
   }
 
   function toggleChronoCruise() {
-    if (cruiseState.active) stopChronoCruise(true);
+    if (cruiseState.playing) pauseChronoCruise();
     else startChronoCruise();
   }
 
@@ -2388,14 +2439,6 @@
       ${orgChips || modelChips ? `<div class="entity-chips" style="margin:18px 0;">${orgChips}${modelChips}</div>` : ""}
       ${sourcesHtml ? `<h4 style="margin:20px 0 8px;font-size:13px;color:var(--text-muted);letter-spacing:0.06em;text-transform:uppercase;">${escapeHtml(ui("drawer_sources"))}</h4><div class="ev-sources">${sourcesHtml}</div>` : ""}
     `;
-    if (cruiseState.active) {
-      document.querySelectorAll("#chronoFeedStream .event-card.is-paused-focus").forEach((el) => el.classList.remove("is-paused-focus"));
-      const curCard = document.getElementById(`ev-card-${ev.id}`);
-      if (curCard) {
-        curCard.classList.add("is-paused-focus");
-        curCard.scrollIntoView({ behavior: "smooth", block: "center" });
-      }
-    }
     activeDrawerHash = `event=${encodeURIComponent(ev.id)}`;
     showDrawer();
   }
@@ -2621,7 +2664,12 @@
   /* ================= 视图切换与全局事件绑定 ================= */
 
   function switchView(viewName) {
-    if (viewName !== "chronicle") stopChronoCruise(false);
+    if (viewName !== "chronicle") {
+      stopChronoCruise();
+      document.body.classList.remove("chrono-stage-active");
+    } else {
+      document.body.classList.add("chrono-stage-active");
+    }
     state.view = viewName;
     const isUni = viewName === "universe";
     document.body.setAttribute("data-active-view", viewName);
@@ -2917,12 +2965,7 @@
     const cruiseBtn = document.getElementById("chronoCruiseBtn");
     if (cruiseBtn) cruiseBtn.addEventListener("click", toggleChronoCruise);
     const cruiseDockToggle = document.getElementById("cruiseDockToggle");
-    if (cruiseDockToggle) {
-      cruiseDockToggle.addEventListener("click", () => {
-        if (cruiseState.playing) pauseChronoCruise();
-        else resumeChronoCruise();
-      });
-    }
+    if (cruiseDockToggle) cruiseDockToggle.addEventListener("click", toggleChronoCruise);
     const cruiseDockSpeed = document.getElementById("cruiseDockSpeed");
     if (cruiseDockSpeed) {
       const cSpeeds = [1, 2, 3];
@@ -2931,9 +2974,13 @@
         syncCruiseUi();
       });
     }
-    const cruiseDockExit = document.getElementById("cruiseDockExit");
-    if (cruiseDockExit) {
-      cruiseDockExit.addEventListener("click", () => stopChronoCruise(true));
+    const cruiseDockTop = document.getElementById("cruiseDockTop");
+    if (cruiseDockTop) {
+      cruiseDockTop.addEventListener("click", () => {
+        const stage = getChronoStageEl();
+        if (stage) stage.scrollTo({ top: 0, behavior: "smooth" });
+        cruiseState.lockedId = null;
+      });
     }
 
     document.getElementById("sortOrderBtn").addEventListener("click", (e) => {
@@ -3014,6 +3061,26 @@
       const eventTrigger = e.target.closest("[data-open-event]");
       if (eventTrigger) {
         openEventDrawer(eventTrigger.dataset.openEvent);
+        return;
+      }
+      const focusTrigger = e.target.closest("[data-focus-event]");
+      if (focusTrigger && !e.target.closest("a, button")) {
+        const evId = focusTrigger.dataset.focusEvent;
+        // 再次点击当前已定格的条目即可丝滑恢复滚动；点任意其他条目则立刻停在当前条目
+        if (!cruiseState.playing && cruiseState.lockedId === evId) {
+          startChronoCruise();
+          return;
+        }
+        pauseChronoCruise();
+        cruiseState.lockedId = evId;
+        setSpotlightCard(focusTrigger);
+        const stage = getChronoStageEl();
+        if (stage) {
+          const sRect = stage.getBoundingClientRect();
+          const cRect = focusTrigger.getBoundingClientRect();
+          const delta = (cRect.top + cRect.height * 0.5) - (sRect.top + sRect.height * 0.44);
+          stage.scrollBy({ top: delta, behavior: "smooth" });
+        }
         return;
       }
       const benchFilterBtn = e.target.closest("[data-bench-filter]");
