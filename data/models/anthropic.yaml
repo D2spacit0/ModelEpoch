@@ -187,9 +187,9 @@
   status: active
   lifecycle:
     released: '2026-09-22'
-  highlights: Opus 5.5（9 月 22 日）、Sonnet 5.5（9 月 28 日）与 Haiku 5.5（10 月 7 日）密集列装，在代码、前端与复杂智能体推理上全面对标
-    GPT-6。
-  commentary: Claude Sonnet 5.6 与 Opus 5.6 上架 OpenRouter，描述明确接棒 5.5 且维持原价；5.5 仍在役，属代际并存而非退役。
+  highlights: Claude 5.5 已被 Claude Sonnet 5.6 / Opus 5.6 接棒；官方口径为同价位升级，100 万 token
+    上下文，面向高并发编码与长程智能体。
+  commentary: 在单价不变的前提下换代，是闭源厂商对冲开源模型成本压力的标准动作；但本周社区对访问权限分层的抵触，也让“性能叙事”开始遭遇信任折价。
   sources:
   - title: Claude (AI) - Claude 5.5
     url: https://en.wikipedia.org/wiki/Claude_(AI)

@@ -1155,3 +1155,121 @@
   sources:
   - title: I got a live feed of everyone's Gemini chat titles
     url: https://paul.koeck.dev/writeups/gemini-chat-titles
+- id: 2026-12-21-claude-5-6-api
+  date: '2026-12-21'
+  tracks:
+  - llm
+  category: model
+  tier: B
+  title: Claude 5.6 双档开放 API
+  orgs:
+  - anthropic
+  models:
+  - anthropic/claude-5-6
+  summary: Anthropic 在 OpenRouter 上架 Claude Sonnet 5.6 与 Claude Opus 5.6，两者均提供 100
+    万 token 上下文，官方称在维持与 5.5 同价位的前提下显著提升编码、推理与长程智能体表现。
+  commentary: 同价换代说明闭源旗舰的竞争已从“拉高单价”转向“守住性价比”；这也是 Anthropic 在开源模型价格压力下的一次直接回应。
+  sources:
+  - title: 'Anthropic: Claude Sonnet 5.6'
+    url: https://openrouter.ai/anthropic/claude-sonnet-5.6
+  - title: 'Anthropic: Claude Opus 5.6'
+    url: https://openrouter.ai/anthropic/claude-opus-5.6
+- id: 2026-12-19-anthropic-access-backlash
+  date: '2026-12-19'
+  tracks:
+  - llm
+  category: society
+  tier: A
+  title: 开发者社区抵制 Anthropic
+  orgs:
+  - anthropic
+  models: []
+  summary: Hacker News 数日内集中出现批评 Anthropic 的帖子：一条称其“成为科学自由最大威胁”获 2935 分、965 条评论；另有开发者发起屏蔽
+    Anthropic 爬虫的开源仓库（1649 分）；有用户称 Claude 拒绝为自有网站做 XSS 审计，除非提供“Defense Access”。
+  commentary: 这是首次由开发者自发的规模化抵制，把模型访问权限分层推向科研伦理与安全审计的公共议题；指控是否成立尚待核实，但信任外溢已构成治理问题。
+  sources:
+  - title: Anthropic is becoming one of the greatest threats to scientific freedom
+    url: https://news.ycombinator.com/item?id=50965083
+  - title: Block Anthropic traffic from your websites
+    url: https://github.com/LEXUGE/robotic
+  - title: Claude won't finish an XSS audit without “Defense Access”
+    url: https://www.comentr.com/aiml/01MAE52ZVHW781P059B8JC3B27
+- id: 2026-12-21-earendil-pi-roam
+  date: '2026-12-21'
+  tracks:
+  - llm
+  category: infra
+  tier: B
+  title: Earendil 开源智能体操作系统
+  orgs: []
+  models: []
+  summary: 编码工具 Pi 的开发者 Earendil 宣布完成 2500 万美元种子轮融资，并发布开源智能体操作系统 Pi Roam。
+  commentary: 智能体运行时正被当作操作系统层来争夺；开源加早期资本的双押，可能改写代理生态的分发入口与互操作标准。
+  sources:
+  - title: Earendil releases Pi Roam, an open source agentic operating system
+    url: https://techcrunch.com/2026/12/21/earendil-releases-pi-roam-an-open-source-agentic-operating-system/
+- id: 2026-12-16-nemochonk-flash-hf
+  date: '2026-12-16'
+  tracks:
+  - llm
+  category: model
+  tier: B
+  title: NemoChonk Flash 预览热度登顶
+  orgs:
+  - mistral
+  models:
+  - mistral/nemochonk-nano-95b-a7b
+  summary: Mistral 的 NemoChonk-Flash-422B-A24B-Preview 在 Hugging Face 获得 842 次点赞，为该周开源权重模型热度最高，属稀疏
+    MoE 大参数预览版本。
+  commentary: 在闭源旗舰密集换代的一周，社区注意力仍集中在可下载的 422B 级稀疏模型上，说明开源权重的势能并未被 API 迭代抵消。
+  sources:
+  - title: mistralai/NemoChonk-Flash-422B-A24B-Preview
+    url: https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview
+- id: 2026-12-17-relic-y2k-20b
+  date: '2026-12-17'
+  tracks:
+  - llm
+  category: model
+  tier: B
+  title: Relic-Y2K-20B 社区模型登 HF 趋势榜
+  orgs:
+  - oss-community
+  models:
+  - oss-community/relic-y2k-20b-chat
+  summary: 社区发布的 Relic-Y2K-20B-Chat（20B 文本对话模型）在 Hugging Face 获 405 likes 并进入趋势榜，是本周少数达到热度门槛的非衍生开源权重模型。
+  commentary: 以可见的社区热度而非实验室背书进入视野，说明开源模型的长尾供给仍在持续产出值得记录的节点。
+  sources:
+  - title: GeneralReasoning/Relic-Y2K-20B-Chat
+    url: https://huggingface.co/GeneralReasoning/Relic-Y2K-20B-Chat
+- id: 2026-12-22-mistral-discovery
+  date: '2026-12-22'
+  tracks:
+  - llm
+  category: science
+  tier: A
+  title: Mistral 推出 Discovery 面向科学家
+  orgs:
+  - mistral
+  models: []
+  summary: Mistral 发布 Discovery，官方以『把前沿 AI 交到科学家手中』为定位，相关讨论在 Hacker News 获得逾千点赞。
+  commentary: 在通用模型竞赛之外，Mistral 选择以科研主场景切入，凸显垂直科学需求与前沿模型可及性之间的张力。
+  sources:
+  - title: 'Mistral Discovery: Frontier AI in the hands of scientists'
+    url: https://mistral.ai/news/mistral-discovery/
+  - title: Hacker News discussion
+    url: https://news.ycombinator.com/item?id=51008586
+- id: 2026-12-22-openai-safety-cases
+  date: '2026-12-22'
+  tracks:
+  - llm
+  category: society
+  tier: B
+  title: OpenAI 更新安全案例评估方法
+  orgs:
+  - openai
+  models: []
+  summary: OpenAI 公开其安全案例（safety cases）方法：团队在启动或暂停训练运行前评估对齐、围栏与监控，说明训练前的风险决策流程。
+  commentary: 安全案例从论文概念走向工程流程公开，标志前沿实验室开始把『可论证的安全』制度化，而非仅靠事后评测。
+  sources:
+  - title: An update on OpenAI's approach to safety cases
+    url: https://openai.com/index/openai-safety-cases-update

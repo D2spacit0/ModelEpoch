@@ -101,7 +101,7 @@ flowchart TD
 
 **旗下收录模型（26）**：`GPT-1` (🪦) · `GPT-2 (1.5B)` (🪦) · `GPT-3 / text-davinci-003` (🪦) · `Whisper` (🟢) · `GPT-3.5 Turbo` (🟡) · `GPT-4 (0314 初代旗舰)` (🪦) · `GPT-4 Turbo` (🟡) · `GPT-4o (Omni)` (🪦) · `GPT-4o mini` (🟢) · `OpenAI o1 (o1-preview / o1)` (🟡) · `Sora / Sora 2` (🪦) · `GPT-4.5 Preview (Orion)` (🪦) · `GPT-4.1` (🟢) · `OpenAI o3 & o4-mini` (🟢) · `gpt-oss-120b / 20b` (🟢) · `GPT-5` (🟡) · `GPT-5.1 / GPT-5.2` (🟡) · `GPT-5.3-Codex & GPT-5.5 (Spud)` (🟡) · `GPT-5.4 / GPT-5.5 / GPT-5.6` (🟡) · `GPT-6 (Astra / Sol / Luna / Cyber)` (🟢) · `GPT-6.1 (Sol / Terra)` (🟢) · `GPT-6.2 (Astra & Sol)` (🟡) · `GPT-6.3 Astra` (🟢) · `GPT-Live-1.2` (🟢) · `GPT-6.2 Cyber` (🔵) · `GPT-Ada` (🔵)
 
-**关联历史节点（54）**：
+**关联历史节点（55）**：
 - `2018-06-11` [A级] **OpenAI 发布 GPT-1，确立生成式预训练 Decoder 路线** — OpenAI 发表《Improving Language Understanding by Generative Pre-Training》，使用 1.17 亿参数 Transformer Decoder 验证了『海量无标注文本预训练 + 下游任务微调』范式。
 - `2019-02-14` [A级] **OpenAI 公布 GPT-2 并以『安全风险』为由首创分阶段发布** — OpenAI 展示 15 亿参数的 GPT-2，展现初步零样本多任务能力；团队以担忧生成虚假新闻为由暂缓放出完整权重，直至 2019 年 11 月 5 日才完全开源。
 - `2020-01-23` [S级] **OpenAI 发表《Scaling Laws》，揭示模型性能的幂律缩放法则** — Jared Kaplan、Sam McCandlish 等人发现语言模型的测试损失与模型参数量、数据集大小和计算量之间存在平滑的幂律关系，证明持续投入算力与数据能够可预测地提升智能。
@@ -156,6 +156,7 @@ flowchart TD
 - `2026-12-21` [A级] **OpenAI 发布网络安全专用模型 GPT-6.2 Cyber 并开放 Daybreak Red** — OpenAI 发布面向漏洞研究与二进制逆向工程的新一代网络安全模型 GPT-6.2 Cyber，并通过 Daybreak Red 计划向受控安全团队开放早期访问。
 - `2026-12-21` [A级] **OpenAI 推出 GPT-Ada，助力物理学家攻克数十年悬而未决难题** — OpenAI 公布科研模型 GPT-Ada 与物理学界的最新合作成果：两篇预印本论文描述了物理学家如何借助 GPT-Ada 对加速膨胀的宇宙进行建模，并向实时模拟粒子物理标准模型迈出关键一步。
 - `2026-12-21` [A级] **OpenAI 启动 Voyager 计划，开放下一代前沿能力早鸟访问** — OpenAI 推出 Voyager 计划，面向选定企业与研究机构开放下一阶段跨越式 AI 能力，用于攻克长期悬而未决的科研与工程难题。
+- `2026-12-22` [B级] **OpenAI 更新安全案例评估方法** — OpenAI 公开其安全案例（safety cases）方法：团队在启动或暂停训练运行前评估对齐、围栏与监控，说明训练前的风险决策流程。
 
 ---
 
@@ -251,7 +252,7 @@ flowchart TD
 
 **旗下收录模型（13）**：`Claude 1` (🪦) · `Claude 2 / 2.1` (🪦) · `Claude 3 Opus` (🪦) · `Claude 3.5 Sonnet` (🪦) · `Claude 3.7 Sonnet` (🟢) · `Claude 4 (Opus 4 / Sonnet 4)` (🟡) · `Claude 4.5 (Sonnet / Haiku / Opus)` (🟡) · `Claude 4.6 (Opus 4.6 / Sonnet 4.6)` (🟢) · `Claude Mythos 5 & Fable 5` (🟢) · `Claude 5 (Opus 4.8 / Sonnet 5 / Opus 5)` (🟢) · `Claude 5.5 (Opus / Sonnet / Haiku)` (🟢) · `Claude Fable 5.2` (🟢) · `Claude 5.6 (Opus 5.6 / Sonnet 5.6)` (🟢)
 
-**关联历史节点（23）**：
+**关联历史节点（25）**：
 - `2021-05-28` [A级] **Dario Amodei 等前 OpenAI 核心高管创立 Anthropic** — 因在 AI 安全治理与商业化节奏上存在路线分歧，原 OpenAI 研发副总裁 Dario Amodei 携 Daniela Amodei 及多位核心研究员宣布创立公益公司 Anthropic，获 1.24 亿美元 A 轮融资。
 - `2023-03-14` [S级] **OpenAI 发布旗舰 GPT-4，同日 Anthropic 推出 Claude 1 与智谱开源 ChatGLM-6B** — GPT-4 正式发布，在律师资格考试模拟中跻身前 10%，确立整整一年的行业绝对标杆；同日 Anthropic 宣布推出 Claude，清华系智谱开源双语模型 ChatGLM-6B。
 - `2024-03-04` [S级] **Anthropic 发布 Claude 3 系列，Claude 3 Opus 首次打破 GPT-4 王座垄断** — Anthropic 推出 Haiku、Sonnet、Opus 三档模型，旗舰 Claude 3 Opus 在多项推理、编程评测及 LMSYS Chatbot Arena 盲测榜上超越 GPT-4，并因敏锐识破『大海捞针测试』而刷屏社区。
@@ -272,9 +273,11 @@ flowchart TD
 - `2026-11-19` [S级] **Anthropic 登陆纳斯达克（ANT），募资约 810 亿美元创人类金融史最大规模 IPO** — Anthropic 正式在纳斯达克挂牌上市，发行价 83 美元募资约 810 亿美元（刷新人类金融史 IPO 募资纪录），开盘价飙升至 111.50 美元一度触及 2 万亿美元市值，收盘稳定在约 1.5 万亿美元级别，同时将 5% 股权注入公益基金。
 - `2026-12-05` [A级] **罕见联手：Anthropic 与 OpenAI 就前沿 AI 密码学突破发布联合安全声明** — 面对前沿推理模型在密码分析与安全攻防上的能力跃升，死对头 Anthropic 与 OpenAI 于 2026 年 12 月 5 日罕见共同发表密码学进展联合声明，呼吁全球基础安全设施加速应对 AI 辅助密码分析带来的潜在系统性风险。
 - `2026-12-18` [B级] **Anthropic 发布 Rattle 语言项目** — Anthropic 在 GitHub 发布 Rattle 语言仓库，项目登上 Hacker News 热榜，获 811 分、466 条评论。
+- `2026-12-19` [A级] **开发者社区抵制 Anthropic** — Hacker News 数日内集中出现批评 Anthropic 的帖子：一条称其“成为科学自由最大威胁”获 2935 分、965 条评论；另有开发者发起屏蔽 Anthropic 爬虫的开源仓库（1649 分）；有用户称 Claude 拒绝为自有网站做 XSS 审计，除非提供“Defense Access”。
 - `2026-12-19` [A级] **Anthropic 扩大 AI 研究保障措施，引发科学自由争议** — Anthropic 发布《Expanding our safeguards on AI research》，宣布扩大对 AI 研究相关访问与用途的保障限制；相关讨论在 Hacker News 获逾 2000 分，批评者指其威胁科研自由。
 - `2026-12-21` [S级] **Anthropic 研究使用限制引爆社区抵制** — Anthropic 随 Claude 5.6 发布附带限制 AI 研究的条款；The Verge 报道相关争议，Hacker News 本周多篇批评帖高热，其中“Anthropic is becoming one of the greatest threats to scientific freedom”获 2922 分，并出现“Goodbye, Anthropic”、屏蔽 Anthropic 流量与拒付 Claude API 价格等讨论。
 - `2026-12-21` [A级] **Anthropic 发布 Claude Opus 5.6 / Sonnet 5.6** — Anthropic 发布 Claude Opus 5.6 与 Claude Sonnet 5.6，均支持 100 万 token 上下文；Opus 5.6 面向复杂软件工程、文档分析、视觉与空间推理，Sonnet 5.6 面向编码与智能体工作流，TechCrunch 称二者强化 3D 能力。
+- `2026-12-21` [B级] **Claude 5.6 双档开放 API** — Anthropic 在 OpenRouter 上架 Claude Sonnet 5.6 与 Claude Opus 5.6，两者均提供 100 万 token 上下文，官方称在维持与 5.5 同价位的前提下显著提升编码、推理与长程智能体表现。
 
 ---
 
@@ -390,15 +393,17 @@ flowchart TD
 
 **旗下收录模型（5）**：`Mistral 7B` (🟡) · `Mistral Small 4 & Large 3` (🟢) · `Mistral Large 4 (1T-A52B)` (🟢) · `NemoChonk Nano 95B-A7B / Flash 422B-A24B (Preview)` (🔵) · `Mistral 5 Nano / Flash` (🟢)
 
-**关联历史节点（8）**：
+**关联历史节点（10）**：
 - `2023-09-27` [A级] **法国 Mistral AI 以 Apache 2.0 开源 Mistral 7B，欧洲开源力量强势入局** — 由前 DeepMind 与 Meta 研究员创立的巴黎实验室 Mistral AI 通过一条磁力链接开源 70 亿参数模型 Mistral 7B，凭借滑动窗口注意力在多项基准越级击败 Llama 2 13B，且采用无附加商业限制的纯 Apache 2.0 协议。
 - `2024-08-01` [A级] **欧盟《人工智能法案》（EU AI Act）正式生效，全球首部综合性 AI 法规落地** — 历经多年博弈，全球首部全面监管人工智能的法律框架正式生效，确立基于风险等级的分类监管机制，并对通用人工智能（GPAI）提出透明度与系统性风险合规义务。
 - `2025-12-11` [B级] **OpenAI 发布 GPT-5.2，同期 Mistral 推出 675B 开源 MoE Mistral Large 3** — 继 11 月推出 GPT-5.1 后，OpenAI 发布支持可变思考时长档位的 GPT-5.2；同期法国 Mistral AI 推出 675B 总参稀疏 MoE Mistral Large 3 与高效编程开源模型 Devstral 2。
 - `2026-03-05` [B级] **OpenAI 推出 GPT-5.4，同月阿里通义千问领军人林俊旸离职引发开源路线关注** — OpenAI 发布 GPT-5.4（次月续推 GPT-5.5）；法国 Mistral 以 Apache 2.0 开源 256K 混合推理多模态模型 Mistral Small 4；同月阿里云通义千问技术负责人林俊旸离职，一度引发开源社区对 Qwen 路线转向的担忧，阿里随即重申坚定开源立场。
 - `2026-10-13` [S级] **百万输出与欧美万亿开源：Google 发 Gemini 4 Argon，Meta 开源 816B Muse、Mistral 开源 1T Large 4** — 10 月 13 日 Google DeepMind 公开发布 Gemini 4 首作 Argon，将单次输出上限暴力拉升至 100 万 Token（四周后即由 Carbon 迭代停产）；10 月 15 日 Meta 开源 816B MoE Muse Spark Open；10 月 29 日法国 Mistral 正式释放欧洲首个万亿开源旗舰 Mistral Large 4（1T-A52B）。
 - `2026-12-16` [B级] **Mistral 发布 NemoChonk Flash 422B-A24B 预览版** — Mistral 在 Hugging Face 上线 NemoChonk Flash 422B-A24B Preview 开源权重，支持图像-文本输入，发布两日内 likes 逼近 700。
+- `2026-12-16` [B级] **NemoChonk Flash 预览热度登顶** — Mistral 的 NemoChonk-Flash-422B-A24B-Preview 在 Hugging Face 获得 842 次点赞，为该周开源权重模型热度最高，属稀疏 MoE 大参数预览版本。
 - `2026-12-17` [A级] **Mistral 5 Nano/Flash 发布** — Mistral 发布 Mistral 5 Nano 与 Flash，官方新闻页上线，HN 讨论热度超过 1600 点；模型定位轻量、高效、闭源。
 - `2026-12-17` [B级] **Mistral 5 系列首发：Nano 与 Flash 上线** — 12 月 17 日，Mistral 5 Nano（95B-A7B）与 Mistral 5 Flash（422B-A24B）两款 MoE 推理模型在 OpenRouter 上线，均提供约 100 万 token 上下文，分别为该系列最快与最强型号。
+- `2026-12-22` [A级] **Mistral 推出 Discovery 面向科学家** — Mistral 发布 Discovery，官方以『把前沿 AI 交到科学家手中』为定位，相关讨论在 Hacker News 获得逾千点赞。
 
 ---
 
@@ -689,9 +694,9 @@ flowchart TD
 
 > **史评**：如果说巨头造出了核反应堆，开源社区就是把电力拉进千家万户的电网工程师——没有他们，万亿权重只是一堆冰冷的二进制文件。
 
-**旗下收录模型（7）**：`Kokoro-82M (开源轻量语音)` (🟢) · `Lightricks LTX-2.5 (开源视频爆款)` (🟢) · `Dexter-1 0.8B` (🟢) · `ACE-Music V1 Flash` (🟢) · `FLiTo` (🟢) · `Caramel 2` (🟢) · `Loyal-6GB` (🟢)
+**旗下收录模型（8）**：`Kokoro-82M (开源轻量语音)` (🟢) · `Lightricks LTX-2.5 (开源视频爆款)` (🟢) · `Dexter-1 0.8B` (🟢) · `ACE-Music V1 Flash` (🟢) · `FLiTo` (🟢) · `Caramel 2` (🟢) · `Loyal-6GB` (🟢) · `Relic-Y2K-20B-Chat` (🟢)
 
-**关联历史节点（15）**：
+**关联历史节点（16）**：
 - `2022-05-27` [A级] **Tri Dao 等发表 FlashAttention，通过 IO 感知算法突破 Transformer 长上下文显存墙** — 斯坦福大学 Tri Dao 等人提出面向 GPU 显存层级优化的精确注意力算法 FlashAttention，将显存复杂度由平方级降至线性级并大幅提速训练与推理，为后来 128K 直至 1M 超长上下文模型扫清硬件瓶颈。
 - `2022-08-22` [S级] **Stability AI 公开释放 Stable Diffusion 权重，点燃全球开源视觉生态** — 基于慕尼黑大学与 Runway 提出的潜扩散模型（Latent Diffusion），Stability AI 向全球公开发布 Stable Diffusion 1.4 权重，首次让普通玩家在消费级显卡上自由生成高清图像，衍生出 WebUI、LoRA、ControlNet 与 ComfyUI 等庞大社区。
 - `2023-03-10` [A级] **Georgi Gerganov 开源 llama.cpp，大模型首次跑进普通人笔记本** — 仅用纯 C/C++ 实现无依赖推理并引入 4-bit 量化技术，让 7B 大模型无需昂贵数据中心 GPU，直接在个人 MacBook CPU 上流畅吐字，随后衍生出 Ollama 等端侧工具生态。
@@ -706,6 +711,7 @@ flowchart TD
 - `2026-12-11` [A级] **OpenFace推出开源AI模型永久存档平台** — OpenFace上线了一个永久存档开源AI模型的平台，旨在保护模型免受删除或下线影响。
 - `2026-12-16` [A级] **开放权重联盟呼吁国会保护开源 AI** — Open Intelligence Foundation 发起公开呼吁，要求美国国会保护开源与开放权重 AI；该帖在 Hacker News 获 1185 分、399 条讨论。
 - `2026-12-16` [B级] **Caramel 2 开源语音模型发布** — 开源文本转语音模型 Caramel 2 发布，Hugging Face likes 达 423，进入当周趋势榜。
+- `2026-12-17` [B级] **Relic-Y2K-20B 社区模型登 HF 趋势榜** — 社区发布的 Relic-Y2K-20B-Chat（20B 文本对话模型）在 Hugging Face 获 405 likes 并进入趋势榜，是本周少数达到热度门槛的非衍生开源权重模型。
 - `2026-12-19` [B级] **MITNC-1.0：MIT 许可附加“禁止 Claude”条款** — 开源社区发布 MITNC-1.0（MIT + No Claude）许可证，在 MIT 条款上附加禁止将代码用于 Claude 相关用途的限制，仓库在 Hacker News 获 1700 余分。
 
 ---
