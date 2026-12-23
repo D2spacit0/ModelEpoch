@@ -183,8 +183,10 @@
       bench_sweet: "高性价比甜点区",
       bench_pareto_tag: "帕累托前沿",
       bench_click_hint: "点击查看模型完整档案 ↗",
-      cruise_play: "自动漫游",
-      cruise_pause: "暂停漫游",
+      cruise_play: "逐条推演",
+      cruise_pause: "暂停",
+      cruise_resume: "继续",
+      cruise_exit: "退出推演",
       drawer_model_kicker: "MODEL ARCHIVE · 模型生命周期档案",
       drawer_org_kicker: "LAB DOSSIER · 全球机构档案",
       drawer_org_label: "研发机构：",
@@ -404,8 +406,10 @@
       bench_sweet: "Value Sweet Spot",
       bench_pareto_tag: "Pareto Frontier",
       bench_click_hint: "Click to inspect model dossier ↗",
-      cruise_play: "Auto Scroll",
+      cruise_play: "Live Feed",
       cruise_pause: "Pause",
+      cruise_resume: "Resume",
+      cruise_exit: "Exit",
       drawer_model_kicker: "MODEL ARCHIVE · LIFECYCLE DOSSIER",
       drawer_org_kicker: "LAB DOSSIER · ORGANIZATION PROFILE",
       drawer_org_label: "Developer: ",
@@ -1197,6 +1201,7 @@
   }
 
   function renderChronicle() {
+    if (cruiseState.active) stopChronoCruise(false);
     renderEpochRibbon();
     const events = getFilteredEvents();
     currentFilteredEvents = events;
@@ -1229,50 +1234,24 @@
     requestAnimationFrame(syncScrollSpy);
   }
 
-  /* ================= 编年时间线：丝滑入场动效 + 60fps 动态自动漫游 ================= */
+  /* ================= 编年时间线：固定头部 + 逐条向上弹出推演流 ================= */
 
-  let revealObserver = null;
   const cruiseState = {
-    playing: false,
+    active: false,   // 是否处于固定视口逐条弹出模式
+    playing: false,  // 是否正在自动弹出下一条
     speed: 1,
-    rafId: null,
-    lastTs: 0,
-    accumPx: 0,
+    timerId: null,
+    queue: [],
+    index: 0,
+    lastYear: "",
   };
 
   function setupChronicleReveal() {
-    if (revealObserver) {
-      revealObserver.disconnect();
-      revealObserver = null;
-    }
-    const cards = Array.from(document.querySelectorAll("#timelineContainer .event-card"));
-    if (!cards.length) return;
-    const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduceMotion || typeof IntersectionObserver === "undefined") {
-      cards.forEach((c) => c.classList.add("is-revealed"));
-      return;
-    }
-    const vh = window.innerHeight || 900;
-    revealObserver = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("is-revealed");
-            revealObserver.unobserve(entry.target);
-          }
-        });
-      },
-      { rootMargin: "0px 0px -24px 0px", threshold: 0.04 }
-    );
-    cards.forEach((c) => {
-      const rect = c.getBoundingClientRect();
-      if (rect.top < vh * 0.96) {
-        c.classList.add("is-revealed");
-      } else {
-        c.classList.add("reveal-ready");
-        revealObserver.observe(c);
-      }
-    });
+    // 静态模式直接全量清晰呈现，避免闪动
+  }
+
+  function getCruiseIntervalMs() {
+    return cruiseState.speed === 1 ? 1050 : cruiseState.speed === 2 ? 520 : 240;
   }
 
   function syncCruiseUi() {
@@ -1280,75 +1259,168 @@
     const dock = document.getElementById("chronoCruiseDock");
     const dockBtn = document.getElementById("cruiseDockToggle");
     const spdBtn = document.getElementById("cruiseDockSpeed");
+    const cntEl = document.getElementById("cruiseDockCount");
+    const fillEl = document.getElementById("cruiseProgressFill");
+
     if (btn) {
-      btn.classList.toggle("active", cruiseState.playing);
-      btn.setAttribute("aria-pressed", String(cruiseState.playing));
-      btn.innerHTML = cruiseState.playing
-        ? `<span class="cruise-ico" aria-hidden="true">❚❚</span><span>${escapeHtml(ui("cruise_pause"))}</span>`
+      btn.classList.toggle("active", cruiseState.active);
+      btn.setAttribute("aria-pressed", String(cruiseState.active));
+      btn.innerHTML = cruiseState.active
+        ? `<span class="cruise-ico" aria-hidden="true">✕</span><span>${escapeHtml(ui("cruise_exit"))}</span>`
         : `<span class="cruise-ico" aria-hidden="true">▶</span><span>${escapeHtml(ui("cruise_play"))}</span>`;
     }
     if (dock) {
-      const showDock = cruiseState.playing && state.view === "chronicle";
+      const showDock = cruiseState.active && state.view === "chronicle";
       dock.classList.toggle("hidden", !showDock);
       dock.setAttribute("aria-hidden", String(!showDock));
     }
     if (dockBtn) {
       dockBtn.innerHTML = cruiseState.playing
         ? `❚❚ <span>${escapeHtml(ui("cruise_pause"))}</span>`
-        : `▶ <span>${escapeHtml(ui("cruise_play"))}</span>`;
+        : `▶ <span>${escapeHtml(ui("cruise_resume"))}</span>`;
     }
     if (spdBtn) spdBtn.textContent = `${cruiseState.speed}×`;
+    const total = cruiseState.queue.length;
+    if (cntEl) cntEl.textContent = `${cruiseState.index} / ${total}`;
+    if (fillEl && total > 0) {
+      fillEl.style.width = `${Math.min(100, (cruiseState.index / total) * 100).toFixed(1)}%`;
+    }
   }
 
-  function stopChronoCruise() {
-    if (!cruiseState.playing && !cruiseState.rafId) return;
+  function pauseChronoCruise() {
     cruiseState.playing = false;
-    cruiseState.lastTs = 0;
-    cruiseState.accumPx = 0;
-    if (cruiseState.rafId) {
-      cancelAnimationFrame(cruiseState.rafId);
-      cruiseState.rafId = null;
+    if (cruiseState.timerId) {
+      clearTimeout(cruiseState.timerId);
+      cruiseState.timerId = null;
     }
     syncCruiseUi();
   }
 
-  function cruiseTick(ts) {
-    if (!cruiseState.playing || state.view !== "chronicle") {
-      stopChronoCruise();
+  function stopChronoCruise(restoreList = true) {
+    const wasActive = cruiseState.active;
+    cruiseState.active = false;
+    cruiseState.playing = false;
+    if (cruiseState.timerId) {
+      clearTimeout(cruiseState.timerId);
+      cruiseState.timerId = null;
+    }
+    document.body.classList.remove("chrono-feed-mode");
+    syncCruiseUi();
+    if (wasActive && restoreList && state.view === "chronicle") {
+      renderChronicle();
+    }
+  }
+
+  function pushNextFeedItem() {
+    if (!cruiseState.active || !cruiseState.playing || state.view !== "chronicle") return;
+    if (cruiseState.index >= cruiseState.queue.length) {
+      pauseChronoCruise();
       return;
     }
-    const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
-    if (window.scrollY >= maxScroll - 2) {
-      stopChronoCruise();
+    const streamEl = document.getElementById("chronoFeedStream");
+    const viewportEl = document.getElementById("chronoFeedViewport");
+    if (!streamEl || !viewportEl) {
+      stopChronoCruise(false);
       return;
     }
-    const dtSec = cruiseState.lastTs ? Math.min(0.05, (ts - cruiseState.lastTs) / 1000) : 0.016;
-    cruiseState.lastTs = ts;
-    const pxPerSec = cruiseState.speed === 1 ? 54 : cruiseState.speed === 2 ? 115 : 220;
-    cruiseState.accumPx += dtSec * pxPerSec;
-    const step = Math.floor(cruiseState.accumPx);
-    if (step >= 1) {
-      cruiseState.accumPx -= step;
-      window.scrollBy(0, step);
+
+    const ev = cruiseState.queue[cruiseState.index++];
+    const yr = ev.date.slice(0, 4);
+    const frag = document.createDocumentFragment();
+
+    if (yr !== cruiseState.lastYear) {
+      cruiseState.lastYear = yr;
+      const ep = DATA.epochs.find((x) => x.id === ev.epoch_id);
+      const sep = document.createElement("div");
+      sep.className = "feed-year-divider feed-pop-in";
+      sep.innerHTML = `<span class="feed-year-badge">${escapeHtml(yr)}</span>${ep ? `<span class="feed-year-ep">${escapeHtml(tField(ep, "name"))}</span>` : ""}`;
+      frag.appendChild(sep);
     }
-    cruiseState.rafId = requestAnimationFrame(cruiseTick);
+
+    const holder = document.createElement("div");
+    holder.innerHTML = renderEventCardHtml(ev).trim();
+    const cardEl = holder.firstElementChild;
+    if (cardEl) {
+      cardEl.classList.add("feed-pop-in");
+      frag.appendChild(cardEl);
+    }
+
+    streamEl.appendChild(frag);
+    // 固定视口内部顺滑滚到底部，旧条目自然向上推移，网页头部纹丝不动
+    requestAnimationFrame(() => {
+      viewportEl.scrollTo({ top: viewportEl.scrollHeight, behavior: "smooth" });
+    });
+
+    const dockDate = document.getElementById("cruiseDockDate");
+    if (dockDate) dockDate.textContent = ev.date.slice(0, 7);
+    syncCruiseUi();
+
+    if (cruiseState.index < cruiseState.queue.length && cruiseState.playing) {
+      cruiseState.timerId = setTimeout(pushNextFeedItem, getCruiseIntervalMs());
+    } else {
+      pauseChronoCruise();
+    }
   }
 
   function startChronoCruise() {
     if (state.view !== "chronicle") return;
-    const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
-    if (window.scrollY >= maxScroll - 8) {
-      window.scrollTo({ top: 0, behavior: "auto" });
+    const baseEvents = currentFilteredEvents.length ? currentFilteredEvents : getFilteredEvents();
+    if (!baseEvents.length) return;
+
+    // 推演流默认按历史正序（2017 → 2026）逐条演进；若用户刚切了升序则原样播放
+    const ordered = [...baseEvents].sort((a, b) => a.sort_date.localeCompare(b.sort_date));
+
+    // 收起筛选抽屉，锁住页面顶部，保持网页头部完全静止
+    const filterPanel = document.getElementById("chronicleFilterPanel");
+    if (filterPanel) filterPanel.classList.add("hidden");
+    const toggleFilterBtn = document.getElementById("toggleFilterDrawerBtn");
+    if (toggleFilterBtn) {
+      toggleFilterBtn.classList.remove("active");
+      toggleFilterBtn.setAttribute("aria-expanded", "false");
+    }
+    window.scrollTo({ top: 0, behavior: "auto" });
+
+    cruiseState.active = true;
+    cruiseState.playing = true;
+    cruiseState.queue = ordered;
+    cruiseState.index = 0;
+    cruiseState.lastYear = "";
+    document.body.classList.add("chrono-feed-mode");
+
+    const stage = document.getElementById("timelineContainer");
+    if (stage) {
+      stage.innerHTML = `
+        <div id="chronoFeedViewport" class="chrono-feed-viewport">
+          <div id="chronoFeedStream" class="chrono-feed-stream"></div>
+        </div>
+      `;
+      const vp = document.getElementById("chronoFeedViewport");
+      if (vp) {
+        // 手动滚轮或触摸回看历史条目时自动暂停，绝不把画面拉走
+        vp.addEventListener("wheel", () => { if (cruiseState.playing) pauseChronoCruise(); }, { passive: true });
+        vp.addEventListener("touchstart", () => { if (cruiseState.playing) pauseChronoCruise(); }, { passive: true });
+      }
+    }
+    syncCruiseUi();
+    pushNextFeedItem();
+  }
+
+  function resumeChronoCruise() {
+    if (!cruiseState.active) {
+      startChronoCruise();
+      return;
+    }
+    if (cruiseState.index >= cruiseState.queue.length) {
+      startChronoCruise();
+      return;
     }
     cruiseState.playing = true;
-    cruiseState.lastTs = 0;
-    cruiseState.accumPx = 0;
     syncCruiseUi();
-    cruiseState.rafId = requestAnimationFrame(cruiseTick);
+    pushNextFeedItem();
   }
 
   function toggleChronoCruise() {
-    if (cruiseState.playing) stopChronoCruise();
+    if (cruiseState.active) stopChronoCruise(true);
     else startChronoCruise();
   }
 
@@ -2316,6 +2388,14 @@
       ${orgChips || modelChips ? `<div class="entity-chips" style="margin:18px 0;">${orgChips}${modelChips}</div>` : ""}
       ${sourcesHtml ? `<h4 style="margin:20px 0 8px;font-size:13px;color:var(--text-muted);letter-spacing:0.06em;text-transform:uppercase;">${escapeHtml(ui("drawer_sources"))}</h4><div class="ev-sources">${sourcesHtml}</div>` : ""}
     `;
+    if (cruiseState.active) {
+      document.querySelectorAll("#chronoFeedStream .event-card.is-paused-focus").forEach((el) => el.classList.remove("is-paused-focus"));
+      const curCard = document.getElementById(`ev-card-${ev.id}`);
+      if (curCard) {
+        curCard.classList.add("is-paused-focus");
+        curCard.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+    }
     activeDrawerHash = `event=${encodeURIComponent(ev.id)}`;
     showDrawer();
   }
@@ -2330,7 +2410,7 @@
   }
 
   function showDrawer() {
-    stopChronoCruise();
+    if (cruiseState.playing) pauseChronoCruise();
     document.getElementById("drawerBackdrop").classList.remove("hidden");
     const drawer = document.getElementById("detailDrawer");
     drawer.classList.remove("hidden");
@@ -2541,7 +2621,7 @@
   /* ================= 视图切换与全局事件绑定 ================= */
 
   function switchView(viewName) {
-    if (viewName !== "chronicle") stopChronoCruise();
+    if (viewName !== "chronicle") stopChronoCruise(false);
     state.view = viewName;
     const isUni = viewName === "universe";
     document.body.setAttribute("data-active-view", viewName);
@@ -2837,7 +2917,12 @@
     const cruiseBtn = document.getElementById("chronoCruiseBtn");
     if (cruiseBtn) cruiseBtn.addEventListener("click", toggleChronoCruise);
     const cruiseDockToggle = document.getElementById("cruiseDockToggle");
-    if (cruiseDockToggle) cruiseDockToggle.addEventListener("click", toggleChronoCruise);
+    if (cruiseDockToggle) {
+      cruiseDockToggle.addEventListener("click", () => {
+        if (cruiseState.playing) pauseChronoCruise();
+        else resumeChronoCruise();
+      });
+    }
     const cruiseDockSpeed = document.getElementById("cruiseDockSpeed");
     if (cruiseDockSpeed) {
       const cSpeeds = [1, 2, 3];
@@ -2846,16 +2931,10 @@
         syncCruiseUi();
       });
     }
-    const cruiseDockTop = document.getElementById("cruiseDockTop");
-    if (cruiseDockTop) {
-      cruiseDockTop.addEventListener("click", () => {
-        stopChronoCruise();
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      });
+    const cruiseDockExit = document.getElementById("cruiseDockExit");
+    if (cruiseDockExit) {
+      cruiseDockExit.addEventListener("click", () => stopChronoCruise(true));
     }
-    // 用户手动滚轮或触控时立即交还滚动控制权，绝不和用户抢滚动条
-    window.addEventListener("wheel", () => { if (cruiseState.playing) stopChronoCruise(); }, { passive: true });
-    window.addEventListener("touchstart", () => { if (cruiseState.playing) stopChronoCruise(); }, { passive: true });
 
     document.getElementById("sortOrderBtn").addEventListener("click", (e) => {
       state.sortOrder = state.sortOrder === "asc" ? "desc" : "asc";
