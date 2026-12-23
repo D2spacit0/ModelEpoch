@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" />
-  <link rel="stylesheet" href="./styles.css?v=694939c2" />
+  <link rel="stylesheet" href="./styles.css?v=36e664c9" />
 </head>
 <body data-active-view="universe">
   <div class="ambient-bg" aria-hidden="true"></div>
@@ -151,10 +151,6 @@
             <span data-i18n="filter_btn_label">筛选</span>
             <span id="activeFilterDot" class="filter-active-dot hidden"></span>
           </button>
-          <button id="chronoCruiseBtn" type="button" class="cruise-trigger-btn active" aria-pressed="true">
-            <span class="cruise-ico" aria-hidden="true">❚❚</span>
-            <span data-i18n="cruise_pause">暂停滚动</span>
-          </button>
           <button id="sortOrderBtn" type="button" class="ghost-btn" data-order="desc"></button>
         </div>
       </div>
@@ -221,6 +217,12 @@
         </button>
 
         <div class="chronicle-stage-split">
+          <div id="chronoLiveYearBox" class="chrono-live-year-col" aria-live="polite">
+            <div id="liveYearNum" class="live-year-num">2026</div>
+            <div id="liveMonthTag" class="live-month-tag">12月</div>
+            <div id="liveEpochName" class="live-epoch-name"></div>
+            <div id="liveProgressMeta" class="live-progress-meta">1 / 178</div>
+          </div>
           <div id="timelineContainer" class="timeline-stage"></div>
           <aside id="chronoSpotlightPane" class="chrono-spotlight-pane" aria-live="polite"></aside>
         </div>
@@ -340,6 +342,6 @@
 
   <script src="./data.js?v=dfb9ae99"></script>
   <script src="./universe.js?v=7c7a2bbd"></script>
-  <script src="./app.js?v=3647b90b"></script>
+  <script src="./app.js?v=a2793d74"></script>
 </body>
 </html>

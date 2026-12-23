@@ -1203,7 +1203,7 @@
   }
 
   function renderSingleTimeline(events) {
-    // 按年份分组，左侧 64px 超大号吸顶年份 + 右侧大小节奏画廊
+    // 滚动轨内仅保留极细跨年分隔线，把超大号实时年份交给左上固定黄金位标牌
     const byYear = new Map();
     events.forEach((ev) => {
       const yr = ev.date.slice(0, 4);
@@ -1217,15 +1217,11 @@
     for (const [yr, yrEvents] of byYear.entries()) {
       const firstEp = epMap.get(yrEvents[0].epoch_id);
       const epSub = firstEp ? tField(firstEp, "name") : "";
-      const sCount = yrEvents.filter((e) => e.tier === "S").length;
       html += `
         <section class="year-chapter" data-year-anchor="${escapeHtml(yr)}">
-          <div class="year-rail">
-            <div class="year-rail-sticky">
-              <div class="year-giant">${escapeHtml(yr)}</div>
-              ${epSub ? `<div class="year-epoch-tag">${escapeHtml(epSub)}</div>` : ""}
-              <div class="year-count-tag">${yrEvents.length}${sCount ? ` · ${sCount} S` : ""}</div>
-            </div>
+          <div class="year-inline-sep">
+            <span class="year-inline-num">${escapeHtml(yr)}</span>
+            ${epSub ? `<span class="year-inline-ep">${escapeHtml(epSub)}</span>` : ""}
           </div>
           <div class="year-stream">
             ${yrEvents.map((ev) => renderEventCardHtml(ev)).join("")}
@@ -1287,20 +1283,15 @@
   }
 
   function syncCruiseUi() {
-    const btn = document.getElementById("chronoCruiseBtn");
-    if (btn) {
-      btn.classList.toggle("active", cruiseState.playing);
-      btn.setAttribute("aria-pressed", String(cruiseState.playing));
-      btn.innerHTML = cruiseState.playing
-        ? `<span class="cruise-ico" aria-hidden="true">❚❚</span><span>${escapeHtml(ui("cruise_pause"))}</span>`
-        : `<span class="cruise-ico" aria-hidden="true">▶</span><span>${escapeHtml(ui("cruise_play"))}</span>`;
-    }
+    // 无多余按钮，保持界面纯粹
   }
 
   function setSpotlightCard(cardEl) {
     if (!cardEl) return;
-    const stage = getChronoStageEl();
     const id = cardEl.dataset.eventId;
+    const cards = Array.from(document.querySelectorAll("#timelineContainer .event-card"));
+    const idx = cards.indexOf(cardEl);
+
     if (id && id !== cruiseState.spotlightId) {
       const prevSpot = cruiseState.spotlightId ? document.getElementById(`ev-card-${cruiseState.spotlightId}`) : null;
       if (prevSpot) prevSpot.classList.remove("is-spotlight");
@@ -1309,31 +1300,39 @@
 
       const ev = EVENTS_MAP[id];
       if (ev) {
+        const isTurning = ev.tier === "S";
         const pane = document.getElementById("chronoSpotlightPane");
         if (pane) {
-          pane.classList.toggle("is-turning", ev.tier === "S");
+          pane.classList.toggle("is-turning", isTurning);
           pane.innerHTML = renderSpotlightCardContent(ev);
         }
-        const dockDate = document.getElementById("cruiseDockDate");
-        if (dockDate) dockDate.textContent = ev.date;
+        const yr = ev.date.slice(0, 4);
+        const mo = ev.date.slice(5, 7);
+        const yearBox = document.getElementById("chronoLiveYearBox");
+        const yrEl = document.getElementById("liveYearNum");
+        const moEl = document.getElementById("liveMonthTag");
+        const epEl = document.getElementById("liveEpochName");
+        if (yearBox) yearBox.classList.toggle("is-turning", isTurning);
+        if (yrEl && yrEl.textContent !== yr) {
+          yrEl.textContent = yr;
+          yrEl.classList.remove("year-pop");
+          void yrEl.offsetWidth;
+          yrEl.classList.add("year-pop");
+        }
+        if (moEl) {
+          moEl.textContent = state.locale === "en" ? `${yr}-${mo}` : `${Number(mo)} 月`;
+        }
+        if (epEl) {
+          const ep = DATA.epochs.find((x) => x.id === ev.epoch_id);
+          epEl.textContent = ep ? `${tField(ep, "code")} · ${tField(ep, "name")}` : "";
+        }
         const progEl = document.getElementById("sidebarProgressText");
         if (progEl) progEl.textContent = ev.date.slice(0, 7);
-        const yr = ev.date.slice(0, 4);
-        document.querySelectorAll("#timelineContainer .year-chapter").forEach((sec) => {
-          sec.classList.toggle("is-active-year", sec.dataset.yearAnchor === yr);
-        });
       }
     }
 
-    const cards = Array.from(document.querySelectorAll("#timelineContainer .event-card"));
-    const idx = cards.indexOf(cardEl);
-    const cntEl = document.getElementById("cruiseDockCount");
-    if (cntEl && cards.length) cntEl.textContent = `${idx + 1} / ${cards.length}`;
-    const fillEl = document.getElementById("cruiseProgressFill");
-    if (fillEl && stage) {
-      const maxS = Math.max(1, stage.scrollHeight - stage.clientHeight);
-      fillEl.style.width = `${Math.max(0, Math.min(100, (stage.scrollTop / maxS) * 100)).toFixed(1)}%`;
-    }
+    const metaEl = document.getElementById("liveProgressMeta");
+    if (metaEl && cards.length) metaEl.textContent = `${idx + 1} / ${cards.length}`;
   }
 
   function updateCenterSpotlight() {
@@ -1459,8 +1458,20 @@
       }, { passive: true });
     }
 
+    const pane = document.getElementById("chronoSpotlightPane");
+    if (pane && !pane._hoverBound) {
+      pane._hoverBound = true;
+      // 鼠标移入右侧展台细读时自动暂停，移出且未点击锁定时自动恢复滚动
+      pane.addEventListener("mouseenter", () => {
+        if (cruiseState.playing) pauseChronoCruise();
+      });
+      pane.addEventListener("mouseleave", () => {
+        if (!cruiseState.lockedId && state.view === "chronicle") startChronoCruise();
+      });
+    }
+
     const firstCard = stage.querySelector(".event-card");
-    if (firstCard) setSpotlightCard(firstCard, true);
+    if (firstCard) setSpotlightCard(firstCard);
 
     const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (state.view === "chronicle" && !reduceMotion) {
