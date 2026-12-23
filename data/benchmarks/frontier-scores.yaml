@@ -125,14 +125,14 @@ models:
   org: oss-community
   org_label: Subquadratic
   score: 37.4
-  cost: 0.89
+  cost: 0.922
   openness: closed
 - name: GLM-5.4 (max)
   org: zhipu
   org_label: Z.ai
   score: 37.2
   cost: 6.624
-  openness: closed
+  openness: open-weights
   model_id: zhipu/glm-5-4
 - name: Muse Ember 1.1 (max)
   org: meta

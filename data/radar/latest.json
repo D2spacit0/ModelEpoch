@@ -1,26 +1,31 @@
 {
   "date": "2026-12-23",
-  "headline": "本周主线：Claude 5.6 同价双档上线，订阅与定价争议集中爆发",
+  "headline": "Anthropic 遭遇社区信任危机，Claude 生态现迁移潮",
   "signals": [
     {
-      "title": "克劳德订阅退订潮登顶 HN",
-      "insight": "12月22日两条退订帖合计超2500分，开发者对限流与订阅政策不满集中爆发，折射头部闭源厂商用户信任的松动。",
-      "url": "https://news.ycombinator.com/item?id=51002983"
+      "title": "Anthropic 遭遇社区反噬",
+      "insight": "HN 热帖称 Anthropic 正成为“科学自由最大威胁之一”，获 2940 分，多篇千分帖跟进，社区震动。",
+      "url": "https://news.ycombinator.com/item?id=50965083"
     },
     {
-      "title": "关闭率争议升级为政策质疑",
-      "insight": "HN热度近3000分的文章直指 Anthropic 威胁科学自由，将商业定价争议抬升至科研开放与监管层面。",
-      "url": "https://twitter.com/mark_k/status/2134189805395120497"
+      "title": "DeepSeek 低价引发监管争议",
+      "insight": "一篇获 1213 分的博文称 DeepSeek 低价或促使 Anthropic 影响政府监管，价格战正外溢至政策讨论。",
+      "url": "https://news.ycombinator.com/item?id=51000839"
     },
     {
-      "title": "低价模型被指影响监管",
-      "insight": "极客社区热议 DeepSeek 低价策略与 Anthropic 政策游说的关联，显示价格战正溢出为政策博弈议题。",
-      "url": "https://mutable.cc/blog/deepseek-is-crushing-anthropic/"
+      "title": "Claude 5.6 上架聚合平台",
+      "insight": "Sonnet/Opus 5.6 以 100 万上下文同价接棒 5.5，经 OpenRouter 开放给更多开发者，延续高频迭代。",
+      "url": "https://openrouter.ai/anthropic/claude-sonnet-5.6"
     },
     {
-      "title": "Grammarly 和解 AI 署名诉讼",
-      "insight": "母公司 Superhuman 同意支付约300-350万美元和解 Expert Review 擅用记者姓名一案，为 AI 引用真人身份划出法律边界。",
-      "url": "https://www.theverge.com/ai-artificial-intelligence/1061790/grammarly-expert-review-ai-lawsuit-settlement"
+      "title": "NemoChonk 开源热度攀升",
+      "insight": "Mistral NemoChonk Flash 预览权重在 HF 获 901 赞，超大稀疏 MoE 仍受开源社区追捧。",
+      "url": "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview"
+    },
+    {
+      "title": "LFM3 端侧推理提速 4.5 倍",
+      "insight": "Liquid AI 的 DFlash2 投机解码器让 LFM3 在笔记本与手机上最高提速 4.5 倍，端侧部署效率再进一步。",
+      "url": "https://huggingface.co/blog/LiquidAI/lfm3-dflash2"
     }
   ],
   "stats": {
@@ -30,7 +35,7 @@
     "hackernews": 10
   },
   "added_models": 0,
-  "added_events": 1,
+  "added_events": 2,
   "updated_entities": 1,
   "reviewed_keys": [
     "or:anthropic/claude-sonnet-5.6",
@@ -39,9 +44,8 @@
     "hf:DataifyResearch/Minimax-h3_Singularity_V3",
     "hf:google/gmr-v4",
     "hf:google/glr-v4",
-    "rss:https://openai.com/index/chatgpt-financial-services-updates",
+    "rss:https://openai.com/index/animating-worlds",
     "rss:https://openai.com/index/opening-an-openai-office-in-canada",
-    "rss:https://www.theverge.com/ai-artificial-intelligence/1061790/grammarly-expert-review-ai-lawsuit-settlement",
     "rss:https://openai.com/index/next-generation-game-development",
     "rss:https://openai.com/business/customer-stories/hebbia-gpt-6-3-astra",
     "rss:https://blog.google/innovation-and-ai/technology/ai/google-ai-tips-2026",
@@ -57,22 +61,25 @@
     "rss:https://openai.com/business/customer-stories/perfectted",
     "rss:https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed",
     "rss:https://blog.google/products-and-platforms/products/search/google-finance-ios-app",
+    "rss:https://blog.google/innovation-and-ai/technology/ai/ai-creativity-artists-lessons-2026",
     "hn:https://news.ycombinator.com/item?id=50965083",
     "hn:https://news.ycombinator.com/item?id=50927814",
+    "hn:https://news.ycombinator.com/item?id=51019938",
     "hn:https://news.ycombinator.com/item?id=51002896",
-    "hn:https://news.ycombinator.com/item?id=51002983",
     "hn:https://news.ycombinator.com/item?id=51004044",
+    "hn:https://news.ycombinator.com/item?id=51002983",
     "hn:https://news.ycombinator.com/item?id=51000839",
     "hn:https://news.ycombinator.com/item?id=50971112",
     "hn:https://news.ycombinator.com/item?id=50996047",
-    "hn:https://news.ycombinator.com/item?id=50991352",
     "hn:https://news.ycombinator.com/item?id=51000756",
+    "rss:https://openai.com/index/chatgpt-financial-services-updates",
+    "rss:https://www.theverge.com/ai-artificial-intelligence/1061790/grammarly-expert-review-ai-lawsuit-settlement",
+    "hn:https://news.ycombinator.com/item?id=50991352",
     "hf:GeneralReasoning/Relic-Y2K-20B-Chat",
     "hf:google/gnm-v4",
     "rss:https://openai.com/index/openai-safety-cases-update",
     "hn:https://news.ycombinator.com/item?id=51008586",
     "rss:https://techcrunch.com/2026/12/21/earendil-releases-pi-roam-an-open-source-agentic-operating-system",
-    "rss:https://blog.google/innovation-and-ai/technology/ai/ai-creativity-artists-lessons-2026",
     "hn:https://news.ycombinator.com/item?id=50976255",
     "hn:https://news.ycombinator.com/item?id=51002442",
     "hf:naklecha/caramel-2",

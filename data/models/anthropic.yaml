@@ -189,7 +189,7 @@
     released: '2026-09-22'
   highlights: Claude 5.5 已被 Claude Sonnet 5.6 / Opus 5.6 接棒；官方口径为同价位升级，100 万 token
     上下文，面向高并发编码与长程智能体。
-  commentary: 在单价不变的前提下换代，是闭源厂商对冲开源模型成本压力的标准动作；但本周社区对访问权限分层的抵触，也让“性能叙事”开始遭遇信任折价。
+  commentary: Claude 5.6 以同价接棒 5.5 的 Sonnet 与 Opus 线，完成代际交替。
   sources:
   - title: Claude (AI) - Claude 5.5
     url: https://en.wikipedia.org/wiki/Claude_(AI)

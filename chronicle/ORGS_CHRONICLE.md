@@ -252,7 +252,7 @@ flowchart TD
 
 **旗下收录模型（13）**：`Claude 1` (🪦) · `Claude 2 / 2.1` (🪦) · `Claude 3 Opus` (🪦) · `Claude 3.5 Sonnet` (🪦) · `Claude 3.7 Sonnet` (🟢) · `Claude 4 (Opus 4 / Sonnet 4)` (🟡) · `Claude 4.5 (Sonnet / Haiku / Opus)` (🟡) · `Claude 4.6 (Opus 4.6 / Sonnet 4.6)` (🟢) · `Claude Mythos 5 & Fable 5` (🟢) · `Claude 5 (Opus 4.8 / Sonnet 5 / Opus 5)` (🟢) · `Claude 5.5 (Opus / Sonnet / Haiku)` (🟢) · `Claude Fable 5.2` (🟢) · `Claude 5.6 (Opus 5.6 / Sonnet 5.6)` (🟢)
 
-**关联历史节点（25）**：
+**关联历史节点（26）**：
 - `2021-05-28` [A级] **Dario Amodei 等前 OpenAI 核心高管创立 Anthropic** — 因在 AI 安全治理与商业化节奏上存在路线分歧，原 OpenAI 研发副总裁 Dario Amodei 携 Daniela Amodei 及多位核心研究员宣布创立公益公司 Anthropic，获 1.24 亿美元 A 轮融资。
 - `2023-03-14` [S级] **OpenAI 发布旗舰 GPT-4，同日 Anthropic 推出 Claude 1 与智谱开源 ChatGLM-6B** — GPT-4 正式发布，在律师资格考试模拟中跻身前 10%，确立整整一年的行业绝对标杆；同日 Anthropic 宣布推出 Claude，清华系智谱开源双语模型 ChatGLM-6B。
 - `2024-03-04` [S级] **Anthropic 发布 Claude 3 系列，Claude 3 Opus 首次打破 GPT-4 王座垄断** — Anthropic 推出 Haiku、Sonnet、Opus 三档模型，旗舰 Claude 3 Opus 在多项推理、编程评测及 LMSYS Chatbot Arena 盲测榜上超越 GPT-4，并因敏锐识破『大海捞针测试』而刷屏社区。
@@ -274,6 +274,7 @@ flowchart TD
 - `2026-12-05` [A级] **罕见联手：Anthropic 与 OpenAI 就前沿 AI 密码学突破发布联合安全声明** — 面对前沿推理模型在密码分析与安全攻防上的能力跃升，死对头 Anthropic 与 OpenAI 于 2026 年 12 月 5 日罕见共同发表密码学进展联合声明，呼吁全球基础安全设施加速应对 AI 辅助密码分析带来的潜在系统性风险。
 - `2026-12-18` [B级] **Anthropic 发布 Rattle 语言项目** — Anthropic 在 GitHub 发布 Rattle 语言仓库，项目登上 Hacker News 热榜，获 811 分、466 条评论。
 - `2026-12-19` [A级] **开发者社区抵制 Anthropic** — Hacker News 数日内集中出现批评 Anthropic 的帖子：一条称其“成为科学自由最大威胁”获 2935 分、965 条评论；另有开发者发起屏蔽 Anthropic 爬虫的开源仓库（1649 分）；有用户称 Claude 拒绝为自有网站做 XSS 审计，除非提供“Defense Access”。
+- `2026-12-19` [A级] **Anthropic 遭遇大规模社区反噬** — 12 月中下旬，Hacker News 涌现多篇针对 Anthropic 的千分热帖：称其正成为“科学自由最大威胁之一”的帖子获 2940 分，另有“Claude 阻止我的一切”（1428 分）、从 Claude Code 迁移（1351 分）、取消 Max 订阅（1291 分）及称 DeepSeek 低价或促使其影响政府监管（1213 分）等讨论。
 - `2026-12-19` [A级] **Anthropic 扩大 AI 研究保障措施，引发科学自由争议** — Anthropic 发布《Expanding our safeguards on AI research》，宣布扩大对 AI 研究相关访问与用途的保障限制；相关讨论在 Hacker News 获逾 2000 分，批评者指其威胁科研自由。
 - `2026-12-21` [S级] **Anthropic 研究使用限制引爆社区抵制** — Anthropic 随 Claude 5.6 发布附带限制 AI 研究的条款；The Verge 报道相关争议，Hacker News 本周多篇批评帖高热，其中“Anthropic is becoming one of the greatest threats to scientific freedom”获 2922 分，并出现“Goodbye, Anthropic”、屏蔽 Anthropic 流量与拒付 Claude API 价格等讨论。
 - `2026-12-21` [A级] **Anthropic 发布 Claude Opus 5.6 / Sonnet 5.6** — Anthropic 发布 Claude Opus 5.6 与 Claude Sonnet 5.6，均支持 100 万 token 上下文；Opus 5.6 面向复杂软件工程、文档分析、视觉与空间推理，Sonnet 5.6 面向编码与智能体工作流，TechCrunch 称二者强化 3D 能力。
@@ -393,7 +394,7 @@ flowchart TD
 
 **旗下收录模型（5）**：`Mistral 7B` (🟡) · `Mistral Small 4 & Large 3` (🟢) · `Mistral Large 4 (1T-A52B)` (🟢) · `NemoChonk Nano 95B-A7B / Flash 422B-A24B (Preview)` (🔵) · `Mistral 5 Nano / Flash` (🟢)
 
-**关联历史节点（10）**：
+**关联历史节点（11）**：
 - `2023-09-27` [A级] **法国 Mistral AI 以 Apache 2.0 开源 Mistral 7B，欧洲开源力量强势入局** — 由前 DeepMind 与 Meta 研究员创立的巴黎实验室 Mistral AI 通过一条磁力链接开源 70 亿参数模型 Mistral 7B，凭借滑动窗口注意力在多项基准越级击败 Llama 2 13B，且采用无附加商业限制的纯 Apache 2.0 协议。
 - `2024-08-01` [A级] **欧盟《人工智能法案》（EU AI Act）正式生效，全球首部综合性 AI 法规落地** — 历经多年博弈，全球首部全面监管人工智能的法律框架正式生效，确立基于风险等级的分类监管机制，并对通用人工智能（GPAI）提出透明度与系统性风险合规义务。
 - `2025-12-11` [B级] **OpenAI 发布 GPT-5.2，同期 Mistral 推出 675B 开源 MoE Mistral Large 3** — 继 11 月推出 GPT-5.1 后，OpenAI 发布支持可变思考时长档位的 GPT-5.2；同期法国 Mistral AI 推出 675B 总参稀疏 MoE Mistral Large 3 与高效编程开源模型 Devstral 2。
@@ -401,6 +402,7 @@ flowchart TD
 - `2026-10-13` [S级] **百万输出与欧美万亿开源：Google 发 Gemini 4 Argon，Meta 开源 816B Muse、Mistral 开源 1T Large 4** — 10 月 13 日 Google DeepMind 公开发布 Gemini 4 首作 Argon，将单次输出上限暴力拉升至 100 万 Token（四周后即由 Carbon 迭代停产）；10 月 15 日 Meta 开源 816B MoE Muse Spark Open；10 月 29 日法国 Mistral 正式释放欧洲首个万亿开源旗舰 Mistral Large 4（1T-A52B）。
 - `2026-12-16` [B级] **Mistral 发布 NemoChonk Flash 422B-A24B 预览版** — Mistral 在 Hugging Face 上线 NemoChonk Flash 422B-A24B Preview 开源权重，支持图像-文本输入，发布两日内 likes 逼近 700。
 - `2026-12-16` [B级] **NemoChonk Flash 预览热度登顶** — Mistral 的 NemoChonk-Flash-422B-A24B-Preview 在 Hugging Face 获得 842 次点赞，为该周开源权重模型热度最高，属稀疏 MoE 大参数预览版本。
+- `2026-12-16` [B级] **NemoChonk Flash 预览版 HF 热度破 900** — 12 月 16 日，Mistral 的 NemoChonk Flash 422B-A24B Preview 权重在 Hugging Face 上线并进入趋势榜，一周内获 901 个点赞；该模型为 422B 总参数、24B 激活的稀疏 MoE，HF 标签为 image-text-to-text。
 - `2026-12-17` [A级] **Mistral 5 Nano/Flash 发布** — Mistral 发布 Mistral 5 Nano 与 Flash，官方新闻页上线，HN 讨论热度超过 1600 点；模型定位轻量、高效、闭源。
 - `2026-12-17` [B级] **Mistral 5 系列首发：Nano 与 Flash 上线** — 12 月 17 日，Mistral 5 Nano（95B-A7B）与 Mistral 5 Flash（422B-A24B）两款 MoE 推理模型在 OpenRouter 上线，均提供约 100 万 token 上下文，分别为该系列最快与最强型号。
 - `2026-12-22` [A级] **Mistral 推出 Discovery 面向科学家** — Mistral 发布 Discovery，官方以『把前沿 AI 交到科学家手中』为定位，相关讨论在 Hacker News 获得逾千点赞。

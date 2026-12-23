@@ -3,7 +3,7 @@
 > 收录通用大语言模型、原生多模态、深度推理模型、底层范式论文、算力基建、开源运动与全球行业博弈的核心历史节点。
 > 返回导航：[README 总序](../README.md) ｜ [外篇 · 跨模态与科学编年](./BEYOND_LLM.md) ｜ [生死簿 · 模型生命周期](./MODEL_LIFECYCLE.md) ｜ [世家 · 全球厂商志](./ORGS_CHRONICLE.md)
 
-**当前收录**：共 **147** 条主线节点（其中纪元拐点 S 级 **49** 条），横跨 **6** 大纪元。
+**当前收录**：共 **149** 条主线节点（其中纪元拐点 S 级 **49** 条），横跨 **6** 大纪元。
 
 ## 纪元断代总脉络
 
@@ -14,7 +14,7 @@ flowchart LR
     E2["第二纪·对话破圈与百模大战纪\n(2022-11 ~ 2024-04 · 24节点)"]
     E3["第三纪·多模态、价格战与慢思考纪\n(2024-05 ~ 2024-12 · 12节点)"]
     E4["第四纪·开源平权与智能体纪\n(2025-01 ~ 2025-12 · 25节点)"]
-    E5["第五纪·超级智能体与万亿资本纪\n(2026-01 ~ 2026-12 · 71节点)"]
+    E5["第五纪·超级智能体与万亿资本纪\n(2026-01 ~ 2026-12 · 73节点)"]
     E0 --> E1 --> E2 --> E3 --> E4 --> E5
 ```
 
@@ -1168,6 +1168,15 @@ DeepSeek-R1 以 MIT 开源引爆全球震动，Qwen3、Kimi K2、DeepSeek-V3.2 �
 
 - **信源**：[mistralai/NemoChonk-Flash-422B-A24B-Preview](https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview)
 
+#### `2026-12-16` ｜ NemoChonk Flash 预览版 HF 热度破 900
+- **定位**：📌 **B级 · 常规记录** · `模型发布`
+- **相关主体**：Mistral AI ｜ **关联模型**：`NemoChonk Nano 95B-A7B / Flash 422B-A24B (Preview)`
+- **史实**：12 月 16 日，Mistral 的 NemoChonk Flash 422B-A24B Preview 权重在 Hugging Face 上线并进入趋势榜，一周内获 901 个点赞；该模型为 422B 总参数、24B 激活的稀疏 MoE，HF 标签为 image-text-to-text。
+
+> **史评**：在闭源旗舰与中小开源模型之间，Mistral 以超稀疏 MoE 延续“大参数、低激活”路线；900+ 赞表明开源社区对其效率叙事仍有期待。
+
+- **信源**：[mistralai/NemoChonk-Flash-422B-A24B-Preview](https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview)
+
 #### `2026-12-17` ｜ Mistral 5 Nano/Flash 发布
 - **定位**：⭐ **A级 · 重要里程碑** · `模型发布`
 - **相关主体**：Mistral AI ｜ **关联模型**：`Mistral 5 Nano / Flash`
@@ -1283,6 +1292,15 @@ DeepSeek-R1 以 MIT 开源引爆全球震动，Qwen3、Kimi K2、DeepSeek-V3.2 �
 > **史评**：这是首次由开发者自发的规模化抵制，把模型访问权限分层推向科研伦理与安全审计的公共议题；指控是否成立尚待核实，但信任外溢已构成治理问题。
 
 - **信源**：[Anthropic is becoming one of the greatest threats to scientific freedom](https://news.ycombinator.com/item?id=50965083) · [Block Anthropic traffic from your websites](https://github.com/LEXUGE/robotic) · [Claude won't finish an XSS audit without “Defense Access”](https://www.comentr.com/aiml/01MAE52ZVHW781P059B8JC3B27)
+
+#### `2026-12-19` ｜ Anthropic 遭遇大规模社区反噬
+- **定位**：⭐ **A级 · 重要里程碑** · `破圈与法规`
+- **相关主体**：Anthropic
+- **史实**：12 月中下旬，Hacker News 涌现多篇针对 Anthropic 的千分热帖：称其正成为“科学自由最大威胁之一”的帖子获 2940 分，另有“Claude 阻止我的一切”（1428 分）、从 Claude Code 迁移（1351 分）、取消 Max 订阅（1291 分）及称 DeepSeek 低价或促使其影响政府监管（1213 分）等讨论。
+
+> **史评**：社区不满从定价与使用限制扩展到监管立场与科学开放，Anthropic 的开发者信任出现裂痕；对以 API 与 Claude Code 生态为增长引擎的公司，这是比单次模型发布更值得记录的信号。
+
+- **信源**：[Anthropic is becoming one of the greatest threats to scientific freedom](https://news.ycombinator.com/item?id=50965083) · [I don't want your Claude output](https://news.ycombinator.com/item?id=50927814) · [Tell HN: Claude Is Stopping My Everything](https://news.ycombinator.com/item?id=51019938) · [Ask HN: Where did you move to from Claude Code](https://news.ycombinator.com/item?id=51002896) · [I'm canceling my Anthropic Max subscription](https://news.ycombinator.com/item?id=51002983) · [DeepSeek prices may be causing Anthropic to influence government regulations](https://news.ycombinator.com/item?id=51000839)
 
 #### `2026-12-19` ｜ Anthropic 扩大 AI 研究保障措施，引发科学自由争议
 - **定位**：⭐ **A级 · 重要里程碑** · `破圈与法规`

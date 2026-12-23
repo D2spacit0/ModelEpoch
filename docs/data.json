@@ -15,8 +15,8 @@
       "epochs": 6,
       "orgs": 31,
       "models": 125,
-      "events": 178,
-      "llm_events": 147,
+      "events": 180,
+      "llm_events": 149,
       "beyond_events": 43,
       "sunset_models": 16
     }
@@ -2803,7 +2803,7 @@
         "released": "2026-09-22"
       },
       "highlights": "Claude 5.5 已被 Claude Sonnet 5.6 / Opus 5.6 接棒；官方口径为同价位升级，100 万 token 上下文，面向高并发编码与长程智能体。",
-      "commentary": "在单价不变的前提下换代，是闭源厂商对冲开源模型成本压力的标准动作；但本周社区对访问权限分层的抵触，也让“性能叙事”开始遭遇信任折价。",
+      "commentary": "Claude 5.6 以同价接棒 5.5 的 Sonnet 与 Opus 线，完成代际交替。",
       "sources": [
         {
           "title": "Claude (AI) - Claude 5.5",
@@ -7705,6 +7705,32 @@
       "sort_date": "2026-12-16"
     },
     {
+      "id": "2026-12-16-nemochonk-flash-preview",
+      "date": "2026-12-16",
+      "tracks": [
+        "llm"
+      ],
+      "category": "model",
+      "tier": "B",
+      "title": "NemoChonk Flash 预览版 HF 热度破 900",
+      "orgs": [
+        "mistral"
+      ],
+      "models": [
+        "mistral/nemochonk-nano-95b-a7b"
+      ],
+      "summary": "12 月 16 日，Mistral 的 NemoChonk Flash 422B-A24B Preview 权重在 Hugging Face 上线并进入趋势榜，一周内获 901 个点赞；该模型为 422B 总参数、24B 激活的稀疏 MoE，HF 标签为 image-text-to-text。",
+      "commentary": "在闭源旗舰与中小开源模型之间，Mistral 以超稀疏 MoE 延续“大参数、低激活”路线；900+ 赞表明开源社区对其效率叙事仍有期待。",
+      "sources": [
+        {
+          "title": "mistralai/NemoChonk-Flash-422B-A24B-Preview",
+          "url": "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview"
+        }
+      ],
+      "epoch_id": "epoch-5",
+      "sort_date": "2026-12-16"
+    },
+    {
       "id": "2026-12-17-mistral-5-release",
       "date": "2026-12-17",
       "tracks": [
@@ -8037,6 +8063,50 @@
         {
           "title": "Claude won't finish an XSS audit without “Defense Access”",
           "url": "https://www.comentr.com/aiml/01MAE52ZVHW781P059B8JC3B27"
+        }
+      ],
+      "epoch_id": "epoch-5",
+      "sort_date": "2026-12-19"
+    },
+    {
+      "id": "2026-12-19-anthropic-community-backlash",
+      "date": "2026-12-19",
+      "tracks": [
+        "llm"
+      ],
+      "category": "society",
+      "tier": "A",
+      "title": "Anthropic 遭遇大规模社区反噬",
+      "orgs": [
+        "anthropic"
+      ],
+      "models": [],
+      "summary": "12 月中下旬，Hacker News 涌现多篇针对 Anthropic 的千分热帖：称其正成为“科学自由最大威胁之一”的帖子获 2940 分，另有“Claude 阻止我的一切”（1428 分）、从 Claude Code 迁移（1351 分）、取消 Max 订阅（1291 分）及称 DeepSeek 低价或促使其影响政府监管（1213 分）等讨论。",
+      "commentary": "社区不满从定价与使用限制扩展到监管立场与科学开放，Anthropic 的开发者信任出现裂痕；对以 API 与 Claude Code 生态为增长引擎的公司，这是比单次模型发布更值得记录的信号。",
+      "sources": [
+        {
+          "title": "Anthropic is becoming one of the greatest threats to scientific freedom",
+          "url": "https://news.ycombinator.com/item?id=50965083"
+        },
+        {
+          "title": "I don't want your Claude output",
+          "url": "https://news.ycombinator.com/item?id=50927814"
+        },
+        {
+          "title": "Tell HN: Claude Is Stopping My Everything",
+          "url": "https://news.ycombinator.com/item?id=51019938"
+        },
+        {
+          "title": "Ask HN: Where did you move to from Claude Code",
+          "url": "https://news.ycombinator.com/item?id=51002896"
+        },
+        {
+          "title": "I'm canceling my Anthropic Max subscription",
+          "url": "https://news.ycombinator.com/item?id=51002983"
+        },
+        {
+          "title": "DeepSeek prices may be causing Anthropic to influence government regulations",
+          "url": "https://news.ycombinator.com/item?id=51000839"
         }
       ],
       "epoch_id": "epoch-5",
@@ -9365,7 +9435,7 @@
       "anthropic/claude-5-5": {
         "name": "Claude 5.5 (Opus / Sonnet / Haiku)",
         "highlights": "Claude 5.5 has been succeeded by Claude Sonnet 5.6 / Opus 5.6, positioned by Anthropic as a same-price upgrade with a 1M-token context window for high-volume coding and long-horizon agentic work.",
-        "commentary": "Refreshing a model at an unchanged per-token price is the standard move for closed vendors hedging against open-model cost pressure; but this week's backlash over tiered access shows performance narratives alone now meet a trust discount."
+        "commentary": "Claude 5.6 succeeds 5.5 at the same price across the Sonnet and Opus lines, completing the generational handoff."
       },
       "anthropic/claude-fable-5-2": {
         "name": "Claude Fable 5.2",
@@ -10190,32 +10260,47 @@
         "title": "Grammarly Settles Lawsuit Over AI Expert Review Feature",
         "summary": "Grammarly's parent company Superhuman agreed to pay roughly $3-3.5 million to settle a lawsuit over its Expert Review AI feature using journalists' names without authorization; the plaintiffs were Verge staff members.",
         "commentary": "An AI product's unauthorized use of real people's names and identities has resulted in a multi-million-dollar settlement for the first time, offering an early reference for right-of-publicity boundaries in generative AI."
+      },
+      "2026-12-19-anthropic-community-backlash": {
+        "title": "Anthropic Hit by Large-Scale Community Backlash",
+        "summary": "In mid-to-late December, Hacker News saw a wave of 1,000-point threads about Anthropic: a post calling it “one of the greatest threats to scientific freedom” drew 2,940 points, alongside threads on “Claude Is Stopping My Everything” (1,428), moving away from Claude Code (1,351), canceling Anthropic Max (1,291), and claims that DeepSeek's low prices may be pushing Anthropic to influence government regulation (1,213).",
+        "commentary": "Discontent has spread from pricing and usage limits to regulatory posture and scientific openness, leaving a visible crack in developer trust; for a company whose growth depends on its API and Claude Code ecosystem, this is a more notable signal than any single model launch."
+      },
+      "2026-12-16-nemochonk-flash-preview": {
+        "title": "NemoChonk Flash Preview Passes 900 Likes on Hugging Face",
+        "summary": "On December 16, Mistral's NemoChonk Flash 422B-A24B Preview weights went live on Hugging Face and entered the trending list, reaching 901 likes within a week; the model is a sparse MoE with 422B total and 24B active parameters, tagged as image-text-to-text.",
+        "commentary": "Between closed flagships and smaller open models, Mistral continues its “large parameters, low activation” route with an ultra-sparse MoE; 900+ likes show the open-source community still has high expectations for its efficiency story."
       }
     }
   },
   "radar": {
     "date": "2026-12-23",
-    "headline": "本周主线：Claude 5.6 同价双档上线，订阅与定价争议集中爆发",
+    "headline": "Anthropic 遭遇社区信任危机，Claude 生态现迁移潮",
     "signals": [
       {
-        "title": "克劳德订阅退订潮登顶 HN",
-        "insight": "12月22日两条退订帖合计超2500分，开发者对限流与订阅政策不满集中爆发，折射头部闭源厂商用户信任的松动。",
-        "url": "https://news.ycombinator.com/item?id=51002983"
+        "title": "Anthropic 遭遇社区反噬",
+        "insight": "HN 热帖称 Anthropic 正成为“科学自由最大威胁之一”，获 2940 分，多篇千分帖跟进，社区震动。",
+        "url": "https://news.ycombinator.com/item?id=50965083"
       },
       {
-        "title": "关闭率争议升级为政策质疑",
-        "insight": "HN热度近3000分的文章直指 Anthropic 威胁科学自由，将商业定价争议抬升至科研开放与监管层面。",
-        "url": "https://twitter.com/mark_k/status/2134189805395120497"
+        "title": "DeepSeek 低价引发监管争议",
+        "insight": "一篇获 1213 分的博文称 DeepSeek 低价或促使 Anthropic 影响政府监管，价格战正外溢至政策讨论。",
+        "url": "https://news.ycombinator.com/item?id=51000839"
       },
       {
-        "title": "低价模型被指影响监管",
-        "insight": "极客社区热议 DeepSeek 低价策略与 Anthropic 政策游说的关联，显示价格战正溢出为政策博弈议题。",
-        "url": "https://mutable.cc/blog/deepseek-is-crushing-anthropic/"
+        "title": "Claude 5.6 上架聚合平台",
+        "insight": "Sonnet/Opus 5.6 以 100 万上下文同价接棒 5.5，经 OpenRouter 开放给更多开发者，延续高频迭代。",
+        "url": "https://openrouter.ai/anthropic/claude-sonnet-5.6"
       },
       {
-        "title": "Grammarly 和解 AI 署名诉讼",
-        "insight": "母公司 Superhuman 同意支付约300-350万美元和解 Expert Review 擅用记者姓名一案，为 AI 引用真人身份划出法律边界。",
-        "url": "https://www.theverge.com/ai-artificial-intelligence/1061790/grammarly-expert-review-ai-lawsuit-settlement"
+        "title": "NemoChonk 开源热度攀升",
+        "insight": "Mistral NemoChonk Flash 预览权重在 HF 获 901 赞，超大稀疏 MoE 仍受开源社区追捧。",
+        "url": "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview"
+      },
+      {
+        "title": "LFM3 端侧推理提速 4.5 倍",
+        "insight": "Liquid AI 的 DFlash2 投机解码器让 LFM3 在笔记本与手机上最高提速 4.5 倍，端侧部署效率再进一步。",
+        "url": "https://huggingface.co/blog/LiquidAI/lfm3-dflash2"
       }
     ],
     "stats": {
@@ -10225,7 +10310,7 @@
       "hackernews": 10
     },
     "added_models": 0,
-    "added_events": 1,
+    "added_events": 2,
     "updated_entities": 1,
     "reviewed_keys": [
       "or:anthropic/claude-sonnet-5.6",
@@ -10234,9 +10319,8 @@
       "hf:DataifyResearch/Minimax-h3_Singularity_V3",
       "hf:google/gmr-v4",
       "hf:google/glr-v4",
-      "rss:https://openai.com/index/chatgpt-financial-services-updates",
+      "rss:https://openai.com/index/animating-worlds",
       "rss:https://openai.com/index/opening-an-openai-office-in-canada",
-      "rss:https://www.theverge.com/ai-artificial-intelligence/1061790/grammarly-expert-review-ai-lawsuit-settlement",
       "rss:https://openai.com/index/next-generation-game-development",
       "rss:https://openai.com/business/customer-stories/hebbia-gpt-6-3-astra",
       "rss:https://blog.google/innovation-and-ai/technology/ai/google-ai-tips-2026",
@@ -10252,22 +10336,25 @@
       "rss:https://openai.com/business/customer-stories/perfectted",
       "rss:https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed",
       "rss:https://blog.google/products-and-platforms/products/search/google-finance-ios-app",
+      "rss:https://blog.google/innovation-and-ai/technology/ai/ai-creativity-artists-lessons-2026",
       "hn:https://news.ycombinator.com/item?id=50965083",
       "hn:https://news.ycombinator.com/item?id=50927814",
+      "hn:https://news.ycombinator.com/item?id=51019938",
       "hn:https://news.ycombinator.com/item?id=51002896",
-      "hn:https://news.ycombinator.com/item?id=51002983",
       "hn:https://news.ycombinator.com/item?id=51004044",
+      "hn:https://news.ycombinator.com/item?id=51002983",
       "hn:https://news.ycombinator.com/item?id=51000839",
       "hn:https://news.ycombinator.com/item?id=50971112",
       "hn:https://news.ycombinator.com/item?id=50996047",
-      "hn:https://news.ycombinator.com/item?id=50991352",
       "hn:https://news.ycombinator.com/item?id=51000756",
+      "rss:https://openai.com/index/chatgpt-financial-services-updates",
+      "rss:https://www.theverge.com/ai-artificial-intelligence/1061790/grammarly-expert-review-ai-lawsuit-settlement",
+      "hn:https://news.ycombinator.com/item?id=50991352",
       "hf:GeneralReasoning/Relic-Y2K-20B-Chat",
       "hf:google/gnm-v4",
       "rss:https://openai.com/index/openai-safety-cases-update",
       "hn:https://news.ycombinator.com/item?id=51008586",
       "rss:https://techcrunch.com/2026/12/21/earendil-releases-pi-roam-an-open-source-agentic-operating-system",
-      "rss:https://blog.google/innovation-and-ai/technology/ai/ai-creativity-artists-lessons-2026",
       "hn:https://news.ycombinator.com/item?id=50976255",
       "hn:https://news.ycombinator.com/item?id=51002442",
       "hf:naklecha/caramel-2",
@@ -10509,7 +10596,7 @@
         "org": "oss-community",
         "org_label": "Subquadratic",
         "score": 37.4,
-        "cost": 0.89,
+        "cost": 0.922,
         "openness": "closed",
         "status": "active"
       },

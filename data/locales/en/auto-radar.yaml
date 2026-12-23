@@ -226,9 +226,8 @@ anthropic/claude-5-6:
     to the release triggered a large-scale community backlash, making this generation
     a milestone for both capability and governance controversy.
 anthropic/claude-5-5:
-  commentary: Refreshing a model at an unchanged per-token price is the standard move
-    for closed vendors hedging against open-model cost pressure; but this week's backlash
-    over tiered access shows performance narratives alone now meet a trust discount.
+  commentary: Claude 5.6 succeeds 5.5 at the same price across the Sonnet and Opus
+    lines, completing the generational handoff.
   name: Claude 5.5 (Opus / Sonnet / Haiku)
   highlights: Claude 5.5 has been succeeded by Claude Sonnet 5.6 / Opus 5.6, positioned
     by Anthropic as a same-price upgrade with a 1M-token context window for high-volume
@@ -418,3 +417,25 @@ openai/gpt-6.3-astra:
   commentary: An AI product's unauthorized use of real people's names and identities
     has resulted in a multi-million-dollar settlement for the first time, offering
     an early reference for right-of-publicity boundaries in generative AI.
+2026-12-19-anthropic-community-backlash:
+  title: Anthropic Hit by Large-Scale Community Backlash
+  summary: 'In mid-to-late December, Hacker News saw a wave of 1,000-point threads
+    about Anthropic: a post calling it “one of the greatest threats to scientific
+    freedom” drew 2,940 points, alongside threads on “Claude Is Stopping My Everything”
+    (1,428), moving away from Claude Code (1,351), canceling Anthropic Max (1,291),
+    and claims that DeepSeek''s low prices may be pushing Anthropic to influence government
+    regulation (1,213).'
+  commentary: Discontent has spread from pricing and usage limits to regulatory posture
+    and scientific openness, leaving a visible crack in developer trust; for a company
+    whose growth depends on its API and Claude Code ecosystem, this is a more notable
+    signal than any single model launch.
+2026-12-16-nemochonk-flash-preview:
+  title: NemoChonk Flash Preview Passes 900 Likes on Hugging Face
+  summary: On December 16, Mistral's NemoChonk Flash 422B-A24B Preview weights went
+    live on Hugging Face and entered the trending list, reaching 901 likes within
+    a week; the model is a sparse MoE with 422B total and 24B active parameters, tagged
+    as image-text-to-text.
+  commentary: Between closed flagships and smaller open models, Mistral continues
+    its “large parameters, low activation” route with an ultra-sparse MoE; 900+ likes
+    show the open-source community still has high expectations for its efficiency
+    story.
