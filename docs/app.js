@@ -183,6 +183,8 @@
       bench_sweet: "高性价比甜点区",
       bench_pareto_tag: "帕累托前沿",
       bench_click_hint: "点击查看模型完整档案 ↗",
+      cruise_play: "自动漫游",
+      cruise_pause: "暂停漫游",
       drawer_model_kicker: "MODEL ARCHIVE · 模型生命周期档案",
       drawer_org_kicker: "LAB DOSSIER · 全球机构档案",
       drawer_org_label: "研发机构：",
@@ -402,6 +404,8 @@
       bench_sweet: "Value Sweet Spot",
       bench_pareto_tag: "Pareto Frontier",
       bench_click_hint: "Click to inspect model dossier ↗",
+      cruise_play: "Auto Scroll",
+      cruise_pause: "Pause",
       drawer_model_kicker: "MODEL ARCHIVE · LIFECYCLE DOSSIER",
       drawer_org_kicker: "LAB DOSSIER · ORGANIZATION PROFILE",
       drawer_org_label: "Developer: ",
@@ -1221,7 +1225,131 @@
     }
 
     stage.innerHTML = state.trackMode === "split" ? renderSplitTimeline(events) : renderSingleTimeline(events);
+    setupChronicleReveal();
     requestAnimationFrame(syncScrollSpy);
+  }
+
+  /* ================= 编年时间线：丝滑入场动效 + 60fps 动态自动漫游 ================= */
+
+  let revealObserver = null;
+  const cruiseState = {
+    playing: false,
+    speed: 1,
+    rafId: null,
+    lastTs: 0,
+    accumPx: 0,
+  };
+
+  function setupChronicleReveal() {
+    if (revealObserver) {
+      revealObserver.disconnect();
+      revealObserver = null;
+    }
+    const cards = Array.from(document.querySelectorAll("#timelineContainer .event-card"));
+    if (!cards.length) return;
+    const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduceMotion || typeof IntersectionObserver === "undefined") {
+      cards.forEach((c) => c.classList.add("is-revealed"));
+      return;
+    }
+    const vh = window.innerHeight || 900;
+    revealObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-revealed");
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      },
+      { rootMargin: "0px 0px -24px 0px", threshold: 0.04 }
+    );
+    cards.forEach((c) => {
+      const rect = c.getBoundingClientRect();
+      if (rect.top < vh * 0.96) {
+        c.classList.add("is-revealed");
+      } else {
+        c.classList.add("reveal-ready");
+        revealObserver.observe(c);
+      }
+    });
+  }
+
+  function syncCruiseUi() {
+    const btn = document.getElementById("chronoCruiseBtn");
+    const dock = document.getElementById("chronoCruiseDock");
+    const dockBtn = document.getElementById("cruiseDockToggle");
+    const spdBtn = document.getElementById("cruiseDockSpeed");
+    if (btn) {
+      btn.classList.toggle("active", cruiseState.playing);
+      btn.setAttribute("aria-pressed", String(cruiseState.playing));
+      btn.innerHTML = cruiseState.playing
+        ? `<span class="cruise-ico" aria-hidden="true">❚❚</span><span>${escapeHtml(ui("cruise_pause"))}</span>`
+        : `<span class="cruise-ico" aria-hidden="true">▶</span><span>${escapeHtml(ui("cruise_play"))}</span>`;
+    }
+    if (dock) {
+      const showDock = cruiseState.playing && state.view === "chronicle";
+      dock.classList.toggle("hidden", !showDock);
+      dock.setAttribute("aria-hidden", String(!showDock));
+    }
+    if (dockBtn) {
+      dockBtn.innerHTML = cruiseState.playing
+        ? `❚❚ <span>${escapeHtml(ui("cruise_pause"))}</span>`
+        : `▶ <span>${escapeHtml(ui("cruise_play"))}</span>`;
+    }
+    if (spdBtn) spdBtn.textContent = `${cruiseState.speed}×`;
+  }
+
+  function stopChronoCruise() {
+    if (!cruiseState.playing && !cruiseState.rafId) return;
+    cruiseState.playing = false;
+    cruiseState.lastTs = 0;
+    cruiseState.accumPx = 0;
+    if (cruiseState.rafId) {
+      cancelAnimationFrame(cruiseState.rafId);
+      cruiseState.rafId = null;
+    }
+    syncCruiseUi();
+  }
+
+  function cruiseTick(ts) {
+    if (!cruiseState.playing || state.view !== "chronicle") {
+      stopChronoCruise();
+      return;
+    }
+    const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+    if (window.scrollY >= maxScroll - 2) {
+      stopChronoCruise();
+      return;
+    }
+    const dtSec = cruiseState.lastTs ? Math.min(0.05, (ts - cruiseState.lastTs) / 1000) : 0.016;
+    cruiseState.lastTs = ts;
+    const pxPerSec = cruiseState.speed === 1 ? 54 : cruiseState.speed === 2 ? 115 : 220;
+    cruiseState.accumPx += dtSec * pxPerSec;
+    const step = Math.floor(cruiseState.accumPx);
+    if (step >= 1) {
+      cruiseState.accumPx -= step;
+      window.scrollBy(0, step);
+    }
+    cruiseState.rafId = requestAnimationFrame(cruiseTick);
+  }
+
+  function startChronoCruise() {
+    if (state.view !== "chronicle") return;
+    const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+    if (window.scrollY >= maxScroll - 8) {
+      window.scrollTo({ top: 0, behavior: "auto" });
+    }
+    cruiseState.playing = true;
+    cruiseState.lastTs = 0;
+    cruiseState.accumPx = 0;
+    syncCruiseUi();
+    cruiseState.rafId = requestAnimationFrame(cruiseTick);
+  }
+
+  function toggleChronoCruise() {
+    if (cruiseState.playing) stopChronoCruise();
+    else startChronoCruise();
   }
 
   /* ================= 双向滚动探测与点击跃迁 ================= */
@@ -1258,6 +1386,18 @@
     if (activeEv) {
       const progEl = document.getElementById("sidebarProgressText");
       if (progEl) progEl.textContent = activeEv.date.slice(0, 7);
+      const dockDate = document.getElementById("cruiseDockDate");
+      if (dockDate) dockDate.textContent = activeEv.date.slice(0, 7);
+      const activeYrNow = activeEv.date.slice(0, 4);
+      document.querySelectorAll("#timelineContainer .year-chapter").forEach((sec) => {
+        sec.classList.toggle("is-active-year", sec.dataset.yearAnchor === activeYrNow);
+      });
+    }
+    const fillEl = document.getElementById("cruiseProgressFill");
+    if (fillEl) {
+      const maxS = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      const pct = Math.max(0, Math.min(100, (window.scrollY / maxS) * 100));
+      fillEl.style.width = `${pct.toFixed(1)}%`;
     }
 
     if (activeId && activeId !== state.activeEventId) {
@@ -2190,6 +2330,7 @@
   }
 
   function showDrawer() {
+    stopChronoCruise();
     document.getElementById("drawerBackdrop").classList.remove("hidden");
     const drawer = document.getElementById("detailDrawer");
     drawer.classList.remove("hidden");
@@ -2400,6 +2541,7 @@
   /* ================= 视图切换与全局事件绑定 ================= */
 
   function switchView(viewName) {
+    if (viewName !== "chronicle") stopChronoCruise();
     state.view = viewName;
     const isUni = viewName === "universe";
     document.body.setAttribute("data-active-view", viewName);
@@ -2691,6 +2833,29 @@
       state.catFilter = e.target.value;
       renderChronicle();
     });
+
+    const cruiseBtn = document.getElementById("chronoCruiseBtn");
+    if (cruiseBtn) cruiseBtn.addEventListener("click", toggleChronoCruise);
+    const cruiseDockToggle = document.getElementById("cruiseDockToggle");
+    if (cruiseDockToggle) cruiseDockToggle.addEventListener("click", toggleChronoCruise);
+    const cruiseDockSpeed = document.getElementById("cruiseDockSpeed");
+    if (cruiseDockSpeed) {
+      const cSpeeds = [1, 2, 3];
+      cruiseDockSpeed.addEventListener("click", () => {
+        cruiseState.speed = cSpeeds[(cSpeeds.indexOf(cruiseState.speed) + 1) % cSpeeds.length];
+        syncCruiseUi();
+      });
+    }
+    const cruiseDockTop = document.getElementById("cruiseDockTop");
+    if (cruiseDockTop) {
+      cruiseDockTop.addEventListener("click", () => {
+        stopChronoCruise();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    }
+    // 用户手动滚轮或触控时立即交还滚动控制权，绝不和用户抢滚动条
+    window.addEventListener("wheel", () => { if (cruiseState.playing) stopChronoCruise(); }, { passive: true });
+    window.addEventListener("touchstart", () => { if (cruiseState.playing) stopChronoCruise(); }, { passive: true });
 
     document.getElementById("sortOrderBtn").addEventListener("click", (e) => {
       state.sortOrder = state.sortOrder === "asc" ? "desc" : "asc";

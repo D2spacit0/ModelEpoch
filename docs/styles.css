@@ -1056,6 +1056,118 @@ em { font-style: normal; }
   background: var(--accent-gold-soft);
 }
 
+/* 编年时间线：动态漫游触发按钮 + 悬浮播控细条 + 丝滑入场动效 */
+.cruise-trigger-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--accent-gold-soft);
+  color: var(--accent-gold);
+  border: 1px solid color-mix(in srgb, var(--accent-gold) 36%, var(--border-subtle));
+  border-radius: 9px;
+  padding: 6.5px 13px;
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.cruise-trigger-btn:hover {
+  border-color: var(--accent-gold);
+  background: color-mix(in srgb, var(--accent-gold) 20%, transparent);
+}
+
+.cruise-trigger-btn.active {
+  background: var(--accent-gold);
+  color: #08090c;
+  border-color: var(--accent-gold);
+  box-shadow: 0 0 18px color-mix(in srgb, var(--accent-gold) 36%, transparent);
+}
+
+[data-theme="light"] .cruise-trigger-btn.active {
+  color: #ffffff;
+}
+
+.cruise-ico {
+  font-size: 10.5px;
+  line-height: 1;
+}
+
+.chrono-cruise-dock {
+  position: fixed;
+  left: 50%;
+  bottom: 20px;
+  transform: translateX(-50%);
+  z-index: 55;
+  width: min(440px, calc(100vw - 32px));
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 12px;
+  border-radius: 99px;
+  background: var(--bg-glass);
+  backdrop-filter: blur(22px) saturate(155%);
+  -webkit-backdrop-filter: blur(22px) saturate(155%);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-float);
+  animation: cruiseDockIn 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes cruiseDockIn {
+  from { opacity: 0; transform: translate(-50%, 10px); }
+  to { opacity: 1; transform: translate(-50%, 0); }
+}
+
+.cruise-dock-btn {
+  padding: 6px 13px;
+  font-size: 12px;
+}
+
+.cruise-dock-meta {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 4px;
+}
+
+.cruise-progress-track {
+  flex: 1;
+  height: 3px;
+  border-radius: 99px;
+  background: var(--border-subtle);
+  overflow: hidden;
+}
+
+.cruise-progress-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 99px;
+  background: linear-gradient(90deg, var(--accent-gold), var(--accent-blue));
+  transition: width 0.12s linear;
+}
+
+.event-card.reveal-ready {
+  opacity: 0;
+  transform: translateY(12px);
+}
+
+.event-card.reveal-ready.is-revealed {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.36s cubic-bezier(0.16, 1, 0.3, 1), transform 0.36s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s ease, background 0.16s ease, box-shadow 0.2s ease;
+}
+
+.year-chapter.is-active-year .year-giant {
+  background: linear-gradient(180deg, var(--accent-gold-bright) 10%, var(--accent-gold) 95%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
 .filter-active-dot {
   width: 6px;
   height: 6px;

@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" />
-  <link rel="stylesheet" href="./styles.css?v=1151e84d" />
+  <link rel="stylesheet" href="./styles.css?v=2d1f6da8" />
 </head>
 <body data-active-view="universe">
   <div class="ambient-bg" aria-hidden="true"></div>
@@ -150,6 +150,10 @@
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="6" x2="20" y2="6"/><line x1="7" y1="12" x2="17" y2="12"/><line x1="10" y1="18" x2="14" y2="18"/></svg>
             <span data-i18n="filter_btn_label">筛选</span>
             <span id="activeFilterDot" class="filter-active-dot hidden"></span>
+          </button>
+          <button id="chronoCruiseBtn" type="button" class="cruise-trigger-btn" aria-pressed="false">
+            <span class="cruise-ico" aria-hidden="true">▶</span>
+            <span data-i18n="cruise_play">自动漫游</span>
           </button>
           <button id="sortOrderBtn" type="button" class="ghost-btn" data-order="desc"></button>
         </div>
@@ -328,11 +332,20 @@
   </footer>
 
   <!-- 比例时间轴悬停提示浮层 & 复制提示 -->
+  <div id="chronoCruiseDock" class="chrono-cruise-dock hidden" aria-hidden="true">
+    <button id="cruiseDockToggle" type="button" class="gold-play-btn cruise-dock-btn">❚❚ <span data-i18n="cruise_pause">暂停漫游</span></button>
+    <button id="cruiseDockSpeed" type="button" class="glass-icon-btn" title="切换漫游速度">1×</button>
+    <div class="cruise-dock-meta">
+      <span id="cruiseDockDate" class="uni-date-readout">2026-12</span>
+      <div class="cruise-progress-track"><div id="cruiseProgressFill" class="cruise-progress-fill"></div></div>
+    </div>
+    <button id="cruiseDockTop" type="button" class="glass-icon-btn" title="回到顶部">↑</button>
+  </div>
   <div id="radarTooltip" class="radar-tooltip hidden" role="tooltip"></div>
   <div id="copyToast" class="copy-toast hidden" role="status" aria-live="polite"></div>
 
   <script src="./data.js?v=dfb9ae99"></script>
   <script src="./universe.js?v=7c7a2bbd"></script>
-  <script src="./app.js?v=a71d8a6a"></script>
+  <script src="./app.js?v=dd5dc3be"></script>
 </body>
 </html>
