@@ -85,7 +85,7 @@ models:
   score: 43.7
   cost: 1.639
   openness: closed
-  model_id: moonshot/kimi-k3
+  model_id: moonshot/kimi-k3-2-flash
 - name: MiniMax-M4 (max)
   org: minimax
   org_label: MiniMax

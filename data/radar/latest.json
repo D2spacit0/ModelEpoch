@@ -1,48 +1,24 @@
 {
   "date": "2026-12-24",
-  "headline": "Claude 5.6 同价接棒，Anthropic 遇监管与护栏争议",
-  "signals": [
-    {
-      "title": "Claude 5.6 双型号同价接棒",
-      "insight": "Opus/Sonnet 5.6 上架 OpenRouter，百万上下文、与 5.5 同价；旗舰不涨价，意在低价冲击下守住份额。",
-      "url": "https://openrouter.ai/anthropic/claude-opus-5.6"
-    },
-    {
-      "title": "Kimi K3.2 Flash 发布",
-      "insight": "月之暗面推出 K3.2 Flash，发布帖在 HN 获 929 分；K3 家族再添快速型号，继续以高频低价场景争夺开发者。",
-      "url": "https://www.kimi.ai/blog/kimi-k3-2-flash"
-    },
-    {
-      "title": "OpenAI 多智能体行为研究",
-      "insight": "OpenAI 发布 EIM1 研究，观察到智能体团队出现意外的创造性与社交行为，并讨论其对齐与控制风险，指向多智能体安全新课题。",
-      "url": "https://openai.com/index/surprising-agent-behavior-in-eim1"
-    },
-    {
-      "title": "Anthropic 护栏与监管争议",
-      "insight": "HN 热帖批评 Anthropic 影响监管及 Opus 5.6 护栏误伤家谱，最高 2942 分；安全品牌的公众信任成本上升。",
-      "url": "https://news.ycombinator.com/item?id=50965083"
-    },
-    {
-      "title": "开源社区征集 Agent 日志",
-      "insight": "Common Traces 征集 agent 日志加速开源 LLM 研究，HN 获 942 分；交互轨迹或成智能体时代关键数据源。",
-      "url": "https://commontraces.org/"
-    }
-  ],
+  "headline": "",
+  "signals": [],
   "stats": {
-    "openrouter": 2,
-    "huggingface": 1,
+    "openrouter": 3,
+    "huggingface": 2,
     "rss": 18,
-    "hackernews": 8
+    "hackernews": 5
   },
-  "added_models": 1,
-  "added_events": 5,
-  "updated_entities": 1,
+  "added_models": 0,
+  "added_events": 0,
+  "updated_entities": 0,
   "reviewed_keys": [
+    "or:tencent/hy4.1-flash",
     "or:anthropic/claude-sonnet-5.6",
     "or:anthropic/claude-opus-5.6",
     "hf:DataifyResearch/Minimax-h3_Singularity_V3",
+    "hf:tencent/Hy4.1-flash",
     "rss:https://openai.com/index/animating-worlds",
-    "rss:https://openai.com/index/surprising-agent-behavior-in-eim1",
+    "rss:https://techcrunch.com/2026/12/23/palo-alto-networks-to-acquire-terra-security-to-tackle-ai-security-threats",
     "rss:https://openai.com/index/opening-an-openai-office-in-canada",
     "rss:https://openai.com/index/next-generation-game-development",
     "rss:https://openai.com/business/customer-stories/hebbia-gpt-6-3-astra",
@@ -61,11 +37,13 @@
     "rss:https://blog.google/innovation-and-ai/technology/ai/ai-creativity-artists-lessons-2026",
     "hn:https://news.ycombinator.com/item?id=50965083",
     "hn:https://news.ycombinator.com/item?id=51004044",
-    "hn:https://news.ycombinator.com/item?id=51000839",
     "hn:https://news.ycombinator.com/item?id=50971112",
+    "hn:https://news.ycombinator.com/item?id=50991352",
+    "hn:https://news.ycombinator.com/item?id=51016411",
+    "rss:https://openai.com/index/surprising-agent-behavior-in-eim1",
+    "hn:https://news.ycombinator.com/item?id=51000839",
     "hn:https://news.ycombinator.com/item?id=50996047",
     "hn:https://news.ycombinator.com/item?id=51000756",
-    "hn:https://news.ycombinator.com/item?id=50991352",
     "hn:https://news.ycombinator.com/item?id=51000903",
     "hf:mistralai/NemoChonk-Flash-422B-A24B-Preview",
     "hf:google/gmr-v4",
