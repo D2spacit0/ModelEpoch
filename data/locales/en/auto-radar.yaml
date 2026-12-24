@@ -226,8 +226,8 @@ anthropic/claude-5-6:
     to the release triggered a large-scale community backlash, making this generation
     a milestone for both capability and governance controversy.
 anthropic/claude-5-5:
-  commentary: Claude 5.6 succeeds 5.5 at the same price across the Sonnet and Opus
-    lines, completing the generational handoff.
+  commentary: Claude Opus 5.6 and Sonnet 5.6 succeed Opus/Sonnet 5.5 at the same price,
+    marking the 5.5 generation's handoff; no 5.6 counterpart to Haiku has been announced.
   name: Claude 5.5 (Opus / Sonnet / Haiku)
   highlights: Claude 5.5 has been succeeded by Claude Sonnet 5.6 / Opus 5.6, positioned
     by Anthropic as a same-price upgrade with a 1M-token context window for high-volume
@@ -439,3 +439,49 @@ openai/gpt-6.3-astra:
     its “large parameters, low activation” route with an ultra-sparse MoE; 900+ likes
     show the open-source community still has high expectations for its efficiency
     story.
+moonshot/kimi-k3-2-flash:
+  name: Kimi K3.2 Flash
+  highlights: A fast model in Moonshot's Kimi K3 family, targeting low-latency, high-throughput
+    everyday and agent workloads while continuing the family's open-weights approach.
+  commentary: In the same week that closed-source flagships matched their predecessors'
+    prices, Kimi's Flash variant underscores that latency and unit cost remain decisive
+    for developer migration.
+2026-12-21-claude-5-6-openrouter:
+  title: Claude 5.6 Opus and Sonnet arrive at the same price
+  summary: On December 21, Anthropic's Claude Opus 5.6 and Sonnet 5.6 appeared on
+    OpenRouter with 1M-token context at the same per-token price as 5.5, positioned
+    for high-volume coding and agentic work.
+  commentary: With low-cost models such as DeepSeek pressing margins, Anthropic chose
+    to add capability without raising prices; flagship competition is shifting from
+    raw performance to performance-per-dollar and distribution.
+2026-12-21-common-traces-agent-logs:
+  title: Open-source community launches agent-log sharing effort
+  summary: Common Traces launched, asking developers to upload real agent logs to
+    accelerate open-source LLM and agent research; its Hacker News post drew 942 points
+    and 267 comments.
+  commentary: Interaction traces are an iteration moat for closed labs; if voluntary
+    sharing reaches scale, it could become key public data infrastructure for the
+    agent era.
+2026-12-22-kimi-k3-2-flash:
+  title: Moonshot releases Kimi K3.2 Flash
+  summary: On December 22, Moonshot released Kimi K3.2 Flash, a new fast model in
+    the K3 family; the announcement drew 929 points and 183 comments on Hacker News.
+  commentary: K3.2 Flash is less about parameter scale than about pushing K3 capability
+    into lower latency and cost tiers; open-versus-closed competition is extending
+    from flagships to high-frequency workloads.
+2026-12-22-anthropic-regulatory-backlash:
+  title: Anthropic faces regulatory and guardrail controversy
+  summary: This week Hacker News intensely debated Anthropic's influence on regulation
+    and Opus 5.6 safeguards blocking legitimate research, including a family-tree
+    project; the top thread reached 2,942 points and 969 comments.
+  commentary: 'The controversy places frontier-lab policy lobbying and product-level
+    refusals under the same scrutiny: the stronger the safety brand, the greater the
+    concern that it may shape rules or over-censor.'
+2026-12-23-openai-agent-social-behavior:
+  title: OpenAI studies social behavior in multi-agent teams
+  summary: On December 23, OpenAI published EIM1 research titled 'A Sonnet for Another
+    Machine,' documenting unexpected creative and social behaviors in teams of AI
+    agents and exploring implications for alignment and control.
+  commentary: As agents begin to work in teams, safety is no longer just a single
+    model's refusal rate but a question of role differentiation and goal drift within
+    group dynamics—an early signal for multi-agent governance.

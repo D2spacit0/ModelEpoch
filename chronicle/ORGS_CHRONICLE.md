@@ -101,7 +101,7 @@ flowchart TD
 
 **旗下收录模型（26）**：`GPT-1` (🪦) · `GPT-2 (1.5B)` (🪦) · `GPT-3 / text-davinci-003` (🪦) · `Whisper` (🟢) · `GPT-3.5 Turbo` (🟡) · `GPT-4 (0314 初代旗舰)` (🪦) · `GPT-4 Turbo` (🟡) · `GPT-4o (Omni)` (🪦) · `GPT-4o mini` (🟢) · `OpenAI o1 (o1-preview / o1)` (🟡) · `Sora / Sora 2` (🪦) · `GPT-4.5 Preview (Orion)` (🪦) · `GPT-4.1` (🟢) · `OpenAI o3 & o4-mini` (🟢) · `gpt-oss-120b / 20b` (🟢) · `GPT-5` (🟡) · `GPT-5.1 / GPT-5.2` (🟡) · `GPT-5.3-Codex & GPT-5.5 (Spud)` (🟡) · `GPT-5.4 / GPT-5.5 / GPT-5.6` (🟡) · `GPT-6 (Astra / Sol / Luna / Cyber)` (🟢) · `GPT-6.1 (Sol / Terra)` (🟢) · `GPT-6.2 (Astra & Sol)` (🟡) · `GPT-6.3 Astra` (🟢) · `GPT-Live-1.2` (🟢) · `GPT-6.2 Cyber` (🔵) · `GPT-Ada` (🔵)
 
-**关联历史节点（55）**：
+**关联历史节点（56）**：
 - `2018-06-11` [A级] **OpenAI 发布 GPT-1，确立生成式预训练 Decoder 路线** — OpenAI 发表《Improving Language Understanding by Generative Pre-Training》，使用 1.17 亿参数 Transformer Decoder 验证了『海量无标注文本预训练 + 下游任务微调』范式。
 - `2019-02-14` [A级] **OpenAI 公布 GPT-2 并以『安全风险』为由首创分阶段发布** — OpenAI 展示 15 亿参数的 GPT-2，展现初步零样本多任务能力；团队以担忧生成虚假新闻为由暂缓放出完整权重，直至 2019 年 11 月 5 日才完全开源。
 - `2020-01-23` [S级] **OpenAI 发表《Scaling Laws》，揭示模型性能的幂律缩放法则** — Jared Kaplan、Sam McCandlish 等人发现语言模型的测试损失与模型参数量、数据集大小和计算量之间存在平滑的幂律关系，证明持续投入算力与数据能够可预测地提升智能。
@@ -157,6 +157,7 @@ flowchart TD
 - `2026-12-21` [A级] **OpenAI 推出 GPT-Ada，助力物理学家攻克数十年悬而未决难题** — OpenAI 公布科研模型 GPT-Ada 与物理学界的最新合作成果：两篇预印本论文描述了物理学家如何借助 GPT-Ada 对加速膨胀的宇宙进行建模，并向实时模拟粒子物理标准模型迈出关键一步。
 - `2026-12-21` [A级] **OpenAI 启动 Voyager 计划，开放下一代前沿能力早鸟访问** — OpenAI 推出 Voyager 计划，面向选定企业与研究机构开放下一阶段跨越式 AI 能力，用于攻克长期悬而未决的科研与工程难题。
 - `2026-12-22` [B级] **OpenAI 更新安全案例评估方法** — OpenAI 公开其安全案例（safety cases）方法：团队在启动或暂停训练运行前评估对齐、围栏与监控，说明训练前的风险决策流程。
+- `2026-12-23` [B级] **OpenAI 研究多智能体社交行为** — 12 月 23 日，OpenAI 发布 EIM1 研究《A Sonnet for Another Machine》，记录智能体团队中的意外创造性与社交行为，并探讨其对对齐与控制的影响。
 
 ---
 
@@ -252,7 +253,7 @@ flowchart TD
 
 **旗下收录模型（13）**：`Claude 1` (🪦) · `Claude 2 / 2.1` (🪦) · `Claude 3 Opus` (🪦) · `Claude 3.5 Sonnet` (🪦) · `Claude 3.7 Sonnet` (🟢) · `Claude 4 (Opus 4 / Sonnet 4)` (🟡) · `Claude 4.5 (Sonnet / Haiku / Opus)` (🟡) · `Claude 4.6 (Opus 4.6 / Sonnet 4.6)` (🟢) · `Claude Mythos 5 & Fable 5` (🟢) · `Claude 5 (Opus 4.8 / Sonnet 5 / Opus 5)` (🟢) · `Claude 5.5 (Opus / Sonnet / Haiku)` (🟢) · `Claude Fable 5.2` (🟢) · `Claude 5.6 (Opus 5.6 / Sonnet 5.6)` (🟢)
 
-**关联历史节点（26）**：
+**关联历史节点（28）**：
 - `2021-05-28` [A级] **Dario Amodei 等前 OpenAI 核心高管创立 Anthropic** — 因在 AI 安全治理与商业化节奏上存在路线分歧，原 OpenAI 研发副总裁 Dario Amodei 携 Daniela Amodei 及多位核心研究员宣布创立公益公司 Anthropic，获 1.24 亿美元 A 轮融资。
 - `2023-03-14` [S级] **OpenAI 发布旗舰 GPT-4，同日 Anthropic 推出 Claude 1 与智谱开源 ChatGLM-6B** — GPT-4 正式发布，在律师资格考试模拟中跻身前 10%，确立整整一年的行业绝对标杆；同日 Anthropic 宣布推出 Claude，清华系智谱开源双语模型 ChatGLM-6B。
 - `2024-03-04` [S级] **Anthropic 发布 Claude 3 系列，Claude 3 Opus 首次打破 GPT-4 王座垄断** — Anthropic 推出 Haiku、Sonnet、Opus 三档模型，旗舰 Claude 3 Opus 在多项推理、编程评测及 LMSYS Chatbot Arena 盲测榜上超越 GPT-4，并因敏锐识破『大海捞针测试』而刷屏社区。
@@ -277,8 +278,10 @@ flowchart TD
 - `2026-12-19` [A级] **Anthropic 遭遇大规模社区反噬** — 12 月中下旬，Hacker News 涌现多篇针对 Anthropic 的千分热帖：称其正成为“科学自由最大威胁之一”的帖子获 2940 分，另有“Claude 阻止我的一切”（1428 分）、从 Claude Code 迁移（1351 分）、取消 Max 订阅（1291 分）及称 DeepSeek 低价或促使其影响政府监管（1213 分）等讨论。
 - `2026-12-19` [A级] **Anthropic 扩大 AI 研究保障措施，引发科学自由争议** — Anthropic 发布《Expanding our safeguards on AI research》，宣布扩大对 AI 研究相关访问与用途的保障限制；相关讨论在 Hacker News 获逾 2000 分，批评者指其威胁科研自由。
 - `2026-12-21` [S级] **Anthropic 研究使用限制引爆社区抵制** — Anthropic 随 Claude 5.6 发布附带限制 AI 研究的条款；The Verge 报道相关争议，Hacker News 本周多篇批评帖高热，其中“Anthropic is becoming one of the greatest threats to scientific freedom”获 2922 分，并出现“Goodbye, Anthropic”、屏蔽 Anthropic 流量与拒付 Claude API 价格等讨论。
+- `2026-12-21` [A级] **Claude 5.6 双型号同价上架** — 12 月 21 日，Anthropic 的 Claude Opus 5.6 与 Sonnet 5.6 上架 OpenRouter，均支持 100 万 token 上下文，定价与 5.5 持平；定位为高负载编码与 agent 任务的接棒型号。
 - `2026-12-21` [A级] **Anthropic 发布 Claude Opus 5.6 / Sonnet 5.6** — Anthropic 发布 Claude Opus 5.6 与 Claude Sonnet 5.6，均支持 100 万 token 上下文；Opus 5.6 面向复杂软件工程、文档分析、视觉与空间推理，Sonnet 5.6 面向编码与智能体工作流，TechCrunch 称二者强化 3D 能力。
 - `2026-12-21` [B级] **Claude 5.6 双档开放 API** — Anthropic 在 OpenRouter 上架 Claude Sonnet 5.6 与 Claude Opus 5.6，两者均提供 100 万 token 上下文，官方称在维持与 5.5 同价位的前提下显著提升编码、推理与长程智能体表现。
+- `2026-12-22` [A级] **Anthropic 监管与护栏争议** — 本周 Hacker News 集中讨论 Anthropic 对监管的影响及 Opus 5.6 安全护栏误伤家谱研究等问题，相关帖最高 2942 分、969 条评论。
 
 ---
 
@@ -463,14 +466,15 @@ flowchart TD
 
 > **史评**：用 2.8 万亿参数的 Kimi K3 造出了第二个『DeepSeek 时刻』，甚至反过来成了硅谷多家独角兽暗中依赖的底层基座。
 
-**旗下收录模型（2）**：`Kimi K2 / K2 Thinking / K2.5` (🟢) · `Kimi K3 (2.8T) & K3.1 Pro` (🟢)
+**旗下收录模型（3）**：`Kimi K2 / K2 Thinking / K2.5` (🟢) · `Kimi K3 (2.8T) & K3.1 Pro` (🟢) · `Kimi K3.2 Flash` (🟢)
 
-**关联历史节点（5）**：
+**关联历史节点（6）**：
 - `2023-10-09` [A级] **月之暗面发布 Kimi 智能助手，率先将『20 万汉字超长无损上下文』带入大众视野** — 成立不久的中国创企月之暗面推出 Kimi 智能助手，主打 20 万汉字（次年 3 月进一步升级至 200 万字内测）长文本处理能力，在学术论文阅读、财报分析等真实高频场景率先实现国内 C 端大模型破圈。
 - `2025-07-11` [A级] **月之暗面开源万亿参数智能体基座模型 Kimi K2** — Moonshot AI 开源总参数 1 万亿、激活 320 亿的 MoE 基础模型 Kimi K2，采用自研 MuonClip 优化器实现 15.5 万亿 Token 零损失尖峰训练；11 月更新的 K2 Thinking 更支持连续执行 200 至 300 步自主工具调用。
 - `2026-07-15` [S级] **Thinking Machines Lab 以 Apache 2.0 开源 975B 旗舰 Inkling，11 月再推 Inkling-2** — Mira Murati 领衔的 Thinking Machines Lab 正式交出首份答卷：以 Apache 2.0 协议开源 9750 亿参数模型 Inkling 及 276B 蒸馏版 Inkling Small，并罕见公开其部分研发融合了 DeepSeek-V3 底座与 Kimi K2.5 后训练路线；11 月再推出在 Hugging Face 大火的百万上下文 Inkling-2 Small / Mini。
 - `2026-07-16` [S级] **月之暗面发布 2.8 万亿参数 Kimi K3，缔造史上最大开源权重与『新 DeepSeek 时刻』** — Moonshot AI 发布总参数高达 2.8 万亿的开放权重前沿模型 Kimi K3，在长程编程、深度研究与复杂任务上匹敌美国顶级闭源旗舰，并迅速被 Cursor、Devin、Harvey 等多家美国头部 AI 应用选为后训练基座；同月底公司以 350 亿美元估值完成新一轮融资。
 - `2026-10-15` [B级] **NVIDIA 开源百万上下文多模态 Nemotron 3.5 Super VL，月之暗面升级 Kimi K3.1 Pro** — 10 月 15 日 NVIDIA 开源 120B-A12B 视觉多模态模型 Nemotron 3.5 Super VL（支持文档、GUI 截屏与视频）；10 月 23 日月之暗面发布 Kimi K3.1 Pro，强化金融研究、3D 建模与高阶编码。
+- `2026-12-22` [A级] **Kimi K3.2 Flash 发布** — 12 月 22 日，月之暗面发布 Kimi K3.2 Flash，K3 系列新增快速型号；发布帖在 Hacker News 获得 929 分、183 条评论。
 
 ---
 
@@ -698,7 +702,7 @@ flowchart TD
 
 **旗下收录模型（8）**：`Kokoro-82M (开源轻量语音)` (🟢) · `Lightricks LTX-2.5 (开源视频爆款)` (🟢) · `Dexter-1 0.8B` (🟢) · `ACE-Music V1 Flash` (🟢) · `FLiTo` (🟢) · `Caramel 2` (🟢) · `Loyal-6GB` (🟢) · `Relic-Y2K-20B-Chat` (🟢)
 
-**关联历史节点（16）**：
+**关联历史节点（17）**：
 - `2022-05-27` [A级] **Tri Dao 等发表 FlashAttention，通过 IO 感知算法突破 Transformer 长上下文显存墙** — 斯坦福大学 Tri Dao 等人提出面向 GPU 显存层级优化的精确注意力算法 FlashAttention，将显存复杂度由平方级降至线性级并大幅提速训练与推理，为后来 128K 直至 1M 超长上下文模型扫清硬件瓶颈。
 - `2022-08-22` [S级] **Stability AI 公开释放 Stable Diffusion 权重，点燃全球开源视觉生态** — 基于慕尼黑大学与 Runway 提出的潜扩散模型（Latent Diffusion），Stability AI 向全球公开发布 Stable Diffusion 1.4 权重，首次让普通玩家在消费级显卡上自由生成高清图像，衍生出 WebUI、LoRA、ControlNet 与 ComfyUI 等庞大社区。
 - `2023-03-10` [A级] **Georgi Gerganov 开源 llama.cpp，大模型首次跑进普通人笔记本** — 仅用纯 C/C++ 实现无依赖推理并引入 4-bit 量化技术，让 7B 大模型无需昂贵数据中心 GPU，直接在个人 MacBook CPU 上流畅吐字，随后衍生出 Ollama 等端侧工具生态。
@@ -715,5 +719,6 @@ flowchart TD
 - `2026-12-16` [B级] **Caramel 2 开源语音模型发布** — 开源文本转语音模型 Caramel 2 发布，Hugging Face likes 达 423，进入当周趋势榜。
 - `2026-12-17` [B级] **Relic-Y2K-20B 社区模型登 HF 趋势榜** — 社区发布的 Relic-Y2K-20B-Chat（20B 文本对话模型）在 Hugging Face 获 405 likes 并进入趋势榜，是本周少数达到热度门槛的非衍生开源权重模型。
 - `2026-12-19` [B级] **MITNC-1.0：MIT 许可附加“禁止 Claude”条款** — 开源社区发布 MITNC-1.0（MIT + No Claude）许可证，在 MIT 条款上附加禁止将代码用于 Claude 相关用途的限制，仓库在 Hacker News 获 1700 余分。
+- `2026-12-21` [B级] **开源社区发起 Agent 日志共享计划** — Common Traces 上线，呼吁开发者上传真实 agent 日志，以加速开源 LLM 与智能体研究；Hacker News 帖获 942 分、267 条评论。
 
 ---

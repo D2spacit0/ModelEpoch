@@ -274,3 +274,20 @@
   sources:
   - title: GeneralReasoning/Relic-Y2K-20B-Chat
     url: https://huggingface.co/GeneralReasoning/Relic-Y2K-20B-Chat
+- id: moonshot/kimi-k3-2-flash
+  name: Kimi K3.2 Flash
+  org: moonshot
+  family: Kimi K3
+  track: llm
+  modality: text
+  openness: open-weights
+  status: active
+  lifecycle:
+    released: '2026-12-22'
+  highlights: 月之暗面 Kimi K3 系列新增的快速型号，面向低延迟、高吞吐的日常与 agent 场景，延续该系列的开放权重路线。
+  commentary: 在闭源旗舰同价升级的同一周，Kimi 用 Flash 型号提醒市场：前沿能力之外，延迟与单位成本仍是开发者迁移的决定变量。
+  sources:
+  - title: Kimi K3.2 Flash
+    url: https://www.kimi.ai/blog/kimi-k3-2-flash
+  - title: Kimi K3.2 Flash — Hacker News
+    url: https://news.ycombinator.com/item?id=51000756

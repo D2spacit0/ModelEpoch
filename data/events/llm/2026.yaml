@@ -1332,3 +1332,98 @@
   sources:
   - title: mistralai/NemoChonk-Flash-422B-A24B-Preview
     url: https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview
+- id: 2026-12-21-claude-5-6-openrouter
+  date: '2026-12-21'
+  tracks:
+  - llm
+  category: model
+  tier: A
+  title: Claude 5.6 双型号同价上架
+  orgs:
+  - anthropic
+  models:
+  - anthropic/claude-5-6
+  summary: 12 月 21 日，Anthropic 的 Claude Opus 5.6 与 Sonnet 5.6 上架 OpenRouter，均支持 100
+    万 token 上下文，定价与 5.5 持平；定位为高负载编码与 agent 任务的接棒型号。
+  commentary: 在 DeepSeek 等低价模型挤压下，Anthropic 选择加能力不加价；旗舰竞争正从单纯性能转向性价比与分发渠道。
+  sources:
+  - title: 'Anthropic: Claude Opus 5.6'
+    url: https://openrouter.ai/anthropic/claude-opus-5.6
+  - title: 'Anthropic: Claude Sonnet 5.6'
+    url: https://openrouter.ai/anthropic/claude-sonnet-5.6
+- id: 2026-12-21-common-traces-agent-logs
+  date: '2026-12-21'
+  tracks:
+  - llm
+  category: infra
+  tier: B
+  title: 开源社区发起 Agent 日志共享计划
+  orgs:
+  - oss-community
+  models: []
+  summary: Common Traces 上线，呼吁开发者上传真实 agent 日志，以加速开源 LLM 与智能体研究；Hacker News 帖获 942
+    分、267 条评论。
+  commentary: 交互轨迹是闭源实验室的迭代壁垒，自愿共享若成规模，可能成为 agent 时代重要的公共数据基础设施。
+  sources:
+  - title: Upload your agent logs to accelerate open-source LLM research
+    url: https://commontraces.org/
+  - title: Upload your agent logs to accelerate open-source LLM research — Hacker
+      News
+    url: https://news.ycombinator.com/item?id=50996047
+- id: 2026-12-22-kimi-k3-2-flash
+  date: '2026-12-22'
+  tracks:
+  - llm
+  category: model
+  tier: A
+  title: Kimi K3.2 Flash 发布
+  orgs:
+  - moonshot
+  models:
+  - moonshot/kimi-k3-2-flash
+  summary: 12 月 22 日，月之暗面发布 Kimi K3.2 Flash，K3 系列新增快速型号；发布帖在 Hacker News 获得 929 分、183
+    条评论。
+  commentary: K3.2 Flash 的看点不在参数规模，而在把 K3 能力压进更低延迟与成本区间；开源与闭源的竞争正从旗舰延伸到高频调用层。
+  sources:
+  - title: Kimi K3.2 Flash
+    url: https://www.kimi.ai/blog/kimi-k3-2-flash
+  - title: Kimi K3.2 Flash — Hacker News
+    url: https://news.ycombinator.com/item?id=51000756
+- id: 2026-12-22-anthropic-regulatory-backlash
+  date: '2026-12-22'
+  tracks:
+  - llm
+  category: society
+  tier: A
+  title: Anthropic 监管与护栏争议
+  orgs:
+  - anthropic
+  models:
+  - anthropic/claude-5-6
+  summary: 本周 Hacker News 集中讨论 Anthropic 对监管的影响及 Opus 5.6 安全护栏误伤家谱研究等问题，相关帖最高 2942
+    分、969 条评论。
+  commentary: 争议把前沿实验室的政策游说与产品级拒答放在同一审视框架：安全品牌越强，公众越担心其被用于设定规则或过度审查。
+  sources:
+  - title: Anthropic is becoming one of the greatest threats to scientific freedom
+      — Hacker News
+    url: https://news.ycombinator.com/item?id=50965083
+  - title: DeepSeek prices may be causing Anthropic to influence government regulations
+    url: https://mutable.cc/blog/deepseek-is-crushing-anthropic/
+  - title: Anthropic and Opus 5.6 safeguards block researching your own family tree
+      — Hacker News
+    url: https://news.ycombinator.com/item?id=51000903
+- id: 2026-12-23-openai-agent-social-behavior
+  date: '2026-12-23'
+  tracks:
+  - llm
+  category: paper
+  tier: B
+  title: OpenAI 研究多智能体社交行为
+  orgs:
+  - openai
+  models: []
+  summary: 12 月 23 日，OpenAI 发布 EIM1 研究《A Sonnet for Another Machine》，记录智能体团队中的意外创造性与社交行为，并探讨其对对齐与控制的影响。
+  commentary: 当智能体开始组队，安全边界不再只由单个模型的拒答率决定，而取决于群体互动中的角色分化与目标漂移；这是多智能体治理的早期信号。
+  sources:
+  - title: A Sonnet for Another Machine
+    url: https://openai.com/index/surprising-agent-behavior-in-eim1

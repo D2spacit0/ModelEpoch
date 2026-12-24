@@ -7,17 +7,17 @@ window.MODEL_EPOCH_DATA = {
       "zh-CN",
       "en"
     ],
-    "latest_date": "2026-12-22",
+    "latest_date": "2026-12-23",
     "latest_ym": "2026-12",
-    "build_date": "2026-12-23",
+    "build_date": "2026-12-24",
     "min_year": 2017,
     "max_year": 2026,
     "counts": {
       "epochs": 6,
       "orgs": 31,
-      "models": 125,
-      "events": 180,
-      "llm_events": 149,
+      "models": 126,
+      "events": 185,
+      "llm_events": 154,
       "beyond_events": 43,
       "sunset_models": 16
     }
@@ -2804,7 +2804,7 @@ window.MODEL_EPOCH_DATA = {
         "released": "2026-09-22"
       },
       "highlights": "Claude 5.5 已被 Claude Sonnet 5.6 / Opus 5.6 接棒；官方口径为同价位升级，100 万 token 上下文，面向高并发编码与长程智能体。",
-      "commentary": "Claude 5.6 以同价接棒 5.5 的 Sonnet 与 Opus 线，完成代际交替。",
+      "commentary": "Claude Opus 5.6 与 Sonnet 5.6 以同价接棒 5.5，5.5 家族进入交棒期；Haiku 是否跟进尚无公开信息。",
       "sources": [
         {
           "title": "Claude (AI) - Claude 5.5",
@@ -3618,6 +3618,33 @@ window.MODEL_EPOCH_DATA = {
       ],
       "lifespan_days": null,
       "sort_date": "2026-12-21"
+    },
+    {
+      "id": "moonshot/kimi-k3-2-flash",
+      "name": "Kimi K3.2 Flash",
+      "org": "moonshot",
+      "family": "Kimi K3",
+      "track": "llm",
+      "modality": "text",
+      "openness": "open-weights",
+      "status": "active",
+      "lifecycle": {
+        "released": "2026-12-22"
+      },
+      "highlights": "月之暗面 Kimi K3 系列新增的快速型号，面向低延迟、高吞吐的日常与 agent 场景，延续该系列的开放权重路线。",
+      "commentary": "在闭源旗舰同价升级的同一周，Kimi 用 Flash 型号提醒市场：前沿能力之外，延迟与单位成本仍是开发者迁移的决定变量。",
+      "sources": [
+        {
+          "title": "Kimi K3.2 Flash",
+          "url": "https://www.kimi.ai/blog/kimi-k3-2-flash"
+        },
+        {
+          "title": "Kimi K3.2 Flash — Hacker News",
+          "url": "https://news.ycombinator.com/item?id=51000756"
+        }
+      ],
+      "lifespan_days": null,
+      "sort_date": "2026-12-22"
     }
   ],
   "events": [
@@ -8224,6 +8251,36 @@ window.MODEL_EPOCH_DATA = {
       "sort_date": "2026-12-21"
     },
     {
+      "id": "2026-12-21-claude-5-6-openrouter",
+      "date": "2026-12-21",
+      "tracks": [
+        "llm"
+      ],
+      "category": "model",
+      "tier": "A",
+      "title": "Claude 5.6 双型号同价上架",
+      "orgs": [
+        "anthropic"
+      ],
+      "models": [
+        "anthropic/claude-5-6"
+      ],
+      "summary": "12 月 21 日，Anthropic 的 Claude Opus 5.6 与 Sonnet 5.6 上架 OpenRouter，均支持 100 万 token 上下文，定价与 5.5 持平；定位为高负载编码与 agent 任务的接棒型号。",
+      "commentary": "在 DeepSeek 等低价模型挤压下，Anthropic 选择加能力不加价；旗舰竞争正从单纯性能转向性价比与分发渠道。",
+      "sources": [
+        {
+          "title": "Anthropic: Claude Opus 5.6",
+          "url": "https://openrouter.ai/anthropic/claude-opus-5.6"
+        },
+        {
+          "title": "Anthropic: Claude Sonnet 5.6",
+          "url": "https://openrouter.ai/anthropic/claude-sonnet-5.6"
+        }
+      ],
+      "epoch_id": "epoch-5",
+      "sort_date": "2026-12-21"
+    },
+    {
       "id": "2026-12-21-claude-5-6-release",
       "date": "2026-12-21",
       "tracks": [
@@ -8364,6 +8421,34 @@ window.MODEL_EPOCH_DATA = {
       "sort_date": "2026-12-21"
     },
     {
+      "id": "2026-12-21-common-traces-agent-logs",
+      "date": "2026-12-21",
+      "tracks": [
+        "llm"
+      ],
+      "category": "infra",
+      "tier": "B",
+      "title": "开源社区发起 Agent 日志共享计划",
+      "orgs": [
+        "oss-community"
+      ],
+      "models": [],
+      "summary": "Common Traces 上线，呼吁开发者上传真实 agent 日志，以加速开源 LLM 与智能体研究；Hacker News 帖获 942 分、267 条评论。",
+      "commentary": "交互轨迹是闭源实验室的迭代壁垒，自愿共享若成规模，可能成为 agent 时代重要的公共数据基础设施。",
+      "sources": [
+        {
+          "title": "Upload your agent logs to accelerate open-source LLM research",
+          "url": "https://commontraces.org/"
+        },
+        {
+          "title": "Upload your agent logs to accelerate open-source LLM research — Hacker News",
+          "url": "https://news.ycombinator.com/item?id=50996047"
+        }
+      ],
+      "epoch_id": "epoch-5",
+      "sort_date": "2026-12-21"
+    },
+    {
       "id": "2026-12-21-earendil-pi-roam",
       "date": "2026-12-21",
       "tracks": [
@@ -8384,6 +8469,70 @@ window.MODEL_EPOCH_DATA = {
       ],
       "epoch_id": "epoch-5",
       "sort_date": "2026-12-21"
+    },
+    {
+      "id": "2026-12-22-anthropic-regulatory-backlash",
+      "date": "2026-12-22",
+      "tracks": [
+        "llm"
+      ],
+      "category": "society",
+      "tier": "A",
+      "title": "Anthropic 监管与护栏争议",
+      "orgs": [
+        "anthropic"
+      ],
+      "models": [
+        "anthropic/claude-5-6"
+      ],
+      "summary": "本周 Hacker News 集中讨论 Anthropic 对监管的影响及 Opus 5.6 安全护栏误伤家谱研究等问题，相关帖最高 2942 分、969 条评论。",
+      "commentary": "争议把前沿实验室的政策游说与产品级拒答放在同一审视框架：安全品牌越强，公众越担心其被用于设定规则或过度审查。",
+      "sources": [
+        {
+          "title": "Anthropic is becoming one of the greatest threats to scientific freedom — Hacker News",
+          "url": "https://news.ycombinator.com/item?id=50965083"
+        },
+        {
+          "title": "DeepSeek prices may be causing Anthropic to influence government regulations",
+          "url": "https://mutable.cc/blog/deepseek-is-crushing-anthropic/"
+        },
+        {
+          "title": "Anthropic and Opus 5.6 safeguards block researching your own family tree — Hacker News",
+          "url": "https://news.ycombinator.com/item?id=51000903"
+        }
+      ],
+      "epoch_id": "epoch-5",
+      "sort_date": "2026-12-22"
+    },
+    {
+      "id": "2026-12-22-kimi-k3-2-flash",
+      "date": "2026-12-22",
+      "tracks": [
+        "llm"
+      ],
+      "category": "model",
+      "tier": "A",
+      "title": "Kimi K3.2 Flash 发布",
+      "orgs": [
+        "moonshot"
+      ],
+      "models": [
+        "moonshot/kimi-k3-2-flash"
+      ],
+      "summary": "12 月 22 日，月之暗面发布 Kimi K3.2 Flash，K3 系列新增快速型号；发布帖在 Hacker News 获得 929 分、183 条评论。",
+      "commentary": "K3.2 Flash 的看点不在参数规模，而在把 K3 能力压进更低延迟与成本区间；开源与闭源的竞争正从旗舰延伸到高频调用层。",
+      "sources": [
+        {
+          "title": "Kimi K3.2 Flash",
+          "url": "https://www.kimi.ai/blog/kimi-k3-2-flash"
+        },
+        {
+          "title": "Kimi K3.2 Flash — Hacker News",
+          "url": "https://news.ycombinator.com/item?id=51000756"
+        }
+      ],
+      "epoch_id": "epoch-5",
+      "sort_date": "2026-12-22"
     },
     {
       "id": "2026-12-22-mistral-discovery",
@@ -8458,6 +8607,30 @@ window.MODEL_EPOCH_DATA = {
       ],
       "epoch_id": "epoch-5",
       "sort_date": "2026-12-22"
+    },
+    {
+      "id": "2026-12-23-openai-agent-social-behavior",
+      "date": "2026-12-23",
+      "tracks": [
+        "llm"
+      ],
+      "category": "paper",
+      "tier": "B",
+      "title": "OpenAI 研究多智能体社交行为",
+      "orgs": [
+        "openai"
+      ],
+      "models": [],
+      "summary": "12 月 23 日，OpenAI 发布 EIM1 研究《A Sonnet for Another Machine》，记录智能体团队中的意外创造性与社交行为，并探讨其对对齐与控制的影响。",
+      "commentary": "当智能体开始组队，安全边界不再只由单个模型的拒答率决定，而取决于群体互动中的角色分化与目标漂移；这是多智能体治理的早期信号。",
+      "sources": [
+        {
+          "title": "A Sonnet for Another Machine",
+          "url": "https://openai.com/index/surprising-agent-behavior-in-eim1"
+        }
+      ],
+      "epoch_id": "epoch-5",
+      "sort_date": "2026-12-23"
     }
   ],
   "locales": {
@@ -9436,7 +9609,7 @@ window.MODEL_EPOCH_DATA = {
       "anthropic/claude-5-5": {
         "name": "Claude 5.5 (Opus / Sonnet / Haiku)",
         "highlights": "Claude 5.5 has been succeeded by Claude Sonnet 5.6 / Opus 5.6, positioned by Anthropic as a same-price upgrade with a 1M-token context window for high-volume coding and long-horizon agentic work.",
-        "commentary": "Claude 5.6 succeeds 5.5 at the same price across the Sonnet and Opus lines, completing the generational handoff."
+        "commentary": "Claude Opus 5.6 and Sonnet 5.6 succeed Opus/Sonnet 5.5 at the same price, marking the 5.5 generation's handoff; no 5.6 counterpart to Haiku has been announced."
       },
       "anthropic/claude-fable-5-2": {
         "name": "Claude Fable 5.2",
@@ -10271,56 +10444,84 @@ window.MODEL_EPOCH_DATA = {
         "title": "NemoChonk Flash Preview Passes 900 Likes on Hugging Face",
         "summary": "On December 16, Mistral's NemoChonk Flash 422B-A24B Preview weights went live on Hugging Face and entered the trending list, reaching 901 likes within a week; the model is a sparse MoE with 422B total and 24B active parameters, tagged as image-text-to-text.",
         "commentary": "Between closed flagships and smaller open models, Mistral continues its “large parameters, low activation” route with an ultra-sparse MoE; 900+ likes show the open-source community still has high expectations for its efficiency story."
+      },
+      "moonshot/kimi-k3-2-flash": {
+        "name": "Kimi K3.2 Flash",
+        "highlights": "A fast model in Moonshot's Kimi K3 family, targeting low-latency, high-throughput everyday and agent workloads while continuing the family's open-weights approach.",
+        "commentary": "In the same week that closed-source flagships matched their predecessors' prices, Kimi's Flash variant underscores that latency and unit cost remain decisive for developer migration."
+      },
+      "2026-12-21-claude-5-6-openrouter": {
+        "title": "Claude 5.6 Opus and Sonnet arrive at the same price",
+        "summary": "On December 21, Anthropic's Claude Opus 5.6 and Sonnet 5.6 appeared on OpenRouter with 1M-token context at the same per-token price as 5.5, positioned for high-volume coding and agentic work.",
+        "commentary": "With low-cost models such as DeepSeek pressing margins, Anthropic chose to add capability without raising prices; flagship competition is shifting from raw performance to performance-per-dollar and distribution."
+      },
+      "2026-12-21-common-traces-agent-logs": {
+        "title": "Open-source community launches agent-log sharing effort",
+        "summary": "Common Traces launched, asking developers to upload real agent logs to accelerate open-source LLM and agent research; its Hacker News post drew 942 points and 267 comments.",
+        "commentary": "Interaction traces are an iteration moat for closed labs; if voluntary sharing reaches scale, it could become key public data infrastructure for the agent era."
+      },
+      "2026-12-22-kimi-k3-2-flash": {
+        "title": "Moonshot releases Kimi K3.2 Flash",
+        "summary": "On December 22, Moonshot released Kimi K3.2 Flash, a new fast model in the K3 family; the announcement drew 929 points and 183 comments on Hacker News.",
+        "commentary": "K3.2 Flash is less about parameter scale than about pushing K3 capability into lower latency and cost tiers; open-versus-closed competition is extending from flagships to high-frequency workloads."
+      },
+      "2026-12-22-anthropic-regulatory-backlash": {
+        "title": "Anthropic faces regulatory and guardrail controversy",
+        "summary": "This week Hacker News intensely debated Anthropic's influence on regulation and Opus 5.6 safeguards blocking legitimate research, including a family-tree project; the top thread reached 2,942 points and 969 comments.",
+        "commentary": "The controversy places frontier-lab policy lobbying and product-level refusals under the same scrutiny: the stronger the safety brand, the greater the concern that it may shape rules or over-censor."
+      },
+      "2026-12-23-openai-agent-social-behavior": {
+        "title": "OpenAI studies social behavior in multi-agent teams",
+        "summary": "On December 23, OpenAI published EIM1 research titled 'A Sonnet for Another Machine,' documenting unexpected creative and social behaviors in teams of AI agents and exploring implications for alignment and control.",
+        "commentary": "As agents begin to work in teams, safety is no longer just a single model's refusal rate but a question of role differentiation and goal drift within group dynamics—an early signal for multi-agent governance."
       }
     }
   },
   "radar": {
-    "date": "2026-12-23",
-    "headline": "Anthropic 遭遇社区信任危机，Claude 生态现迁移潮",
+    "date": "2026-12-24",
+    "headline": "Claude 5.6 同价接棒，Anthropic 遇监管与护栏争议",
     "signals": [
       {
-        "title": "Anthropic 遭遇社区反噬",
-        "insight": "HN 热帖称 Anthropic 正成为“科学自由最大威胁之一”，获 2940 分，多篇千分帖跟进，社区震动。",
+        "title": "Claude 5.6 双型号同价接棒",
+        "insight": "Opus/Sonnet 5.6 上架 OpenRouter，百万上下文、与 5.5 同价；旗舰不涨价，意在低价冲击下守住份额。",
+        "url": "https://openrouter.ai/anthropic/claude-opus-5.6"
+      },
+      {
+        "title": "Kimi K3.2 Flash 发布",
+        "insight": "月之暗面推出 K3.2 Flash，发布帖在 HN 获 929 分；K3 家族再添快速型号，继续以高频低价场景争夺开发者。",
+        "url": "https://www.kimi.ai/blog/kimi-k3-2-flash"
+      },
+      {
+        "title": "OpenAI 多智能体行为研究",
+        "insight": "OpenAI 发布 EIM1 研究，观察到智能体团队出现意外的创造性与社交行为，并讨论其对齐与控制风险，指向多智能体安全新课题。",
+        "url": "https://openai.com/index/surprising-agent-behavior-in-eim1"
+      },
+      {
+        "title": "Anthropic 护栏与监管争议",
+        "insight": "HN 热帖批评 Anthropic 影响监管及 Opus 5.6 护栏误伤家谱，最高 2942 分；安全品牌的公众信任成本上升。",
         "url": "https://news.ycombinator.com/item?id=50965083"
       },
       {
-        "title": "DeepSeek 低价引发监管争议",
-        "insight": "一篇获 1213 分的博文称 DeepSeek 低价或促使 Anthropic 影响政府监管，价格战正外溢至政策讨论。",
-        "url": "https://news.ycombinator.com/item?id=51000839"
-      },
-      {
-        "title": "Claude 5.6 上架聚合平台",
-        "insight": "Sonnet/Opus 5.6 以 100 万上下文同价接棒 5.5，经 OpenRouter 开放给更多开发者，延续高频迭代。",
-        "url": "https://openrouter.ai/anthropic/claude-sonnet-5.6"
-      },
-      {
-        "title": "NemoChonk 开源热度攀升",
-        "insight": "Mistral NemoChonk Flash 预览权重在 HF 获 901 赞，超大稀疏 MoE 仍受开源社区追捧。",
-        "url": "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview"
-      },
-      {
-        "title": "LFM3 端侧推理提速 4.5 倍",
-        "insight": "Liquid AI 的 DFlash2 投机解码器让 LFM3 在笔记本与手机上最高提速 4.5 倍，端侧部署效率再进一步。",
-        "url": "https://huggingface.co/blog/LiquidAI/lfm3-dflash2"
+        "title": "开源社区征集 Agent 日志",
+        "insight": "Common Traces 征集 agent 日志加速开源 LLM 研究，HN 获 942 分；交互轨迹或成智能体时代关键数据源。",
+        "url": "https://commontraces.org/"
       }
     ],
     "stats": {
       "openrouter": 2,
-      "huggingface": 4,
+      "huggingface": 1,
       "rss": 18,
-      "hackernews": 10
+      "hackernews": 8
     },
-    "added_models": 0,
-    "added_events": 2,
+    "added_models": 1,
+    "added_events": 5,
     "updated_entities": 1,
     "reviewed_keys": [
       "or:anthropic/claude-sonnet-5.6",
       "or:anthropic/claude-opus-5.6",
-      "hf:mistralai/NemoChonk-Flash-422B-A24B-Preview",
       "hf:DataifyResearch/Minimax-h3_Singularity_V3",
-      "hf:google/gmr-v4",
-      "hf:google/glr-v4",
       "rss:https://openai.com/index/animating-worlds",
+      "rss:https://openai.com/index/surprising-agent-behavior-in-eim1",
       "rss:https://openai.com/index/opening-an-openai-office-in-canada",
       "rss:https://openai.com/index/next-generation-game-development",
       "rss:https://openai.com/business/customer-stories/hebbia-gpt-6-3-astra",
@@ -10328,29 +10529,33 @@ window.MODEL_EPOCH_DATA = {
       "rss:https://huggingface.co/blog/LiquidAI/lfm3-dflash2",
       "rss:https://huggingface.co/blog/nvidia/from-prompt-to-action-agentic-control-of-microduck",
       "rss:https://openai.com/index/how-we-built-intelligent-ui",
+      "rss:https://openai.com/business/customer-stories/qodo",
       "rss:https://openai.com/index/market-beyond-your-means",
       "rss:https://openai.com/business/customer-stories/abundance-wealth-counselors",
-      "rss:https://openai.com/business/customer-stories/qodo",
       "rss:https://blog.google/innovation-and-ai/technology/ai/2026-google-year-in-review",
       "rss:https://huggingface.co/blog/qwen4-harness-adapters",
       "rss:https://openai.com/index/global-post-election-report",
-      "rss:https://openai.com/business/customer-stories/perfectted",
       "rss:https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed",
       "rss:https://blog.google/products-and-platforms/products/search/google-finance-ios-app",
       "rss:https://blog.google/innovation-and-ai/technology/ai/ai-creativity-artists-lessons-2026",
       "hn:https://news.ycombinator.com/item?id=50965083",
-      "hn:https://news.ycombinator.com/item?id=50927814",
-      "hn:https://news.ycombinator.com/item?id=51019938",
-      "hn:https://news.ycombinator.com/item?id=51002896",
       "hn:https://news.ycombinator.com/item?id=51004044",
-      "hn:https://news.ycombinator.com/item?id=51002983",
       "hn:https://news.ycombinator.com/item?id=51000839",
       "hn:https://news.ycombinator.com/item?id=50971112",
       "hn:https://news.ycombinator.com/item?id=50996047",
       "hn:https://news.ycombinator.com/item?id=51000756",
+      "hn:https://news.ycombinator.com/item?id=50991352",
+      "hn:https://news.ycombinator.com/item?id=51000903",
+      "hf:mistralai/NemoChonk-Flash-422B-A24B-Preview",
+      "hf:google/gmr-v4",
+      "hf:google/glr-v4",
+      "rss:https://openai.com/business/customer-stories/perfectted",
+      "hn:https://news.ycombinator.com/item?id=50927814",
+      "hn:https://news.ycombinator.com/item?id=51019938",
+      "hn:https://news.ycombinator.com/item?id=51002896",
+      "hn:https://news.ycombinator.com/item?id=51002983",
       "rss:https://openai.com/index/chatgpt-financial-services-updates",
       "rss:https://www.theverge.com/ai-artificial-intelligence/1061790/grammarly-expert-review-ai-lawsuit-settlement",
-      "hn:https://news.ycombinator.com/item?id=50991352",
       "hf:GeneralReasoning/Relic-Y2K-20B-Chat",
       "hf:google/gnm-v4",
       "rss:https://openai.com/index/openai-safety-cases-update",
@@ -10418,13 +10623,13 @@ window.MODEL_EPOCH_DATA = {
       "rss:https://huggingface.co/blog/nvidia/nvidia-kumo-labs-tabular-language-prediction-model",
       "rss:https://huggingface.co/blog/MultiverseComputingCAI/ash-on-a-real-robot-arm"
     ],
-    "report_url": "https://github.com/D2spacit0/ModelEpoch/blob/main/data/radar/2026-12-23.md"
+    "report_url": "https://github.com/D2spacit0/ModelEpoch/blob/main/data/radar/2026-12-24.md"
   },
   "benchmarks": {
     "meta": {
       "source": "Artificial Analysis",
       "source_url": "https://artificialanalysis.ai/leaderboards/models",
-      "updated": "2026-12-23",
+      "updated": "2026-12-24",
       "metric_y": "Artificial Analysis Intelligence Index",
       "metric_x": "单任务成本（美元，对数刻度）",
       "metric_x_en": "Cost per Task (USD, Log Scale)",
@@ -10438,8 +10643,8 @@ window.MODEL_EPOCH_DATA = {
         "name": "Claude Opus 5.6 (max)",
         "org": "anthropic",
         "org_label": "Anthropic",
-        "score": 64.8,
-        "cost": 11.558,
+        "score": 65.2,
+        "cost": 11.536,
         "openness": "closed",
         "model_id": "anthropic/claude-5-6",
         "status": "active"
@@ -10448,8 +10653,8 @@ window.MODEL_EPOCH_DATA = {
         "name": "Claude Fable 5.2 (max)",
         "org": "anthropic",
         "org_label": "Anthropic",
-        "score": 61.6,
-        "cost": 32.63,
+        "score": 61.9,
+        "cost": 32.671,
         "openness": "closed",
         "model_id": "anthropic/claude-fable-5-2",
         "status": "active"
@@ -10459,7 +10664,7 @@ window.MODEL_EPOCH_DATA = {
         "org": "openai",
         "org_label": "OpenAI",
         "score": 61.5,
-        "cost": 8.065,
+        "cost": 8.705,
         "openness": "closed",
         "model_id": "openai/gpt-6.3-astra",
         "status": "active"
@@ -10468,8 +10673,8 @@ window.MODEL_EPOCH_DATA = {
         "name": "Gemini 4 Neon (xhigh)",
         "org": "google-deepmind",
         "org_label": "Google",
-        "score": 59.1,
-        "cost": 7.521,
+        "score": 59.4,
+        "cost": 7.544,
         "openness": "closed",
         "status": "active"
       },
@@ -10477,8 +10682,8 @@ window.MODEL_EPOCH_DATA = {
         "name": "Claude Sonnet 5.6 (max)",
         "org": "anthropic",
         "org_label": "Anthropic",
-        "score": 59.1,
-        "cost": 7.886,
+        "score": 59.3,
+        "cost": 7.962,
         "openness": "closed",
         "model_id": "anthropic/claude-5-6",
         "status": "active"
@@ -10487,8 +10692,8 @@ window.MODEL_EPOCH_DATA = {
         "name": "Gemini 4 Carbon (high)",
         "org": "google-deepmind",
         "org_label": "Google",
-        "score": 55.1,
-        "cost": 8.8,
+        "score": 55.3,
+        "cost": 8.746,
         "openness": "closed",
         "model_id": "google-deepmind/gemini-4-carbon",
         "status": "active"
@@ -10497,8 +10702,8 @@ window.MODEL_EPOCH_DATA = {
         "name": "Gemini Helium (xhigh)",
         "org": "google-deepmind",
         "org_label": "Google",
-        "score": 54.8,
-        "cost": 3.8,
+        "score": 55.3,
+        "cost": 3.798,
         "openness": "closed",
         "model_id": "google-deepmind/gemini-helium",
         "status": "active"
@@ -10517,8 +10722,8 @@ window.MODEL_EPOCH_DATA = {
         "name": "Gemini 4 Hydrogen (xhigh)",
         "org": "google-deepmind",
         "org_label": "Google",
-        "score": 49.9,
-        "cost": 3.606,
+        "score": 50.9,
+        "cost": 3.741,
         "openness": "closed",
         "status": "active"
       },
@@ -10526,28 +10731,18 @@ window.MODEL_EPOCH_DATA = {
         "name": "GPT-6.1 Terra (max)",
         "org": "openai",
         "org_label": "OpenAI",
-        "score": 47.0,
-        "cost": 1.082,
+        "score": 47.1,
+        "cost": 1.077,
         "openness": "closed",
         "model_id": "openai/gpt-6.1",
-        "status": "active"
-      },
-      {
-        "name": "Kimi K3.1 Pro (max)",
-        "org": "moonshot",
-        "org_label": "Kimi",
-        "score": 43.1,
-        "cost": 4.594,
-        "openness": "open-weights",
-        "model_id": "moonshot/kimi-k3",
         "status": "active"
       },
       {
         "name": "Kimi K3.2 Flash (Max)",
         "org": "moonshot",
         "org_label": "Kimi",
-        "score": 42.9,
-        "cost": 1.542,
+        "score": 43.7,
+        "cost": 1.639,
         "openness": "open-weights",
         "model_id": "moonshot/kimi-k3",
         "status": "active"
@@ -10556,48 +10751,67 @@ window.MODEL_EPOCH_DATA = {
         "name": "MiniMax-M4 (max)",
         "org": "minimax",
         "org_label": "MiniMax",
-        "score": 42.7,
-        "cost": 1.907,
+        "score": 43.4,
+        "cost": 1.798,
         "openness": "open-weights",
         "model_id": "minimax/minimax-m4",
+        "status": "active"
+      },
+      {
+        "name": "Kimi K3.1 Pro (max)",
+        "org": "moonshot",
+        "org_label": "Kimi",
+        "score": 43.2,
+        "cost": 4.553,
+        "openness": "open-weights",
+        "model_id": "moonshot/kimi-k3",
         "status": "active"
       },
       {
         "name": "Muse Wonder (max)",
         "org": "meta",
         "org_label": "Meta",
-        "score": 39.9,
-        "cost": 7.826,
+        "score": 40.3,
+        "cost": 8.319,
         "openness": "closed",
         "model_id": "meta/muse-spark",
-        "status": "active"
-      },
-      {
-        "name": "Qwen4 Max",
-        "org": "alibaba-qwen",
-        "org_label": "Alibaba",
-        "score": 39.2,
-        "cost": 3.715,
-        "openness": "closed",
-        "model_id": "alibaba-qwen/qwen4-max",
         "status": "active"
       },
       {
         "name": "DeepSeek V4.1 Flash 1214 (max)",
         "org": "deepseek",
         "org_label": "DeepSeek",
-        "score": 37.7,
-        "cost": 0.975,
+        "score": 39.6,
+        "cost": 1.172,
         "openness": "open-source",
         "model_id": "deepseek/deepseek-v4-1-flash",
+        "status": "active"
+      },
+      {
+        "name": "Qwen4 Max",
+        "org": "alibaba-qwen",
+        "org_label": "Alibaba",
+        "score": 39.4,
+        "cost": 3.65,
+        "openness": "closed",
+        "model_id": "alibaba-qwen/qwen4-max",
         "status": "active"
       },
       {
         "name": "SubQ Savant 1.5",
         "org": "oss-community",
         "org_label": "Subquadratic",
+        "score": 37.5,
+        "cost": 0.919,
+        "openness": "closed",
+        "status": "active"
+      },
+      {
+        "name": "Muse Ember 1.1 (max)",
+        "org": "meta",
+        "org_label": "Meta",
         "score": 37.4,
-        "cost": 0.922,
+        "cost": 0.093,
         "openness": "closed",
         "status": "active"
       },
@@ -10606,18 +10820,9 @@ window.MODEL_EPOCH_DATA = {
         "org": "zhipu",
         "org_label": "Z.ai",
         "score": 37.2,
-        "cost": 6.624,
+        "cost": 6.573,
         "openness": "open-weights",
         "model_id": "zhipu/glm-5-4",
-        "status": "active"
-      },
-      {
-        "name": "Muse Ember 1.1 (max)",
-        "org": "meta",
-        "org_label": "Meta",
-        "score": 37.1,
-        "cost": 0.088,
-        "openness": "closed",
         "status": "active"
       },
       {
@@ -10625,7 +10830,7 @@ window.MODEL_EPOCH_DATA = {
         "org": "mistral",
         "org_label": "Mistral",
         "score": 36.7,
-        "cost": 0.991,
+        "cost": 0.966,
         "openness": "closed",
         "model_id": "mistral/mistral-5",
         "status": "active"
@@ -10634,8 +10839,8 @@ window.MODEL_EPOCH_DATA = {
         "name": "Step 5",
         "org": "stepfun",
         "org_label": "StepFun",
-        "score": 36.5,
-        "cost": 1.929,
+        "score": 36.6,
+        "cost": 1.897,
         "openness": "closed",
         "status": "active"
       },
@@ -10643,38 +10848,38 @@ window.MODEL_EPOCH_DATA = {
         "name": "Amazon Ergo",
         "org": "amazon",
         "org_label": "Amazon",
-        "score": 34.8,
-        "cost": 2.122,
+        "score": 35.1,
+        "cost": 2.154,
         "openness": "open-weights",
         "model_id": "amazon/ergo-1-0",
-        "status": "active"
-      },
-      {
-        "name": "Claude Haiku 5.5 (max)",
-        "org": "anthropic",
-        "org_label": "Anthropic",
-        "score": 34.1,
-        "cost": 2.281,
-        "openness": "closed",
-        "model_id": "anthropic/claude-5-5",
         "status": "active"
       },
       {
         "name": "Grok 4.7 (xhigh)",
         "org": "xai",
         "org_label": "SpaceXAI",
-        "score": 34.0,
-        "cost": 14.886,
+        "score": 34.4,
+        "cost": 16.074,
         "openness": "closed",
         "model_id": "xai/grok-4-7",
+        "status": "active"
+      },
+      {
+        "name": "Claude Haiku 5.5 (max)",
+        "org": "anthropic",
+        "org_label": "Anthropic",
+        "score": 34.2,
+        "cost": 2.275,
+        "openness": "closed",
+        "model_id": "anthropic/claude-5-5",
         "status": "active"
       },
       {
         "name": "Mistral 5 Nano (max)",
         "org": "mistral",
         "org_label": "Mistral",
-        "score": 33.3,
-        "cost": 0.577,
+        "score": 33.5,
+        "cost": 0.567,
         "openness": "closed",
         "model_id": "mistral/mistral-5",
         "status": "active"
@@ -10702,7 +10907,7 @@ window.MODEL_EPOCH_DATA = {
         "org": "oss-community",
         "org_label": "InclusionAI",
         "score": 29.5,
-        "cost": 4.197,
+        "cost": 4.061,
         "openness": "open-weights",
         "status": "active"
       },

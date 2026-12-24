@@ -3,7 +3,7 @@
 meta:
   source: Artificial Analysis
   source_url: https://artificialanalysis.ai/leaderboards/models
-  updated: '2026-12-23'
+  updated: '2026-12-24'
   metric_y: Artificial Analysis Intelligence Index
   metric_x: 单任务成本（美元，对数刻度）
   metric_x_en: Cost per Task (USD, Log Scale)
@@ -14,49 +14,49 @@ models:
 - name: Claude Opus 5.6 (max)
   org: anthropic
   org_label: Anthropic
-  score: 64.8
-  cost: 11.558
+  score: 65.2
+  cost: 11.536
   openness: closed
   model_id: anthropic/claude-5-6
 - name: Claude Fable 5.2 (max)
   org: anthropic
   org_label: Anthropic
-  score: 61.6
-  cost: 32.63
+  score: 61.9
+  cost: 32.671
   openness: closed
   model_id: anthropic/claude-fable-5-2
 - name: GPT-6.3 Astra (max)
   org: openai
   org_label: OpenAI
   score: 61.5
-  cost: 8.065
+  cost: 8.705
   openness: closed
   model_id: openai/gpt-6.3-astra
 - name: Gemini 4 Neon (xhigh)
   org: google-deepmind
   org_label: Google
-  score: 59.1
-  cost: 7.521
+  score: 59.4
+  cost: 7.544
   openness: closed
 - name: Claude Sonnet 5.6 (max)
   org: anthropic
   org_label: Anthropic
-  score: 59.1
-  cost: 7.886
+  score: 59.3
+  cost: 7.962
   openness: closed
   model_id: anthropic/claude-5-6
 - name: Gemini 4 Carbon (high)
   org: google-deepmind
   org_label: Google
-  score: 55.1
-  cost: 8.8
+  score: 55.3
+  cost: 8.746
   openness: closed
   model_id: google-deepmind/gemini-4-carbon
 - name: Gemini Helium (xhigh)
   org: google-deepmind
   org_label: Google
-  score: 54.8
-  cost: 3.8
+  score: 55.3
+  cost: 3.798
   openness: closed
   model_id: google-deepmind/gemini-helium
 - name: GPT-6.2 Sol (max)
@@ -69,116 +69,116 @@ models:
 - name: Gemini 4 Hydrogen (xhigh)
   org: google-deepmind
   org_label: Google
-  score: 49.9
-  cost: 3.606
+  score: 50.9
+  cost: 3.741
   openness: closed
 - name: GPT-6.1 Terra (max)
   org: openai
   org_label: OpenAI
-  score: 47.0
-  cost: 1.082
+  score: 47.1
+  cost: 1.077
   openness: closed
   model_id: openai/gpt-6.1
-- name: Kimi K3.1 Pro (max)
-  org: moonshot
-  org_label: Kimi
-  score: 43.1
-  cost: 4.594
-  openness: open-weights
-  model_id: moonshot/kimi-k3
 - name: Kimi K3.2 Flash (Max)
   org: moonshot
   org_label: Kimi
-  score: 42.9
-  cost: 1.542
+  score: 43.7
+  cost: 1.639
   openness: closed
   model_id: moonshot/kimi-k3
 - name: MiniMax-M4 (max)
   org: minimax
   org_label: MiniMax
-  score: 42.7
-  cost: 1.907
+  score: 43.4
+  cost: 1.798
   openness: closed
   model_id: minimax/minimax-m4
+- name: Kimi K3.1 Pro (max)
+  org: moonshot
+  org_label: Kimi
+  score: 43.2
+  cost: 4.553
+  openness: open-weights
+  model_id: moonshot/kimi-k3
 - name: Muse Wonder (max)
   org: meta
   org_label: Meta
-  score: 39.9
-  cost: 7.826
+  score: 40.3
+  cost: 8.319
   openness: closed
   model_id: meta/muse-spark
-- name: Qwen4 Max
-  org: alibaba-qwen
-  org_label: Alibaba
-  score: 39.2
-  cost: 3.715
-  openness: closed
-  model_id: alibaba-qwen/qwen4-max
 - name: DeepSeek V4.1 Flash 1214 (max)
   org: deepseek
   org_label: DeepSeek
-  score: 37.7
-  cost: 0.975
+  score: 39.6
+  cost: 1.172
   openness: open-weights
   model_id: deepseek/deepseek-v4-1-flash
+- name: Qwen4 Max
+  org: alibaba-qwen
+  org_label: Alibaba
+  score: 39.4
+  cost: 3.65
+  openness: closed
+  model_id: alibaba-qwen/qwen4-max
 - name: SubQ Savant 1.5
   org: oss-community
   org_label: Subquadratic
+  score: 37.5
+  cost: 0.919
+  openness: closed
+- name: Muse Ember 1.1 (max)
+  org: meta
+  org_label: Meta
   score: 37.4
-  cost: 0.922
+  cost: 0.093
   openness: closed
 - name: GLM-5.4 (max)
   org: zhipu
   org_label: Z.ai
   score: 37.2
-  cost: 6.624
+  cost: 6.573
   openness: open-weights
   model_id: zhipu/glm-5-4
-- name: Muse Ember 1.1 (max)
-  org: meta
-  org_label: Meta
-  score: 37.1
-  cost: 0.088
-  openness: closed
 - name: Mistral 5 Flash (max)
   org: mistral
   org_label: Mistral
   score: 36.7
-  cost: 0.991
+  cost: 0.966
   openness: open-weights
   model_id: mistral/mistral-5
 - name: Step 5
   org: stepfun
   org_label: StepFun
-  score: 36.5
-  cost: 1.929
+  score: 36.6
+  cost: 1.897
   openness: closed
 - name: Amazon Ergo
   org: amazon
   org_label: Amazon
-  score: 34.8
-  cost: 2.122
+  score: 35.1
+  cost: 2.154
   openness: open-weights
   model_id: amazon/ergo-1-0
-- name: Claude Haiku 5.5 (max)
-  org: anthropic
-  org_label: Anthropic
-  score: 34.1
-  cost: 2.281
-  openness: closed
-  model_id: anthropic/claude-5-5
 - name: Grok 4.7 (xhigh)
   org: xai
   org_label: SpaceXAI
-  score: 34.0
-  cost: 14.886
+  score: 34.4
+  cost: 16.074
   openness: closed
   model_id: xai/grok-4-7
+- name: Claude Haiku 5.5 (max)
+  org: anthropic
+  org_label: Anthropic
+  score: 34.2
+  cost: 2.275
+  openness: closed
+  model_id: anthropic/claude-5-5
 - name: Mistral 5 Nano (max)
   org: mistral
   org_label: Mistral
-  score: 33.3
-  cost: 0.577
+  score: 33.5
+  cost: 0.567
   openness: open-weights
   model_id: mistral/mistral-5
 - name: Tencent Hy4
@@ -197,7 +197,7 @@ models:
   org: oss-community
   org_label: InclusionAI
   score: 29.5
-  cost: 4.197
+  cost: 4.061
   openness: open-weights
 - name: Tencent Hy4 Flash
   org: tencent

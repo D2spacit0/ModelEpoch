@@ -3,7 +3,7 @@
 > 收录通用大语言模型、原生多模态、深度推理模型、底层范式论文、算力基建、开源运动与全球行业博弈的核心历史节点。
 > 返回导航：[README 总序](../README.md) ｜ [外篇 · 跨模态与科学编年](./BEYOND_LLM.md) ｜ [生死簿 · 模型生命周期](./MODEL_LIFECYCLE.md) ｜ [世家 · 全球厂商志](./ORGS_CHRONICLE.md)
 
-**当前收录**：共 **149** 条主线节点（其中纪元拐点 S 级 **49** 条），横跨 **6** 大纪元。
+**当前收录**：共 **154** 条主线节点（其中纪元拐点 S 级 **49** 条），横跨 **6** 大纪元。
 
 ## 纪元断代总脉络
 
@@ -14,7 +14,7 @@ flowchart LR
     E2["第二纪·对话破圈与百模大战纪\n(2022-11 ~ 2024-04 · 24节点)"]
     E3["第三纪·多模态、价格战与慢思考纪\n(2024-05 ~ 2024-12 · 12节点)"]
     E4["第四纪·开源平权与智能体纪\n(2025-01 ~ 2025-12 · 25节点)"]
-    E5["第五纪·超级智能体与万亿资本纪\n(2026-01 ~ 2026-12 · 73节点)"]
+    E5["第五纪·超级智能体与万亿资本纪\n(2026-01 ~ 2026-12 · 78节点)"]
     E0 --> E1 --> E2 --> E3 --> E4 --> E5
 ```
 
@@ -1338,6 +1338,15 @@ DeepSeek-R1 以 MIT 开源引爆全球震动，Qwen3、Kimi K2、DeepSeek-V3.2 �
 
 - **信源**：[The Verge: Anthropic debuts new models with controversial restrictions on AI research](https://www.theverge.com/ai-artificial-intelligence/1060317/claude-opus-sonnet-5-6-ai-restrictions) · [Hacker News: Anthropic is becoming one of the greatest threats to scientific freedom](https://news.ycombinator.com/item?id=50965083) · [Goodbye, Anthropic](https://verne.sh/goodbye-anthropic/)
 
+#### `2026-12-21` ｜ Claude 5.6 双型号同价上架
+- **定位**：⭐ **A级 · 重要里程碑** · `模型发布`
+- **相关主体**：Anthropic ｜ **关联模型**：`Claude 5.6 (Opus 5.6 / Sonnet 5.6)`
+- **史实**：12 月 21 日，Anthropic 的 Claude Opus 5.6 与 Sonnet 5.6 上架 OpenRouter，均支持 100 万 token 上下文，定价与 5.5 持平；定位为高负载编码与 agent 任务的接棒型号。
+
+> **史评**：在 DeepSeek 等低价模型挤压下，Anthropic 选择加能力不加价；旗舰竞争正从单纯性能转向性价比与分发渠道。
+
+- **信源**：[Anthropic: Claude Opus 5.6](https://openrouter.ai/anthropic/claude-opus-5.6) · [Anthropic: Claude Sonnet 5.6](https://openrouter.ai/anthropic/claude-sonnet-5.6)
+
 #### `2026-12-21` ｜ Anthropic 发布 Claude Opus 5.6 / Sonnet 5.6
 - **定位**：⭐ **A级 · 重要里程碑** · `模型发布`
 - **相关主体**：Anthropic ｜ **关联模型**：`Claude 5.6 (Opus 5.6 / Sonnet 5.6)`
@@ -1374,6 +1383,15 @@ DeepSeek-R1 以 MIT 开源引爆全球震动，Qwen3、Kimi K2、DeepSeek-V3.2 �
 
 - **信源**：[Anthropic: Claude Sonnet 5.6](https://openrouter.ai/anthropic/claude-sonnet-5.6) · [Anthropic: Claude Opus 5.6](https://openrouter.ai/anthropic/claude-opus-5.6)
 
+#### `2026-12-21` ｜ 开源社区发起 Agent 日志共享计划
+- **定位**：📌 **B级 · 常规记录** · `算力与基建`
+- **相关主体**：全球开源社区（llama.cpp / vLLM 等）
+- **史实**：Common Traces 上线，呼吁开发者上传真实 agent 日志，以加速开源 LLM 与智能体研究；Hacker News 帖获 942 分、267 条评论。
+
+> **史评**：交互轨迹是闭源实验室的迭代壁垒，自愿共享若成规模，可能成为 agent 时代重要的公共数据基础设施。
+
+- **信源**：[Upload your agent logs to accelerate open-source LLM research](https://commontraces.org/) · [Upload your agent logs to accelerate open-source LLM research — Hacker News](https://news.ycombinator.com/item?id=50996047)
+
 #### `2026-12-21` ｜ Earendil 开源智能体操作系统
 - **定位**：📌 **B级 · 常规记录** · `算力与基建`
 - **史实**：编码工具 Pi 的开发者 Earendil 宣布完成 2500 万美元种子轮融资，并发布开源智能体操作系统 Pi Roam。
@@ -1381,6 +1399,24 @@ DeepSeek-R1 以 MIT 开源引爆全球震动，Qwen3、Kimi K2、DeepSeek-V3.2 �
 > **史评**：智能体运行时正被当作操作系统层来争夺；开源加早期资本的双押，可能改写代理生态的分发入口与互操作标准。
 
 - **信源**：[Earendil releases Pi Roam, an open source agentic operating system](https://techcrunch.com/2026/12/21/earendil-releases-pi-roam-an-open-source-agentic-operating-system/)
+
+#### `2026-12-22` ｜ Anthropic 监管与护栏争议
+- **定位**：⭐ **A级 · 重要里程碑** · `破圈与法规`
+- **相关主体**：Anthropic ｜ **关联模型**：`Claude 5.6 (Opus 5.6 / Sonnet 5.6)`
+- **史实**：本周 Hacker News 集中讨论 Anthropic 对监管的影响及 Opus 5.6 安全护栏误伤家谱研究等问题，相关帖最高 2942 分、969 条评论。
+
+> **史评**：争议把前沿实验室的政策游说与产品级拒答放在同一审视框架：安全品牌越强，公众越担心其被用于设定规则或过度审查。
+
+- **信源**：[Anthropic is becoming one of the greatest threats to scientific freedom — Hacker News](https://news.ycombinator.com/item?id=50965083) · [DeepSeek prices may be causing Anthropic to influence government regulations](https://mutable.cc/blog/deepseek-is-crushing-anthropic/) · [Anthropic and Opus 5.6 safeguards block researching your own family tree — Hacker News](https://news.ycombinator.com/item?id=51000903)
+
+#### `2026-12-22` ｜ Kimi K3.2 Flash 发布
+- **定位**：⭐ **A级 · 重要里程碑** · `模型发布`
+- **相关主体**：月之暗面（Moonshot AI） ｜ **关联模型**：`Kimi K3.2 Flash`
+- **史实**：12 月 22 日，月之暗面发布 Kimi K3.2 Flash，K3 系列新增快速型号；发布帖在 Hacker News 获得 929 分、183 条评论。
+
+> **史评**：K3.2 Flash 的看点不在参数规模，而在把 K3 能力压进更低延迟与成本区间；开源与闭源的竞争正从旗舰延伸到高频调用层。
+
+- **信源**：[Kimi K3.2 Flash](https://www.kimi.ai/blog/kimi-k3-2-flash) · [Kimi K3.2 Flash — Hacker News](https://news.ycombinator.com/item?id=51000756)
 
 #### `2026-12-22` ｜ Mistral 推出 Discovery 面向科学家
 - **定位**：⭐ **A级 · 重要里程碑** · `科学智能`
@@ -1407,5 +1443,14 @@ DeepSeek-R1 以 MIT 开源引爆全球震动，Qwen3、Kimi K2、DeepSeek-V3.2 �
 > **史评**：安全案例从论文概念走向工程流程公开，标志前沿实验室开始把『可论证的安全』制度化，而非仅靠事后评测。
 
 - **信源**：[An update on OpenAI's approach to safety cases](https://openai.com/index/openai-safety-cases-update)
+
+#### `2026-12-23` ｜ OpenAI 研究多智能体社交行为
+- **定位**：📌 **B级 · 常规记录** · `范式论文`
+- **相关主体**：OpenAI
+- **史实**：12 月 23 日，OpenAI 发布 EIM1 研究《A Sonnet for Another Machine》，记录智能体团队中的意外创造性与社交行为，并探讨其对对齐与控制的影响。
+
+> **史评**：当智能体开始组队，安全边界不再只由单个模型的拒答率决定，而取决于群体互动中的角色分化与目标漂移；这是多智能体治理的早期信号。
+
+- **信源**：[A Sonnet for Another Machine](https://openai.com/index/surprising-agent-behavior-in-eim1)
 
 ---
