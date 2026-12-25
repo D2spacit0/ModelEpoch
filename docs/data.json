@@ -8,7 +8,7 @@
     ],
     "latest_date": "2026-12-23",
     "latest_ym": "2026-12",
-    "build_date": "2026-12-24",
+    "build_date": "2026-12-25",
     "min_year": 2017,
     "max_year": 2026,
     "counts": {
@@ -10477,14 +10477,14 @@
     }
   },
   "radar": {
-    "date": "2026-12-24",
+    "date": "2026-12-25",
     "headline": "",
     "signals": [],
     "stats": {
       "openrouter": 3,
-      "huggingface": 2,
-      "rss": 15,
-      "hackernews": 5
+      "huggingface": 4,
+      "rss": 10,
+      "hackernews": 7
     },
     "added_models": 0,
     "added_events": 0,
@@ -10494,7 +10494,9 @@
       "or:anthropic/claude-sonnet-5.6",
       "or:anthropic/claude-opus-5.6",
       "hf:DataifyResearch/Minimax-h3_Singularity_V3",
+      "hf:FermionResearch/Neutrino-2",
       "hf:tencent/Hy4.1-flash",
+      "hf:tencent/Hy4.1-flash-INT4",
       "rss:https://openai.com/index/animating-worlds",
       "rss:https://techcrunch.com/2026/12/23/palo-alto-networks-to-acquire-terra-security-to-tackle-ai-security-threats",
       "rss:https://openai.com/index/opening-an-openai-office-in-canada",
@@ -10504,17 +10506,19 @@
       "rss:https://huggingface.co/blog/LiquidAI/lfm3-dflash2",
       "rss:https://huggingface.co/blog/nvidia/from-prompt-to-action-agentic-control-of-microduck",
       "rss:https://openai.com/index/how-we-built-intelligent-ui",
-      "rss:https://openai.com/business/customer-stories/qodo",
-      "rss:https://openai.com/index/market-beyond-your-means",
-      "rss:https://openai.com/business/customer-stories/abundance-wealth-counselors",
       "rss:https://blog.google/innovation-and-ai/technology/ai/2026-google-year-in-review",
-      "rss:https://huggingface.co/blog/qwen4-harness-adapters",
-      "rss:https://huggingface.co/blog/allenai/molmo3-vllm",
       "hn:https://news.ycombinator.com/item?id=50965083",
       "hn:https://news.ycombinator.com/item?id=51004044",
+      "hn:https://news.ycombinator.com/item?id=51027595",
+      "hn:https://news.ycombinator.com/item?id=51036170",
       "hn:https://news.ycombinator.com/item?id=50971112",
       "hn:https://news.ycombinator.com/item?id=50991352",
       "hn:https://news.ycombinator.com/item?id=51016411",
+      "rss:https://openai.com/business/customer-stories/qodo",
+      "rss:https://openai.com/index/market-beyond-your-means",
+      "rss:https://openai.com/business/customer-stories/abundance-wealth-counselors",
+      "rss:https://huggingface.co/blog/qwen4-harness-adapters",
+      "rss:https://huggingface.co/blog/allenai/molmo3-vllm",
       "rss:https://openai.com/index/global-post-election-report",
       "rss:https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed",
       "rss:https://blog.google/products-and-platforms/products/search/google-finance-ios-app",
@@ -10600,7 +10604,7 @@
       "rss:https://huggingface.co/blog/nvidia/nvidia-kumo-labs-tabular-language-prediction-model",
       "rss:https://huggingface.co/blog/MultiverseComputingCAI/ash-on-a-real-robot-arm"
     ],
-    "report_url": "https://github.com/D2spacit0/ModelEpoch/blob/main/data/radar/2026-12-24.md"
+    "report_url": "https://github.com/D2spacit0/ModelEpoch/blob/main/data/radar/2026-12-25.md"
   },
   "benchmarks": {
     "meta": {
