@@ -7,7 +7,7 @@ window.MODEL_EPOCH_DATA = {
       "zh-CN",
       "en"
     ],
-    "latest_date": "2026-12-23",
+    "latest_date": "2026-12-24",
     "latest_ym": "2026-12",
     "build_date": "2026-12-25",
     "min_year": 2017,
@@ -15,9 +15,9 @@ window.MODEL_EPOCH_DATA = {
     "counts": {
       "epochs": 6,
       "orgs": 31,
-      "models": 126,
-      "events": 185,
-      "llm_events": 154,
+      "models": 127,
+      "events": 188,
+      "llm_events": 157,
       "beyond_events": 43,
       "sunset_models": 16
     }
@@ -2804,7 +2804,7 @@ window.MODEL_EPOCH_DATA = {
         "released": "2026-09-22"
       },
       "highlights": "Claude 5.5 已被 Claude Sonnet 5.6 / Opus 5.6 接棒；官方口径为同价位升级，100 万 token 上下文，面向高并发编码与长程智能体。",
-      "commentary": "Claude Opus 5.6 与 Sonnet 5.6 以同价接棒 5.5，5.5 家族进入交棒期；Haiku 是否跟进尚无公开信息。",
+      "commentary": "Claude 5.6 的 Opus / Sonnet 以同价接棒 5.5，Anthropic 完成 5.5 到 5.6 的代际过渡；新一代以 1M 上下文与 Agent 能力承接主线。",
       "sources": [
         {
           "title": "Claude (AI) - Claude 5.5",
@@ -3641,6 +3641,33 @@ window.MODEL_EPOCH_DATA = {
         {
           "title": "Kimi K3.2 Flash — Hacker News",
           "url": "https://news.ycombinator.com/item?id=51000756"
+        }
+      ],
+      "lifespan_days": null,
+      "sort_date": "2026-12-22"
+    },
+    {
+      "id": "tencent/hy4-1-flash",
+      "name": "腾讯混元 Hy4.1 Flash",
+      "org": "tencent",
+      "family": "Hy4",
+      "track": "llm",
+      "modality": "multimodal",
+      "openness": "open-weights",
+      "status": "active",
+      "lifecycle": {
+        "released": "2026-12-22"
+      },
+      "highlights": "12B 激活参数、1M 上下文的多模态推理模型，约为旗舰 Hy4 四分之一规模，以开放权重发布。",
+      "commentary": "腾讯延续「闭源旗舰 + 开放轻量」双轨策略：用 Hy4.1 Flash 承接开发者生态，同时以 Hy4 守住旗舰 API；12B 激活与百万上下文抬高了开放多模态推理的门槛。",
+      "sources": [
+        {
+          "title": "Tencent: Hy4.1 flash",
+          "url": "https://openrouter.ai/tencent/hy4.1-flash"
+        },
+        {
+          "title": "tencent/Hy4.1-flash",
+          "url": "https://huggingface.co/tencent/Hy4.1-flash"
         }
       ],
       "lifespan_days": null,
@@ -8563,6 +8590,36 @@ window.MODEL_EPOCH_DATA = {
       "sort_date": "2026-12-22"
     },
     {
+      "id": "2026-12-22-tencent-hy4-1-flash",
+      "date": "2026-12-22",
+      "tracks": [
+        "llm"
+      ],
+      "category": "model",
+      "tier": "A",
+      "title": "腾讯开放 Hy4.1 Flash 权重",
+      "orgs": [
+        "tencent"
+      ],
+      "models": [
+        "tencent/hy4-1-flash"
+      ],
+      "summary": "腾讯发布开放权重多模态推理模型 Hy4.1 Flash，12B 激活参数、1M 上下文，约为旗舰 Hy4 四分之一规模；先上线 Hugging Face，随后登陆 OpenRouter。",
+      "commentary": "在 Qwen、DeepSeek 的开源压力下，腾讯以轻量版开放权重扩大开发者生态；百万上下文与多模态推理下放到 12B 激活，意味着开放与闭源旗舰的能力差继续收窄。",
+      "sources": [
+        {
+          "title": "Tencent: Hy4.1 flash",
+          "url": "https://openrouter.ai/tencent/hy4.1-flash"
+        },
+        {
+          "title": "tencent/Hy4.1-flash",
+          "url": "https://huggingface.co/tencent/Hy4.1-flash"
+        }
+      ],
+      "epoch_id": "epoch-5",
+      "sort_date": "2026-12-22"
+    },
+    {
       "id": "2026-12-22-grammarly-ai-settlement",
       "date": "2026-12-22",
       "tracks": [
@@ -8609,6 +8666,30 @@ window.MODEL_EPOCH_DATA = {
       "sort_date": "2026-12-22"
     },
     {
+      "id": "2026-12-23-open-source-ai-washington",
+      "date": "2026-12-23",
+      "tracks": [
+        "llm"
+      ],
+      "category": "society",
+      "tier": "B",
+      "title": "开源 AI 阵营筹备华盛顿游说",
+      "orgs": [
+        "oss-community"
+      ],
+      "models": [],
+      "summary": "据 Semafor 报道，开源 AI 支持者正组织起来，准备在华盛顿就 AI 监管展开游说与政策博弈，以应对可能收紧的立法环境。",
+      "commentary": "开源与闭源的路线之争正上升为产业政策之争；一旦监管准入向头部闭源厂商倾斜，开源模型的训练、分发与合规空间都将被重塑。",
+      "sources": [
+        {
+          "title": "Open-source AI backers are organizing for a Washington fight",
+          "url": "https://www.semafor.com/article/12/23/2026/open-source-ai-backers-are-organizing-for-a-washington-fight"
+        }
+      ],
+      "epoch_id": "epoch-5",
+      "sort_date": "2026-12-23"
+    },
+    {
       "id": "2026-12-23-openai-agent-social-behavior",
       "date": "2026-12-23",
       "tracks": [
@@ -8631,6 +8712,30 @@ window.MODEL_EPOCH_DATA = {
       ],
       "epoch_id": "epoch-5",
       "sort_date": "2026-12-23"
+    },
+    {
+      "id": "2026-12-24-nvidia-frontier-model-company",
+      "date": "2026-12-24",
+      "tracks": [
+        "llm"
+      ],
+      "category": "org",
+      "tier": "B",
+      "title": "英伟达宣示转型前沿模型公司",
+      "orgs": [
+        "nvidia"
+      ],
+      "models": [],
+      "summary": "黄仁勋公开表示英伟达将成为前沿 AI 模型公司，在 GPU 与算力基础设施之外直接参与前沿模型竞争；公司此前已通过 Nemotron 系列发布开源模型。",
+      "commentary": "从「卖铲人」到「挖矿者」，英伟达与模型客户的关系将从供应转向竞合；若前沿模型与自家算力深度绑定，模型层竞争可能进一步向基础设施巨头集中。",
+      "sources": [
+        {
+          "title": "Jensen Huang says Nvidia will now be a frontier AI model company",
+          "url": "https://vectorwire.ai/article/jensen-huang-says-nvidia-will-now-be-a-frontier-ai-model-company-9abdda"
+        }
+      ],
+      "epoch_id": "epoch-5",
+      "sort_date": "2026-12-24"
     }
   ],
   "locales": {
@@ -9609,7 +9714,7 @@ window.MODEL_EPOCH_DATA = {
       "anthropic/claude-5-5": {
         "name": "Claude 5.5 (Opus / Sonnet / Haiku)",
         "highlights": "Claude 5.5 has been succeeded by Claude Sonnet 5.6 / Opus 5.6, positioned by Anthropic as a same-price upgrade with a 1M-token context window for high-volume coding and long-horizon agentic work.",
-        "commentary": "Claude Opus 5.6 and Sonnet 5.6 succeed Opus/Sonnet 5.5 at the same price, marking the 5.5 generation's handoff; no 5.6 counterpart to Haiku has been announced."
+        "commentary": "Claude 5.6 Opus/Sonnet succeeds 5.5 at the same per-token price, completing Anthropic's 5.5-to-5.6 generational transition; the new generation takes over the mainline with 1M context and agentic capabilities."
       },
       "anthropic/claude-fable-5-2": {
         "name": "Claude Fable 5.2",
@@ -10474,22 +10579,68 @@ window.MODEL_EPOCH_DATA = {
         "title": "OpenAI studies social behavior in multi-agent teams",
         "summary": "On December 23, OpenAI published EIM1 research titled 'A Sonnet for Another Machine,' documenting unexpected creative and social behaviors in teams of AI agents and exploring implications for alignment and control.",
         "commentary": "As agents begin to work in teams, safety is no longer just a single model's refusal rate but a question of role differentiation and goal drift within group dynamics—an early signal for multi-agent governance."
+      },
+      "tencent/hy4-1-flash": {
+        "name": "Tencent Hunyuan Hy4.1 Flash",
+        "highlights": "A multimodal reasoning model with 12B active parameters and 1M context, about one quarter the size of flagship Hy4, released with open weights.",
+        "commentary": "Tencent is keeping its dual-track playbook: closed flagship Hy4 plus an open lightweight model. Hy4.1 Flash expands the developer ecosystem while Hy4 anchors the flagship API; putting million-token context and multimodal reasoning into 12B active parameters raises the bar for open multimodal reasoning."
+      },
+      "2026-12-22-tencent-hy4-1-flash": {
+        "title": "Tencent Releases Hy4.1 Flash with Open Weights",
+        "summary": "Tencent released Hy4.1 Flash, an open-weight multimodal reasoning model with 12B active parameters and 1M context, about one quarter the size of flagship Hy4. It launched first on Hugging Face and later on OpenRouter.",
+        "commentary": "Facing open-source pressure from Qwen and DeepSeek, Tencent is using a lightweight open-weight release to grow its developer ecosystem. Bringing million-token context and multimodal reasoning down to 12B active parameters narrows the gap between open models and closed flagships."
+      },
+      "2026-12-23-open-source-ai-washington": {
+        "title": "Open-Source AI Backers Organize for Washington Fight",
+        "summary": "Semafor reported that open-source AI supporters are organizing to lobby Washington over AI regulation and policy, preparing for a possible tightening of legislation.",
+        "commentary": "The open-versus-closed model debate is becoming industrial policy. If regulatory access tilts toward leading closed labs, the training, distribution, and compliance space for open models could be reshaped."
+      },
+      "2026-12-24-nvidia-frontier-model-company": {
+        "title": "Nvidia Says It Will Become a Frontier AI Model Company",
+        "summary": "Jensen Huang said Nvidia will become a frontier AI model company, competing directly in frontier models beyond GPUs and compute infrastructure. Nvidia has already released open models through its Nemotron line.",
+        "commentary": "From shovel seller to miner, Nvidia's relationship with model customers shifts from supply toward coopetition. If frontier models are tightly coupled to its own compute, model-layer competition could concentrate further among infrastructure giants."
       }
     }
   },
   "radar": {
     "date": "2026-12-25",
-    "headline": "",
-    "signals": [],
+    "headline": "腾讯开放 Hy4.1 Flash 权重，英伟达宣示转型为前沿模型公司",
+    "signals": [
+      {
+        "title": "腾讯开放Hy4.1 Flash权重",
+        "insight": "腾讯开放权重12B激活、1M上下文多模态模型Hy4.1 Flash，约为旗舰Hy4四分之一；轻量开放再进一程，多模态推理竞争升温。",
+        "url": "https://openrouter.ai/tencent/hy4.1-flash"
+      },
+      {
+        "title": "英伟达宣示前沿模型野心",
+        "insight": "黄仁勋称英伟达将转型前沿AI模型公司，在GPU外直接参与模型竞争；算力霸主下场，将重塑与模型厂商的竞合关系。",
+        "url": "https://vectorwire.ai/article/jensen-huang-says-nvidia-will-now-be-a-frontier-ai-model-company-9abdda"
+      },
+      {
+        "title": "Claude 5.6 同价上线",
+        "insight": "Claude 5.6同价接棒5.5，提供1M上下文并上线OpenRouter；旗舰迭代不涨价，长上下文Agent市场竞争加剧。",
+        "url": "https://openrouter.ai/anthropic/claude-sonnet-5.6"
+      },
+      {
+        "title": "开源 AI 阵营筹备华盛顿游说",
+        "insight": "Semafor报道开源AI支持者正组织力量，准备在华盛顿就监管展开政策博弈；开源与闭源之争正从技术路线升级为产业政策与立法之争。",
+        "url": "https://www.semafor.com/article/12/23/2026/open-source-ai-backers-are-organizing-for-a-washington-fight"
+      },
+      {
+        "title": "Anthropic 科研自由风波",
+        "insight": "批评Anthropic威胁科学自由的推文在HN获近3000点、近千条评论；前沿实验室的访问限制与安全审查正激起科研界反弹。",
+        "url": "https://news.ycombinator.com/item?id=50965083"
+      }
+    ],
     "stats": {
       "openrouter": 3,
       "huggingface": 4,
-      "rss": 10,
-      "hackernews": 7
+      "rss": 9,
+      "hackernews": 6
     },
-    "added_models": 0,
-    "added_events": 0,
-    "updated_entities": 0,
+    "added_models": 1,
+    "added_events": 3,
+    "updated_entities": 1,
     "reviewed_keys": [
       "or:tencent/hy4.1-flash",
       "or:anthropic/claude-sonnet-5.6",
@@ -10506,14 +10657,14 @@ window.MODEL_EPOCH_DATA = {
       "rss:https://blog.google/innovation-and-ai/technology/ai/google-ai-tips-2026",
       "rss:https://huggingface.co/blog/LiquidAI/lfm3-dflash2",
       "rss:https://huggingface.co/blog/nvidia/from-prompt-to-action-agentic-control-of-microduck",
-      "rss:https://openai.com/index/how-we-built-intelligent-ui",
       "rss:https://blog.google/innovation-and-ai/technology/ai/2026-google-year-in-review",
       "hn:https://news.ycombinator.com/item?id=50965083",
-      "hn:https://news.ycombinator.com/item?id=51004044",
       "hn:https://news.ycombinator.com/item?id=51027595",
+      "hn:https://news.ycombinator.com/item?id=51004044",
       "hn:https://news.ycombinator.com/item?id=51036170",
       "hn:https://news.ycombinator.com/item?id=50971112",
       "hn:https://news.ycombinator.com/item?id=50991352",
+      "rss:https://openai.com/index/how-we-built-intelligent-ui",
       "hn:https://news.ycombinator.com/item?id=51016411",
       "rss:https://openai.com/business/customer-stories/qodo",
       "rss:https://openai.com/index/market-beyond-your-means",

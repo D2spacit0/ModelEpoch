@@ -231,7 +231,7 @@ flowchart TD
 
 **旗下收录模型（2）**：`NVIDIA Nemotron 3 Ultra & 3.5 Super VL` (🟢) · `Nemotron-Labs-Cascade-3-30B-A3B` (🟢)
 
-**关联历史节点（8）**：
+**关联历史节点（9）**：
 - `2020-05-14` [A级] **NVIDIA 发布 Ampere 架构 A100 GPU，奠定万卡大模型算力基石** — 黄仁勋在 GTC 2020 推出 7nm 制程的 A100 Tensor Core GPU，引入 TF32 与稀疏加速特性，成为早期 GPT-3/ChatGPT 训练与全球 AI 集群的核心算力卡。
 - `2022-03-22` [A级] **NVIDIA 发布 Hopper 架构 H100 GPU，引入 FP8 Transformer 引擎** — 专为 Transformer 大模型定制的 H100 正式亮相，原生引入 FP8 精度与 Transformer Engine，在此后两年成为全球科技巨头疯狂囤积的战略硬通货。
 - `2022-10-07` [A级] **美国商务部出台重磅半导体出口管制新规，高端 AI 芯片对华受限** — 美国工业与安全局（BIS）限制 A100/H100 等高性能计算芯片及先进制造设备对华出口，并在 2023 年 10 月进一步收紧至特供版芯片，深刻改写全球 AI 算力供应链格局。
@@ -240,6 +240,7 @@ flowchart TD
 - `2025-01-21` [A级] **OpenAI、软银与甲骨文在白宫宣布 5000 亿美元『星际之门（Stargate）』计划** — 多方宣布成立 Stargate 合资企业，计划未来四年在美国投资最高 5000 亿美元建设超大规模 AI 算力数据中心，将基础模型竞争彻底推向国家级能源与基建维度。
 - `2026-05-18` [A级] **NVIDIA Vera Rubin 芯片 5 月全面量产；同日『马斯克诉奥特曼』世纪庭审 OpenAI 胜诉** — 2026 年 5 月，采用台积电 3nm 与 HBM4 显存、FP4 算力飙升至 50 PFLOPS（较 Blackwell 翻倍以上）的 NVIDIA Vera Rubin 架构全面量产并交付 CoreWeave；5 月 18 日，联邦陪审团在『Musk v. Altman』世纪庭审中裁定 OpenAI 与微软胜诉。
 - `2026-10-15` [B级] **NVIDIA 开源百万上下文多模态 Nemotron 3.5 Super VL，月之暗面升级 Kimi K3.1 Pro** — 10 月 15 日 NVIDIA 开源 120B-A12B 视觉多模态模型 Nemotron 3.5 Super VL（支持文档、GUI 截屏与视频）；10 月 23 日月之暗面发布 Kimi K3.1 Pro，强化金融研究、3D 建模与高阶编码。
+- `2026-12-24` [B级] **英伟达宣示转型前沿模型公司** — 黄仁勋公开表示英伟达将成为前沿 AI 模型公司，在 GPU 与算力基础设施之外直接参与前沿模型竞争；公司此前已通过 Nemotron 系列发布开源模型。
 
 ---
 
@@ -572,11 +573,12 @@ flowchart TD
 
 > **史评**：典型『后发稳进』的腾讯打法：不抢早期口水战，先把 HY 3D 做成全球创作者常用工具，2026 年底再稳稳端出百万上下文 Hy4。
 
-**旗下收录模型（1）**：`腾讯混元 Hy4 & Hy4 Flash` (🟢)
+**旗下收录模型（2）**：`腾讯混元 Hy4 & Hy4 Flash` (🟢) · `腾讯混元 Hy4.1 Flash` (🟢)
 
-**关联历史节点（2）**：
+**关联历史节点（3）**：
 - `2026-06-30` [A级] **盛夏主力迭代：Anthropic 发布 Claude Sonnet 5 / Opus 5，OpenAI 推 GPT-5.6 与 SpaceXSI 发 Grok 4.5** — 继 5 月 27 日 Opus 4.8 上线后，Anthropic 于 6 月 30 日推出自适应思考的 Claude Sonnet 5、7 月 24 日发布旗舰 Opus 5；7 月 6 日腾讯发布混元 Hy3；7 月 8 日 SpaceXAI 推出 Grok 4.5；7 月 9 日 OpenAI 正式公开发布 1.05M 上下文的 GPT-5.6（Terra / Sol / Luna 三档家族）。
 - `2026-11-04` [A级] **中国大厂全线亮剑：腾讯正式发布混元 Hy4，百度开源 280B 百万上下文 ERNIE-5.5** — 11 月 4 日腾讯正式推出百万上下文旗舰混元 Hy4（11 月 16 日续推高速版 Hy4 Flash），大幅强化长程办公智能体；11 月 10 日百度发布并开源 280B 参数、百万上下文的 ERNIE-5.5-Flash-Preview。
+- `2026-12-22` [A级] **腾讯开放 Hy4.1 Flash 权重** — 腾讯发布开放权重多模态推理模型 Hy4.1 Flash，12B 激活参数、1M 上下文，约为旗舰 Hy4 四分之一规模；先上线 Hugging Face，随后登陆 OpenRouter。
 
 ---
 
@@ -702,7 +704,7 @@ flowchart TD
 
 **旗下收录模型（8）**：`Kokoro-82M (开源轻量语音)` (🟢) · `Lightricks LTX-2.5 (开源视频爆款)` (🟢) · `Dexter-1 0.8B` (🟢) · `ACE-Music V1 Flash` (🟢) · `FLiTo` (🟢) · `Caramel 2` (🟢) · `Loyal-6GB` (🟢) · `Relic-Y2K-20B-Chat` (🟢)
 
-**关联历史节点（17）**：
+**关联历史节点（18）**：
 - `2022-05-27` [A级] **Tri Dao 等发表 FlashAttention，通过 IO 感知算法突破 Transformer 长上下文显存墙** — 斯坦福大学 Tri Dao 等人提出面向 GPU 显存层级优化的精确注意力算法 FlashAttention，将显存复杂度由平方级降至线性级并大幅提速训练与推理，为后来 128K 直至 1M 超长上下文模型扫清硬件瓶颈。
 - `2022-08-22` [S级] **Stability AI 公开释放 Stable Diffusion 权重，点燃全球开源视觉生态** — 基于慕尼黑大学与 Runway 提出的潜扩散模型（Latent Diffusion），Stability AI 向全球公开发布 Stable Diffusion 1.4 权重，首次让普通玩家在消费级显卡上自由生成高清图像，衍生出 WebUI、LoRA、ControlNet 与 ComfyUI 等庞大社区。
 - `2023-03-10` [A级] **Georgi Gerganov 开源 llama.cpp，大模型首次跑进普通人笔记本** — 仅用纯 C/C++ 实现无依赖推理并引入 4-bit 量化技术，让 7B 大模型无需昂贵数据中心 GPU，直接在个人 MacBook CPU 上流畅吐字，随后衍生出 Ollama 等端侧工具生态。
@@ -720,5 +722,6 @@ flowchart TD
 - `2026-12-17` [B级] **Relic-Y2K-20B 社区模型登 HF 趋势榜** — 社区发布的 Relic-Y2K-20B-Chat（20B 文本对话模型）在 Hugging Face 获 405 likes 并进入趋势榜，是本周少数达到热度门槛的非衍生开源权重模型。
 - `2026-12-19` [B级] **MITNC-1.0：MIT 许可附加“禁止 Claude”条款** — 开源社区发布 MITNC-1.0（MIT + No Claude）许可证，在 MIT 条款上附加禁止将代码用于 Claude 相关用途的限制，仓库在 Hacker News 获 1700 余分。
 - `2026-12-21` [B级] **开源社区发起 Agent 日志共享计划** — Common Traces 上线，呼吁开发者上传真实 agent 日志，以加速开源 LLM 与智能体研究；Hacker News 帖获 942 分、267 条评论。
+- `2026-12-23` [B级] **开源 AI 阵营筹备华盛顿游说** — 据 Semafor 报道，开源 AI 支持者正组织起来，准备在华盛顿就 AI 监管展开游说与政策博弈，以应对可能收紧的立法环境。
 
 ---

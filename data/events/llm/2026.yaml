@@ -1427,3 +1427,52 @@
   sources:
   - title: A Sonnet for Another Machine
     url: https://openai.com/index/surprising-agent-behavior-in-eim1
+- id: 2026-12-22-tencent-hy4-1-flash
+  date: '2026-12-22'
+  tracks:
+  - llm
+  category: model
+  tier: A
+  title: 腾讯开放 Hy4.1 Flash 权重
+  orgs:
+  - tencent
+  models:
+  - tencent/hy4-1-flash
+  summary: 腾讯发布开放权重多模态推理模型 Hy4.1 Flash，12B 激活参数、1M 上下文，约为旗舰 Hy4 四分之一规模；先上线 Hugging
+    Face，随后登陆 OpenRouter。
+  commentary: 在 Qwen、DeepSeek 的开源压力下，腾讯以轻量版开放权重扩大开发者生态；百万上下文与多模态推理下放到 12B 激活，意味着开放与闭源旗舰的能力差继续收窄。
+  sources:
+  - title: 'Tencent: Hy4.1 flash'
+    url: https://openrouter.ai/tencent/hy4.1-flash
+  - title: tencent/Hy4.1-flash
+    url: https://huggingface.co/tencent/Hy4.1-flash
+- id: 2026-12-23-open-source-ai-washington
+  date: '2026-12-23'
+  tracks:
+  - llm
+  category: society
+  tier: B
+  title: 开源 AI 阵营筹备华盛顿游说
+  orgs:
+  - oss-community
+  models: []
+  summary: 据 Semafor 报道，开源 AI 支持者正组织起来，准备在华盛顿就 AI 监管展开游说与政策博弈，以应对可能收紧的立法环境。
+  commentary: 开源与闭源的路线之争正上升为产业政策之争；一旦监管准入向头部闭源厂商倾斜，开源模型的训练、分发与合规空间都将被重塑。
+  sources:
+  - title: Open-source AI backers are organizing for a Washington fight
+    url: https://www.semafor.com/article/12/23/2026/open-source-ai-backers-are-organizing-for-a-washington-fight
+- id: 2026-12-24-nvidia-frontier-model-company
+  date: '2026-12-24'
+  tracks:
+  - llm
+  category: org
+  tier: B
+  title: 英伟达宣示转型前沿模型公司
+  orgs:
+  - nvidia
+  models: []
+  summary: 黄仁勋公开表示英伟达将成为前沿 AI 模型公司，在 GPU 与算力基础设施之外直接参与前沿模型竞争；公司此前已通过 Nemotron 系列发布开源模型。
+  commentary: 从「卖铲人」到「挖矿者」，英伟达与模型客户的关系将从供应转向竞合；若前沿模型与自家算力深度绑定，模型层竞争可能进一步向基础设施巨头集中。
+  sources:
+  - title: Jensen Huang says Nvidia will now be a frontier AI model company
+    url: https://vectorwire.ai/article/jensen-huang-says-nvidia-will-now-be-a-frontier-ai-model-company-9abdda

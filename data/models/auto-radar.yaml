@@ -291,3 +291,20 @@
     url: https://www.kimi.ai/blog/kimi-k3-2-flash
   - title: Kimi K3.2 Flash — Hacker News
     url: https://news.ycombinator.com/item?id=51000756
+- id: tencent/hy4-1-flash
+  name: 腾讯混元 Hy4.1 Flash
+  org: tencent
+  family: Hy4
+  track: llm
+  modality: multimodal
+  openness: open-weights
+  status: active
+  lifecycle:
+    released: '2026-12-22'
+  highlights: 12B 激活参数、1M 上下文的多模态推理模型，约为旗舰 Hy4 四分之一规模，以开放权重发布。
+  commentary: 腾讯延续「闭源旗舰 + 开放轻量」双轨策略：用 Hy4.1 Flash 承接开发者生态，同时以 Hy4 守住旗舰 API；12B 激活与百万上下文抬高了开放多模态推理的门槛。
+  sources:
+  - title: 'Tencent: Hy4.1 flash'
+    url: https://openrouter.ai/tencent/hy4.1-flash
+  - title: tencent/Hy4.1-flash
+    url: https://huggingface.co/tencent/Hy4.1-flash

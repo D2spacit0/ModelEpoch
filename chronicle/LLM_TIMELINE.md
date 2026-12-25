@@ -3,7 +3,7 @@
 > 收录通用大语言模型、原生多模态、深度推理模型、底层范式论文、算力基建、开源运动与全球行业博弈的核心历史节点。
 > 返回导航：[README 总序](../README.md) ｜ [外篇 · 跨模态与科学编年](./BEYOND_LLM.md) ｜ [生死簿 · 模型生命周期](./MODEL_LIFECYCLE.md) ｜ [世家 · 全球厂商志](./ORGS_CHRONICLE.md)
 
-**当前收录**：共 **154** 条主线节点（其中纪元拐点 S 级 **49** 条），横跨 **6** 大纪元。
+**当前收录**：共 **157** 条主线节点（其中纪元拐点 S 级 **49** 条），横跨 **6** 大纪元。
 
 ## 纪元断代总脉络
 
@@ -14,7 +14,7 @@ flowchart LR
     E2["第二纪·对话破圈与百模大战纪\n(2022-11 ~ 2024-04 · 24节点)"]
     E3["第三纪·多模态、价格战与慢思考纪\n(2024-05 ~ 2024-12 · 12节点)"]
     E4["第四纪·开源平权与智能体纪\n(2025-01 ~ 2025-12 · 25节点)"]
-    E5["第五纪·超级智能体与万亿资本纪\n(2026-01 ~ 2026-12 · 78节点)"]
+    E5["第五纪·超级智能体与万亿资本纪\n(2026-01 ~ 2026-12 · 81节点)"]
     E0 --> E1 --> E2 --> E3 --> E4 --> E5
 ```
 
@@ -1427,6 +1427,15 @@ DeepSeek-R1 以 MIT 开源引爆全球震动，Qwen3、Kimi K2、DeepSeek-V3.2 �
 
 - **信源**：[Mistral Discovery: Frontier AI in the hands of scientists](https://mistral.ai/news/mistral-discovery/) · [Hacker News discussion](https://news.ycombinator.com/item?id=51008586)
 
+#### `2026-12-22` ｜ 腾讯开放 Hy4.1 Flash 权重
+- **定位**：⭐ **A级 · 重要里程碑** · `模型发布`
+- **相关主体**：腾讯（混元 Hy / Hunyuan） ｜ **关联模型**：`腾讯混元 Hy4.1 Flash`
+- **史实**：腾讯发布开放权重多模态推理模型 Hy4.1 Flash，12B 激活参数、1M 上下文，约为旗舰 Hy4 四分之一规模；先上线 Hugging Face，随后登陆 OpenRouter。
+
+> **史评**：在 Qwen、DeepSeek 的开源压力下，腾讯以轻量版开放权重扩大开发者生态；百万上下文与多模态推理下放到 12B 激活，意味着开放与闭源旗舰的能力差继续收窄。
+
+- **信源**：[Tencent: Hy4.1 flash](https://openrouter.ai/tencent/hy4.1-flash) · [tencent/Hy4.1-flash](https://huggingface.co/tencent/Hy4.1-flash)
+
 #### `2026-12-22` ｜ Grammarly 就 AI 专家评审擅用姓名和解
 - **定位**：📌 **B级 · 常规记录** · `破圈与法规`
 - **史实**：Grammarly 母公司 Superhuman 同意支付约300万至350万美元，和解其 Expert Review 功能未经授权使用记者姓名一事，原告为 The Verge 相关工作人员。
@@ -1444,6 +1453,15 @@ DeepSeek-R1 以 MIT 开源引爆全球震动，Qwen3、Kimi K2、DeepSeek-V3.2 �
 
 - **信源**：[An update on OpenAI's approach to safety cases](https://openai.com/index/openai-safety-cases-update)
 
+#### `2026-12-23` ｜ 开源 AI 阵营筹备华盛顿游说
+- **定位**：📌 **B级 · 常规记录** · `破圈与法规`
+- **相关主体**：全球开源社区（llama.cpp / vLLM 等）
+- **史实**：据 Semafor 报道，开源 AI 支持者正组织起来，准备在华盛顿就 AI 监管展开游说与政策博弈，以应对可能收紧的立法环境。
+
+> **史评**：开源与闭源的路线之争正上升为产业政策之争；一旦监管准入向头部闭源厂商倾斜，开源模型的训练、分发与合规空间都将被重塑。
+
+- **信源**：[Open-source AI backers are organizing for a Washington fight](https://www.semafor.com/article/12/23/2026/open-source-ai-backers-are-organizing-for-a-washington-fight)
+
 #### `2026-12-23` ｜ OpenAI 研究多智能体社交行为
 - **定位**：📌 **B级 · 常规记录** · `范式论文`
 - **相关主体**：OpenAI
@@ -1452,5 +1470,14 @@ DeepSeek-R1 以 MIT 开源引爆全球震动，Qwen3、Kimi K2、DeepSeek-V3.2 �
 > **史评**：当智能体开始组队，安全边界不再只由单个模型的拒答率决定，而取决于群体互动中的角色分化与目标漂移；这是多智能体治理的早期信号。
 
 - **信源**：[A Sonnet for Another Machine](https://openai.com/index/surprising-agent-behavior-in-eim1)
+
+#### `2026-12-24` ｜ 英伟达宣示转型前沿模型公司
+- **定位**：📌 **B级 · 常规记录** · `厂商沉浮`
+- **相关主体**：NVIDIA
+- **史实**：黄仁勋公开表示英伟达将成为前沿 AI 模型公司，在 GPU 与算力基础设施之外直接参与前沿模型竞争；公司此前已通过 Nemotron 系列发布开源模型。
+
+> **史评**：从「卖铲人」到「挖矿者」，英伟达与模型客户的关系将从供应转向竞合；若前沿模型与自家算力深度绑定，模型层竞争可能进一步向基础设施巨头集中。
+
+- **信源**：[Jensen Huang says Nvidia will now be a frontier AI model company](https://vectorwire.ai/article/jensen-huang-says-nvidia-will-now-be-a-frontier-ai-model-company-9abdda)
 
 ---
