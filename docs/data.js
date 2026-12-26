@@ -9,7 +9,7 @@ window.MODEL_EPOCH_DATA = {
     ],
     "latest_date": "2026-12-24",
     "latest_ym": "2026-12",
-    "build_date": "2026-12-25",
+    "build_date": "2026-12-26",
     "min_year": 2017,
     "max_year": 2026,
     "counts": {
@@ -10603,52 +10603,24 @@ window.MODEL_EPOCH_DATA = {
     }
   },
   "radar": {
-    "date": "2026-12-25",
-    "headline": "腾讯开放 Hy4.1 Flash 权重，英伟达宣示转型为前沿模型公司",
-    "signals": [
-      {
-        "title": "腾讯开放Hy4.1 Flash权重",
-        "insight": "腾讯开放权重12B激活、1M上下文多模态模型Hy4.1 Flash，约为旗舰Hy4四分之一；轻量开放再进一程，多模态推理竞争升温。",
-        "url": "https://openrouter.ai/tencent/hy4.1-flash"
-      },
-      {
-        "title": "英伟达宣示前沿模型野心",
-        "insight": "黄仁勋称英伟达将转型前沿AI模型公司，在GPU外直接参与模型竞争；算力霸主下场，将重塑与模型厂商的竞合关系。",
-        "url": "https://vectorwire.ai/article/jensen-huang-says-nvidia-will-now-be-a-frontier-ai-model-company-9abdda"
-      },
-      {
-        "title": "Claude 5.6 同价上线",
-        "insight": "Claude 5.6同价接棒5.5，提供1M上下文并上线OpenRouter；旗舰迭代不涨价，长上下文Agent市场竞争加剧。",
-        "url": "https://openrouter.ai/anthropic/claude-sonnet-5.6"
-      },
-      {
-        "title": "开源 AI 阵营筹备华盛顿游说",
-        "insight": "Semafor报道开源AI支持者正组织力量，准备在华盛顿就监管展开政策博弈；开源与闭源之争正从技术路线升级为产业政策与立法之争。",
-        "url": "https://www.semafor.com/article/12/23/2026/open-source-ai-backers-are-organizing-for-a-washington-fight"
-      },
-      {
-        "title": "Anthropic 科研自由风波",
-        "insight": "批评Anthropic威胁科学自由的推文在HN获近3000点、近千条评论；前沿实验室的访问限制与安全审查正激起科研界反弹。",
-        "url": "https://news.ycombinator.com/item?id=50965083"
-      }
-    ],
+    "date": "2026-12-26",
+    "headline": "",
+    "signals": [],
     "stats": {
-      "openrouter": 3,
-      "huggingface": 4,
-      "rss": 9,
-      "hackernews": 6
+      "openrouter": 2,
+      "huggingface": 3,
+      "rss": 8,
+      "hackernews": 5
     },
-    "added_models": 1,
-    "added_events": 3,
-    "updated_entities": 1,
+    "added_models": 0,
+    "added_events": 0,
+    "updated_entities": 0,
     "reviewed_keys": [
-      "or:tencent/hy4.1-flash",
       "or:anthropic/claude-sonnet-5.6",
       "or:anthropic/claude-opus-5.6",
-      "hf:DataifyResearch/Minimax-h3_Singularity_V3",
       "hf:FermionResearch/Neutrino-2",
-      "hf:tencent/Hy4.1-flash",
-      "hf:tencent/Hy4.1-flash-INT4",
+      "hf:DataifyResearch/Minimax-h3_Singularity_V3",
+      "hf:inclusionAI/Ling-3.3-flash",
       "rss:https://openai.com/index/animating-worlds",
       "rss:https://techcrunch.com/2026/12/23/palo-alto-networks-to-acquire-terra-security-to-tackle-ai-security-threats",
       "rss:https://openai.com/index/opening-an-openai-office-in-canada",
@@ -10657,15 +10629,18 @@ window.MODEL_EPOCH_DATA = {
       "rss:https://blog.google/innovation-and-ai/technology/ai/google-ai-tips-2026",
       "rss:https://huggingface.co/blog/LiquidAI/lfm3-dflash2",
       "rss:https://huggingface.co/blog/nvidia/from-prompt-to-action-agentic-control-of-microduck",
-      "rss:https://blog.google/innovation-and-ai/technology/ai/2026-google-year-in-review",
       "hn:https://news.ycombinator.com/item?id=50965083",
-      "hn:https://news.ycombinator.com/item?id=51027595",
       "hn:https://news.ycombinator.com/item?id=51004044",
-      "hn:https://news.ycombinator.com/item?id=51036170",
       "hn:https://news.ycombinator.com/item?id=50971112",
       "hn:https://news.ycombinator.com/item?id=50991352",
-      "rss:https://openai.com/index/how-we-built-intelligent-ui",
       "hn:https://news.ycombinator.com/item?id=51016411",
+      "or:tencent/hy4.1-flash",
+      "hf:tencent/Hy4.1-flash",
+      "hf:tencent/Hy4.1-flash-INT4",
+      "rss:https://blog.google/innovation-and-ai/technology/ai/2026-google-year-in-review",
+      "hn:https://news.ycombinator.com/item?id=51027595",
+      "hn:https://news.ycombinator.com/item?id=51036170",
+      "rss:https://openai.com/index/how-we-built-intelligent-ui",
       "rss:https://openai.com/business/customer-stories/qodo",
       "rss:https://openai.com/index/market-beyond-your-means",
       "rss:https://openai.com/business/customer-stories/abundance-wealth-counselors",
@@ -10756,7 +10731,7 @@ window.MODEL_EPOCH_DATA = {
       "rss:https://huggingface.co/blog/nvidia/nvidia-kumo-labs-tabular-language-prediction-model",
       "rss:https://huggingface.co/blog/MultiverseComputingCAI/ash-on-a-real-robot-arm"
     ],
-    "report_url": "https://github.com/D2spacit0/ModelEpoch/blob/main/data/radar/2026-12-25.md"
+    "report_url": "https://github.com/D2spacit0/ModelEpoch/blob/main/data/radar/2026-12-26.md"
   },
   "benchmarks": {
     "meta": {
