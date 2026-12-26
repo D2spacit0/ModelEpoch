@@ -1476,3 +1476,39 @@
   sources:
   - title: Jensen Huang says Nvidia will now be a frontier AI model company
     url: https://vectorwire.ai/article/jensen-huang-says-nvidia-will-now-be-a-frontier-ai-model-company-9abdda
+- id: 2026-12-21-claude-5-6-opus-sonnet
+  date: '2026-12-21'
+  tracks:
+  - llm
+  category: model
+  tier: A
+  title: Claude Opus 5.6 与 Sonnet 5.6 上线 OpenRouter
+  orgs:
+  - anthropic
+  models:
+  - anthropic/claude-5-6
+  summary: Anthropic 的 Claude Opus 5.6 与 Claude Sonnet 5.6 在 OpenRouter 上线，均提供 100
+    万 token 上下文，分别接棒 Opus 5.5 与 Sonnet 5.5，每 token 价格保持不变。Opus 面向高难度推理、编码与长程代理任务，Sonnet
+    面向高频编码与日常知识工作。
+  commentary: 在价格不变的前提下，Anthropic 以点版本延续旗舰迭代，把卖点集中于长上下文、编码与长程代理；前沿竞争正从参数规模转向可用能力与可靠性。
+  sources:
+  - title: 'Anthropic: Claude Opus 5.6'
+    url: https://openrouter.ai/anthropic/claude-opus-5.6
+  - title: 'Anthropic: Claude Sonnet 5.6'
+    url: https://openrouter.ai/anthropic/claude-sonnet-5.6
+- id: 2026-12-23-neutrino-2-trending
+  date: '2026-12-23'
+  tracks:
+  - llm
+  category: model
+  tier: B
+  title: Neutrino-2 登 Hugging Face 趋势榜
+  orgs:
+  - oss-community
+  models:
+  - oss-community/neutrino-2
+  summary: FermionResearch 的开放权重文本生成模型 Neutrino-2 于 Hugging Face 趋势榜获 462 赞，标签为 text-generation。
+  commentary: 单个社区模型的热度不足以改变格局，但 400+ 赞是开放权重生态仍被看见的直接证据，值得在时间线上留名。
+  sources:
+  - title: FermionResearch/Neutrino-2
+    url: https://huggingface.co/FermionResearch/Neutrino-2

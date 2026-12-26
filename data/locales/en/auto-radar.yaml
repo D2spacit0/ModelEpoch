@@ -226,9 +226,8 @@ anthropic/claude-5-6:
     to the release triggered a large-scale community backlash, making this generation
     a milestone for both capability and governance controversy.
 anthropic/claude-5-5:
-  commentary: Claude 5.6 Opus/Sonnet succeeds 5.5 at the same per-token price, completing
-    Anthropic's 5.5-to-5.6 generational transition; the new generation takes over
-    the mainline with 1M context and agentic capabilities.
+  commentary: Claude Opus 5.6 and Sonnet 5.6 succeed the Claude 5.5 family at unchanged
+    prices, marking the generational handoff for Claude 5.5.
   name: Claude 5.5 (Opus / Sonnet / Haiku)
   highlights: Claude 5.5 has been succeeded by Claude Sonnet 5.6 / Opus 5.6, positioned
     by Anthropic as a same-price upgrade with a 1M-token context window for high-volume
@@ -520,3 +519,26 @@ tencent/hy4-1-flash:
     shifts from supply toward coopetition. If frontier models are tightly coupled
     to its own compute, model-layer competition could concentrate further among infrastructure
     giants.
+oss-community/neutrino-2:
+  name: Neutrino-2
+  highlights: Open-weights text-generation model from FermionResearch; reached 462
+    likes on Hugging Face Trending on 2026-12-23.
+  commentary: With 462 likes on the Hugging Face trending board, Neutrino-2 is no
+    frontier challenger, but it is hard evidence that open-weights text models still
+    retain community momentum.
+2026-12-21-claude-5-6-opus-sonnet:
+  title: Claude Opus 5.6 and Sonnet 5.6 launch on OpenRouter
+  summary: Anthropic's Claude Opus 5.6 and Claude Sonnet 5.6 launched on OpenRouter
+    with 1M-token context windows, succeeding Opus 5.5 and Sonnet 5.5 at unchanged
+    per-token prices. Opus targets demanding reasoning, coding and long-horizon agentic
+    work; Sonnet targets high-volume coding and everyday knowledge work.
+  commentary: At unchanged prices, Anthropic extends its flagship line with a point
+    release centered on long context, coding and long-horizon agents, signaling that
+    frontier competition is shifting from raw scale to usable capability and reliability.
+2026-12-23-neutrino-2-trending:
+  title: Neutrino-2 climbs Hugging Face Trending
+  summary: FermionResearch's open-weights text-generation model Neutrino-2 reached
+    462 likes on Hugging Face Trending (text-generation tag).
+  commentary: A single community model's popularity does not change the landscape,
+    but 400+ likes is direct evidence that the open-weights ecosystem is still seen
+    and deserves a line in the timeline.

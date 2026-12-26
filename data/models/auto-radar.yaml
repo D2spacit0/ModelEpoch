@@ -308,3 +308,18 @@
     url: https://openrouter.ai/tencent/hy4.1-flash
   - title: tencent/Hy4.1-flash
     url: https://huggingface.co/tencent/Hy4.1-flash
+- id: oss-community/neutrino-2
+  name: Neutrino-2
+  org: oss-community
+  family: Neutrino
+  track: llm
+  modality: text
+  openness: open-weights
+  status: active
+  lifecycle:
+    released: '2026-12-23'
+  highlights: FermionResearch 的开放权重文本生成模型，2026-12-23 登 Hugging Face 趋势榜并获 462 赞。
+  commentary: Neutrino-2 以 462 赞进入 HF 趋势榜，体量虽不足以挑战前沿旗舰，却为开放权重文本模型仍有社区活力提供了硬指标。
+  sources:
+  - title: FermionResearch/Neutrino-2
+    url: https://huggingface.co/FermionResearch/Neutrino-2

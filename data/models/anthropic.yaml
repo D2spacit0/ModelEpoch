@@ -189,8 +189,7 @@
     released: '2026-09-22'
   highlights: Claude 5.5 已被 Claude Sonnet 5.6 / Opus 5.6 接棒；官方口径为同价位升级，100 万 token
     上下文，面向高并发编码与长程智能体。
-  commentary: Claude 5.6 的 Opus / Sonnet 以同价接棒 5.5，Anthropic 完成 5.5 到 5.6 的代际过渡；新一代以
-    1M 上下文与 Agent 能力承接主线。
+  commentary: Claude Opus 5.6 与 Sonnet 5.6 分别以同价接棒 5.5 系列，Claude 5.5 进入代际交棒阶段。
   sources:
   - title: Claude (AI) - Claude 5.5
     url: https://en.wikipedia.org/wiki/Claude_(AI)

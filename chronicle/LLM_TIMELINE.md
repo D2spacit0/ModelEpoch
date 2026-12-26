@@ -3,7 +3,7 @@
 > 收录通用大语言模型、原生多模态、深度推理模型、底层范式论文、算力基建、开源运动与全球行业博弈的核心历史节点。
 > 返回导航：[README 总序](../README.md) ｜ [外篇 · 跨模态与科学编年](./BEYOND_LLM.md) ｜ [生死簿 · 模型生命周期](./MODEL_LIFECYCLE.md) ｜ [世家 · 全球厂商志](./ORGS_CHRONICLE.md)
 
-**当前收录**：共 **157** 条主线节点（其中纪元拐点 S 级 **49** 条），横跨 **6** 大纪元。
+**当前收录**：共 **159** 条主线节点（其中纪元拐点 S 级 **49** 条），横跨 **6** 大纪元。
 
 ## 纪元断代总脉络
 
@@ -14,7 +14,7 @@ flowchart LR
     E2["第二纪·对话破圈与百模大战纪\n(2022-11 ~ 2024-04 · 24节点)"]
     E3["第三纪·多模态、价格战与慢思考纪\n(2024-05 ~ 2024-12 · 12节点)"]
     E4["第四纪·开源平权与智能体纪\n(2025-01 ~ 2025-12 · 25节点)"]
-    E5["第五纪·超级智能体与万亿资本纪\n(2026-01 ~ 2026-12 · 81节点)"]
+    E5["第五纪·超级智能体与万亿资本纪\n(2026-01 ~ 2026-12 · 83节点)"]
     E0 --> E1 --> E2 --> E3 --> E4 --> E5
 ```
 
@@ -1347,6 +1347,15 @@ DeepSeek-R1 以 MIT 开源引爆全球震动，Qwen3、Kimi K2、DeepSeek-V3.2 �
 
 - **信源**：[Anthropic: Claude Opus 5.6](https://openrouter.ai/anthropic/claude-opus-5.6) · [Anthropic: Claude Sonnet 5.6](https://openrouter.ai/anthropic/claude-sonnet-5.6)
 
+#### `2026-12-21` ｜ Claude Opus 5.6 与 Sonnet 5.6 上线 OpenRouter
+- **定位**：⭐ **A级 · 重要里程碑** · `模型发布`
+- **相关主体**：Anthropic ｜ **关联模型**：`Claude 5.6 (Opus 5.6 / Sonnet 5.6)`
+- **史实**：Anthropic 的 Claude Opus 5.6 与 Claude Sonnet 5.6 在 OpenRouter 上线，均提供 100 万 token 上下文，分别接棒 Opus 5.5 与 Sonnet 5.5，每 token 价格保持不变。Opus 面向高难度推理、编码与长程代理任务，Sonnet 面向高频编码与日常知识工作。
+
+> **史评**：在价格不变的前提下，Anthropic 以点版本延续旗舰迭代，把卖点集中于长上下文、编码与长程代理；前沿竞争正从参数规模转向可用能力与可靠性。
+
+- **信源**：[Anthropic: Claude Opus 5.6](https://openrouter.ai/anthropic/claude-opus-5.6) · [Anthropic: Claude Sonnet 5.6](https://openrouter.ai/anthropic/claude-sonnet-5.6)
+
 #### `2026-12-21` ｜ Anthropic 发布 Claude Opus 5.6 / Sonnet 5.6
 - **定位**：⭐ **A级 · 重要里程碑** · `模型发布`
 - **相关主体**：Anthropic ｜ **关联模型**：`Claude 5.6 (Opus 5.6 / Sonnet 5.6)`
@@ -1452,6 +1461,15 @@ DeepSeek-R1 以 MIT 开源引爆全球震动，Qwen3、Kimi K2、DeepSeek-V3.2 �
 > **史评**：安全案例从论文概念走向工程流程公开，标志前沿实验室开始把『可论证的安全』制度化，而非仅靠事后评测。
 
 - **信源**：[An update on OpenAI's approach to safety cases](https://openai.com/index/openai-safety-cases-update)
+
+#### `2026-12-23` ｜ Neutrino-2 登 Hugging Face 趋势榜
+- **定位**：📌 **B级 · 常规记录** · `模型发布`
+- **相关主体**：全球开源社区（llama.cpp / vLLM 等） ｜ **关联模型**：`Neutrino-2`
+- **史实**：FermionResearch 的开放权重文本生成模型 Neutrino-2 于 Hugging Face 趋势榜获 462 赞，标签为 text-generation。
+
+> **史评**：单个社区模型的热度不足以改变格局，但 400+ 赞是开放权重生态仍被看见的直接证据，值得在时间线上留名。
+
+- **信源**：[FermionResearch/Neutrino-2](https://huggingface.co/FermionResearch/Neutrino-2)
 
 #### `2026-12-23` ｜ 开源 AI 阵营筹备华盛顿游说
 - **定位**：📌 **B级 · 常规记录** · `破圈与法规`

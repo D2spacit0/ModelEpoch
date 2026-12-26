@@ -254,7 +254,7 @@ flowchart TD
 
 **旗下收录模型（13）**：`Claude 1` (🪦) · `Claude 2 / 2.1` (🪦) · `Claude 3 Opus` (🪦) · `Claude 3.5 Sonnet` (🪦) · `Claude 3.7 Sonnet` (🟢) · `Claude 4 (Opus 4 / Sonnet 4)` (🟡) · `Claude 4.5 (Sonnet / Haiku / Opus)` (🟡) · `Claude 4.6 (Opus 4.6 / Sonnet 4.6)` (🟢) · `Claude Mythos 5 & Fable 5` (🟢) · `Claude 5 (Opus 4.8 / Sonnet 5 / Opus 5)` (🟢) · `Claude 5.5 (Opus / Sonnet / Haiku)` (🟢) · `Claude Fable 5.2` (🟢) · `Claude 5.6 (Opus 5.6 / Sonnet 5.6)` (🟢)
 
-**关联历史节点（28）**：
+**关联历史节点（29）**：
 - `2021-05-28` [A级] **Dario Amodei 等前 OpenAI 核心高管创立 Anthropic** — 因在 AI 安全治理与商业化节奏上存在路线分歧，原 OpenAI 研发副总裁 Dario Amodei 携 Daniela Amodei 及多位核心研究员宣布创立公益公司 Anthropic，获 1.24 亿美元 A 轮融资。
 - `2023-03-14` [S级] **OpenAI 发布旗舰 GPT-4，同日 Anthropic 推出 Claude 1 与智谱开源 ChatGLM-6B** — GPT-4 正式发布，在律师资格考试模拟中跻身前 10%，确立整整一年的行业绝对标杆；同日 Anthropic 宣布推出 Claude，清华系智谱开源双语模型 ChatGLM-6B。
 - `2024-03-04` [S级] **Anthropic 发布 Claude 3 系列，Claude 3 Opus 首次打破 GPT-4 王座垄断** — Anthropic 推出 Haiku、Sonnet、Opus 三档模型，旗舰 Claude 3 Opus 在多项推理、编程评测及 LMSYS Chatbot Arena 盲测榜上超越 GPT-4，并因敏锐识破『大海捞针测试』而刷屏社区。
@@ -280,6 +280,7 @@ flowchart TD
 - `2026-12-19` [A级] **Anthropic 扩大 AI 研究保障措施，引发科学自由争议** — Anthropic 发布《Expanding our safeguards on AI research》，宣布扩大对 AI 研究相关访问与用途的保障限制；相关讨论在 Hacker News 获逾 2000 分，批评者指其威胁科研自由。
 - `2026-12-21` [S级] **Anthropic 研究使用限制引爆社区抵制** — Anthropic 随 Claude 5.6 发布附带限制 AI 研究的条款；The Verge 报道相关争议，Hacker News 本周多篇批评帖高热，其中“Anthropic is becoming one of the greatest threats to scientific freedom”获 2922 分，并出现“Goodbye, Anthropic”、屏蔽 Anthropic 流量与拒付 Claude API 价格等讨论。
 - `2026-12-21` [A级] **Claude 5.6 双型号同价上架** — 12 月 21 日，Anthropic 的 Claude Opus 5.6 与 Sonnet 5.6 上架 OpenRouter，均支持 100 万 token 上下文，定价与 5.5 持平；定位为高负载编码与 agent 任务的接棒型号。
+- `2026-12-21` [A级] **Claude Opus 5.6 与 Sonnet 5.6 上线 OpenRouter** — Anthropic 的 Claude Opus 5.6 与 Claude Sonnet 5.6 在 OpenRouter 上线，均提供 100 万 token 上下文，分别接棒 Opus 5.5 与 Sonnet 5.5，每 token 价格保持不变。Opus 面向高难度推理、编码与长程代理任务，Sonnet 面向高频编码与日常知识工作。
 - `2026-12-21` [A级] **Anthropic 发布 Claude Opus 5.6 / Sonnet 5.6** — Anthropic 发布 Claude Opus 5.6 与 Claude Sonnet 5.6，均支持 100 万 token 上下文；Opus 5.6 面向复杂软件工程、文档分析、视觉与空间推理，Sonnet 5.6 面向编码与智能体工作流，TechCrunch 称二者强化 3D 能力。
 - `2026-12-21` [B级] **Claude 5.6 双档开放 API** — Anthropic 在 OpenRouter 上架 Claude Sonnet 5.6 与 Claude Opus 5.6，两者均提供 100 万 token 上下文，官方称在维持与 5.5 同价位的前提下显著提升编码、推理与长程智能体表现。
 - `2026-12-22` [A级] **Anthropic 监管与护栏争议** — 本周 Hacker News 集中讨论 Anthropic 对监管的影响及 Opus 5.6 安全护栏误伤家谱研究等问题，相关帖最高 2942 分、969 条评论。
@@ -702,9 +703,9 @@ flowchart TD
 
 > **史评**：如果说巨头造出了核反应堆，开源社区就是把电力拉进千家万户的电网工程师——没有他们，万亿权重只是一堆冰冷的二进制文件。
 
-**旗下收录模型（8）**：`Kokoro-82M (开源轻量语音)` (🟢) · `Lightricks LTX-2.5 (开源视频爆款)` (🟢) · `Dexter-1 0.8B` (🟢) · `ACE-Music V1 Flash` (🟢) · `FLiTo` (🟢) · `Caramel 2` (🟢) · `Loyal-6GB` (🟢) · `Relic-Y2K-20B-Chat` (🟢)
+**旗下收录模型（9）**：`Kokoro-82M (开源轻量语音)` (🟢) · `Lightricks LTX-2.5 (开源视频爆款)` (🟢) · `Dexter-1 0.8B` (🟢) · `ACE-Music V1 Flash` (🟢) · `FLiTo` (🟢) · `Caramel 2` (🟢) · `Loyal-6GB` (🟢) · `Relic-Y2K-20B-Chat` (🟢) · `Neutrino-2` (🟢)
 
-**关联历史节点（18）**：
+**关联历史节点（19）**：
 - `2022-05-27` [A级] **Tri Dao 等发表 FlashAttention，通过 IO 感知算法突破 Transformer 长上下文显存墙** — 斯坦福大学 Tri Dao 等人提出面向 GPU 显存层级优化的精确注意力算法 FlashAttention，将显存复杂度由平方级降至线性级并大幅提速训练与推理，为后来 128K 直至 1M 超长上下文模型扫清硬件瓶颈。
 - `2022-08-22` [S级] **Stability AI 公开释放 Stable Diffusion 权重，点燃全球开源视觉生态** — 基于慕尼黑大学与 Runway 提出的潜扩散模型（Latent Diffusion），Stability AI 向全球公开发布 Stable Diffusion 1.4 权重，首次让普通玩家在消费级显卡上自由生成高清图像，衍生出 WebUI、LoRA、ControlNet 与 ComfyUI 等庞大社区。
 - `2023-03-10` [A级] **Georgi Gerganov 开源 llama.cpp，大模型首次跑进普通人笔记本** — 仅用纯 C/C++ 实现无依赖推理并引入 4-bit 量化技术，让 7B 大模型无需昂贵数据中心 GPU，直接在个人 MacBook CPU 上流畅吐字，随后衍生出 Ollama 等端侧工具生态。
@@ -722,6 +723,7 @@ flowchart TD
 - `2026-12-17` [B级] **Relic-Y2K-20B 社区模型登 HF 趋势榜** — 社区发布的 Relic-Y2K-20B-Chat（20B 文本对话模型）在 Hugging Face 获 405 likes 并进入趋势榜，是本周少数达到热度门槛的非衍生开源权重模型。
 - `2026-12-19` [B级] **MITNC-1.0：MIT 许可附加“禁止 Claude”条款** — 开源社区发布 MITNC-1.0（MIT + No Claude）许可证，在 MIT 条款上附加禁止将代码用于 Claude 相关用途的限制，仓库在 Hacker News 获 1700 余分。
 - `2026-12-21` [B级] **开源社区发起 Agent 日志共享计划** — Common Traces 上线，呼吁开发者上传真实 agent 日志，以加速开源 LLM 与智能体研究；Hacker News 帖获 942 分、267 条评论。
+- `2026-12-23` [B级] **Neutrino-2 登 Hugging Face 趋势榜** — FermionResearch 的开放权重文本生成模型 Neutrino-2 于 Hugging Face 趋势榜获 462 赞，标签为 text-generation。
 - `2026-12-23` [B级] **开源 AI 阵营筹备华盛顿游说** — 据 Semafor 报道，开源 AI 支持者正组织起来，准备在华盛顿就 AI 监管展开游说与政策博弈，以应对可能收紧的立法环境。
 
 ---

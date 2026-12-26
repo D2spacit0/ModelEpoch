@@ -1,16 +1,42 @@
 {
   "date": "2026-12-26",
-  "headline": "",
-  "signals": [],
+  "headline": "Claude 5.6 双版本上线：百万上下文同价接棒",
+  "signals": [
+    {
+      "title": "Claude 5.6 双版本上线",
+      "insight": "Anthropic 上线 Opus/Sonnet 5.6：百万 token 上下文同价接棒，前沿编码与推理竞争再提速。",
+      "url": "https://openrouter.ai/anthropic/claude-opus-5.6"
+    },
+    {
+      "title": "开源 Neutrino-2 登榜",
+      "insight": "Neutrino-2 在 Hugging Face 获 462 赞登趋势榜，显示开放权重文本模型仍有社区热度。",
+      "url": "https://huggingface.co/FermionResearch/Neutrino-2"
+    },
+    {
+      "title": "Palo Alto 收购 Terra",
+      "insight": "Palo Alto Networks 宣布收购 Terra Security，意在赶在 AI 攻击前修补漏洞，安全并购升温。",
+      "url": "https://techcrunch.com/2026/12/23/palo-alto-networks-to-acquire-terra-security-to-tackle-ai-security-threats/"
+    },
+    {
+      "title": "Cloudflare 数据政策生变",
+      "insight": "Cloudflare 责任 AI 页面删去『不用用户数据训练大模型』的表述，数据治理与隐私边界引发讨论。",
+      "url": "https://news.ycombinator.com/item?id=51016411"
+    },
+    {
+      "title": "Anthropic 科学自由争议",
+      "insight": "批评 Anthropic 威胁科学自由的推文在 HN 获 2949 分、970 条评论，引发前沿 AI 治理边界讨论。",
+      "url": "https://news.ycombinator.com/item?id=50965083"
+    }
+  ],
   "stats": {
     "openrouter": 2,
     "huggingface": 3,
     "rss": 8,
     "hackernews": 5
   },
-  "added_models": 0,
-  "added_events": 0,
-  "updated_entities": 0,
+  "added_models": 1,
+  "added_events": 2,
+  "updated_entities": 1,
   "reviewed_keys": [
     "or:anthropic/claude-sonnet-5.6",
     "or:anthropic/claude-opus-5.6",
