@@ -226,8 +226,9 @@ anthropic/claude-5-6:
     to the release triggered a large-scale community backlash, making this generation
     a milestone for both capability and governance controversy.
 anthropic/claude-5-5:
-  commentary: Claude Opus 5.6 and Sonnet 5.6 succeed the Claude 5.5 family at unchanged
-    prices, marking the generational handoff for Claude 5.5.
+  commentary: Claude 5.6 succeeds 5.5 at the same price, showing Anthropic compressing
+    frontier iteration into point releases; the predecessor remains available but
+    has entered generational succession.
   name: Claude 5.5 (Opus / Sonnet / Haiku)
   highlights: Claude 5.5 has been succeeded by Claude Sonnet 5.6 / Opus 5.6, positioned
     by Anthropic as a same-price upgrade with a 1M-token context window for high-volume

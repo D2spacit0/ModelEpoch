@@ -2803,7 +2803,7 @@
         "released": "2026-09-22"
       },
       "highlights": "Claude 5.5 已被 Claude Sonnet 5.6 / Opus 5.6 接棒；官方口径为同价位升级，100 万 token 上下文，面向高并发编码与长程智能体。",
-      "commentary": "Claude Opus 5.6 与 Sonnet 5.6 分别以同价接棒 5.5 系列，Claude 5.5 进入代际交棒阶段。",
+      "commentary": "Claude 5.6 以同价接棒 5.5，标志 Anthropic 将前沿迭代压缩至点版本节奏；前代仍可服务，但已进入代际更替序列。",
       "sources": [
         {
           "title": "Claude (AI) - Claude 5.5",
@@ -9792,7 +9792,7 @@
       "anthropic/claude-5-5": {
         "name": "Claude 5.5 (Opus / Sonnet / Haiku)",
         "highlights": "Claude 5.5 has been succeeded by Claude Sonnet 5.6 / Opus 5.6, positioned by Anthropic as a same-price upgrade with a 1M-token context window for high-volume coding and long-horizon agentic work.",
-        "commentary": "Claude Opus 5.6 and Sonnet 5.6 succeed the Claude 5.5 family at unchanged prices, marking the generational handoff for Claude 5.5."
+        "commentary": "Claude 5.6 succeeds 5.5 at the same price, showing Anthropic compressing frontier iteration into point releases; the predecessor remains available but has entered generational succession."
       },
       "anthropic/claude-fable-5-2": {
         "name": "Claude Fable 5.2",
@@ -10697,8 +10697,29 @@
   },
   "radar": {
     "date": "2026-12-27",
-    "headline": "",
-    "signals": [],
+    "headline": "Claude 5.6 同价接棒；开源模型约11个月追平前沿",
+    "signals": [
+      {
+        "title": "Claude 5.6 同价接棒",
+        "insight": "Anthropic 上线 Opus/Sonnet 5.6，均支持 1M 上下文且价格与 5.5 持平；旗舰编码与长程智能体能力继续迭代，意在守住企业市场。",
+        "url": "https://openrouter.ai/anthropic/claude-opus-5.6"
+      },
+      {
+        "title": "开源模型约11个月追平前沿",
+        "insight": "Epoch AI 数据显示，前沿 AI 能力约 11 个月后出现在笔记本级开源模型中；这量化了开源追赶节奏，也提示部署与监管窗口。",
+        "url": "https://epoch.ai/data-insights/laptop-open-models-eci-gap"
+      },
+      {
+        "title": "Cloudflare 删去不训练承诺",
+        "insight": "Cloudflare 责任 AI 页面被指删除“不用客户数据训练 LLM”表述；企业数据治理与信任边界再受关注，客户需重新评估数据条款。",
+        "url": "https://news.ycombinator.com/item?id=51016411"
+      },
+      {
+        "title": "Palo Alto 补强 AI 安全",
+        "insight": "Palo Alto Networks 宣布收购 Terra Security，以在 AI 攻击者利用前修补安全漏洞；AI 安全从模型层延伸到漏洞管理与防御自动化。",
+        "url": "https://techcrunch.com/2026/12/23/palo-alto-networks-to-acquire-terra-security-to-tackle-ai-security-threats/"
+      }
+    ],
     "stats": {
       "openrouter": 2,
       "huggingface": 1,
@@ -10707,7 +10728,7 @@
     },
     "added_models": 0,
     "added_events": 0,
-    "updated_entities": 0,
+    "updated_entities": 1,
     "reviewed_keys": [
       "or:anthropic/claude-sonnet-5.6",
       "or:anthropic/claude-opus-5.6",
@@ -10721,10 +10742,10 @@
       "rss:https://huggingface.co/blog/LiquidAI/lfm3-dflash2",
       "rss:https://huggingface.co/blog/nvidia/from-prompt-to-action-agentic-control-of-microduck",
       "hn:https://news.ycombinator.com/item?id=51004044",
+      "hn:https://news.ycombinator.com/item?id=51062875",
       "hn:https://news.ycombinator.com/item?id=50991352",
       "hn:https://news.ycombinator.com/item?id=51016411",
       "hn:https://news.ycombinator.com/item?id=50997088",
-      "hn:https://news.ycombinator.com/item?id=51062875",
       "hf:FermionResearch/Neutrino-2",
       "hf:DataifyResearch/Minimax-h3_Singularity_V3",
       "hn:https://news.ycombinator.com/item?id=50965083",
