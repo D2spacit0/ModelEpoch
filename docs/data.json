@@ -10702,8 +10702,8 @@
     "stats": {
       "openrouter": 2,
       "huggingface": 1,
-      "rss": 7,
-      "hackernews": 6
+      "rss": 6,
+      "hackernews": 7
     },
     "added_models": 0,
     "added_events": 0,
@@ -10715,16 +10715,17 @@
       "rss:https://openai.com/index/animating-worlds",
       "rss:https://techcrunch.com/2026/12/23/palo-alto-networks-to-acquire-terra-security-to-tackle-ai-security-threats",
       "rss:https://openai.com/index/opening-an-openai-office-in-canada",
-      "rss:https://openai.com/index/next-generation-game-development",
       "rss:https://blog.google/innovation-and-ai/technology/ai/google-ai-tips-2026",
       "rss:https://huggingface.co/blog/LiquidAI/lfm3-dflash2",
       "rss:https://huggingface.co/blog/nvidia/from-prompt-to-action-agentic-control-of-microduck",
+      "hn:https://news.ycombinator.com/item?id=51080837",
       "hn:https://news.ycombinator.com/item?id=51004044",
       "hn:https://news.ycombinator.com/item?id=51062875",
       "hn:https://news.ycombinator.com/item?id=50991352",
       "hn:https://news.ycombinator.com/item?id=51016411",
       "hn:https://news.ycombinator.com/item?id=50997088",
       "hn:https://news.ycombinator.com/item?id=51033885",
+      "rss:https://openai.com/index/next-generation-game-development",
       "rss:https://openai.com/business/customer-stories/hebbia-gpt-6-3-astra",
       "hf:FermionResearch/Neutrino-2",
       "hf:DataifyResearch/Minimax-h3_Singularity_V3",
@@ -10832,7 +10833,7 @@
     "meta": {
       "source": "Artificial Analysis",
       "source_url": "https://artificialanalysis.ai/leaderboards/models",
-      "updated": "2026-12-24",
+      "updated": "2026-12-28",
       "metric_y": "Artificial Analysis Intelligence Index",
       "metric_x": "单任务成本（美元，对数刻度）",
       "metric_x_en": "Cost per Task (USD, Log Scale)",
@@ -10877,7 +10878,7 @@
         "org": "google-deepmind",
         "org_label": "Google",
         "score": 59.4,
-        "cost": 7.544,
+        "cost": 10.81,
         "openness": "closed",
         "status": "active"
       },
@@ -10995,7 +10996,7 @@
         "org": "alibaba-qwen",
         "org_label": "Alibaba",
         "score": 39.4,
-        "cost": 3.65,
+        "cost": 2.383,
         "openness": "closed",
         "model_id": "alibaba-qwen/qwen4-max",
         "status": "active"
@@ -11023,7 +11024,7 @@
         "org": "zhipu",
         "org_label": "Z.ai",
         "score": 37.2,
-        "cost": 6.573,
+        "cost": 9.249,
         "openness": "open-weights",
         "model_id": "zhipu/glm-5-4",
         "status": "active"
@@ -11110,7 +11111,7 @@
         "org": "oss-community",
         "org_label": "InclusionAI",
         "score": 29.5,
-        "cost": 4.061,
+        "cost": 6.254,
         "openness": "open-weights",
         "status": "active"
       },
