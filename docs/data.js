@@ -9,7 +9,7 @@ window.MODEL_EPOCH_DATA = {
     ],
     "latest_date": "2026-12-24",
     "latest_ym": "2026-12",
-    "build_date": "2026-12-27",
+    "build_date": "2026-12-28",
     "min_year": 2017,
     "max_year": 2026,
     "counts": {
@@ -10697,13 +10697,13 @@ window.MODEL_EPOCH_DATA = {
     }
   },
   "radar": {
-    "date": "2026-12-27",
+    "date": "2026-12-28",
     "headline": "",
     "signals": [],
     "stats": {
       "openrouter": 2,
       "huggingface": 1,
-      "rss": 8,
+      "rss": 7,
       "hackernews": 6
     },
     "added_models": 0,
@@ -10717,7 +10717,6 @@ window.MODEL_EPOCH_DATA = {
       "rss:https://techcrunch.com/2026/12/23/palo-alto-networks-to-acquire-terra-security-to-tackle-ai-security-threats",
       "rss:https://openai.com/index/opening-an-openai-office-in-canada",
       "rss:https://openai.com/index/next-generation-game-development",
-      "rss:https://openai.com/business/customer-stories/hebbia-gpt-6-3-astra",
       "rss:https://blog.google/innovation-and-ai/technology/ai/google-ai-tips-2026",
       "rss:https://huggingface.co/blog/LiquidAI/lfm3-dflash2",
       "rss:https://huggingface.co/blog/nvidia/from-prompt-to-action-agentic-control-of-microduck",
@@ -10727,6 +10726,7 @@ window.MODEL_EPOCH_DATA = {
       "hn:https://news.ycombinator.com/item?id=51016411",
       "hn:https://news.ycombinator.com/item?id=50997088",
       "hn:https://news.ycombinator.com/item?id=51033885",
+      "rss:https://openai.com/business/customer-stories/hebbia-gpt-6-3-astra",
       "hf:FermionResearch/Neutrino-2",
       "hf:DataifyResearch/Minimax-h3_Singularity_V3",
       "hn:https://news.ycombinator.com/item?id=50965083",
@@ -10827,7 +10827,7 @@ window.MODEL_EPOCH_DATA = {
       "rss:https://huggingface.co/blog/nvidia/nvidia-kumo-labs-tabular-language-prediction-model",
       "rss:https://huggingface.co/blog/MultiverseComputingCAI/ash-on-a-real-robot-arm"
     ],
-    "report_url": "https://github.com/D2spacit0/ModelEpoch/blob/main/data/radar/2026-12-27.md"
+    "report_url": "https://github.com/D2spacit0/ModelEpoch/blob/main/data/radar/2026-12-28.md"
   },
   "benchmarks": {
     "meta": {
