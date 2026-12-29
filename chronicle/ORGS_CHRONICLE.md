@@ -61,7 +61,7 @@ flowchart TD
 
 **旗下收录模型（22）**：`BERT` (🪦) · `AlphaFold 2` (🟢) · `Gemini 1.0 (Ultra / Pro / Nano)` (🪦) · `Gemini 1.5 Pro` (🪦) · `AlphaFold 3` (🟢) · `Gemini 2.0 Flash` (🟢) · `AlphaEvolve` (🟢) · `Veo 3` (🟢) · `Gemini 2.5 Pro` (🟢) · `Genie 2 / Genie 3` (🔵) · `Nano Banana (1 → 2.1)` (🟢) · `Gemini 3 (Pro / Deep Think / Flash)` (🟢) · `AlphaGenome` (🟢) · `Gemini 3.1 Pro & 3.5–3.8 Flash` (🟢) · `Google Lyria 3 Pro` (🟢) · `Gemma 4 (E2B / E4B / 12B / 26B MoE / 31B)` (🟢) · `Gemini 4 Argon` (🪦) · `Gemini 4 (Carbon / Hydrogen / Neon)` (🟢) · `Magenta Realtime 3` (🟢) · `Lyria 4` (🟢) · `Gemini Titanium` (🟢) · `Gemini Helium` (🟢)
 
-**关联历史节点（26）**：
+**关联历史节点（27）**：
 - `2017-06-12` [S级] **Google 发表《Attention Is All You Need》，提出 Transformer 架构** — Google Brain 与 Google Research 的八位研究者发表论文，摒弃循环神经网络（RNN）与卷积结构，完全依靠自注意力机制实现高度并行化序列建模，成为后续几乎全部大语言模型与现代多模态模型的共同地基。
 - `2018-10-11` [A级] **Google 发布 BERT，横扫 11 项自然语言处理基准** — Google 提出双向编码器表征模型 BERT，通过掩码语言建模刷新多项 NLP 评测纪录，迅速被部署至 Google 搜索核心系统并引领了数年的预训练微调浪潮。
 - `2020-11-30` [S级] **DeepMind 凭借 AlphaFold 2 攻克困扰学界 50 年的蛋白质折叠难题** — AlphaFold 2 在 CASP14 蛋白质结构预测竞赛中达到接近实验测定的原子级精度，随后于 2021 年 7 月发表 Nature 论文并开源代码与数据库；2024 年 10 月，Demis Hassabis 与 John Jumper 因此荣获诺贝尔化学奖。
@@ -88,6 +88,7 @@ flowchart TD
 - `2026-12-16` [A级] **Google DeepMind 发布前沿网络防御模型 Gemini Titanium** — Google DeepMind 推出面向前沿网络防御的专用模型 Gemini Titanium，聚焦威胁分析、漏洞排查与自动化安全响应。
 - `2026-12-18` [A级] **Gemini Helium 发布** — Google 发布 Gemini Helium，官方博客介绍新 Gemini 模型；HN 热度约 690 点。
 - `2026-12-20` [A级] **Gemini 聊天标题可被实时读取** — 研究者披露可实时获取 Gemini 用户聊天标题的漏洞，Hacker News 讨论达 847 分，引发对 AI 助手元数据隐私的担忧。
+- `2026-12-29` [A级] **谷歌确认 Gemini 4 代码遭越权复制** — 谷歌披露，一名攻击者在测试环境中未经授权复制了 Gemini 4 Hydrogen 与 Carbon 的代码，公司已启动调查并加固环境。事件涉及下一代旗舰模型的核心代码资产。
 
 ---
 
@@ -254,7 +255,7 @@ flowchart TD
 
 **旗下收录模型（13）**：`Claude 1` (🪦) · `Claude 2 / 2.1` (🪦) · `Claude 3 Opus` (🪦) · `Claude 3.5 Sonnet` (🪦) · `Claude 3.7 Sonnet` (🟢) · `Claude 4 (Opus 4 / Sonnet 4)` (🟡) · `Claude 4.5 (Sonnet / Haiku / Opus)` (🟡) · `Claude 4.6 (Opus 4.6 / Sonnet 4.6)` (🟢) · `Claude Mythos 5 & Fable 5` (🟢) · `Claude 5 (Opus 4.8 / Sonnet 5 / Opus 5)` (🟢) · `Claude 5.5 (Opus / Sonnet / Haiku)` (🟢) · `Claude Fable 5.2` (🟢) · `Claude 5.6 (Opus 5.6 / Sonnet 5.6)` (🟢)
 
-**关联历史节点（32）**：
+**关联历史节点（33）**：
 - `2021-05-28` [A级] **Dario Amodei 等前 OpenAI 核心高管创立 Anthropic** — 因在 AI 安全治理与商业化节奏上存在路线分歧，原 OpenAI 研发副总裁 Dario Amodei 携 Daniela Amodei 及多位核心研究员宣布创立公益公司 Anthropic，获 1.24 亿美元 A 轮融资。
 - `2023-03-14` [S级] **OpenAI 发布旗舰 GPT-4，同日 Anthropic 推出 Claude 1 与智谱开源 ChatGLM-6B** — GPT-4 正式发布，在律师资格考试模拟中跻身前 10%，确立整整一年的行业绝对标杆；同日 Anthropic 宣布推出 Claude，清华系智谱开源双语模型 ChatGLM-6B。
 - `2024-03-04` [S级] **Anthropic 发布 Claude 3 系列，Claude 3 Opus 首次打破 GPT-4 王座垄断** — Anthropic 推出 Haiku、Sonnet、Opus 三档模型，旗舰 Claude 3 Opus 在多项推理、编程评测及 LMSYS Chatbot Arena 盲测榜上超越 GPT-4，并因敏锐识破『大海捞针测试』而刷屏社区。
@@ -287,6 +288,7 @@ flowchart TD
 - `2026-12-22` [B级] **Claude Opus 5.6 默认启用数据保留** — Anthropic 变更日志显示，Claude Opus 5.6 默认要求数据保留，用户需手动选择退出；相关讨论在 Hacker News 获 671 分，企业合规与隐私默认设置成为焦点。
 - `2026-12-28` [A级] **Claude Desktop 被曝植入木马** — Hacker News 热帖称 Anthropic 工程师确认在 Claude Desktop 中植入木马，帖子获 2847 分、753 条评论，成为本周讨论度最高的 AI 安全事件；具体细节尚待独立核实。
 - `2026-12-28` [B级] **Anthropic 被指窃取研究者成果并封号** — Hacker News 另一热帖指 Anthropic 窃取研究者成果并封禁相关账号，获 1764 分、518 条评论；帖子以质问形式呈现，引发对模型厂商数据来源与社区治理的质疑。
+- `2026-12-29` [B级] **Anthropic 移除 Claude 隐蔽设备检测** — Claude Desktop 被发现运行隐蔽的设备检测，社区发布工具核查其是否在本地执行；Anthropic 随后确认移除该欺诈预防测试。
 
 ---
 

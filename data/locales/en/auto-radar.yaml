@@ -596,3 +596,22 @@ oss-community/ling-3-3-flash:
   commentary: When a model company is also a platform and a data user, transparent
     governance matters as much as model capability; unanswered allegations can steadily
     erode researcher trust.
+2026-12-29-gemini-4-code-exfiltration:
+  title: Google confirms unauthorized copying of Gemini 4 code
+  summary: Google disclosed that an attacker copied code for Gemini 4 Hydrogen and
+    Carbon from a testing environment without authorization, and said it had launched
+    an investigation and hardened the environment. The incident involves core code
+    assets of its next-generation flagship model.
+  commentary: Google publicly acknowledged that code for its next-generation flagship
+    model was copied without authorization during testing. Model IP is a strategic
+    asset alongside weights, making test-environment isolation and access auditing
+    as important as model capability.
+2026-12-29-anthropic-claude-device-check-removal:
+  title: Anthropic removes hidden device check from Claude
+  summary: Claude Desktop was found running a hidden device check, and community tools
+    were released to verify whether it had run locally; Anthropic then confirmed it
+    had removed the fraud-prevention test.
+  commentary: On-device risk controls are not unusual; the issue is the lack of transparent
+    disclosure. The episode highlights users' sensitivity to local telemetry and device
+    fingerprinting, and reminds vendors that security features need visible consent
+    and explanation.

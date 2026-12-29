@@ -3,7 +3,7 @@
 > 收录通用大语言模型、原生多模态、深度推理模型、底层范式论文、算力基建、开源运动与全球行业博弈的核心历史节点。
 > 返回导航：[README 总序](../README.md) ｜ [外篇 · 跨模态与科学编年](./BEYOND_LLM.md) ｜ [生死簿 · 模型生命周期](./MODEL_LIFECYCLE.md) ｜ [世家 · 全球厂商志](./ORGS_CHRONICLE.md)
 
-**当前收录**：共 **165** 条主线节点（其中纪元拐点 S 级 **49** 条），横跨 **6** 大纪元。
+**当前收录**：共 **167** 条主线节点（其中纪元拐点 S 级 **49** 条），横跨 **6** 大纪元。
 
 ## 纪元断代总脉络
 
@@ -14,7 +14,7 @@ flowchart LR
     E2["第二纪·对话破圈与百模大战纪\n(2022-11 ~ 2024-04 · 24节点)"]
     E3["第三纪·多模态、价格战与慢思考纪\n(2024-05 ~ 2024-12 · 12节点)"]
     E4["第四纪·开源平权与智能体纪\n(2025-01 ~ 2025-12 · 25节点)"]
-    E5["第五纪·超级智能体与万亿资本纪\n(2026-01 ~ 2026-12 · 89节点)"]
+    E5["第五纪·超级智能体与万亿资本纪\n(2026-01 ~ 2026-12 · 91节点)"]
     E0 --> E1 --> E2 --> E3 --> E4 --> E5
 ```
 
@@ -1549,5 +1549,23 @@ DeepSeek-R1 以 MIT 开源引爆全球震动，Qwen3、Kimi K2、DeepSeek-V3.2 �
 > **史评**：当模型公司同时是平台与数据使用者，透明治理与模型能力同样重要；未获回应的指控会持续侵蚀研究者信任。
 
 - **信源**：[Anthropic is stealing researchers' work and banning their accounts?](https://twitter.com/centendwiz/status/2137249654743941211) · [Hacker News discussion](https://news.ycombinator.com/item?id=51086611)
+
+#### `2026-12-29` ｜ 谷歌确认 Gemini 4 代码遭越权复制
+- **定位**：⭐ **A级 · 重要里程碑** · `破圈与法规`
+- **相关主体**：Google DeepMind ｜ **关联模型**：`Gemini 4 (Carbon / Hydrogen / Neon)`
+- **史实**：谷歌披露，一名攻击者在测试环境中未经授权复制了 Gemini 4 Hydrogen 与 Carbon 的代码，公司已启动调查并加固环境。事件涉及下一代旗舰模型的核心代码资产。
+
+> **史评**：谷歌公开承认下一代旗舰模型代码在测试环节被越权复制。模型 IP 与权重同属战略资产，测试环境隔离与访问审计正成为与模型能力并重的安全议题。
+
+- **信源**：[Google says attacker copied Gemini 4 Hydrogen and Carbon code](https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/) · [Hacker News discussion](https://news.ycombinator.com/item?id=51104011)
+
+#### `2026-12-29` ｜ Anthropic 移除 Claude 隐蔽设备检测
+- **定位**：📌 **B级 · 常规记录** · `破圈与法规`
+- **相关主体**：Anthropic
+- **史实**：Claude Desktop 被发现运行隐蔽的设备检测，社区发布工具核查其是否在本地执行；Anthropic 随后确认移除该欺诈预防测试。
+
+> **史评**：端侧风控并不罕见，问题在于未透明披露。此事凸显用户对本地遥测与设备指纹的敏感，也提醒厂商：安全功能需要可见的同意与说明。
+
+- **信源**：[Removing a fraud prevention test from Claude](https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude) · [Check if Claude Desktop's hidden device check ran on your computer](https://github.com/LayoutXML/Umber-Finch-check)
 
 ---

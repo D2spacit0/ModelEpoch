@@ -1,46 +1,49 @@
 {
   "date": "2026-12-29",
-  "headline": "端侧推理效率与 AI 数据治理争议升温",
+  "headline": "谷歌确认 Gemini 4 代码遭越权复制，前沿模型 IP 安全敲响警钟",
   "signals": [
     {
-      "title": "Neutrino-2 轻量推理",
-      "insight": "Neutrino-2 以 4.8GB 内存承载 26B 推理能力，HN 热度 762；表明高效推理与端侧部署仍是本周最硬技术主线。",
-      "url": "https://www.fermionresearch.com/research/neutrino-2/"
+      "title": "Gemini 4 代码遭越权复制",
+      "insight": "谷歌确认攻击者从测试环境越权复制 Gemini 4 Hydrogen 与 Carbon 代码。前沿模型 IP 外泄，测试隔离与访问审计成为安全新焦点。",
+      "url": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/"
     },
     {
-      "title": "Claude 桌面端隐藏设备检查",
-      "insight": "有开发者称 Claude Desktop 运行隐藏设备检查，HN 讨论近千点；AI 客户端隐私与本地权限边界再成焦点。",
-      "url": "https://github.com/LayoutXML/Umber-Finch-check"
+      "title": "Claude 隐蔽设备检测被移除",
+      "insight": "Claude Desktop 被曝内置隐蔽设备检测，Anthropic 随后移除该欺诈预防测试。端侧遥测的知情同意再成隐私焦点。",
+      "url": "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude"
     },
     {
-      "title": "Cloudflare 不再承诺不训练",
-      "insight": "Cloudflare 责任 AI 页面删除“不用客户数据训练 LLM”表述，HN 热议；企业 AI 数据治理承诺的可信度受关注。",
+      "title": "Cloudflare 训练数据表述生变",
+      "insight": "Cloudflare 责任 AI 页悄然删去『不用客户数据训练 LLM』的承诺表述。基础设施层的数据训练政策透明度再受审视。",
       "url": "https://news.ycombinator.com/item?id=51016411"
     },
     {
-      "title": "Claude 移除欺诈预防测试",
-      "insight": "Anthropic 支持文档称移除 Claude 的欺诈预防测试，HN 讨论超 750 点；安全测试透明度与用户体验的平衡受检视。",
-      "url": "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude"
+      "title": "OpenAI 预览可编辑动画",
+      "insight": "OpenAI 公布可编辑动画创作深度预览，强调逐帧修改与可控流程。视频生成竞争正从单次成片转向可编辑的生产管线。",
+      "url": "https://openai.com/index/animating-worlds"
     }
   ],
   "stats": {
     "openrouter": 0,
     "huggingface": 0,
-    "rss": 3,
-    "hackernews": 5
+    "rss": 5,
+    "hackernews": 6
   },
   "added_models": 0,
-  "added_events": 0,
+  "added_events": 2,
   "updated_entities": 0,
   "reviewed_keys": [
+    "rss:https://blog.google/innovation-and-ai/technology/ai/google-announcements-recap-2026",
+    "rss:https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-december-2026",
     "rss:https://blog.google/products-and-platforms/products/search/new-years-resolutions-tips-2027",
     "rss:https://techcrunch.com/2026/12/28/when-openai-ships-your-roadmap-5-lessons-for-ai-founders-in-2027",
     "rss:https://openai.com/index/animating-worlds",
     "hn:https://news.ycombinator.com/item?id=51093851",
-    "hn:https://news.ycombinator.com/item?id=51016411",
-    "hn:https://news.ycombinator.com/item?id=51033885",
+    "hn:https://news.ycombinator.com/item?id=51104011",
     "hn:https://news.ycombinator.com/item?id=51097445",
     "hn:https://news.ycombinator.com/item?id=51093131",
+    "hn:https://news.ycombinator.com/item?id=51016411",
+    "hn:https://news.ycombinator.com/item?id=51033885",
     "hf:inclusionAI/Ling-3.3-flash",
     "rss:https://techcrunch.com/2026/12/23/palo-alto-networks-to-acquire-terra-security-to-tackle-ai-security-threats",
     "hn:https://news.ycombinator.com/item?id=51080837",
