@@ -100,6 +100,13 @@ models:
   cost: 4.553
   openness: open-weights
   model_id: moonshot/kimi-k3
+- name: Ling 3.3 Flash
+  org: oss-community
+  org_label: InclusionAI
+  score: 41.1
+  cost: 4.58
+  openness: open-weights
+  model_id: oss-community/ling-3-3-flash
 - name: Muse Wonder (max)
   org: meta
   org_label: Meta
@@ -193,13 +200,6 @@ models:
   score: 31.0
   cost: 2.771
   openness: open-weights
-- name: ERNIE 5.5 Flash Preview
-  org: baidu
-  org_label: Baidu
-  score: 28.9
-  cost: 0.785
-  openness: open-weights
-  model_id: baidu/ernie-5-5
 - name: Tencent Hy4 Flash
   org: tencent
   org_label: Tencent

@@ -10915,55 +10915,53 @@
   },
   "radar": {
     "date": "2026-12-29",
-    "headline": "Anthropic 年末信任危机：木马、数据保留与封号争议",
+    "headline": "端侧推理效率与 AI 数据治理争议升温",
     "signals": [
       {
-        "title": "Claude 桌面端木马风波",
-        "insight": "Anthropic 工程师被指在 Claude 桌面端植入木马，HN 讨论达 2847 分；本地权限与供应链安全再受审视。",
-        "url": "https://news.ycombinator.com/item?id=51080837"
+        "title": "Neutrino-2 轻量推理",
+        "insight": "Neutrino-2 以 4.8GB 内存承载 26B 推理能力，HN 热度 762；表明高效推理与端侧部署仍是本周最硬技术主线。",
+        "url": "https://www.fermionresearch.com/research/neutrino-2/"
       },
       {
-        "title": "Opus 5.6 默认数据保留",
-        "insight": "Claude Opus 5.6 默认要求数据保留、用户需手动退出，HN 讨论达 671 分；企业隐私的默认设置再次成为合规焦点。",
-        "url": "https://claude.com/changelog/claude-opus-5-6-data-retention"
+        "title": "Claude 桌面端隐藏设备检查",
+        "insight": "有开发者称 Claude Desktop 运行隐藏设备检查，HN 讨论近千点；AI 客户端隐私与本地权限边界再成焦点。",
+        "url": "https://github.com/LayoutXML/Umber-Finch-check"
       },
       {
-        "title": "Epoch：开源模型滞后 11 个月",
-        "insight": "Epoch AI 称可在笔记本运行的开源模型约滞后前沿 11 个月，HN 讨论达 1200 分；本地推理的可用性正被快速压缩。",
-        "url": "https://epoch.ai/data-insights/laptop-open-models-eci-gap"
+        "title": "Cloudflare 不再承诺不训练",
+        "insight": "Cloudflare 责任 AI 页面删除“不用客户数据训练 LLM”表述，HN 热议；企业 AI 数据治理承诺的可信度受关注。",
+        "url": "https://news.ycombinator.com/item?id=51016411"
       },
       {
-        "title": "Ling-3.3-Flash 开源",
-        "insight": "InclusionAI Ling-3.3-Flash 以 514 likes 登 HF 趋势榜，权重开放；年末开源模型热度未歇。",
-        "url": "https://huggingface.co/inclusionAI/Ling-3.3-flash"
-      },
-      {
-        "title": "Palo Alto 收购安全公司",
-        "insight": "Palo Alto 收购 Terra Security，称要在 AI 攻击者利用前修补漏洞；AI 安全并购再添一例。",
-        "url": "https://techcrunch.com/2026/12/23/palo-alto-networks-to-acquire-terra-security-to-tackle-ai-security-threats/"
+        "title": "Claude 移除欺诈预防测试",
+        "insight": "Anthropic 支持文档称移除 Claude 的欺诈预防测试，HN 讨论超 750 点；安全测试透明度与用户体验的平衡受检视。",
+        "url": "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude"
       }
     ],
     "stats": {
       "openrouter": 0,
-      "huggingface": 1,
-      "rss": 4,
-      "hackernews": 7
+      "huggingface": 0,
+      "rss": 3,
+      "hackernews": 5
     },
-    "added_models": 1,
-    "added_events": 6,
+    "added_models": 0,
+    "added_events": 0,
     "updated_entities": 0,
     "reviewed_keys": [
-      "hf:inclusionAI/Ling-3.3-flash",
       "rss:https://blog.google/products-and-platforms/products/search/new-years-resolutions-tips-2027",
       "rss:https://techcrunch.com/2026/12/28/when-openai-ships-your-roadmap-5-lessons-for-ai-founders-in-2027",
       "rss:https://openai.com/index/animating-worlds",
+      "hn:https://news.ycombinator.com/item?id=51093851",
+      "hn:https://news.ycombinator.com/item?id=51016411",
+      "hn:https://news.ycombinator.com/item?id=51033885",
+      "hn:https://news.ycombinator.com/item?id=51097445",
+      "hn:https://news.ycombinator.com/item?id=51093131",
+      "hf:inclusionAI/Ling-3.3-flash",
       "rss:https://techcrunch.com/2026/12/23/palo-alto-networks-to-acquire-terra-security-to-tackle-ai-security-threats",
       "hn:https://news.ycombinator.com/item?id=51080837",
       "hn:https://news.ycombinator.com/item?id=51086611",
       "hn:https://news.ycombinator.com/item?id=51004044",
       "hn:https://news.ycombinator.com/item?id=51062875",
-      "hn:https://news.ycombinator.com/item?id=51016411",
-      "hn:https://news.ycombinator.com/item?id=51033885",
       "hn:https://news.ycombinator.com/item?id=51009951",
       "or:anthropic/claude-sonnet-5.6",
       "or:anthropic/claude-opus-5.6",
@@ -11220,6 +11218,16 @@
         "status": "active"
       },
       {
+        "name": "Ling 3.3 Flash",
+        "org": "oss-community",
+        "org_label": "InclusionAI",
+        "score": 41.1,
+        "cost": 4.58,
+        "openness": "open-weights",
+        "model_id": "oss-community/ling-3-3-flash",
+        "status": "active"
+      },
+      {
         "name": "Muse Wonder (max)",
         "org": "meta",
         "org_label": "Meta",
@@ -11352,16 +11360,6 @@
         "score": 31.0,
         "cost": 2.771,
         "openness": "open-weights",
-        "status": "active"
-      },
-      {
-        "name": "ERNIE 5.5 Flash Preview",
-        "org": "baidu",
-        "org_label": "Baidu",
-        "score": 28.9,
-        "cost": 0.785,
-        "openness": "open-weights",
-        "model_id": "baidu/ernie-5-5",
         "status": "active"
       },
       {
