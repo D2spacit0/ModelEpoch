@@ -3,7 +3,7 @@
 meta:
   source: Artificial Analysis
   source_url: https://artificialanalysis.ai/leaderboards/models
-  updated: '2026-12-28'
+  updated: '2026-12-29'
   metric_y: Artificial Analysis Intelligence Index
   metric_x: 单任务成本（美元，对数刻度）
   metric_x_en: Cost per Task (USD, Log Scale)
@@ -193,12 +193,13 @@ models:
   score: 31.0
   cost: 2.771
   openness: open-weights
-- name: Ling 3.2 Flash
-  org: oss-community
-  org_label: InclusionAI
-  score: 29.5
-  cost: 6.254
+- name: ERNIE 5.5 Flash Preview
+  org: baidu
+  org_label: Baidu
+  score: 28.9
+  cost: 0.785
   openness: open-weights
+  model_id: baidu/ernie-5-5
 - name: Tencent Hy4 Flash
   org: tencent
   org_label: Tencent

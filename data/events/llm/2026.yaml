@@ -1512,3 +1512,106 @@
   sources:
   - title: FermionResearch/Neutrino-2
     url: https://huggingface.co/FermionResearch/Neutrino-2
+- id: 2026-12-22-claude-opus-5-6-data-retention
+  date: '2026-12-22'
+  tracks:
+  - llm
+  category: society
+  tier: B
+  title: Claude Opus 5.6 默认启用数据保留
+  orgs:
+  - anthropic
+  models:
+  - anthropic/claude-5-6
+  summary: Anthropic 变更日志显示，Claude Opus 5.6 默认要求数据保留，用户需手动选择退出；相关讨论在 Hacker News 获
+    671 分，企业合规与隐私默认设置成为焦点。
+  commentary: 把数据保留设为默认，等于把合规成本转给用户；在监管趋严的市场，默认选项本身就是产品条款与竞争壁垒的一部分。
+  sources:
+  - title: Claude Opus 5.6 requires data retention by default
+    url: https://claude.com/changelog/claude-opus-5-6-data-retention
+  - title: Hacker News discussion
+    url: https://news.ycombinator.com/item?id=51009951
+- id: 2026-12-23-palo-alto-terra-security-acquisition
+  date: '2026-12-23'
+  tracks:
+  - llm
+  category: org
+  tier: B
+  title: Palo Alto Networks 收购 Terra Security
+  orgs: []
+  models: []
+  summary: Palo Alto Networks 宣布收购 Terra Security，称交易将帮助组织在 AI 攻击者利用漏洞前完成修补，以应对 AI
+    驱动的安全威胁。
+  commentary: AI 攻防正成为网络安全并购的新叙事；传统厂商通过收购补足 AI 漏洞研究与响应能力，安全边界从模型层延伸到基础设施层。
+  sources:
+  - title: Palo Alto Networks to acquire Terra Security to tackle AI security threats
+    url: https://techcrunch.com/2026/12/23/palo-alto-networks-to-acquire-terra-security-to-tackle-ai-security-threats/
+- id: 2026-12-24-ling-3-3-flash
+  date: '2026-12-24'
+  tracks:
+  - llm
+  category: model
+  tier: B
+  title: InclusionAI 开源 Ling-3.3-Flash
+  orgs:
+  - oss-community
+  models:
+  - oss-community/ling-3-3-flash
+  summary: InclusionAI 的 Ling-3.3-Flash 登上 Hugging Face 趋势榜，获 514 likes，管线标签为 image-text-to-text，以开放权重发布。
+  commentary: 年末流量榜上，轻量开放权重多模态模型仍能凭可用性获得关注；对开源生态而言，可核验的社区热度也是编年史的一手刻度。
+  sources:
+  - title: 'Hugging Face: inclusionAI/Ling-3.3-flash'
+    url: https://huggingface.co/inclusionAI/Ling-3.3-flash
+- id: 2026-12-26-epoch-laptop-open-model-gap
+  date: '2026-12-26'
+  tracks:
+  - llm
+  category: benchmark
+  tier: B
+  title: Epoch：笔记本级开源模型约滞后前沿 11 个月
+  orgs: []
+  models: []
+  summary: Epoch AI 数据洞察称，可在笔记本上运行的开源模型约在前沿模型发布 11 个月后达到相近能力；该结论在 Hacker News 获 1200
+    分讨论。
+  commentary: 这一滞后既是蒸馏与量化效率提升的证据，也是开源生态追赶节奏的量化刻度；本地推理与边缘部署的可用性正被持续压缩。
+  sources:
+  - title: Frontier AI arrives in laptop-sized open models approximately 11 months
+      later
+    url: https://epoch.ai/data-insights/laptop-open-models-eci-gap
+  - title: Hacker News discussion
+    url: https://news.ycombinator.com/item?id=51062875
+- id: 2026-12-28-anthropic-claude-desktop-trojan
+  date: '2026-12-28'
+  tracks:
+  - llm
+  category: society
+  tier: A
+  title: Claude Desktop 被曝植入木马
+  orgs:
+  - anthropic
+  models: []
+  summary: Hacker News 热帖称 Anthropic 工程师确认在 Claude Desktop 中植入木马，帖子获 2847 分、753 条评论，成为本周讨论度最高的
+    AI 安全事件；具体细节尚待独立核实。
+  commentary: 桌面 AI 客户端握有本地文件与系统权限，一旦供应链或内部人员失守，影响远大于网页服务；此事把 AI 客户端安全从模型对齐推向终端软件治理。
+  sources:
+  - title: Anthropic engineer confirms putting a trojan in Claude Desktop
+    url: https://twitter.com/addyosmani/status/2137276318526148657
+  - title: Hacker News discussion
+    url: https://news.ycombinator.com/item?id=51080837
+- id: 2026-12-28-anthropic-researcher-account-bans
+  date: '2026-12-28'
+  tracks:
+  - llm
+  category: society
+  tier: B
+  title: Anthropic 被指窃取研究者成果并封号
+  orgs:
+  - anthropic
+  models: []
+  summary: Hacker News 另一热帖指 Anthropic 窃取研究者成果并封禁相关账号，获 1764 分、518 条评论；帖子以质问形式呈现，引发对模型厂商数据来源与社区治理的质疑。
+  commentary: 当模型公司同时是平台与数据使用者，透明治理与模型能力同样重要；未获回应的指控会持续侵蚀研究者信任。
+  sources:
+  - title: Anthropic is stealing researchers' work and banning their accounts?
+    url: https://twitter.com/centendwiz/status/2137249654743941211
+  - title: Hacker News discussion
+    url: https://news.ycombinator.com/item?id=51086611

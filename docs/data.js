@@ -7,17 +7,17 @@ window.MODEL_EPOCH_DATA = {
       "zh-CN",
       "en"
     ],
-    "latest_date": "2026-12-24",
+    "latest_date": "2026-12-28",
     "latest_ym": "2026-12",
-    "build_date": "2026-12-28",
+    "build_date": "2026-12-29",
     "min_year": 2017,
     "max_year": 2026,
     "counts": {
       "epochs": 6,
       "orgs": 31,
-      "models": 128,
-      "events": 190,
-      "llm_events": 159,
+      "models": 129,
+      "events": 196,
+      "llm_events": 165,
       "beyond_events": 43,
       "sunset_models": 16
     }
@@ -3695,6 +3695,29 @@ window.MODEL_EPOCH_DATA = {
       ],
       "lifespan_days": null,
       "sort_date": "2026-12-23"
+    },
+    {
+      "id": "oss-community/ling-3-3-flash",
+      "name": "Ling-3.3-Flash",
+      "org": "oss-community",
+      "family": "Ling",
+      "track": "llm",
+      "modality": "multimodal",
+      "openness": "open-weights",
+      "status": "active",
+      "lifecycle": {
+        "released": "2026-12-24"
+      },
+      "highlights": "InclusionAI 开源的小尺寸图文理解模型，以 514 likes 登上 Hugging Face 趋势榜，权重开放。",
+      "commentary": "年末迭代放缓的窗口里，轻量开放权重多模态模型补上了可本地部署的选项；社区热度本身也是开源扩散的体温计。",
+      "sources": [
+        {
+          "title": "Hugging Face: inclusionAI/Ling-3.3-flash",
+          "url": "https://huggingface.co/inclusionAI/Ling-3.3-flash"
+        }
+      ],
+      "lifespan_days": null,
+      "sort_date": "2026-12-24"
     }
   ],
   "events": [
@@ -8673,6 +8696,36 @@ window.MODEL_EPOCH_DATA = {
       "sort_date": "2026-12-22"
     },
     {
+      "id": "2026-12-22-claude-opus-5-6-data-retention",
+      "date": "2026-12-22",
+      "tracks": [
+        "llm"
+      ],
+      "category": "society",
+      "tier": "B",
+      "title": "Claude Opus 5.6 默认启用数据保留",
+      "orgs": [
+        "anthropic"
+      ],
+      "models": [
+        "anthropic/claude-5-6"
+      ],
+      "summary": "Anthropic 变更日志显示，Claude Opus 5.6 默认要求数据保留，用户需手动选择退出；相关讨论在 Hacker News 获 671 分，企业合规与隐私默认设置成为焦点。",
+      "commentary": "把数据保留设为默认，等于把合规成本转给用户；在监管趋严的市场，默认选项本身就是产品条款与竞争壁垒的一部分。",
+      "sources": [
+        {
+          "title": "Claude Opus 5.6 requires data retention by default",
+          "url": "https://claude.com/changelog/claude-opus-5-6-data-retention"
+        },
+        {
+          "title": "Hacker News discussion",
+          "url": "https://news.ycombinator.com/item?id=51009951"
+        }
+      ],
+      "epoch_id": "epoch-5",
+      "sort_date": "2026-12-22"
+    },
+    {
       "id": "2026-12-22-grammarly-ai-settlement",
       "date": "2026-12-22",
       "tracks": [
@@ -8793,6 +8846,54 @@ window.MODEL_EPOCH_DATA = {
       "sort_date": "2026-12-23"
     },
     {
+      "id": "2026-12-23-palo-alto-terra-security-acquisition",
+      "date": "2026-12-23",
+      "tracks": [
+        "llm"
+      ],
+      "category": "org",
+      "tier": "B",
+      "title": "Palo Alto Networks 收购 Terra Security",
+      "orgs": [],
+      "models": [],
+      "summary": "Palo Alto Networks 宣布收购 Terra Security，称交易将帮助组织在 AI 攻击者利用漏洞前完成修补，以应对 AI 驱动的安全威胁。",
+      "commentary": "AI 攻防正成为网络安全并购的新叙事；传统厂商通过收购补足 AI 漏洞研究与响应能力，安全边界从模型层延伸到基础设施层。",
+      "sources": [
+        {
+          "title": "Palo Alto Networks to acquire Terra Security to tackle AI security threats",
+          "url": "https://techcrunch.com/2026/12/23/palo-alto-networks-to-acquire-terra-security-to-tackle-ai-security-threats/"
+        }
+      ],
+      "epoch_id": "epoch-5",
+      "sort_date": "2026-12-23"
+    },
+    {
+      "id": "2026-12-24-ling-3-3-flash",
+      "date": "2026-12-24",
+      "tracks": [
+        "llm"
+      ],
+      "category": "model",
+      "tier": "B",
+      "title": "InclusionAI 开源 Ling-3.3-Flash",
+      "orgs": [
+        "oss-community"
+      ],
+      "models": [
+        "oss-community/ling-3-3-flash"
+      ],
+      "summary": "InclusionAI 的 Ling-3.3-Flash 登上 Hugging Face 趋势榜，获 514 likes，管线标签为 image-text-to-text，以开放权重发布。",
+      "commentary": "年末流量榜上，轻量开放权重多模态模型仍能凭可用性获得关注；对开源生态而言，可核验的社区热度也是编年史的一手刻度。",
+      "sources": [
+        {
+          "title": "Hugging Face: inclusionAI/Ling-3.3-flash",
+          "url": "https://huggingface.co/inclusionAI/Ling-3.3-flash"
+        }
+      ],
+      "epoch_id": "epoch-5",
+      "sort_date": "2026-12-24"
+    },
+    {
       "id": "2026-12-24-nvidia-frontier-model-company",
       "date": "2026-12-24",
       "tracks": [
@@ -8815,6 +8916,88 @@ window.MODEL_EPOCH_DATA = {
       ],
       "epoch_id": "epoch-5",
       "sort_date": "2026-12-24"
+    },
+    {
+      "id": "2026-12-26-epoch-laptop-open-model-gap",
+      "date": "2026-12-26",
+      "tracks": [
+        "llm"
+      ],
+      "category": "benchmark",
+      "tier": "B",
+      "title": "Epoch：笔记本级开源模型约滞后前沿 11 个月",
+      "orgs": [],
+      "models": [],
+      "summary": "Epoch AI 数据洞察称，可在笔记本上运行的开源模型约在前沿模型发布 11 个月后达到相近能力；该结论在 Hacker News 获 1200 分讨论。",
+      "commentary": "这一滞后既是蒸馏与量化效率提升的证据，也是开源生态追赶节奏的量化刻度；本地推理与边缘部署的可用性正被持续压缩。",
+      "sources": [
+        {
+          "title": "Frontier AI arrives in laptop-sized open models approximately 11 months later",
+          "url": "https://epoch.ai/data-insights/laptop-open-models-eci-gap"
+        },
+        {
+          "title": "Hacker News discussion",
+          "url": "https://news.ycombinator.com/item?id=51062875"
+        }
+      ],
+      "epoch_id": "epoch-5",
+      "sort_date": "2026-12-26"
+    },
+    {
+      "id": "2026-12-28-anthropic-claude-desktop-trojan",
+      "date": "2026-12-28",
+      "tracks": [
+        "llm"
+      ],
+      "category": "society",
+      "tier": "A",
+      "title": "Claude Desktop 被曝植入木马",
+      "orgs": [
+        "anthropic"
+      ],
+      "models": [],
+      "summary": "Hacker News 热帖称 Anthropic 工程师确认在 Claude Desktop 中植入木马，帖子获 2847 分、753 条评论，成为本周讨论度最高的 AI 安全事件；具体细节尚待独立核实。",
+      "commentary": "桌面 AI 客户端握有本地文件与系统权限，一旦供应链或内部人员失守，影响远大于网页服务；此事把 AI 客户端安全从模型对齐推向终端软件治理。",
+      "sources": [
+        {
+          "title": "Anthropic engineer confirms putting a trojan in Claude Desktop",
+          "url": "https://twitter.com/addyosmani/status/2137276318526148657"
+        },
+        {
+          "title": "Hacker News discussion",
+          "url": "https://news.ycombinator.com/item?id=51080837"
+        }
+      ],
+      "epoch_id": "epoch-5",
+      "sort_date": "2026-12-28"
+    },
+    {
+      "id": "2026-12-28-anthropic-researcher-account-bans",
+      "date": "2026-12-28",
+      "tracks": [
+        "llm"
+      ],
+      "category": "society",
+      "tier": "B",
+      "title": "Anthropic 被指窃取研究者成果并封号",
+      "orgs": [
+        "anthropic"
+      ],
+      "models": [],
+      "summary": "Hacker News 另一热帖指 Anthropic 窃取研究者成果并封禁相关账号，获 1764 分、518 条评论；帖子以质问形式呈现，引发对模型厂商数据来源与社区治理的质疑。",
+      "commentary": "当模型公司同时是平台与数据使用者，透明治理与模型能力同样重要；未获回应的指控会持续侵蚀研究者信任。",
+      "sources": [
+        {
+          "title": "Anthropic is stealing researchers' work and banning their accounts?",
+          "url": "https://twitter.com/centendwiz/status/2137249654743941211"
+        },
+        {
+          "title": "Hacker News discussion",
+          "url": "https://news.ycombinator.com/item?id=51086611"
+        }
+      ],
+      "epoch_id": "epoch-5",
+      "sort_date": "2026-12-28"
     }
   ],
   "locales": {
@@ -10693,39 +10876,104 @@ window.MODEL_EPOCH_DATA = {
         "title": "Neutrino-2 climbs Hugging Face Trending",
         "summary": "FermionResearch's open-weights text-generation model Neutrino-2 reached 462 likes on Hugging Face Trending (text-generation tag).",
         "commentary": "A single community model's popularity does not change the landscape, but 400+ likes is direct evidence that the open-weights ecosystem is still seen and deserves a line in the timeline."
+      },
+      "oss-community/ling-3-3-flash": {
+        "name": "Ling-3.3-Flash",
+        "highlights": "A compact image-text understanding model open-sourced by InclusionAI, reaching the Hugging Face trending list with 514 likes and open weights.",
+        "commentary": "Amid a year-end lull in major releases, lightweight open-weight multimodal models fill the gap for local deployment; community traction itself is a thermometer for open-source diffusion."
+      },
+      "2026-12-22-claude-opus-5-6-data-retention": {
+        "title": "Claude Opus 5.6 Enables Data Retention by Default",
+        "summary": "Anthropic's changelog shows Claude Opus 5.6 requires data retention by default, with users having to opt out manually; the discussion drew 671 points on Hacker News, spotlighting compliance and default privacy settings for enterprises.",
+        "commentary": "Making retention the default shifts compliance costs to users; in regulated markets, default options are part of the product terms and a competitive moat."
+      },
+      "2026-12-23-palo-alto-terra-security-acquisition": {
+        "title": "Palo Alto Networks to Acquire Terra Security",
+        "summary": "Palo Alto Networks announced it will acquire Terra Security, saying the deal will help organizations patch flaws before AI attackers can exploit them, addressing AI-driven security threats.",
+        "commentary": "AI offense and defense are becoming a new narrative in cybersecurity M&A; incumbents are buying AI vulnerability research and response capabilities as the security perimeter extends from models to infrastructure."
+      },
+      "2026-12-24-ling-3-3-flash": {
+        "title": "InclusionAI Releases Ling-3.3-Flash",
+        "summary": "InclusionAI's Ling-3.3-Flash reached the Hugging Face trending list with 514 likes, tagged image-text-to-text and released with open weights.",
+        "commentary": "Even at year-end, lightweight open-weight multimodal models can still draw attention for usability; for the open ecosystem, verifiable community traction is itself a primary chronicle metric."
+      },
+      "2026-12-26-epoch-laptop-open-model-gap": {
+        "title": "Epoch: Laptop-Class Open Models Lag Frontier by About 11 Months",
+        "summary": "An Epoch AI data insight estimates that open models runnable on a laptop reach comparable capability about 11 months after frontier models; the finding drew 1,200 points on Hacker News.",
+        "commentary": "The lag is both evidence of distillation and quantization efficiency and a quantitative gauge of how fast the open ecosystem follows; local inference and edge deployment keep getting more capable."
+      },
+      "2026-12-28-anthropic-claude-desktop-trojan": {
+        "title": "Claude Desktop Reportedly Implanted with a Trojan",
+        "summary": "A Hacker News post said an Anthropic engineer confirmed placing a trojan in Claude Desktop; it drew 2,847 points and 753 comments, making it the week's most discussed AI security incident. Details await independent verification.",
+        "commentary": "Desktop AI clients hold local file and system permissions; a supply-chain or insider failure there has far greater impact than a web service, pushing AI client security from model alignment to endpoint software governance."
+      },
+      "2026-12-28-anthropic-researcher-account-bans": {
+        "title": "Anthropic Accused of Taking Researchers' Work and Banning Accounts",
+        "summary": "Another Hacker News thread alleged that Anthropic stole researchers' work and banned related accounts, drawing 1,764 points and 518 comments and raising questions about data sourcing and community governance.",
+        "commentary": "When a model company is also a platform and a data user, transparent governance matters as much as model capability; unanswered allegations can steadily erode researcher trust."
       }
     }
   },
   "radar": {
-    "date": "2026-12-28",
-    "headline": "",
-    "signals": [],
+    "date": "2026-12-29",
+    "headline": "Anthropic 年末信任危机：木马、数据保留与封号争议",
+    "signals": [
+      {
+        "title": "Claude 桌面端木马风波",
+        "insight": "Anthropic 工程师被指在 Claude 桌面端植入木马，HN 讨论达 2847 分；本地权限与供应链安全再受审视。",
+        "url": "https://news.ycombinator.com/item?id=51080837"
+      },
+      {
+        "title": "Opus 5.6 默认数据保留",
+        "insight": "Claude Opus 5.6 默认要求数据保留、用户需手动退出，HN 讨论达 671 分；企业隐私的默认设置再次成为合规焦点。",
+        "url": "https://claude.com/changelog/claude-opus-5-6-data-retention"
+      },
+      {
+        "title": "Epoch：开源模型滞后 11 个月",
+        "insight": "Epoch AI 称可在笔记本运行的开源模型约滞后前沿 11 个月，HN 讨论达 1200 分；本地推理的可用性正被快速压缩。",
+        "url": "https://epoch.ai/data-insights/laptop-open-models-eci-gap"
+      },
+      {
+        "title": "Ling-3.3-Flash 开源",
+        "insight": "InclusionAI Ling-3.3-Flash 以 514 likes 登 HF 趋势榜，权重开放；年末开源模型热度未歇。",
+        "url": "https://huggingface.co/inclusionAI/Ling-3.3-flash"
+      },
+      {
+        "title": "Palo Alto 收购安全公司",
+        "insight": "Palo Alto 收购 Terra Security，称要在 AI 攻击者利用前修补漏洞；AI 安全并购再添一例。",
+        "url": "https://techcrunch.com/2026/12/23/palo-alto-networks-to-acquire-terra-security-to-tackle-ai-security-threats/"
+      }
+    ],
     "stats": {
-      "openrouter": 2,
+      "openrouter": 0,
       "huggingface": 1,
-      "rss": 6,
+      "rss": 4,
       "hackernews": 7
     },
-    "added_models": 0,
-    "added_events": 0,
+    "added_models": 1,
+    "added_events": 6,
     "updated_entities": 0,
     "reviewed_keys": [
-      "or:anthropic/claude-sonnet-5.6",
-      "or:anthropic/claude-opus-5.6",
       "hf:inclusionAI/Ling-3.3-flash",
+      "rss:https://blog.google/products-and-platforms/products/search/new-years-resolutions-tips-2027",
+      "rss:https://techcrunch.com/2026/12/28/when-openai-ships-your-roadmap-5-lessons-for-ai-founders-in-2027",
       "rss:https://openai.com/index/animating-worlds",
       "rss:https://techcrunch.com/2026/12/23/palo-alto-networks-to-acquire-terra-security-to-tackle-ai-security-threats",
+      "hn:https://news.ycombinator.com/item?id=51080837",
+      "hn:https://news.ycombinator.com/item?id=51086611",
+      "hn:https://news.ycombinator.com/item?id=51004044",
+      "hn:https://news.ycombinator.com/item?id=51062875",
+      "hn:https://news.ycombinator.com/item?id=51016411",
+      "hn:https://news.ycombinator.com/item?id=51033885",
+      "hn:https://news.ycombinator.com/item?id=51009951",
+      "or:anthropic/claude-sonnet-5.6",
+      "or:anthropic/claude-opus-5.6",
       "rss:https://openai.com/index/opening-an-openai-office-in-canada",
       "rss:https://blog.google/innovation-and-ai/technology/ai/google-ai-tips-2026",
       "rss:https://huggingface.co/blog/LiquidAI/lfm3-dflash2",
       "rss:https://huggingface.co/blog/nvidia/from-prompt-to-action-agentic-control-of-microduck",
-      "hn:https://news.ycombinator.com/item?id=51080837",
-      "hn:https://news.ycombinator.com/item?id=51004044",
-      "hn:https://news.ycombinator.com/item?id=51062875",
       "hn:https://news.ycombinator.com/item?id=50991352",
-      "hn:https://news.ycombinator.com/item?id=51016411",
       "hn:https://news.ycombinator.com/item?id=50997088",
-      "hn:https://news.ycombinator.com/item?id=51033885",
       "rss:https://openai.com/index/next-generation-game-development",
       "rss:https://openai.com/business/customer-stories/hebbia-gpt-6-3-astra",
       "hf:FermionResearch/Neutrino-2",
@@ -10828,13 +11076,13 @@ window.MODEL_EPOCH_DATA = {
       "rss:https://huggingface.co/blog/nvidia/nvidia-kumo-labs-tabular-language-prediction-model",
       "rss:https://huggingface.co/blog/MultiverseComputingCAI/ash-on-a-real-robot-arm"
     ],
-    "report_url": "https://github.com/D2spacit0/ModelEpoch/blob/main/data/radar/2026-12-28.md"
+    "report_url": "https://github.com/D2spacit0/ModelEpoch/blob/main/data/radar/2026-12-29.md"
   },
   "benchmarks": {
     "meta": {
       "source": "Artificial Analysis",
       "source_url": "https://artificialanalysis.ai/leaderboards/models",
-      "updated": "2026-12-28",
+      "updated": "2026-12-29",
       "metric_y": "Artificial Analysis Intelligence Index",
       "metric_x": "单任务成本（美元，对数刻度）",
       "metric_x_en": "Cost per Task (USD, Log Scale)",
@@ -11108,12 +11356,13 @@ window.MODEL_EPOCH_DATA = {
         "status": "active"
       },
       {
-        "name": "Ling 3.2 Flash",
-        "org": "oss-community",
-        "org_label": "InclusionAI",
-        "score": 29.5,
-        "cost": 6.254,
+        "name": "ERNIE 5.5 Flash Preview",
+        "org": "baidu",
+        "org_label": "Baidu",
+        "score": 28.9,
+        "cost": 0.785,
         "openness": "open-weights",
+        "model_id": "baidu/ernie-5-5",
         "status": "active"
       },
       {

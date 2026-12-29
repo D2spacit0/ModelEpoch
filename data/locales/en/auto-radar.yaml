@@ -543,3 +543,56 @@ oss-community/neutrino-2:
   commentary: A single community model's popularity does not change the landscape,
     but 400+ likes is direct evidence that the open-weights ecosystem is still seen
     and deserves a line in the timeline.
+oss-community/ling-3-3-flash:
+  name: Ling-3.3-Flash
+  highlights: A compact image-text understanding model open-sourced by InclusionAI,
+    reaching the Hugging Face trending list with 514 likes and open weights.
+  commentary: Amid a year-end lull in major releases, lightweight open-weight multimodal
+    models fill the gap for local deployment; community traction itself is a thermometer
+    for open-source diffusion.
+2026-12-22-claude-opus-5-6-data-retention:
+  title: Claude Opus 5.6 Enables Data Retention by Default
+  summary: Anthropic's changelog shows Claude Opus 5.6 requires data retention by
+    default, with users having to opt out manually; the discussion drew 671 points
+    on Hacker News, spotlighting compliance and default privacy settings for enterprises.
+  commentary: Making retention the default shifts compliance costs to users; in regulated
+    markets, default options are part of the product terms and a competitive moat.
+2026-12-23-palo-alto-terra-security-acquisition:
+  title: Palo Alto Networks to Acquire Terra Security
+  summary: Palo Alto Networks announced it will acquire Terra Security, saying the
+    deal will help organizations patch flaws before AI attackers can exploit them,
+    addressing AI-driven security threats.
+  commentary: AI offense and defense are becoming a new narrative in cybersecurity
+    M&A; incumbents are buying AI vulnerability research and response capabilities
+    as the security perimeter extends from models to infrastructure.
+2026-12-24-ling-3-3-flash:
+  title: InclusionAI Releases Ling-3.3-Flash
+  summary: InclusionAI's Ling-3.3-Flash reached the Hugging Face trending list with
+    514 likes, tagged image-text-to-text and released with open weights.
+  commentary: Even at year-end, lightweight open-weight multimodal models can still
+    draw attention for usability; for the open ecosystem, verifiable community traction
+    is itself a primary chronicle metric.
+2026-12-26-epoch-laptop-open-model-gap:
+  title: 'Epoch: Laptop-Class Open Models Lag Frontier by About 11 Months'
+  summary: An Epoch AI data insight estimates that open models runnable on a laptop
+    reach comparable capability about 11 months after frontier models; the finding
+    drew 1,200 points on Hacker News.
+  commentary: The lag is both evidence of distillation and quantization efficiency
+    and a quantitative gauge of how fast the open ecosystem follows; local inference
+    and edge deployment keep getting more capable.
+2026-12-28-anthropic-claude-desktop-trojan:
+  title: Claude Desktop Reportedly Implanted with a Trojan
+  summary: A Hacker News post said an Anthropic engineer confirmed placing a trojan
+    in Claude Desktop; it drew 2,847 points and 753 comments, making it the week's
+    most discussed AI security incident. Details await independent verification.
+  commentary: Desktop AI clients hold local file and system permissions; a supply-chain
+    or insider failure there has far greater impact than a web service, pushing AI
+    client security from model alignment to endpoint software governance.
+2026-12-28-anthropic-researcher-account-bans:
+  title: Anthropic Accused of Taking Researchers' Work and Banning Accounts
+  summary: Another Hacker News thread alleged that Anthropic stole researchers' work
+    and banned related accounts, drawing 1,764 points and 518 comments and raising
+    questions about data sourcing and community governance.
+  commentary: When a model company is also a platform and a data user, transparent
+    governance matters as much as model capability; unanswered allegations can steadily
+    erode researcher trust.

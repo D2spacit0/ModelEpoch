@@ -3,7 +3,7 @@
 > 收录通用大语言模型、原生多模态、深度推理模型、底层范式论文、算力基建、开源运动与全球行业博弈的核心历史节点。
 > 返回导航：[README 总序](../README.md) ｜ [外篇 · 跨模态与科学编年](./BEYOND_LLM.md) ｜ [生死簿 · 模型生命周期](./MODEL_LIFECYCLE.md) ｜ [世家 · 全球厂商志](./ORGS_CHRONICLE.md)
 
-**当前收录**：共 **159** 条主线节点（其中纪元拐点 S 级 **49** 条），横跨 **6** 大纪元。
+**当前收录**：共 **165** 条主线节点（其中纪元拐点 S 级 **49** 条），横跨 **6** 大纪元。
 
 ## 纪元断代总脉络
 
@@ -14,7 +14,7 @@ flowchart LR
     E2["第二纪·对话破圈与百模大战纪\n(2022-11 ~ 2024-04 · 24节点)"]
     E3["第三纪·多模态、价格战与慢思考纪\n(2024-05 ~ 2024-12 · 12节点)"]
     E4["第四纪·开源平权与智能体纪\n(2025-01 ~ 2025-12 · 25节点)"]
-    E5["第五纪·超级智能体与万亿资本纪\n(2026-01 ~ 2026-12 · 83节点)"]
+    E5["第五纪·超级智能体与万亿资本纪\n(2026-01 ~ 2026-12 · 89节点)"]
     E0 --> E1 --> E2 --> E3 --> E4 --> E5
 ```
 
@@ -1445,6 +1445,15 @@ DeepSeek-R1 以 MIT 开源引爆全球震动，Qwen3、Kimi K2、DeepSeek-V3.2 �
 
 - **信源**：[Tencent: Hy4.1 flash](https://openrouter.ai/tencent/hy4.1-flash) · [tencent/Hy4.1-flash](https://huggingface.co/tencent/Hy4.1-flash)
 
+#### `2026-12-22` ｜ Claude Opus 5.6 默认启用数据保留
+- **定位**：📌 **B级 · 常规记录** · `破圈与法规`
+- **相关主体**：Anthropic ｜ **关联模型**：`Claude 5.6 (Opus 5.6 / Sonnet 5.6)`
+- **史实**：Anthropic 变更日志显示，Claude Opus 5.6 默认要求数据保留，用户需手动选择退出；相关讨论在 Hacker News 获 671 分，企业合规与隐私默认设置成为焦点。
+
+> **史评**：把数据保留设为默认，等于把合规成本转给用户；在监管趋严的市场，默认选项本身就是产品条款与竞争壁垒的一部分。
+
+- **信源**：[Claude Opus 5.6 requires data retention by default](https://claude.com/changelog/claude-opus-5-6-data-retention) · [Hacker News discussion](https://news.ycombinator.com/item?id=51009951)
+
 #### `2026-12-22` ｜ Grammarly 就 AI 专家评审擅用姓名和解
 - **定位**：📌 **B级 · 常规记录** · `破圈与法规`
 - **史实**：Grammarly 母公司 Superhuman 同意支付约300万至350万美元，和解其 Expert Review 功能未经授权使用记者姓名一事，原告为 The Verge 相关工作人员。
@@ -1489,6 +1498,23 @@ DeepSeek-R1 以 MIT 开源引爆全球震动，Qwen3、Kimi K2、DeepSeek-V3.2 �
 
 - **信源**：[A Sonnet for Another Machine](https://openai.com/index/surprising-agent-behavior-in-eim1)
 
+#### `2026-12-23` ｜ Palo Alto Networks 收购 Terra Security
+- **定位**：📌 **B级 · 常规记录** · `厂商沉浮`
+- **史实**：Palo Alto Networks 宣布收购 Terra Security，称交易将帮助组织在 AI 攻击者利用漏洞前完成修补，以应对 AI 驱动的安全威胁。
+
+> **史评**：AI 攻防正成为网络安全并购的新叙事；传统厂商通过收购补足 AI 漏洞研究与响应能力，安全边界从模型层延伸到基础设施层。
+
+- **信源**：[Palo Alto Networks to acquire Terra Security to tackle AI security threats](https://techcrunch.com/2026/12/23/palo-alto-networks-to-acquire-terra-security-to-tackle-ai-security-threats/)
+
+#### `2026-12-24` ｜ InclusionAI 开源 Ling-3.3-Flash
+- **定位**：📌 **B级 · 常规记录** · `模型发布`
+- **相关主体**：全球开源社区（llama.cpp / vLLM 等） ｜ **关联模型**：`Ling-3.3-Flash`
+- **史实**：InclusionAI 的 Ling-3.3-Flash 登上 Hugging Face 趋势榜，获 514 likes，管线标签为 image-text-to-text，以开放权重发布。
+
+> **史评**：年末流量榜上，轻量开放权重多模态模型仍能凭可用性获得关注；对开源生态而言，可核验的社区热度也是编年史的一手刻度。
+
+- **信源**：[Hugging Face: inclusionAI/Ling-3.3-flash](https://huggingface.co/inclusionAI/Ling-3.3-flash)
+
 #### `2026-12-24` ｜ 英伟达宣示转型前沿模型公司
 - **定位**：📌 **B级 · 常规记录** · `厂商沉浮`
 - **相关主体**：NVIDIA
@@ -1497,5 +1523,31 @@ DeepSeek-R1 以 MIT 开源引爆全球震动，Qwen3、Kimi K2、DeepSeek-V3.2 �
 > **史评**：从「卖铲人」到「挖矿者」，英伟达与模型客户的关系将从供应转向竞合；若前沿模型与自家算力深度绑定，模型层竞争可能进一步向基础设施巨头集中。
 
 - **信源**：[Jensen Huang says Nvidia will now be a frontier AI model company](https://vectorwire.ai/article/jensen-huang-says-nvidia-will-now-be-a-frontier-ai-model-company-9abdda)
+
+#### `2026-12-26` ｜ Epoch：笔记本级开源模型约滞后前沿 11 个月
+- **定位**：📌 **B级 · 常规记录** · `能力标尺`
+- **史实**：Epoch AI 数据洞察称，可在笔记本上运行的开源模型约在前沿模型发布 11 个月后达到相近能力；该结论在 Hacker News 获 1200 分讨论。
+
+> **史评**：这一滞后既是蒸馏与量化效率提升的证据，也是开源生态追赶节奏的量化刻度；本地推理与边缘部署的可用性正被持续压缩。
+
+- **信源**：[Frontier AI arrives in laptop-sized open models approximately 11 months later](https://epoch.ai/data-insights/laptop-open-models-eci-gap) · [Hacker News discussion](https://news.ycombinator.com/item?id=51062875)
+
+#### `2026-12-28` ｜ Claude Desktop 被曝植入木马
+- **定位**：⭐ **A级 · 重要里程碑** · `破圈与法规`
+- **相关主体**：Anthropic
+- **史实**：Hacker News 热帖称 Anthropic 工程师确认在 Claude Desktop 中植入木马，帖子获 2847 分、753 条评论，成为本周讨论度最高的 AI 安全事件；具体细节尚待独立核实。
+
+> **史评**：桌面 AI 客户端握有本地文件与系统权限，一旦供应链或内部人员失守，影响远大于网页服务；此事把 AI 客户端安全从模型对齐推向终端软件治理。
+
+- **信源**：[Anthropic engineer confirms putting a trojan in Claude Desktop](https://twitter.com/addyosmani/status/2137276318526148657) · [Hacker News discussion](https://news.ycombinator.com/item?id=51080837)
+
+#### `2026-12-28` ｜ Anthropic 被指窃取研究者成果并封号
+- **定位**：📌 **B级 · 常规记录** · `破圈与法规`
+- **相关主体**：Anthropic
+- **史实**：Hacker News 另一热帖指 Anthropic 窃取研究者成果并封禁相关账号，获 1764 分、518 条评论；帖子以质问形式呈现，引发对模型厂商数据来源与社区治理的质疑。
+
+> **史评**：当模型公司同时是平台与数据使用者，透明治理与模型能力同样重要；未获回应的指控会持续侵蚀研究者信任。
+
+- **信源**：[Anthropic is stealing researchers' work and banning their accounts?](https://twitter.com/centendwiz/status/2137249654743941211) · [Hacker News discussion](https://news.ycombinator.com/item?id=51086611)
 
 ---

@@ -323,3 +323,18 @@
   sources:
   - title: FermionResearch/Neutrino-2
     url: https://huggingface.co/FermionResearch/Neutrino-2
+- id: oss-community/ling-3-3-flash
+  name: Ling-3.3-Flash
+  org: oss-community
+  family: Ling
+  track: llm
+  modality: multimodal
+  openness: open-weights
+  status: active
+  lifecycle:
+    released: '2026-12-24'
+  highlights: InclusionAI 开源的小尺寸图文理解模型，以 514 likes 登上 Hugging Face 趋势榜，权重开放。
+  commentary: 年末迭代放缓的窗口里，轻量开放权重多模态模型补上了可本地部署的选项；社区热度本身也是开源扩散的体温计。
+  sources:
+  - title: 'Hugging Face: inclusionAI/Ling-3.3-flash'
+    url: https://huggingface.co/inclusionAI/Ling-3.3-flash
