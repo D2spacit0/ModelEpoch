@@ -1650,3 +1650,34 @@
     url: https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude
   - title: Check if Claude Desktop's hidden device check ran on your computer
     url: https://github.com/LayoutXML/Umber-Finch-check
+- id: 2026-12-28-minicpm-o-5-5
+  date: '2026-12-28'
+  tracks:
+  - llm
+  category: model
+  tier: B
+  title: MiniCPM-o 5.5 全模态权重开源
+  orgs:
+  - oss-community
+  models:
+  - oss-community/minicpm-o-5-5
+  summary: 开源社区发布 MiniCPM-o 5.5 全模态权重，支持任意模态输入输出，Hugging Face 热度榜获 529 赞。
+  commentary: 全模态能力下放到可本地部署的权重，是 2026 年开源侧对闭源 API 的持续对冲。
+  sources:
+  - title: MiniCPM-o 5.5 on Hugging Face
+    url: https://huggingface.co/openbmb/MiniCPM-o-5_5
+- id: 2026-12-29-playstation-ai-privacy
+  date: '2026-12-29'
+  tracks:
+  - llm
+  category: society
+  tier: B
+  title: PlayStation 隐私政策默认 AI 训练
+  orgs: []
+  models: []
+  summary: Sony 更新 PlayStation 隐私政策，允许用用户个人数据训练 AI 且不提供退出选项，引发社区争议。
+  commentary: 平台以条款默认换取训练数据，监管与用户同意的边界再次被推到台前。
+  sources:
+  - title: New PlayStation Privacy Policy lets Sony train AI on personal data with
+      no opt-out
+    url: https://www.notebookcheck.net/New-PlayStation-Privacy-Policy-lets-Sony-train-AI-on-personal-data-with-no-opt-out.1488073.0.html

@@ -338,3 +338,18 @@
   sources:
   - title: 'Hugging Face: inclusionAI/Ling-3.3-flash'
     url: https://huggingface.co/inclusionAI/Ling-3.3-flash
+- id: oss-community/minicpm-o-5-5
+  name: MiniCPM-o 5.5
+  org: oss-community
+  family: MiniCPM-o
+  track: llm
+  modality: multimodal
+  openness: open-weights
+  status: active
+  lifecycle:
+    released: '2026-12-28'
+  highlights: openbmb 开源的全模态 any-to-any 权重，Hugging Face 单周 529 赞，延续小参数端侧多模态路线。
+  commentary: 在闭源巨头把全模态做成 API 生意时，开源侧仍以极小参数量守住端侧入口，MiniCPM-o 系列是这条线的稳定注脚。
+  sources:
+  - title: MiniCPM-o 5.5 on Hugging Face
+    url: https://huggingface.co/openbmb/MiniCPM-o-5_5

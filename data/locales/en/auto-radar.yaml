@@ -615,3 +615,24 @@ oss-community/ling-3-3-flash:
     disclosure. The episode highlights users' sensitivity to local telemetry and device
     fingerprinting, and reminds vendors that security features need visible consent
     and explanation.
+oss-community/minicpm-o-5-5:
+  name: MiniCPM-o 5.5
+  highlights: An open-weight omni any-to-any model released by openbmb, drawing 529
+    likes on Hugging Face in a week and continuing the small-parameter on-device multimodal
+    line.
+  commentary: While closed labs turn omni-modality into an API business, the open
+    side keeps the on-device entry point with tiny parameter counts; the MiniCPM-o
+    line is the steady footnote to that effort.
+2026-12-28-minicpm-o-5-5:
+  title: MiniCPM-o 5.5 omni weights released
+  summary: The open-source community released MiniCPM-o 5.5 omni weights supporting
+    arbitrary modality input and output, reaching 529 likes on the Hugging Face trending
+    board.
+  commentary: Pushing omni-modal capability down to locally deployable weights is
+    the open side's continuing hedge against closed APIs in 2026.
+2026-12-29-playstation-ai-privacy:
+  title: PlayStation privacy policy defaults to AI training
+  summary: Sony updated its PlayStation privacy policy to allow training AI on users'
+    personal data with no opt-out option, sparking community backlash.
+  commentary: Platforms trading default consent in their terms for training data pushes
+    the boundary of regulation and user consent back into the spotlight.

@@ -708,9 +708,9 @@ flowchart TD
 
 > **史评**：如果说巨头造出了核反应堆，开源社区就是把电力拉进千家万户的电网工程师——没有他们，万亿权重只是一堆冰冷的二进制文件。
 
-**旗下收录模型（10）**：`Kokoro-82M (开源轻量语音)` (🟢) · `Lightricks LTX-2.5 (开源视频爆款)` (🟢) · `Dexter-1 0.8B` (🟢) · `ACE-Music V1 Flash` (🟢) · `FLiTo` (🟢) · `Caramel 2` (🟢) · `Loyal-6GB` (🟢) · `Relic-Y2K-20B-Chat` (🟢) · `Neutrino-2` (🟢) · `Ling-3.3-Flash` (🟢)
+**旗下收录模型（11）**：`Kokoro-82M (开源轻量语音)` (🟢) · `Lightricks LTX-2.5 (开源视频爆款)` (🟢) · `Dexter-1 0.8B` (🟢) · `ACE-Music V1 Flash` (🟢) · `FLiTo` (🟢) · `Caramel 2` (🟢) · `Loyal-6GB` (🟢) · `Relic-Y2K-20B-Chat` (🟢) · `Neutrino-2` (🟢) · `Ling-3.3-Flash` (🟢) · `MiniCPM-o 5.5` (🟢)
 
-**关联历史节点（20）**：
+**关联历史节点（21）**：
 - `2022-05-27` [A级] **Tri Dao 等发表 FlashAttention，通过 IO 感知算法突破 Transformer 长上下文显存墙** — 斯坦福大学 Tri Dao 等人提出面向 GPU 显存层级优化的精确注意力算法 FlashAttention，将显存复杂度由平方级降至线性级并大幅提速训练与推理，为后来 128K 直至 1M 超长上下文模型扫清硬件瓶颈。
 - `2022-08-22` [S级] **Stability AI 公开释放 Stable Diffusion 权重，点燃全球开源视觉生态** — 基于慕尼黑大学与 Runway 提出的潜扩散模型（Latent Diffusion），Stability AI 向全球公开发布 Stable Diffusion 1.4 权重，首次让普通玩家在消费级显卡上自由生成高清图像，衍生出 WebUI、LoRA、ControlNet 与 ComfyUI 等庞大社区。
 - `2023-03-10` [A级] **Georgi Gerganov 开源 llama.cpp，大模型首次跑进普通人笔记本** — 仅用纯 C/C++ 实现无依赖推理并引入 4-bit 量化技术，让 7B 大模型无需昂贵数据中心 GPU，直接在个人 MacBook CPU 上流畅吐字，随后衍生出 Ollama 等端侧工具生态。
@@ -731,5 +731,6 @@ flowchart TD
 - `2026-12-23` [B级] **Neutrino-2 登 Hugging Face 趋势榜** — FermionResearch 的开放权重文本生成模型 Neutrino-2 于 Hugging Face 趋势榜获 462 赞，标签为 text-generation。
 - `2026-12-23` [B级] **开源 AI 阵营筹备华盛顿游说** — 据 Semafor 报道，开源 AI 支持者正组织起来，准备在华盛顿就 AI 监管展开游说与政策博弈，以应对可能收紧的立法环境。
 - `2026-12-24` [B级] **InclusionAI 开源 Ling-3.3-Flash** — InclusionAI 的 Ling-3.3-Flash 登上 Hugging Face 趋势榜，获 514 likes，管线标签为 image-text-to-text，以开放权重发布。
+- `2026-12-28` [B级] **MiniCPM-o 5.5 全模态权重开源** — 开源社区发布 MiniCPM-o 5.5 全模态权重，支持任意模态输入输出，Hugging Face 热度榜获 529 赞。
 
 ---

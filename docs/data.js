@@ -15,9 +15,9 @@ window.MODEL_EPOCH_DATA = {
     "counts": {
       "epochs": 6,
       "orgs": 31,
-      "models": 129,
-      "events": 198,
-      "llm_events": 167,
+      "models": 130,
+      "events": 200,
+      "llm_events": 169,
       "beyond_events": 43,
       "sunset_models": 16
     }
@@ -3718,6 +3718,29 @@ window.MODEL_EPOCH_DATA = {
       ],
       "lifespan_days": null,
       "sort_date": "2026-12-24"
+    },
+    {
+      "id": "oss-community/minicpm-o-5-5",
+      "name": "MiniCPM-o 5.5",
+      "org": "oss-community",
+      "family": "MiniCPM-o",
+      "track": "llm",
+      "modality": "multimodal",
+      "openness": "open-weights",
+      "status": "active",
+      "lifecycle": {
+        "released": "2026-12-28"
+      },
+      "highlights": "openbmb 开源的全模态 any-to-any 权重，Hugging Face 单周 529 赞，延续小参数端侧多模态路线。",
+      "commentary": "在闭源巨头把全模态做成 API 生意时，开源侧仍以极小参数量守住端侧入口，MiniCPM-o 系列是这条线的稳定注脚。",
+      "sources": [
+        {
+          "title": "MiniCPM-o 5.5 on Hugging Face",
+          "url": "https://huggingface.co/openbmb/MiniCPM-o-5_5"
+        }
+      ],
+      "lifespan_days": null,
+      "sort_date": "2026-12-28"
     }
   ],
   "events": [
@@ -9000,6 +9023,32 @@ window.MODEL_EPOCH_DATA = {
       "sort_date": "2026-12-28"
     },
     {
+      "id": "2026-12-28-minicpm-o-5-5",
+      "date": "2026-12-28",
+      "tracks": [
+        "llm"
+      ],
+      "category": "model",
+      "tier": "B",
+      "title": "MiniCPM-o 5.5 全模态权重开源",
+      "orgs": [
+        "oss-community"
+      ],
+      "models": [
+        "oss-community/minicpm-o-5-5"
+      ],
+      "summary": "开源社区发布 MiniCPM-o 5.5 全模态权重，支持任意模态输入输出，Hugging Face 热度榜获 529 赞。",
+      "commentary": "全模态能力下放到可本地部署的权重，是 2026 年开源侧对闭源 API 的持续对冲。",
+      "sources": [
+        {
+          "title": "MiniCPM-o 5.5 on Hugging Face",
+          "url": "https://huggingface.co/openbmb/MiniCPM-o-5_5"
+        }
+      ],
+      "epoch_id": "epoch-5",
+      "sort_date": "2026-12-28"
+    },
+    {
       "id": "2026-12-29-gemini-4-code-exfiltration",
       "date": "2026-12-29",
       "tracks": [
@@ -9052,6 +9101,28 @@ window.MODEL_EPOCH_DATA = {
         {
           "title": "Check if Claude Desktop's hidden device check ran on your computer",
           "url": "https://github.com/LayoutXML/Umber-Finch-check"
+        }
+      ],
+      "epoch_id": "epoch-5",
+      "sort_date": "2026-12-29"
+    },
+    {
+      "id": "2026-12-29-playstation-ai-privacy",
+      "date": "2026-12-29",
+      "tracks": [
+        "llm"
+      ],
+      "category": "society",
+      "tier": "B",
+      "title": "PlayStation 隐私政策默认 AI 训练",
+      "orgs": [],
+      "models": [],
+      "summary": "Sony 更新 PlayStation 隐私政策，允许用用户个人数据训练 AI 且不提供退出选项，引发社区争议。",
+      "commentary": "平台以条款默认换取训练数据，监管与用户同意的边界再次被推到台前。",
+      "sources": [
+        {
+          "title": "New PlayStation Privacy Policy lets Sony train AI on personal data with no opt-out",
+          "url": "https://www.notebookcheck.net/New-PlayStation-Privacy-Policy-lets-Sony-train-AI-on-personal-data-with-no-opt-out.1488073.0.html"
         }
       ],
       "epoch_id": "epoch-5",
@@ -10979,41 +11050,67 @@ window.MODEL_EPOCH_DATA = {
         "title": "Anthropic removes hidden device check from Claude",
         "summary": "Claude Desktop was found running a hidden device check, and community tools were released to verify whether it had run locally; Anthropic then confirmed it had removed the fraud-prevention test.",
         "commentary": "On-device risk controls are not unusual; the issue is the lack of transparent disclosure. The episode highlights users' sensitivity to local telemetry and device fingerprinting, and reminds vendors that security features need visible consent and explanation."
+      },
+      "oss-community/minicpm-o-5-5": {
+        "name": "MiniCPM-o 5.5",
+        "highlights": "An open-weight omni any-to-any model released by openbmb, drawing 529 likes on Hugging Face in a week and continuing the small-parameter on-device multimodal line.",
+        "commentary": "While closed labs turn omni-modality into an API business, the open side keeps the on-device entry point with tiny parameter counts; the MiniCPM-o line is the steady footnote to that effort."
+      },
+      "2026-12-28-minicpm-o-5-5": {
+        "title": "MiniCPM-o 5.5 omni weights released",
+        "summary": "The open-source community released MiniCPM-o 5.5 omni weights supporting arbitrary modality input and output, reaching 529 likes on the Hugging Face trending board.",
+        "commentary": "Pushing omni-modal capability down to locally deployable weights is the open side's continuing hedge against closed APIs in 2026."
+      },
+      "2026-12-29-playstation-ai-privacy": {
+        "title": "PlayStation privacy policy defaults to AI training",
+        "summary": "Sony updated its PlayStation privacy policy to allow training AI on users' personal data with no opt-out option, sparking community backlash.",
+        "commentary": "Platforms trading default consent in their terms for training data pushes the boundary of regulation and user consent back into the spotlight."
       }
     }
   },
   "radar": {
     "date": "2026-12-30",
-    "headline": "年末无新模型发布，推理效率与AI隐私治理成主线",
+    "headline": "2026 收官：Google 盘点 60 项 AI 发布，Pixel 功能开始回收",
     "signals": [
       {
-        "title": "Neutrino-2 高效推理受关注",
-        "insight": "HN 热议 Fermion 的 Neutrino-2：26B 推理模型压进 4.8GB，显示端侧与低成本推理仍是开源社区焦点。",
+        "title": "Google 全年 60 项 AI 发布盘点",
+        "insight": "官方时间线确认 Gemini 4、Gemini Omni、Pixel 11 等 60 项发布，为 2026 年能力跃迁提供一手年表。",
+        "url": "https://blog.google/innovation-and-ai/technology/ai/google-announcements-recap-2026/"
+      },
+      {
+        "title": "Pixel 相机教练功能被撤",
+        "insight": "上市时高调宣传的 AI 拍照教练功能一年后被移除，端侧 AI 功能的真实留存率正被重新审视。",
+        "url": "https://www.theverge.com/tech/1063485/google-pixel-ai-removes-camera-coach-feature"
+      },
+      {
+        "title": "Neutrino-2 把 26B 塞进 4.8GB",
+        "insight": "26B 推理模型压缩至 4.8GB 引发 762 分热议，低显存端侧推理成为开源社区新战场。",
         "url": "https://www.fermionresearch.com/research/neutrino-2/"
       },
       {
-        "title": "索尼AI隐私政策引争议",
-        "insight": "索尼更新 PlayStation 隐私政策，允许用个人数据训练 AI 且用户无法退出，凸显消费级 AI 数据治理与合规压力。",
-        "url": "https://www.notebookcheck.net/New-PlayStation-Privacy-Policy-lets-Sony-train-AI-on-personal-data-with-no-opt-out.1488073.0.html"
+        "title": "与 Claude 对话需律师在场",
+        "insight": "960 分高赞讨论折射用户对 AI 助手法律与隐私责任的焦虑，信任正成为模型竞争变量。",
+        "url": "https://twitter.com/dennisivy11/status/2137618379943084101"
       },
       {
-        "title": "前沿实验室平台化挤压创业",
-        "insight": "TechCrunch 指出 OpenAI 与 Anthropic 正扩张新市场，创业公司需重估路线图；平台化竞争正把模型能力变成基础设施。",
-        "url": "https://techcrunch.com/2026/12/28/when-openai-ships-your-roadmap-5-lessons-for-ai-founders-in-2027/"
+        "title": "PlayStation 默认 AI 训练条款",
+        "insight": "PlayStation 隐私条款允许用个人数据训练 AI 且不可退出，平台级数据授权争议再升级。",
+        "url": "https://www.notebookcheck.net/New-PlayStation-Privacy-Policy-lets-Sony-train-AI-on-personal-data-with-no-opt-out.1488073.0.html"
       }
     ],
     "stats": {
       "openrouter": 0,
       "huggingface": 2,
-      "rss": 4,
+      "rss": 5,
       "hackernews": 5
     },
-    "added_models": 0,
-    "added_events": 0,
+    "added_models": 1,
+    "added_events": 2,
     "updated_entities": 0,
     "reviewed_keys": [
-      "hf:Sauers/daughter-eim1",
       "hf:openbmb/MiniCPM-o-5_5",
+      "hf:Sauers/daughter-eim1",
+      "rss:https://www.theverge.com/tech/1063485/google-pixel-ai-removes-camera-coach-feature",
       "rss:https://blog.google/innovation-and-ai/technology/ai/google-announcements-recap-2026",
       "rss:https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-december-2026",
       "rss:https://blog.google/products-and-platforms/products/search/new-years-resolutions-tips-2027",
@@ -11021,8 +11118,8 @@ window.MODEL_EPOCH_DATA = {
       "hn:https://news.ycombinator.com/item?id=51104148",
       "hn:https://news.ycombinator.com/item?id=51093131",
       "hn:https://news.ycombinator.com/item?id=51033885",
-      "hn:https://news.ycombinator.com/item?id=51102198",
       "hn:https://news.ycombinator.com/item?id=51107845",
+      "hn:https://news.ycombinator.com/item?id=51102198",
       "rss:https://openai.com/index/animating-worlds",
       "hn:https://news.ycombinator.com/item?id=51093851",
       "hn:https://news.ycombinator.com/item?id=51104011",
