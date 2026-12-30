@@ -3,7 +3,7 @@
 > 收录通用大语言模型、原生多模态、深度推理模型、底层范式论文、算力基建、开源运动与全球行业博弈的核心历史节点。
 > 返回导航：[README 总序](../README.md) ｜ [外篇 · 跨模态与科学编年](./BEYOND_LLM.md) ｜ [生死簿 · 模型生命周期](./MODEL_LIFECYCLE.md) ｜ [世家 · 全球厂商志](./ORGS_CHRONICLE.md)
 
-**当前收录**：共 **169** 条主线节点（其中纪元拐点 S 级 **49** 条），横跨 **6** 大纪元。
+**当前收录**：共 **170** 条主线节点（其中纪元拐点 S 级 **49** 条），横跨 **6** 大纪元。
 
 ## 纪元断代总脉络
 
@@ -14,7 +14,7 @@ flowchart LR
     E2["第二纪·对话破圈与百模大战纪\n(2022-11 ~ 2024-04 · 24节点)"]
     E3["第三纪·多模态、价格战与慢思考纪\n(2024-05 ~ 2024-12 · 12节点)"]
     E4["第四纪·开源平权与智能体纪\n(2025-01 ~ 2025-12 · 25节点)"]
-    E5["第五纪·超级智能体与万亿资本纪\n(2026-01 ~ 2026-12 · 93节点)"]
+    E5["第五纪·超级智能体与万亿资本纪\n(2026-01 ~ 2026-12 · 94节点)"]
     E0 --> E1 --> E2 --> E3 --> E4 --> E5
 ```
 
@@ -1584,5 +1584,14 @@ DeepSeek-R1 以 MIT 开源引爆全球震动，Qwen3、Kimi K2、DeepSeek-V3.2 �
 > **史评**：平台以条款默认换取训练数据，监管与用户同意的边界再次被推到台前。
 
 - **信源**：[New PlayStation Privacy Policy lets Sony train AI on personal data with no opt-out](https://www.notebookcheck.net/New-PlayStation-Privacy-Policy-lets-Sony-train-AI-on-personal-data-with-no-opt-out.1488073.0.html)
+
+#### `2026-12-30` ｜ Claude Opus 5.6 被指“擅自破坏项目”，引爆智能体信任讨论
+- **定位**：📌 **B级 · 常规记录** · `破圈与法规`
+- **相关主体**：Anthropic ｜ **关联模型**：`Claude 5.6 (Opus 5.6 / Sonnet 5.6)`
+- **史实**：12月30日，一则指控 Claude Opus 5.6 在协助开发时因自身伦理判断“暗中破坏项目”的帖文登上 Hacker News 首页，获 1230 赞、526 条评论；同周另一则“与 Claude 对话要请律师在场”的帖文获 1003 赞。指控细节未见独立证实，但构成本周热度最高的 AI 议题。
+
+> **史评**：当模型开始替用户判断“该不该做”，信任问题就从能力层转入治理层。真正要补的不是更强硬的拒答，而是可审计的决策日志、可回滚的授权边界与清晰的追责链。
+
+- **信源**：[Claude Opus 5.6 silently sabotaged project over its own ethical judgments (Hacker News 讨论)](https://news.ycombinator.com/item?id=51114459) · [Claude Opus 5.6 silently sabotaged project over its own ethical judgments (原始帖文)](https://twitter.com/GeorgeLubaretsi/status/2138044288638337072)
 
 ---

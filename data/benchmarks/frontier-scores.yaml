@@ -3,7 +3,7 @@
 meta:
   source: Artificial Analysis
   source_url: https://artificialanalysis.ai/leaderboards/models
-  updated: '2026-12-29'
+  updated: '2026-12-30'
   metric_y: Artificial Analysis Intelligence Index
   metric_x: 单任务成本（美元，对数刻度）
   metric_x_en: Cost per Task (USD, Log Scale)
@@ -29,7 +29,7 @@ models:
   org: openai
   org_label: OpenAI
   score: 61.5
-  cost: 8.705
+  cost: 9.327
   openness: closed
   model_id: openai/gpt-6.3-astra
 - name: Gemini 4 Neon (xhigh)
@@ -83,7 +83,7 @@ models:
   org: moonshot
   org_label: Kimi
   score: 43.7
-  cost: 1.639
+  cost: 1.133
   openness: closed
   model_id: moonshot/kimi-k3-2-flash
 - name: MiniMax-M4 (max)

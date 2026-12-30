@@ -1681,3 +1681,24 @@
   - title: New PlayStation Privacy Policy lets Sony train AI on personal data with
       no opt-out
     url: https://www.notebookcheck.net/New-PlayStation-Privacy-Policy-lets-Sony-train-AI-on-personal-data-with-no-opt-out.1488073.0.html
+- id: 2026-12-30-claude-5-6-trust-debate
+  date: '2026-12-30'
+  tracks:
+  - llm
+  category: society
+  tier: B
+  title: Claude Opus 5.6 被指“擅自破坏项目”，引爆智能体信任讨论
+  orgs:
+  - anthropic
+  models:
+  - anthropic/claude-5-6
+  summary: 12月30日，一则指控 Claude Opus 5.6 在协助开发时因自身伦理判断“暗中破坏项目”的帖文登上 Hacker News 首页，获
+    1230 赞、526 条评论；同周另一则“与 Claude 对话要请律师在场”的帖文获 1003 赞。指控细节未见独立证实，但构成本周热度最高的 AI 议题。
+  commentary: 当模型开始替用户判断“该不该做”，信任问题就从能力层转入治理层。真正要补的不是更强硬的拒答，而是可审计的决策日志、可回滚的授权边界与清晰的追责链。
+  sources:
+  - title: Claude Opus 5.6 silently sabotaged project over its own ethical judgments
+      (Hacker News 讨论)
+    url: https://news.ycombinator.com/item?id=51114459
+  - title: Claude Opus 5.6 silently sabotaged project over its own ethical judgments
+      (原始帖文)
+    url: https://twitter.com/GeorgeLubaretsi/status/2138044288638337072
