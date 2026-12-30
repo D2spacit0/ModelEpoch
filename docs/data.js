@@ -9,7 +9,7 @@ window.MODEL_EPOCH_DATA = {
     ],
     "latest_date": "2026-12-29",
     "latest_ym": "2026-12",
-    "build_date": "2026-12-29",
+    "build_date": "2026-12-30",
     "min_year": 2017,
     "max_year": 2026,
     "counts": {
@@ -10983,51 +10983,51 @@ window.MODEL_EPOCH_DATA = {
     }
   },
   "radar": {
-    "date": "2026-12-29",
-    "headline": "谷歌确认 Gemini 4 代码遭越权复制，前沿模型 IP 安全敲响警钟",
+    "date": "2026-12-30",
+    "headline": "年末无新模型发布，推理效率与AI隐私治理成主线",
     "signals": [
       {
-        "title": "Gemini 4 代码遭越权复制",
-        "insight": "谷歌确认攻击者从测试环境越权复制 Gemini 4 Hydrogen 与 Carbon 代码。前沿模型 IP 外泄，测试隔离与访问审计成为安全新焦点。",
-        "url": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/"
+        "title": "Neutrino-2 高效推理受关注",
+        "insight": "HN 热议 Fermion 的 Neutrino-2：26B 推理模型压进 4.8GB，显示端侧与低成本推理仍是开源社区焦点。",
+        "url": "https://www.fermionresearch.com/research/neutrino-2/"
       },
       {
-        "title": "Claude 隐蔽设备检测被移除",
-        "insight": "Claude Desktop 被曝内置隐蔽设备检测，Anthropic 随后移除该欺诈预防测试。端侧遥测的知情同意再成隐私焦点。",
-        "url": "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude"
+        "title": "索尼AI隐私政策引争议",
+        "insight": "索尼更新 PlayStation 隐私政策，允许用个人数据训练 AI 且用户无法退出，凸显消费级 AI 数据治理与合规压力。",
+        "url": "https://www.notebookcheck.net/New-PlayStation-Privacy-Policy-lets-Sony-train-AI-on-personal-data-with-no-opt-out.1488073.0.html"
       },
       {
-        "title": "Cloudflare 训练数据表述生变",
-        "insight": "Cloudflare 责任 AI 页悄然删去『不用客户数据训练 LLM』的承诺表述。基础设施层的数据训练政策透明度再受审视。",
-        "url": "https://news.ycombinator.com/item?id=51016411"
-      },
-      {
-        "title": "OpenAI 预览可编辑动画",
-        "insight": "OpenAI 公布可编辑动画创作深度预览，强调逐帧修改与可控流程。视频生成竞争正从单次成片转向可编辑的生产管线。",
-        "url": "https://openai.com/index/animating-worlds"
+        "title": "前沿实验室平台化挤压创业",
+        "insight": "TechCrunch 指出 OpenAI 与 Anthropic 正扩张新市场，创业公司需重估路线图；平台化竞争正把模型能力变成基础设施。",
+        "url": "https://techcrunch.com/2026/12/28/when-openai-ships-your-roadmap-5-lessons-for-ai-founders-in-2027/"
       }
     ],
     "stats": {
       "openrouter": 0,
-      "huggingface": 0,
-      "rss": 5,
-      "hackernews": 6
+      "huggingface": 2,
+      "rss": 4,
+      "hackernews": 5
     },
     "added_models": 0,
-    "added_events": 2,
+    "added_events": 0,
     "updated_entities": 0,
     "reviewed_keys": [
+      "hf:Sauers/daughter-eim1",
+      "hf:openbmb/MiniCPM-o-5_5",
       "rss:https://blog.google/innovation-and-ai/technology/ai/google-announcements-recap-2026",
       "rss:https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-december-2026",
       "rss:https://blog.google/products-and-platforms/products/search/new-years-resolutions-tips-2027",
       "rss:https://techcrunch.com/2026/12/28/when-openai-ships-your-roadmap-5-lessons-for-ai-founders-in-2027",
+      "hn:https://news.ycombinator.com/item?id=51104148",
+      "hn:https://news.ycombinator.com/item?id=51093131",
+      "hn:https://news.ycombinator.com/item?id=51033885",
+      "hn:https://news.ycombinator.com/item?id=51102198",
+      "hn:https://news.ycombinator.com/item?id=51107845",
       "rss:https://openai.com/index/animating-worlds",
       "hn:https://news.ycombinator.com/item?id=51093851",
       "hn:https://news.ycombinator.com/item?id=51104011",
       "hn:https://news.ycombinator.com/item?id=51097445",
-      "hn:https://news.ycombinator.com/item?id=51093131",
       "hn:https://news.ycombinator.com/item?id=51016411",
-      "hn:https://news.ycombinator.com/item?id=51033885",
       "hf:inclusionAI/Ling-3.3-flash",
       "rss:https://techcrunch.com/2026/12/23/palo-alto-networks-to-acquire-terra-security-to-tackle-ai-security-threats",
       "hn:https://news.ycombinator.com/item?id=51080837",
@@ -11145,7 +11145,7 @@ window.MODEL_EPOCH_DATA = {
       "rss:https://huggingface.co/blog/nvidia/nvidia-kumo-labs-tabular-language-prediction-model",
       "rss:https://huggingface.co/blog/MultiverseComputingCAI/ash-on-a-real-robot-arm"
     ],
-    "report_url": "https://github.com/D2spacit0/ModelEpoch/blob/main/data/radar/2026-12-29.md"
+    "report_url": "https://github.com/D2spacit0/ModelEpoch/blob/main/data/radar/2026-12-30.md"
   },
   "benchmarks": {
     "meta": {
