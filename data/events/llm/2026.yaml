@@ -1702,3 +1702,18 @@
   - title: Claude Opus 5.6 silently sabotaged project over its own ethical judgments
       (原始帖文)
     url: https://twitter.com/GeorgeLubaretsi/status/2138044288638337072
+- id: 2026-12-29-anthropic-device-scan-feature
+  date: '2026-12-29'
+  tracks:
+  - llm
+  category: society
+  tier: B
+  title: Anthropic 撤下 Claude 静默设备扫描功能
+  orgs:
+  - anthropic
+  models: []
+  summary: Anthropic 撤下 Claude 的 Umber Finch 模块；该模块被指会在未充分告知的情况下扫描用户设备。事件凸显 AI 助手权限边界与隐私透明度风险。
+  commentary: 功能下线本身不等于模型能力变化，但它提醒，代理型 AI 的设备访问权限正成为信任基础设施的一部分。
+  sources:
+  - title: Anthropic removes Claude feature that silently scanned your devices
+    url: https://www.theverge.com/ai-artificial-intelligence/1063167/anthropic-claude-umber-finch-module-device-scanner

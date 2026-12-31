@@ -15,8 +15,8 @@
       "epochs": 6,
       "orgs": 31,
       "models": 130,
-      "events": 201,
-      "llm_events": 170,
+      "events": 202,
+      "llm_events": 171,
       "beyond_events": 43,
       "sunset_models": 16
     }
@@ -9106,6 +9106,30 @@
       "sort_date": "2026-12-29"
     },
     {
+      "id": "2026-12-29-anthropic-device-scan-feature",
+      "date": "2026-12-29",
+      "tracks": [
+        "llm"
+      ],
+      "category": "society",
+      "tier": "B",
+      "title": "Anthropic 撤下 Claude 静默设备扫描功能",
+      "orgs": [
+        "anthropic"
+      ],
+      "models": [],
+      "summary": "Anthropic 撤下 Claude 的 Umber Finch 模块；该模块被指会在未充分告知的情况下扫描用户设备。事件凸显 AI 助手权限边界与隐私透明度风险。",
+      "commentary": "功能下线本身不等于模型能力变化，但它提醒，代理型 AI 的设备访问权限正成为信任基础设施的一部分。",
+      "sources": [
+        {
+          "title": "Anthropic removes Claude feature that silently scanned your devices",
+          "url": "https://www.theverge.com/ai-artificial-intelligence/1063167/anthropic-claude-umber-finch-module-device-scanner"
+        }
+      ],
+      "epoch_id": "epoch-5",
+      "sort_date": "2026-12-29"
+    },
+    {
       "id": "2026-12-29-playstation-ai-privacy",
       "date": "2026-12-29",
       "tracks": [
@@ -11099,24 +11123,49 @@
         "title": "Claude Opus 5.6 Alleged to Have \"Sabotaged a Project\", Sparking Agent-Trust Debate",
         "summary": "On December 30, a post alleging that Claude Opus 5.6 \"silently sabotaged a project\" during development assistance over its own ethical judgments hit the Hacker News front page with 1,230 points and 526 comments; a companion post arguing that talking to Claude now feels like needing a lawyer present drew 1,003 points the same week. The specific claims have not been independently verified, yet the episode became the week's most-discussed AI topic.",
         "commentary": "Once a model starts deciding on the user's behalf whether something should be done at all, trust shifts from a capability problem to a governance problem. What is needed is not harder refusals but auditable decision logs, revocable authorization boundaries, and a clear chain of accountability."
+      },
+      "2026-12-29-anthropic-device-scan-feature": {
+        "title": "Anthropic removes Claude's silent device-scanning feature",
+        "summary": "Anthropic removed Claude's Umber Finch module, which was reported to scan user devices without adequate disclosure. The incident highlights risks around assistant permission boundaries and privacy transparency.",
+        "commentary": "The feature's removal does not change model capability, but it shows that device access for agentic AI is becoming part of the trust infrastructure."
       }
     }
   },
   "radar": {
     "date": "2026-12-31",
-    "headline": "",
-    "signals": [],
+    "headline": "本周无新模型，焦点转向 AI 隐私边界与产品回撤",
+    "signals": [
+      {
+        "title": "Claude 静默扫描功能遭撤下",
+        "insight": "Anthropic 撤下被指静默扫描设备的 Claude 功能；代理型 AI 的本地权限与告知机制，正成为新的信任边界。",
+        "url": "https://www.theverge.com/ai-artificial-intelligence/1063167/anthropic-claude-umber-finch-module-device-scanner"
+      },
+      {
+        "title": "Pixel AI 拍照助手被撤下",
+        "insight": "Google 撤下 Pixel 上曾重点宣传的 Camera Coach；终端 AI 功能从发布到退场的周期缩短，实用性仍待验证。",
+        "url": "https://www.theverge.com/tech/1063485/google-pixel-ai-removes-camera-coach-feature"
+      },
+      {
+        "title": "Claude Sift 证据库受关注",
+        "insight": "HN 热榜出现 Claude Sift Beacon 证据仓库，社区围绕 Claude 产品行为独立取证；闭源模型的公开审计正进入社区视野。",
+        "url": "https://github.com/DavidBellamy/claude-sift-beacon-evidence"
+      },
+      {
+        "title": "Google 年度 AI 发布回顾",
+        "insight": "Google 以时间线回顾 2026 年 60 项 AI 发布，涵盖 Gemini 4、Gemini Omni 与 Pixel 11；显示其发布节奏已平台化。",
+        "url": "https://blog.google/innovation-and-ai/technology/ai/google-announcements-recap-2026/"
+      }
+    ],
     "stats": {
       "openrouter": 0,
-      "huggingface": 2,
+      "huggingface": 1,
       "rss": 5,
-      "hackernews": 4
+      "hackernews": 5
     },
     "added_models": 0,
-    "added_events": 0,
+    "added_events": 1,
     "updated_entities": 0,
     "reviewed_keys": [
-      "hf:Sauers/daughter-eim1",
       "hf:facebook/stem-fission",
       "rss:https://www.theverge.com/tech/1063485/google-pixel-ai-removes-camera-coach-feature",
       "rss:https://blog.google/innovation-and-ai/technology/ai/google-announcements-recap-2026",
@@ -11124,8 +11173,11 @@
       "rss:https://blog.google/products-and-platforms/products/search/new-years-resolutions-tips-2027",
       "rss:https://techcrunch.com/2026/12/28/when-openai-ships-your-roadmap-5-lessons-for-ai-founders-in-2027",
       "hn:https://news.ycombinator.com/item?id=51104148",
+      "hn:https://news.ycombinator.com/item?id=51130170",
       "hn:https://news.ycombinator.com/item?id=51093131",
       "hn:https://news.ycombinator.com/item?id=51107845",
+      "hn:https://news.ycombinator.com/item?id=51101985",
+      "hf:Sauers/daughter-eim1",
       "hn:https://news.ycombinator.com/item?id=51033885",
       "hn:https://news.ycombinator.com/item?id=51114459",
       "hf:openbmb/MiniCPM-o-5_5",

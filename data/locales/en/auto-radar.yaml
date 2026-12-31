@@ -649,3 +649,10 @@ oss-community/minicpm-o-5-5:
     should be done at all, trust shifts from a capability problem to a governance
     problem. What is needed is not harder refusals but auditable decision logs, revocable
     authorization boundaries, and a clear chain of accountability.
+2026-12-29-anthropic-device-scan-feature:
+  title: Anthropic removes Claude's silent device-scanning feature
+  summary: Anthropic removed Claude's Umber Finch module, which was reported to scan
+    user devices without adequate disclosure. The incident highlights risks around
+    assistant permission boundaries and privacy transparency.
+  commentary: The feature's removal does not change model capability, but it shows
+    that device access for agentic AI is becoming part of the trust infrastructure.
