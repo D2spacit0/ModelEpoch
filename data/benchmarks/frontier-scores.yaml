@@ -32,6 +32,12 @@ models:
   cost: 9.327
   openness: closed
   model_id: openai/gpt-6.3-astra
+- name: Grok 5 (max)
+  org: oss-community
+  org_label: SpaceX
+  score: 59.6
+  cost: 6.965
+  openness: closed
 - name: Gemini 4 Neon (xhigh)
   org: google-deepmind
   org_label: Google
@@ -167,13 +173,6 @@ models:
   cost: 2.154
   openness: open-weights
   model_id: amazon/ergo-1-0
-- name: Grok 4.7 (xhigh)
-  org: xai
-  org_label: SpaceXAI
-  score: 34.4
-  cost: 14.482
-  openness: closed
-  model_id: xai/grok-4-7
 - name: Claude Haiku 5.5 (max)
   org: anthropic
   org_label: Anthropic

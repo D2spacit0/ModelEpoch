@@ -3038,11 +3038,15 @@
       },
       "successor": "openai/gpt-6.3-astra",
       "highlights": "面向付费用户的 GPT-6 系列 1.05M 上下文主力版本，将 Astra API 定价较初代下调 20%，聚焦文档、表格、代码与科研多步工作流。",
-      "commentary": "发布后重度用户反响褒贬不一——当单次预训练已迈入十万卡级别，每一次『微创新』都会被显微镜审视。",
+      "commentary": "GPT-6.2（Astra & Sol）退为弃用，由GPT-6.3 Astra接棒，OpenAI前沿线在季末完成一次代际替换。",
       "sources": [
         {
           "title": "GPT-6.2 - Wikipedia",
           "url": "https://en.wikipedia.org/wiki/GPT-6.2"
+        },
+        {
+          "title": "OpenAI GPT-6 系列综合报道",
+          "url": "https://techcrunch.com/2026/12/28/when-openai-ships-your-roadmap-5-lessons-for-ai-founders-in-2027/"
         }
       ],
       "lifespan_days": null,
@@ -10103,7 +10107,7 @@
       "openai/gpt-6.2": {
         "name": "GPT-6.2 (Astra & Sol)",
         "highlights": "Paid-tier 1.05M-context refinement cutting Astra API prices by 20% for professional coding, spreadsheets, and research.",
-        "commentary": "Met with polarized power-user reviews—at 100k-GPU scale, every incremental update faces unforgiving scrutiny."
+        "commentary": "GPT-6.2 (Astra & Sol) is marked deprecated, succeeded by GPT-6.3 Astra, completing an end-of-quarter generational handoff on OpenAI's frontier line."
       },
       "anthropic/claude-1": {
         "name": "Claude 1",
@@ -11133,49 +11137,56 @@
   },
   "radar": {
     "date": "2026-12-31",
-    "headline": "本周无新模型，焦点转向 AI 隐私边界与产品回撤",
+    "headline": "2026年末：Google年度60项AI发布收官，OpenAI GPT-6.2转弃用、GPT-6.3 Astra接棒",
     "signals": [
       {
-        "title": "Claude 静默扫描功能遭撤下",
-        "insight": "Anthropic 撤下被指静默扫描设备的 Claude 功能；代理型 AI 的本地权限与告知机制，正成为新的信任边界。",
-        "url": "https://www.theverge.com/ai-artificial-intelligence/1063167/anthropic-claude-umber-finch-module-device-scanner"
+        "title": "Google发布2026年度60项AI发布回顾",
+        "insight": "Google官方以时间线形式回顾全年60项AI发布，涵盖Gemini 4、Gemini Omni、Pixel 11等；这是主流厂商首次系统化年度总结，标志Gemini 4系列正式成为年度主线。",
+        "url": "https://blog.google/innovation-and-ai/technology/ai/google-announcements-recap-2026/"
       },
       {
-        "title": "Pixel AI 拍照助手被撤下",
-        "insight": "Google 撤下 Pixel 上曾重点宣传的 Camera Coach；终端 AI 功能从发布到退场的周期缩短，实用性仍待验证。",
+        "title": "Google再撤Pixel AI功能Camera Coach",
+        "insight": "Google向Pixel用户发邮件确认下线此前大力宣传的Camera Coach拍照助手；这是继多次撤回后又一次AI功能退场，反映消费端AI功能留存率承压。",
         "url": "https://www.theverge.com/tech/1063485/google-pixel-ai-removes-camera-coach-feature"
       },
       {
-        "title": "Claude Sift 证据库受关注",
-        "insight": "HN 热榜出现 Claude Sift Beacon 证据仓库，社区围绕 Claude 产品行为独立取证；闭源模型的公开审计正进入社区视野。",
+        "title": "Hugging Face推出Agentic Resource Discovery 1.0与Banyan",
+        "insight": "HF发布连接智能体与开放数据的协议与工具Banyan；为Agent互操作性提供开放基础设施，可能成为智能体时代的开放数据接入标准。",
+        "url": "https://huggingface.co/blog/agentic-resource-discovery"
+      },
+      {
+        "title": "Claude Sift Beacon Evidence登顶HN热榜",
+        "insight": "关于Claude会话证据留存的开源项目获1332点；与同期“和Claude对话需要律师在场”讨论呼应，显示AI对话可审计性与法律责任正成为焦点。",
         "url": "https://github.com/DavidBellamy/claude-sift-beacon-evidence"
       },
       {
-        "title": "Google 年度 AI 发布回顾",
-        "insight": "Google 以时间线回顾 2026 年 60 项 AI 发布，涵盖 Gemini 4、Gemini Omni 与 Pixel 11；显示其发布节奏已平台化。",
-        "url": "https://blog.google/innovation-and-ai/technology/ai/google-announcements-recap-2026/"
+        "title": "DeepSeek工程师专访引发热议",
+        "insight": "关于DeepSeek工程师工作方式的深度长文获911点；在开源权重竞争白热化之际，外界首次系统了解DeepSeek研发组织方式。",
+        "url": "https://www.fredgao.com/p/inside-the-mind-of-a-deepseek-engineer"
       }
     ],
     "stats": {
       "openrouter": 0,
       "huggingface": 1,
-      "rss": 5,
+      "rss": 6,
       "hackernews": 5
     },
     "added_models": 0,
-    "added_events": 1,
-    "updated_entities": 0,
+    "added_events": 0,
+    "updated_entities": 1,
     "reviewed_keys": [
       "hf:facebook/stem-fission",
+      "rss:https://huggingface.co/blog/agentic-resource-discovery",
       "rss:https://www.theverge.com/tech/1063485/google-pixel-ai-removes-camera-coach-feature",
       "rss:https://blog.google/innovation-and-ai/technology/ai/google-announcements-recap-2026",
       "rss:https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-december-2026",
       "rss:https://blog.google/products-and-platforms/products/search/new-years-resolutions-tips-2027",
       "rss:https://techcrunch.com/2026/12/28/when-openai-ships-your-roadmap-5-lessons-for-ai-founders-in-2027",
-      "hn:https://news.ycombinator.com/item?id=51104148",
       "hn:https://news.ycombinator.com/item?id=51130170",
+      "hn:https://news.ycombinator.com/item?id=51104148",
       "hn:https://news.ycombinator.com/item?id=51093131",
       "hn:https://news.ycombinator.com/item?id=51107845",
+      "hn:https://news.ycombinator.com/item?id=51120843",
       "hn:https://news.ycombinator.com/item?id=51101985",
       "hf:Sauers/daughter-eim1",
       "hn:https://news.ycombinator.com/item?id=51033885",
@@ -11348,6 +11359,15 @@
         "cost": 9.327,
         "openness": "closed",
         "model_id": "openai/gpt-6.3-astra",
+        "status": "active"
+      },
+      {
+        "name": "Grok 5 (max)",
+        "org": "oss-community",
+        "org_label": "SpaceX",
+        "score": 59.6,
+        "cost": 6.965,
+        "openness": "closed",
         "status": "active"
       },
       {
@@ -11543,16 +11563,6 @@
         "cost": 2.154,
         "openness": "open-weights",
         "model_id": "amazon/ergo-1-0",
-        "status": "active"
-      },
-      {
-        "name": "Grok 4.7 (xhigh)",
-        "org": "xai",
-        "org_label": "SpaceXAI",
-        "score": 34.4,
-        "cost": 14.482,
-        "openness": "closed",
-        "model_id": "xai/grok-4-7",
         "status": "active"
       },
       {

@@ -340,10 +340,12 @@
     released: '2026-11-17'
   successor: openai/gpt-6.3-astra
   highlights: 面向付费用户的 GPT-6 系列 1.05M 上下文主力版本，将 Astra API 定价较初代下调 20%，聚焦文档、表格、代码与科研多步工作流。
-  commentary: 发布后重度用户反响褒贬不一——当单次预训练已迈入十万卡级别，每一次『微创新』都会被显微镜审视。
+  commentary: GPT-6.2（Astra & Sol）退为弃用，由GPT-6.3 Astra接棒，OpenAI前沿线在季末完成一次代际替换。
   sources:
   - title: GPT-6.2 - Wikipedia
     url: https://en.wikipedia.org/wiki/GPT-6.2
+  - title: OpenAI GPT-6 系列综合报道
+    url: https://techcrunch.com/2026/12/28/when-openai-ships-your-roadmap-5-lessons-for-ai-founders-in-2027/
 - id: openai/gpt-6.3-astra
   name: GPT-6.3 Astra
   org: openai

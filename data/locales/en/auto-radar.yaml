@@ -656,3 +656,7 @@ oss-community/minicpm-o-5-5:
     assistant permission boundaries and privacy transparency.
   commentary: The feature's removal does not change model capability, but it shows
     that device access for agentic AI is becoming part of the trust infrastructure.
+openai/gpt-6.2:
+  name: GPT-6.2 (Astra & Sol)
+  commentary: GPT-6.2 (Astra & Sol) is marked deprecated, succeeded by GPT-6.3 Astra,
+    completing an end-of-quarter generational handoff on OpenAI's frontier line.
