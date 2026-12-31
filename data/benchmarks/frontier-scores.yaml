@@ -3,7 +3,7 @@
 meta:
   source: Artificial Analysis
   source_url: https://artificialanalysis.ai/leaderboards/models
-  updated: '2026-12-30'
+  updated: '2026-12-31'
   metric_y: Artificial Analysis Intelligence Index
   metric_x: 单任务成本（美元，对数刻度）
   metric_x_en: Cost per Task (USD, Log Scale)
@@ -36,7 +36,7 @@ models:
   org: google-deepmind
   org_label: Google
   score: 59.4
-  cost: 10.81
+  cost: 10.791
   openness: closed
 - name: Claude Sonnet 5.6 (max)
   org: anthropic
@@ -49,14 +49,14 @@ models:
   org: google-deepmind
   org_label: Google
   score: 55.3
-  cost: 8.746
+  cost: 8.736
   openness: closed
   model_id: google-deepmind/gemini-4-carbon
 - name: Gemini Helium (xhigh)
   org: google-deepmind
   org_label: Google
   score: 55.3
-  cost: 3.798
+  cost: 3.777
   openness: closed
   model_id: google-deepmind/gemini-helium
 - name: GPT-6.2 Sol (max)
@@ -70,7 +70,7 @@ models:
   org: google-deepmind
   org_label: Google
   score: 50.9
-  cost: 3.741
+  cost: 3.72
   openness: closed
 - name: GPT-6.1 Terra (max)
   org: openai
@@ -171,7 +171,7 @@ models:
   org: xai
   org_label: SpaceXAI
   score: 34.4
-  cost: 16.074
+  cost: 14.482
   openness: closed
   model_id: xai/grok-4-7
 - name: Claude Haiku 5.5 (max)

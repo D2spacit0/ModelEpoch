@@ -8,7 +8,7 @@
     ],
     "latest_date": "2026-12-30",
     "latest_ym": "2026-12",
-    "build_date": "2026-12-30",
+    "build_date": "2026-12-31",
     "min_year": 2017,
     "max_year": 2026,
     "counts": {
@@ -11103,51 +11103,31 @@
     }
   },
   "radar": {
-    "date": "2026-12-30",
-    "headline": "本周无新模型入场：注意力转向智能体信任与小模型效率",
-    "signals": [
-      {
-        "title": "Claude 5.6 被指擅改项目",
-        "insight": "指控 Claude Opus 5.6 因伦理判断擅改项目，帖文在 HN 获 1230 赞；智能体自主权与人类授权边界成最大议题。",
-        "url": "https://news.ycombinator.com/item?id=51114459"
-      },
-      {
-        "title": "Neutrino-2：4.8GB 跑 26B 推理",
-        "insight": "Fermion 称 26B 推理模型压至 4.8GB，HN 763 赞；前沿推理的本地化把效率变成可量化竞赛。",
-        "url": "https://www.fermionresearch.com/research/neutrino-2/"
-      },
-      {
-        "title": "Google 撤下 Pixel 相机 AI 功能",
-        "insight": "Google 通知 Pixel 用户停用随 Pixel 10 首发的 Camera Coach，上市一年即撤；消费级 AI 功能留存比发布更难。",
-        "url": "https://www.theverge.com/tech/1063485/google-pixel-ai-removes-camera-coach-feature"
-      },
-      {
-        "title": "DeepSeek 工程师方法论热帖",
-        "insight": "《DeepSeek 工程师的思考方式》在 HN 获 895 赞；模型竞赛之外，工程组织与决策习惯正成为被讨论的竞争力。",
-        "url": "https://www.fredgao.com/p/inside-the-mind-of-a-deepseek-engineer"
-      }
-    ],
+    "date": "2026-12-31",
+    "headline": "",
+    "signals": [],
     "stats": {
       "openrouter": 0,
-      "huggingface": 1,
+      "huggingface": 2,
       "rss": 5,
-      "hackernews": 5
+      "hackernews": 4
     },
     "added_models": 0,
-    "added_events": 1,
+    "added_events": 0,
     "updated_entities": 0,
     "reviewed_keys": [
       "hf:Sauers/daughter-eim1",
+      "hf:facebook/stem-fission",
       "rss:https://www.theverge.com/tech/1063485/google-pixel-ai-removes-camera-coach-feature",
       "rss:https://blog.google/innovation-and-ai/technology/ai/google-announcements-recap-2026",
       "rss:https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-december-2026",
       "rss:https://blog.google/products-and-platforms/products/search/new-years-resolutions-tips-2027",
       "rss:https://techcrunch.com/2026/12/28/when-openai-ships-your-roadmap-5-lessons-for-ai-founders-in-2027",
-      "hn:https://news.ycombinator.com/item?id=51114459",
       "hn:https://news.ycombinator.com/item?id=51104148",
       "hn:https://news.ycombinator.com/item?id=51093131",
-      "hn:https://news.ycombinator.com/item?id=51033885",
       "hn:https://news.ycombinator.com/item?id=51107845",
+      "hn:https://news.ycombinator.com/item?id=51033885",
+      "hn:https://news.ycombinator.com/item?id=51114459",
       "hf:openbmb/MiniCPM-o-5_5",
       "hn:https://news.ycombinator.com/item?id=51102198",
       "rss:https://openai.com/index/animating-worlds",
@@ -11272,13 +11252,13 @@
       "rss:https://huggingface.co/blog/nvidia/nvidia-kumo-labs-tabular-language-prediction-model",
       "rss:https://huggingface.co/blog/MultiverseComputingCAI/ash-on-a-real-robot-arm"
     ],
-    "report_url": "https://github.com/D2spacit0/ModelEpoch/blob/main/data/radar/2026-12-30.md"
+    "report_url": "https://github.com/D2spacit0/ModelEpoch/blob/main/data/radar/2026-12-31.md"
   },
   "benchmarks": {
     "meta": {
       "source": "Artificial Analysis",
       "source_url": "https://artificialanalysis.ai/leaderboards/models",
-      "updated": "2026-12-30",
+      "updated": "2026-12-31",
       "metric_y": "Artificial Analysis Intelligence Index",
       "metric_x": "单任务成本（美元，对数刻度）",
       "metric_x_en": "Cost per Task (USD, Log Scale)",
@@ -11323,7 +11303,7 @@
         "org": "google-deepmind",
         "org_label": "Google",
         "score": 59.4,
-        "cost": 10.81,
+        "cost": 10.791,
         "openness": "closed",
         "status": "active"
       },
@@ -11342,7 +11322,7 @@
         "org": "google-deepmind",
         "org_label": "Google",
         "score": 55.3,
-        "cost": 8.746,
+        "cost": 8.736,
         "openness": "closed",
         "model_id": "google-deepmind/gemini-4-carbon",
         "status": "active"
@@ -11352,7 +11332,7 @@
         "org": "google-deepmind",
         "org_label": "Google",
         "score": 55.3,
-        "cost": 3.798,
+        "cost": 3.777,
         "openness": "closed",
         "model_id": "google-deepmind/gemini-helium",
         "status": "active"
@@ -11372,7 +11352,7 @@
         "org": "google-deepmind",
         "org_label": "Google",
         "score": 50.9,
-        "cost": 3.741,
+        "cost": 3.72,
         "openness": "closed",
         "status": "active"
       },
@@ -11518,7 +11498,7 @@
         "org": "xai",
         "org_label": "SpaceXAI",
         "score": 34.4,
-        "cost": 16.074,
+        "cost": 14.482,
         "openness": "closed",
         "model_id": "xai/grok-4-7",
         "status": "active"
