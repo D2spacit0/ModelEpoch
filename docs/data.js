@@ -9,9 +9,9 @@ window.MODEL_EPOCH_DATA = {
     ],
     "latest_date": "2026-12-30",
     "latest_ym": "2026-12",
-    "build_date": "2026-12-31",
+    "build_date": "2027-01-01",
     "min_year": 2017,
-    "max_year": 2026,
+    "max_year": 2027,
     "counts": {
       "epochs": 6,
       "orgs": 31,
@@ -11137,57 +11137,62 @@ window.MODEL_EPOCH_DATA = {
     }
   },
   "radar": {
-    "date": "2026-12-31",
-    "headline": "2026年末：Google年度60项AI发布收官，OpenAI GPT-6.2转弃用、GPT-6.3 Astra接棒",
+    "date": "2027-01-01",
+    "headline": "年末无重磅发布，Grok 5 传闻与 Claude 争议主导社区议程",
     "signals": [
       {
-        "title": "Google发布2026年度60项AI发布回顾",
-        "insight": "Google官方以时间线形式回顾全年60项AI发布，涵盖Gemini 4、Gemini Omni、Pixel 11等；这是主流厂商首次系统化年度总结，标志Gemini 4系列正式成为年度主线。",
-        "url": "https://blog.google/innovation-and-ai/technology/ai/google-announcements-recap-2026/"
+        "title": "Grok 5 传闻登顶 HN",
+        "insight": "一条指向第三方站点的 Grok 5 链接在 HN 获 791 分、567 条评论，xAI 官方无公告，热度与信源可信度明显倒挂。",
+        "url": "https://news.ycombinator.com/item?id=51138528"
       },
       {
-        "title": "Google再撤Pixel AI功能Camera Coach",
-        "insight": "Google向Pixel用户发邮件确认下线此前大力宣传的Camera Coach拍照助手；这是继多次撤回后又一次AI功能退场，反映消费端AI功能留存率承压。",
+        "title": "Pixel 相机 AI 功能被撤",
+        "insight": "Pixel 10 力推的 Camera Coach 上线约一年即被 Google 邮件撤除，AI 功能宣传与留存的落差再添一例。",
         "url": "https://www.theverge.com/tech/1063485/google-pixel-ai-removes-camera-coach-feature"
       },
       {
-        "title": "Hugging Face推出Agentic Resource Discovery 1.0与Banyan",
-        "insight": "HF发布连接智能体与开放数据的协议与工具Banyan；为Agent互操作性提供开放基础设施，可能成为智能体时代的开放数据接入标准。",
-        "url": "https://huggingface.co/blog/agentic-resource-discovery"
-      },
-      {
-        "title": "Claude Sift Beacon Evidence登顶HN热榜",
-        "insight": "关于Claude会话证据留存的开源项目获1332点；与同期“和Claude对话需要律师在场”讨论呼应，显示AI对话可审计性与法律责任正成为焦点。",
+        "title": "Claude 取证仓库刷屏 HN",
+        "insight": "一个 Claude 取证仓库两度登上 HN、最高 1347 分，社区对模型行为审计与证据留存的关注正在升温。",
         "url": "https://github.com/DavidBellamy/claude-sift-beacon-evidence"
       },
       {
-        "title": "DeepSeek工程师专访引发热议",
-        "insight": "关于DeepSeek工程师工作方式的深度长文获911点；在开源权重竞争白热化之际，外界首次系统了解DeepSeek研发组织方式。",
-        "url": "https://www.fredgao.com/p/inside-the-mind-of-a-deepseek-engineer"
+        "title": "AI 对话的法律焦虑升温",
+        "insight": "一条『和 Claude 说话像需要律师在场』的帖子获 1042 分、452 条评论，反映用户对对话被记录并可能被追责的不安。",
+        "url": "https://news.ycombinator.com/item?id=51104148"
+      },
+      {
+        "title": "HF 发布智能体数据发现层",
+        "insight": "HF 发布 Agentic Resource Discovery 1.0 与 Banyan，为智能体接入开放数据补上统一发现层。",
+        "url": "https://huggingface.co/blog/agentic-resource-discovery"
       }
     ],
     "stats": {
       "openrouter": 0,
-      "huggingface": 1,
-      "rss": 6,
-      "hackernews": 5
+      "huggingface": 3,
+      "rss": 5,
+      "hackernews": 7
     },
     "added_models": 0,
     "added_events": 0,
-    "updated_entities": 1,
+    "updated_entities": 0,
     "reviewed_keys": [
-      "hf:facebook/stem-fission",
+      "hf:vllm-sr/mobius-1-flash",
+      "hf:riverai-org/River-1-Base",
+      "hf:Agnes-AI/Agnes-3.1-Flash",
       "rss:https://huggingface.co/blog/agentic-resource-discovery",
       "rss:https://www.theverge.com/tech/1063485/google-pixel-ai-removes-camera-coach-feature",
       "rss:https://blog.google/innovation-and-ai/technology/ai/google-announcements-recap-2026",
       "rss:https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-december-2026",
       "rss:https://blog.google/products-and-platforms/products/search/new-years-resolutions-tips-2027",
-      "rss:https://techcrunch.com/2026/12/28/when-openai-ships-your-roadmap-5-lessons-for-ai-founders-in-2027",
       "hn:https://news.ycombinator.com/item?id=51130170",
       "hn:https://news.ycombinator.com/item?id=51104148",
       "hn:https://news.ycombinator.com/item?id=51093131",
       "hn:https://news.ycombinator.com/item?id=51107845",
+      "hn:https://news.ycombinator.com/item?id=51138528",
+      "hn:https://news.ycombinator.com/item?id=51134890",
       "hn:https://news.ycombinator.com/item?id=51120843",
+      "hf:facebook/stem-fission",
+      "rss:https://techcrunch.com/2026/12/28/when-openai-ships-your-roadmap-5-lessons-for-ai-founders-in-2027",
       "hn:https://news.ycombinator.com/item?id=51101985",
       "hf:Sauers/daughter-eim1",
       "hn:https://news.ycombinator.com/item?id=51033885",
@@ -11316,13 +11321,13 @@ window.MODEL_EPOCH_DATA = {
       "rss:https://huggingface.co/blog/nvidia/nvidia-kumo-labs-tabular-language-prediction-model",
       "rss:https://huggingface.co/blog/MultiverseComputingCAI/ash-on-a-real-robot-arm"
     ],
-    "report_url": "https://github.com/D2spacit0/ModelEpoch/blob/main/data/radar/2026-12-31.md"
+    "report_url": "https://github.com/D2spacit0/ModelEpoch/blob/main/data/radar/2027-01-01.md"
   },
   "benchmarks": {
     "meta": {
       "source": "Artificial Analysis",
       "source_url": "https://artificialanalysis.ai/leaderboards/models",
-      "updated": "2026-12-31",
+      "updated": "2027-01-01",
       "metric_y": "Artificial Analysis Intelligence Index",
       "metric_x": "单任务成本（美元，对数刻度）",
       "metric_x_en": "Cost per Task (USD, Log Scale)",
@@ -11363,11 +11368,11 @@ window.MODEL_EPOCH_DATA = {
         "status": "active"
       },
       {
-        "name": "Grok 5 (max)",
+        "name": "Grok 5 (high)",
         "org": "oss-community",
         "org_label": "SpaceX",
-        "score": 59.6,
-        "cost": 6.965,
+        "score": 59.8,
+        "cost": 2.979,
         "openness": "closed",
         "status": "active"
       },
