@@ -7,7 +7,7 @@ window.MODEL_EPOCH_DATA = {
       "zh-CN",
       "en"
     ],
-    "latest_date": "2026-12-30",
+    "latest_date": "2026-12-31",
     "latest_ym": "2026-12",
     "build_date": "2027-01-01",
     "min_year": 2017,
@@ -15,9 +15,9 @@ window.MODEL_EPOCH_DATA = {
     "counts": {
       "epochs": 6,
       "orgs": 31,
-      "models": 130,
-      "events": 202,
-      "llm_events": 171,
+      "models": 131,
+      "events": 203,
+      "llm_events": 172,
       "beyond_events": 43,
       "sunset_models": 16
     }
@@ -3745,6 +3745,33 @@ window.MODEL_EPOCH_DATA = {
       ],
       "lifespan_days": null,
       "sort_date": "2026-12-28"
+    },
+    {
+      "id": "oss-community/river-1-base",
+      "name": "River-1-Base",
+      "org": "oss-community",
+      "family": "River-1",
+      "track": "llm",
+      "modality": "text",
+      "openness": "open-weights",
+      "status": "active",
+      "lifecycle": {
+        "released": "2026-12-31"
+      },
+      "highlights": "2.66T 参数开放权重基础模型，发布当日居 Hugging Face 趋势榜首、HN 972 分。",
+      "commentary": "开源阵营再添万亿级玩家；参数规模不再是唯一卖点，推理成本与生态采用才是下一道门槛。",
+      "sources": [
+        {
+          "title": "River-1-Base: 2.66T-parameter open-weight model",
+          "url": "https://river.ai/river-1-base"
+        },
+        {
+          "title": "River-1-Base on Hugging Face",
+          "url": "https://huggingface.co/riverai-org/River-1-Base"
+        }
+      ],
+      "lifespan_days": null,
+      "sort_date": "2026-12-31"
     }
   ],
   "events": [
@@ -9185,6 +9212,40 @@ window.MODEL_EPOCH_DATA = {
       ],
       "epoch_id": "epoch-5",
       "sort_date": "2026-12-30"
+    },
+    {
+      "id": "2026-12-31-river-1-base-release",
+      "date": "2026-12-31",
+      "tracks": [
+        "llm"
+      ],
+      "category": "model",
+      "tier": "A",
+      "title": "River-1-Base 发布：2.66T 开放权重",
+      "orgs": [
+        "oss-community"
+      ],
+      "models": [
+        "oss-community/river-1-base"
+      ],
+      "summary": "River 团队发布 River-1-Base 基础模型，参数规模 2.66T 并开放权重；发布当日居 Hugging Face 趋势榜首（335 likes），Hacker News 讨论获 972 分、247 条评论。",
+      "commentary": "继 Kimi K3（2.8T）之后，万亿级开源权重再增一员；前沿规模的开放供给继续扩散，竞争焦点将转向推理成本与生态。",
+      "sources": [
+        {
+          "title": "River-1-Base: 2.66T-parameter open-weight model",
+          "url": "https://river.ai/river-1-base"
+        },
+        {
+          "title": "River-1-Base on Hugging Face",
+          "url": "https://huggingface.co/riverai-org/River-1-Base"
+        },
+        {
+          "title": "River-1-Base: 2.66T-parameter open-weight model (Hacker News)",
+          "url": "https://news.ycombinator.com/item?id=51136885"
+        }
+      ],
+      "epoch_id": "epoch-5",
+      "sort_date": "2026-12-31"
     }
   ],
   "locales": {
@@ -11133,63 +11194,75 @@ window.MODEL_EPOCH_DATA = {
         "title": "Anthropic removes Claude's silent device-scanning feature",
         "summary": "Anthropic removed Claude's Umber Finch module, which was reported to scan user devices without adequate disclosure. The incident highlights risks around assistant permission boundaries and privacy transparency.",
         "commentary": "The feature's removal does not change model capability, but it shows that device access for agentic AI is becoming part of the trust infrastructure."
+      },
+      "oss-community/river-1-base": {
+        "name": "River-1-Base",
+        "highlights": "A 2.66T-parameter open-weight base model; it topped Hugging Face's trending list on release day and drew 972 points on Hacker News.",
+        "commentary": "Open weights gain another trillion-scale entrant; parameter size is no longer the only moat, and inference cost and ecosystem adoption are the next tests."
+      },
+      "2026-12-31-river-1-base-release": {
+        "title": "River-1-Base released with 2.66T open weights",
+        "summary": "The River team released River-1-Base, a 2.66T-parameter base model with open weights; on launch day it topped Hugging Face's trending list (335 likes) and drew 972 points and 247 comments on Hacker News.",
+        "commentary": "After Kimi K3 (2.8T), another trillion-scale open-weight model arrives; frontier-scale open supply keeps spreading, shifting competition toward inference cost and ecosystem."
       }
     }
   },
   "radar": {
     "date": "2027-01-01",
-    "headline": "年末无重磅发布，Grok 5 传闻与 Claude 争议主导社区议程",
+    "headline": "River-1 2.66T 开源权重发布，Claude 信任争议爆发",
     "signals": [
       {
-        "title": "Grok 5 传闻登顶 HN",
-        "insight": "一条指向第三方站点的 Grok 5 链接在 HN 获 791 分、567 条评论，xAI 官方无公告，热度与信源可信度明显倒挂。",
-        "url": "https://news.ycombinator.com/item?id=51138528"
+        "title": "River-1 2.66T 开源权重",
+        "insight": "River-1 2.66T 开源权重发布，HN 972 分、HF 335 likes 居首；万亿级开源添新玩家，规模竞赛延续。",
+        "url": "https://river.ai/river-1-base"
       },
       {
-        "title": "Pixel 相机 AI 功能被撤",
-        "insight": "Pixel 10 力推的 Camera Coach 上线约一年即被 Google 邮件撤除，AI 功能宣传与留存的落差再添一例。",
-        "url": "https://www.theverge.com/tech/1063485/google-pixel-ai-removes-camera-coach-feature"
-      },
-      {
-        "title": "Claude 取证仓库刷屏 HN",
-        "insight": "一个 Claude 取证仓库两度登上 HN、最高 1347 分，社区对模型行为审计与证据留存的关注正在升温。",
+        "title": "Claude 证据仓库登顶 HN",
+        "insight": "Claude Sift Beacon 证据仓库两帖逾 2200 分登顶 HN，“需律师在场”帖破千分；Anthropic 信任争议升温。",
         "url": "https://github.com/DavidBellamy/claude-sift-beacon-evidence"
       },
       {
-        "title": "AI 对话的法律焦虑升温",
-        "insight": "一条『和 Claude 说话像需要律师在场』的帖子获 1042 分、452 条评论，反映用户对对话被记录并可能被追责的不安。",
-        "url": "https://news.ycombinator.com/item?id=51104148"
+        "title": "Grok 5 高热但缺细节",
+        "insight": "Grok 5 报道获 HN 1137 分、785 评论，居模型话题之首；xAI 下一代受高度关注，但未见参数、定价与开放策略细节。",
+        "url": "https://spacexsi.com/news/grok-5"
       },
       {
-        "title": "HF 发布智能体数据发现层",
-        "insight": "HF 发布 Agentic Resource Discovery 1.0 与 Banyan，为智能体接入开放数据补上统一发现层。",
+        "title": "HF 发布 Agent 数据标准",
+        "insight": "HF 发布 Agent 资源发现标准 1.0 与 Banyan，旨在统一开放数据接入；Agent 互操作争夺升温，数据层成新前线。",
         "url": "https://huggingface.co/blog/agentic-resource-discovery"
+      },
+      {
+        "title": "Pixel AI 功能再被撤",
+        "insight": "Google 撤下曾力推的 Pixel Camera Coach；AI 功能“先吹后撤”再添一例，消费级 AI 承诺受质疑。",
+        "url": "https://www.theverge.com/tech/1063485/google-pixel-ai-removes-camera-coach-feature"
       }
     ],
     "stats": {
       "openrouter": 0,
-      "huggingface": 3,
+      "huggingface": 4,
       "rss": 5,
-      "hackernews": 7
+      "hackernews": 8
     },
-    "added_models": 0,
-    "added_events": 0,
+    "added_models": 1,
+    "added_events": 1,
     "updated_entities": 0,
     "reviewed_keys": [
-      "hf:vllm-sr/mobius-1-flash",
       "hf:riverai-org/River-1-Base",
+      "hf:vllm-sr/mobius-1-flash",
       "hf:Agnes-AI/Agnes-3.1-Flash",
+      "hf:Agnes-AI/Agnes-3.1-Pro",
       "rss:https://huggingface.co/blog/agentic-resource-discovery",
       "rss:https://www.theverge.com/tech/1063485/google-pixel-ai-removes-camera-coach-feature",
       "rss:https://blog.google/innovation-and-ai/technology/ai/google-announcements-recap-2026",
       "rss:https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-december-2026",
       "rss:https://blog.google/products-and-platforms/products/search/new-years-resolutions-tips-2027",
       "hn:https://news.ycombinator.com/item?id=51130170",
+      "hn:https://news.ycombinator.com/item?id=51138528",
       "hn:https://news.ycombinator.com/item?id=51104148",
+      "hn:https://news.ycombinator.com/item?id=51136885",
+      "hn:https://news.ycombinator.com/item?id=51134890",
       "hn:https://news.ycombinator.com/item?id=51093131",
       "hn:https://news.ycombinator.com/item?id=51107845",
-      "hn:https://news.ycombinator.com/item?id=51138528",
-      "hn:https://news.ycombinator.com/item?id=51134890",
       "hn:https://news.ycombinator.com/item?id=51120843",
       "hf:facebook/stem-fission",
       "rss:https://techcrunch.com/2026/12/28/when-openai-ships-your-roadmap-5-lessons-for-ai-founders-in-2027",

@@ -353,3 +353,20 @@
   sources:
   - title: MiniCPM-o 5.5 on Hugging Face
     url: https://huggingface.co/openbmb/MiniCPM-o-5_5
+- id: oss-community/river-1-base
+  name: River-1-Base
+  org: oss-community
+  family: River-1
+  track: llm
+  modality: text
+  openness: open-weights
+  status: active
+  lifecycle:
+    released: '2026-12-31'
+  highlights: 2.66T 参数开放权重基础模型，发布当日居 Hugging Face 趋势榜首、HN 972 分。
+  commentary: 开源阵营再添万亿级玩家；参数规模不再是唯一卖点，推理成本与生态采用才是下一道门槛。
+  sources:
+  - title: 'River-1-Base: 2.66T-parameter open-weight model'
+    url: https://river.ai/river-1-base
+  - title: River-1-Base on Hugging Face
+    url: https://huggingface.co/riverai-org/River-1-Base

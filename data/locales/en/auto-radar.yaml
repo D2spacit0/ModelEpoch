@@ -660,3 +660,18 @@ openai/gpt-6.2:
   name: GPT-6.2 (Astra & Sol)
   commentary: GPT-6.2 (Astra & Sol) is marked deprecated, succeeded by GPT-6.3 Astra,
     completing an end-of-quarter generational handoff on OpenAI's frontier line.
+oss-community/river-1-base:
+  name: River-1-Base
+  highlights: A 2.66T-parameter open-weight base model; it topped Hugging Face's trending
+    list on release day and drew 972 points on Hacker News.
+  commentary: Open weights gain another trillion-scale entrant; parameter size is
+    no longer the only moat, and inference cost and ecosystem adoption are the next
+    tests.
+2026-12-31-river-1-base-release:
+  title: River-1-Base released with 2.66T open weights
+  summary: The River team released River-1-Base, a 2.66T-parameter base model with
+    open weights; on launch day it topped Hugging Face's trending list (335 likes)
+    and drew 972 points and 247 comments on Hacker News.
+  commentary: After Kimi K3 (2.8T), another trillion-scale open-weight model arrives;
+    frontier-scale open supply keeps spreading, shifting competition toward inference
+    cost and ecosystem.

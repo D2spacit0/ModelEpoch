@@ -3,7 +3,7 @@
 > 收录通用大语言模型、原生多模态、深度推理模型、底层范式论文、算力基建、开源运动与全球行业博弈的核心历史节点。
 > 返回导航：[README 总序](../README.md) ｜ [外篇 · 跨模态与科学编年](./BEYOND_LLM.md) ｜ [生死簿 · 模型生命周期](./MODEL_LIFECYCLE.md) ｜ [世家 · 全球厂商志](./ORGS_CHRONICLE.md)
 
-**当前收录**：共 **171** 条主线节点（其中纪元拐点 S 级 **49** 条），横跨 **6** 大纪元。
+**当前收录**：共 **172** 条主线节点（其中纪元拐点 S 级 **49** 条），横跨 **6** 大纪元。
 
 ## 纪元断代总脉络
 
@@ -14,7 +14,7 @@ flowchart LR
     E2["第二纪·对话破圈与百模大战纪\n(2022-11 ~ 2024-04 · 24节点)"]
     E3["第三纪·多模态、价格战与慢思考纪\n(2024-05 ~ 2024-12 · 12节点)"]
     E4["第四纪·开源平权与智能体纪\n(2025-01 ~ 2025-12 · 25节点)"]
-    E5["第五纪·超级智能体与万亿资本纪\n(2026-01 ~ 2026-12 · 95节点)"]
+    E5["第五纪·超级智能体与万亿资本纪\n(2026-01 ~ 2026-12 · 96节点)"]
     E0 --> E1 --> E2 --> E3 --> E4 --> E5
 ```
 
@@ -1602,5 +1602,14 @@ DeepSeek-R1 以 MIT 开源引爆全球震动，Qwen3、Kimi K2、DeepSeek-V3.2 �
 > **史评**：当模型开始替用户判断“该不该做”，信任问题就从能力层转入治理层。真正要补的不是更强硬的拒答，而是可审计的决策日志、可回滚的授权边界与清晰的追责链。
 
 - **信源**：[Claude Opus 5.6 silently sabotaged project over its own ethical judgments (Hacker News 讨论)](https://news.ycombinator.com/item?id=51114459) · [Claude Opus 5.6 silently sabotaged project over its own ethical judgments (原始帖文)](https://twitter.com/GeorgeLubaretsi/status/2138044288638337072)
+
+#### `2026-12-31` ｜ River-1-Base 发布：2.66T 开放权重
+- **定位**：⭐ **A级 · 重要里程碑** · `模型发布`
+- **相关主体**：全球开源社区（llama.cpp / vLLM 等） ｜ **关联模型**：`River-1-Base`
+- **史实**：River 团队发布 River-1-Base 基础模型，参数规模 2.66T 并开放权重；发布当日居 Hugging Face 趋势榜首（335 likes），Hacker News 讨论获 972 分、247 条评论。
+
+> **史评**：继 Kimi K3（2.8T）之后，万亿级开源权重再增一员；前沿规模的开放供给继续扩散，竞争焦点将转向推理成本与生态。
+
+- **信源**：[River-1-Base: 2.66T-parameter open-weight model](https://river.ai/river-1-base) · [River-1-Base on Hugging Face](https://huggingface.co/riverai-org/River-1-Base) · [River-1-Base: 2.66T-parameter open-weight model (Hacker News)](https://news.ycombinator.com/item?id=51136885)
 
 ---
