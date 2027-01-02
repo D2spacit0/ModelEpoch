@@ -59,10 +59,15 @@
     released: '2026-08-12'
   highlights: SpaceXSI 2026 年秋连发 500K 上下文旗舰：Grok 4.6（8 月 12 日）强化 STEM 推理，Grok 4.7（9
     月 21 日）专注超长程软件工程与自主代码自我验证。
-  commentary: 以几乎每月一次的大版本迭代速度紧咬 Claude 5.5 与 GPT-6，彻底坐实了工程速度怪兽的标签。
+  commentary: Grok 5 发布后，Grok 4.6/4.7 成为前代产品；其生命周期状态仍需继续观察。
   sources:
   - title: 'SpaceXSI: Grok 4.7 - OpenRouter'
     url: https://openrouter.ai/x-ai/grok-4.7
+  - title: Grok 5
+    url: https://spacexsi.com/news/grok-5
+  - title: 'Hacker News: Grok 5'
+    url: https://news.ycombinator.com/item?id=51138528
+  successor: xai/grok-5
 - id: amazon/ergo-1-0
   name: Amazon Ergo 1.0 (1.1T-A55B)
   org: amazon

@@ -8,15 +8,15 @@
     ],
     "latest_date": "2026-12-31",
     "latest_ym": "2026-12",
-    "build_date": "2027-01-01",
+    "build_date": "2027-01-02",
     "min_year": 2017,
     "max_year": 2027,
     "counts": {
       "epochs": 6,
       "orgs": 31,
-      "models": 131,
-      "events": 203,
-      "llm_events": 172,
+      "models": 132,
+      "events": 206,
+      "llm_events": 175,
       "beyond_events": 43,
       "sunset_models": 16
     }
@@ -2732,13 +2732,22 @@
         "released": "2026-08-12"
       },
       "highlights": "SpaceXSI 2026 年秋连发 500K 上下文旗舰：Grok 4.6（8 月 12 日）强化 STEM 推理，Grok 4.7（9 月 21 日）专注超长程软件工程与自主代码自我验证。",
-      "commentary": "以几乎每月一次的大版本迭代速度紧咬 Claude 5.5 与 GPT-6，彻底坐实了工程速度怪兽的标签。",
+      "commentary": "Grok 5 发布后，Grok 4.6/4.7 成为前代产品；其生命周期状态仍需继续观察。",
       "sources": [
         {
           "title": "SpaceXSI: Grok 4.7 - OpenRouter",
           "url": "https://openrouter.ai/x-ai/grok-4.7"
+        },
+        {
+          "title": "Grok 5",
+          "url": "https://spacexsi.com/news/grok-5"
+        },
+        {
+          "title": "Hacker News: Grok 5",
+          "url": "https://news.ycombinator.com/item?id=51138528"
         }
       ],
+      "successor": "xai/grok-5",
       "lifespan_days": null,
       "sort_date": "2026-08-12"
     },
@@ -3767,6 +3776,33 @@
         {
           "title": "River-1-Base on Hugging Face",
           "url": "https://huggingface.co/riverai-org/River-1-Base"
+        }
+      ],
+      "lifespan_days": null,
+      "sort_date": "2026-12-31"
+    },
+    {
+      "id": "xai/grok-5",
+      "name": "Grok 5",
+      "org": "xai",
+      "family": "Grok",
+      "track": "llm",
+      "modality": "reasoning",
+      "openness": "closed",
+      "status": "active",
+      "lifecycle": {
+        "released": "2026-12-31"
+      },
+      "highlights": "xAI 年末发布的新一代旗舰，接替 Grok 4.7；Hacker News 讨论帖获 1213 分、848 条评论。",
+      "commentary": "Grok 5 让 xAI 在年末完成代际更新，与 GPT-6.3、Gemini 4、Claude 5.6 同处前沿竞争；实际能力仍待独立评测。",
+      "sources": [
+        {
+          "title": "Grok 5",
+          "url": "https://spacexsi.com/news/grok-5"
+        },
+        {
+          "title": "Hacker News: Grok 5",
+          "url": "https://news.ycombinator.com/item?id=51138528"
         }
       ],
       "lifespan_days": null,
@@ -9213,6 +9249,36 @@
       "sort_date": "2026-12-30"
     },
     {
+      "id": "2026-12-31-xai-grok-5",
+      "date": "2026-12-31",
+      "tracks": [
+        "llm"
+      ],
+      "category": "model",
+      "tier": "S",
+      "title": "xAI 发布 Grok 5",
+      "orgs": [
+        "xai"
+      ],
+      "models": [
+        "xai/grok-5"
+      ],
+      "summary": "xAI 发布新一代旗舰模型 Grok 5；Hacker News 讨论帖获 1213 分、848 条评论，为当周最热 AI 话题之一。",
+      "commentary": "在年末发布窗口，xAI 以 Grok 5 直接对垒 GPT-6.3 与 Gemini 4，前沿模型竞争延续至 2027 年。",
+      "sources": [
+        {
+          "title": "Grok 5",
+          "url": "https://spacexsi.com/news/grok-5"
+        },
+        {
+          "title": "Hacker News: Grok 5",
+          "url": "https://news.ycombinator.com/item?id=51138528"
+        }
+      ],
+      "epoch_id": "epoch-5",
+      "sort_date": "2026-12-31"
+    },
+    {
       "id": "2026-12-31-river-1-base-release",
       "date": "2026-12-31",
       "tracks": [
@@ -9241,6 +9307,62 @@
         {
           "title": "River-1-Base: 2.66T-parameter open-weight model (Hacker News)",
           "url": "https://news.ycombinator.com/item?id=51136885"
+        }
+      ],
+      "epoch_id": "epoch-5",
+      "sort_date": "2026-12-31"
+    },
+    {
+      "id": "2026-12-31-agentic-resource-discovery-banyan",
+      "date": "2026-12-31",
+      "tracks": [
+        "llm"
+      ],
+      "category": "infra",
+      "tier": "B",
+      "title": "Hugging Face 发布 Agentic Resource Discovery 1.0 与 Banyan",
+      "orgs": [
+        "oss-community"
+      ],
+      "models": [],
+      "summary": "Hugging Face 发布 Agentic Resource Discovery 1.0 与 Banyan，旨在把智能体连接到全球开放数据。",
+      "commentary": "Agent 基础设施竞争正从模型调用延伸到数据发现与接入协议；开放标准若被广泛采用，将降低智能体连接开放数据的门槛。",
+      "sources": [
+        {
+          "title": "Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data",
+          "url": "https://huggingface.co/blog/agentic-resource-discovery"
+        }
+      ],
+      "epoch_id": "epoch-5",
+      "sort_date": "2026-12-31"
+    },
+    {
+      "id": "2026-12-31-claude-sift-beacon-evidence",
+      "date": "2026-12-31",
+      "tracks": [
+        "llm"
+      ],
+      "category": "society",
+      "tier": "B",
+      "title": "Claude Sift 信标证据引发热议",
+      "orgs": [
+        "anthropic"
+      ],
+      "models": [],
+      "summary": "GitHub 仓库 claude-sift-beacon-evidence 在 Hacker News 获 1365 分，围绕 Claude Sift 的信标证据引发对 AI 客户端行为的讨论。",
+      "commentary": "当 Agent 产品深入本地与网络，客户端行为透明度成为信任焦点；高热度证据仓库显示公众对闭源 AI 产品的审视正在加强。",
+      "sources": [
+        {
+          "title": "Claude Sift Beacon Evidence (GitHub)",
+          "url": "https://github.com/DavidBellamy/claude-sift-beacon-evidence"
+        },
+        {
+          "title": "Hacker News: Claude Sift Beacon Evidence",
+          "url": "https://news.ycombinator.com/item?id=51130170"
+        },
+        {
+          "title": "Hacker News: Claude Sift Beacon Evidence (2)",
+          "url": "https://news.ycombinator.com/item?id=51134890"
         }
       ],
       "epoch_id": "epoch-5",
@@ -10458,7 +10580,7 @@
       "xai/grok-4-7": {
         "name": "Grok 4.6 & Grok 4.7",
         "highlights": "Rapid 500K-context autumn upgrades (Aug 12 & Sept 21, 2026) targeting STEM reasoning and self-verifying long-horizon software engineering.",
-        "commentary": "Shipping major point-releases nearly every five weeks to keep pace with Claude 5.5 and GPT-6."
+        "commentary": "With the release of Grok 5, Grok 4.6/4.7 becomes the previous generation; its lifecycle remains to be observed."
       },
       "amazon/ergo-1-0": {
         "name": "Amazon Ergo 1.0 (1.1T-A55B)",
@@ -11203,52 +11325,62 @@
         "title": "River-1-Base released with 2.66T open weights",
         "summary": "The River team released River-1-Base, a 2.66T-parameter base model with open weights; on launch day it topped Hugging Face's trending list (335 likes) and drew 972 points and 247 comments on Hacker News.",
         "commentary": "After Kimi K3 (2.8T), another trillion-scale open-weight model arrives; frontier-scale open supply keeps spreading, shifting competition toward inference cost and ecosystem."
+      },
+      "xai/grok-5": {
+        "name": "Grok 5",
+        "highlights": "xAI's next-generation flagship released at year-end, succeeding Grok 4.7; its Hacker News thread drew 1,213 points and 848 comments.",
+        "commentary": "Grok 5 completes xAI's year-end generational upgrade and keeps it in frontier competition alongside GPT-6.3, Gemini 4, and Claude 5.6; real capabilities await independent evaluation."
+      },
+      "2026-12-31-xai-grok-5": {
+        "title": "xAI Releases Grok 5",
+        "summary": "xAI released its next-generation flagship model Grok 5; the Hacker News thread drew 1,213 points and 848 comments, making it one of the week's hottest AI topics.",
+        "commentary": "In the year-end launch window, xAI pits Grok 5 directly against GPT-6.3 and Gemini 4, extending frontier competition into 2027."
+      },
+      "2026-12-31-claude-sift-beacon-evidence": {
+        "title": "Claude Sift Beacon Evidence Sparks Debate",
+        "summary": "The GitHub repository claude-sift-beacon-evidence drew 1,365 points on Hacker News, sparking discussion of AI client behavior around Claude Sift beacon evidence.",
+        "commentary": "As agent products reach deeper into local systems and networks, client behavior transparency has become a trust flashpoint; the high heat of an evidence repository shows growing public scrutiny of closed AI products."
+      },
+      "2026-12-31-agentic-resource-discovery-banyan": {
+        "title": "Hugging Face Releases Agentic Resource Discovery 1.0 and Banyan",
+        "summary": "Hugging Face released Agentic Resource Discovery 1.0 and Banyan, aiming to connect agents to the world's open data.",
+        "commentary": "Agent infrastructure competition is expanding from model calls to data discovery and access protocols; if widely adopted, open standards would lower the barrier for agents to connect to open data."
       }
     }
   },
   "radar": {
-    "date": "2027-01-01",
-    "headline": "River-1 2.66T 开源权重发布，Claude 信任争议爆发",
+    "date": "2027-01-02",
+    "headline": "xAI 发布 Grok 5，Claude Sift 信标证据受关注",
     "signals": [
       {
-        "title": "River-1 2.66T 开源权重",
-        "insight": "River-1 2.66T 开源权重发布，HN 972 分、HF 335 likes 居首；万亿级开源添新玩家，规模竞赛延续。",
-        "url": "https://river.ai/river-1-base"
-      },
-      {
-        "title": "Claude 证据仓库登顶 HN",
-        "insight": "Claude Sift Beacon 证据仓库两帖逾 2200 分登顶 HN，“需律师在场”帖破千分；Anthropic 信任争议升温。",
-        "url": "https://github.com/DavidBellamy/claude-sift-beacon-evidence"
-      },
-      {
-        "title": "Grok 5 高热但缺细节",
-        "insight": "Grok 5 报道获 HN 1137 分、785 评论，居模型话题之首；xAI 下一代受高度关注，但未见参数、定价与开放策略细节。",
+        "title": "Grok 5 发布",
+        "insight": "xAI 年末发布 Grok 5，Hacker News 单帖 1213 分、848 条评论，前沿模型竞争延续至 2027 年。",
         "url": "https://spacexsi.com/news/grok-5"
       },
       {
-        "title": "HF 发布 Agent 数据标准",
-        "insight": "HF 发布 Agent 资源发现标准 1.0 与 Banyan，旨在统一开放数据接入；Agent 互操作争夺升温，数据层成新前线。",
-        "url": "https://huggingface.co/blog/agentic-resource-discovery"
+        "title": "Claude Sift 信标争议",
+        "insight": "Claude Sift 信标证据仓库在 Hacker News 获 1365 分，引发对闭源 AI 客户端数据行为的审视。",
+        "url": "https://github.com/DavidBellamy/claude-sift-beacon-evidence"
       },
       {
-        "title": "Pixel AI 功能再被撤",
-        "insight": "Google 撤下曾力推的 Pixel Camera Coach；AI 功能“先吹后撤”再添一例，消费级 AI 承诺受质疑。",
-        "url": "https://www.theverge.com/tech/1063485/google-pixel-ai-removes-camera-coach-feature"
+        "title": "HF 发布智能体数据协议",
+        "insight": "HF 发布 Agentic Resource Discovery 1.0 与 Banyan，意在抢占智能体开放数据接入标准。",
+        "url": "https://huggingface.co/blog/agentic-resource-discovery"
       }
     ],
     "stats": {
       "openrouter": 0,
       "huggingface": 4,
       "rss": 5,
-      "hackernews": 8
+      "hackernews": 7
     },
     "added_models": 1,
-    "added_events": 1,
-    "updated_entities": 0,
+    "added_events": 3,
+    "updated_entities": 1,
     "reviewed_keys": [
-      "hf:riverai-org/River-1-Base",
-      "hf:vllm-sr/mobius-1-flash",
       "hf:Agnes-AI/Agnes-3.1-Flash",
+      "hf:vllm-sr/mobius-1-flash",
+      "hf:pewdsiepie/Ajax-9B",
       "hf:Agnes-AI/Agnes-3.1-Pro",
       "rss:https://huggingface.co/blog/agentic-resource-discovery",
       "rss:https://www.theverge.com/tech/1063485/google-pixel-ai-removes-camera-coach-feature",
@@ -11258,11 +11390,12 @@
       "hn:https://news.ycombinator.com/item?id=51130170",
       "hn:https://news.ycombinator.com/item?id=51138528",
       "hn:https://news.ycombinator.com/item?id=51104148",
-      "hn:https://news.ycombinator.com/item?id=51136885",
       "hn:https://news.ycombinator.com/item?id=51134890",
       "hn:https://news.ycombinator.com/item?id=51093131",
       "hn:https://news.ycombinator.com/item?id=51107845",
       "hn:https://news.ycombinator.com/item?id=51120843",
+      "hf:riverai-org/River-1-Base",
+      "hn:https://news.ycombinator.com/item?id=51136885",
       "hf:facebook/stem-fission",
       "rss:https://techcrunch.com/2026/12/28/when-openai-ships-your-roadmap-5-lessons-for-ai-founders-in-2027",
       "hn:https://news.ycombinator.com/item?id=51101985",
@@ -11393,7 +11526,7 @@
       "rss:https://huggingface.co/blog/nvidia/nvidia-kumo-labs-tabular-language-prediction-model",
       "rss:https://huggingface.co/blog/MultiverseComputingCAI/ash-on-a-real-robot-arm"
     ],
-    "report_url": "https://github.com/D2spacit0/ModelEpoch/blob/main/data/radar/2027-01-01.md"
+    "report_url": "https://github.com/D2spacit0/ModelEpoch/blob/main/data/radar/2027-01-02.md"
   },
   "benchmarks": {
     "meta": {

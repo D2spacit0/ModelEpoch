@@ -370,3 +370,20 @@
     url: https://river.ai/river-1-base
   - title: River-1-Base on Hugging Face
     url: https://huggingface.co/riverai-org/River-1-Base
+- id: xai/grok-5
+  name: Grok 5
+  org: xai
+  family: Grok
+  track: llm
+  modality: reasoning
+  openness: closed
+  status: active
+  lifecycle:
+    released: '2026-12-31'
+  highlights: xAI 年末发布的新一代旗舰，接替 Grok 4.7；Hacker News 讨论帖获 1213 分、848 条评论。
+  commentary: Grok 5 让 xAI 在年末完成代际更新，与 GPT-6.3、Gemini 4、Claude 5.6 同处前沿竞争；实际能力仍待独立评测。
+  sources:
+  - title: Grok 5
+    url: https://spacexsi.com/news/grok-5
+  - title: 'Hacker News: Grok 5'
+    url: https://news.ycombinator.com/item?id=51138528

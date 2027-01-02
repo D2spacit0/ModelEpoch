@@ -1,46 +1,36 @@
 {
-  "date": "2027-01-01",
-  "headline": "River-1 2.66T 开源权重发布，Claude 信任争议爆发",
+  "date": "2027-01-02",
+  "headline": "xAI 发布 Grok 5，Claude Sift 信标证据受关注",
   "signals": [
     {
-      "title": "River-1 2.66T 开源权重",
-      "insight": "River-1 2.66T 开源权重发布，HN 972 分、HF 335 likes 居首；万亿级开源添新玩家，规模竞赛延续。",
-      "url": "https://river.ai/river-1-base"
-    },
-    {
-      "title": "Claude 证据仓库登顶 HN",
-      "insight": "Claude Sift Beacon 证据仓库两帖逾 2200 分登顶 HN，“需律师在场”帖破千分；Anthropic 信任争议升温。",
-      "url": "https://github.com/DavidBellamy/claude-sift-beacon-evidence"
-    },
-    {
-      "title": "Grok 5 高热但缺细节",
-      "insight": "Grok 5 报道获 HN 1137 分、785 评论，居模型话题之首；xAI 下一代受高度关注，但未见参数、定价与开放策略细节。",
+      "title": "Grok 5 发布",
+      "insight": "xAI 年末发布 Grok 5，Hacker News 单帖 1213 分、848 条评论，前沿模型竞争延续至 2027 年。",
       "url": "https://spacexsi.com/news/grok-5"
     },
     {
-      "title": "HF 发布 Agent 数据标准",
-      "insight": "HF 发布 Agent 资源发现标准 1.0 与 Banyan，旨在统一开放数据接入；Agent 互操作争夺升温，数据层成新前线。",
-      "url": "https://huggingface.co/blog/agentic-resource-discovery"
+      "title": "Claude Sift 信标争议",
+      "insight": "Claude Sift 信标证据仓库在 Hacker News 获 1365 分，引发对闭源 AI 客户端数据行为的审视。",
+      "url": "https://github.com/DavidBellamy/claude-sift-beacon-evidence"
     },
     {
-      "title": "Pixel AI 功能再被撤",
-      "insight": "Google 撤下曾力推的 Pixel Camera Coach；AI 功能“先吹后撤”再添一例，消费级 AI 承诺受质疑。",
-      "url": "https://www.theverge.com/tech/1063485/google-pixel-ai-removes-camera-coach-feature"
+      "title": "HF 发布智能体数据协议",
+      "insight": "HF 发布 Agentic Resource Discovery 1.0 与 Banyan，意在抢占智能体开放数据接入标准。",
+      "url": "https://huggingface.co/blog/agentic-resource-discovery"
     }
   ],
   "stats": {
     "openrouter": 0,
     "huggingface": 4,
     "rss": 5,
-    "hackernews": 8
+    "hackernews": 7
   },
   "added_models": 1,
-  "added_events": 1,
-  "updated_entities": 0,
+  "added_events": 3,
+  "updated_entities": 1,
   "reviewed_keys": [
-    "hf:riverai-org/River-1-Base",
-    "hf:vllm-sr/mobius-1-flash",
     "hf:Agnes-AI/Agnes-3.1-Flash",
+    "hf:vllm-sr/mobius-1-flash",
+    "hf:pewdsiepie/Ajax-9B",
     "hf:Agnes-AI/Agnes-3.1-Pro",
     "rss:https://huggingface.co/blog/agentic-resource-discovery",
     "rss:https://www.theverge.com/tech/1063485/google-pixel-ai-removes-camera-coach-feature",
@@ -50,11 +40,12 @@
     "hn:https://news.ycombinator.com/item?id=51130170",
     "hn:https://news.ycombinator.com/item?id=51138528",
     "hn:https://news.ycombinator.com/item?id=51104148",
-    "hn:https://news.ycombinator.com/item?id=51136885",
     "hn:https://news.ycombinator.com/item?id=51134890",
     "hn:https://news.ycombinator.com/item?id=51093131",
     "hn:https://news.ycombinator.com/item?id=51107845",
     "hn:https://news.ycombinator.com/item?id=51120843",
+    "hf:riverai-org/River-1-Base",
+    "hn:https://news.ycombinator.com/item?id=51136885",
     "hf:facebook/stem-fission",
     "rss:https://techcrunch.com/2026/12/28/when-openai-ships-your-roadmap-5-lessons-for-ai-founders-in-2027",
     "hn:https://news.ycombinator.com/item?id=51101985",
@@ -185,5 +176,5 @@
     "rss:https://huggingface.co/blog/nvidia/nvidia-kumo-labs-tabular-language-prediction-model",
     "rss:https://huggingface.co/blog/MultiverseComputingCAI/ash-on-a-real-robot-arm"
   ],
-  "report_url": "https://github.com/D2spacit0/ModelEpoch/blob/main/data/radar/2027-01-01.md"
+  "report_url": "https://github.com/D2spacit0/ModelEpoch/blob/main/data/radar/2027-01-02.md"
 }

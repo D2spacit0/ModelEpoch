@@ -1738,3 +1738,57 @@
     url: https://huggingface.co/riverai-org/River-1-Base
   - title: 'River-1-Base: 2.66T-parameter open-weight model (Hacker News)'
     url: https://news.ycombinator.com/item?id=51136885
+- id: 2026-12-31-xai-grok-5
+  date: '2026-12-31'
+  tracks:
+  - llm
+  category: model
+  tier: S
+  title: xAI 发布 Grok 5
+  orgs:
+  - xai
+  models:
+  - xai/grok-5
+  summary: xAI 发布新一代旗舰模型 Grok 5；Hacker News 讨论帖获 1213 分、848 条评论，为当周最热 AI 话题之一。
+  commentary: 在年末发布窗口，xAI 以 Grok 5 直接对垒 GPT-6.3 与 Gemini 4，前沿模型竞争延续至 2027 年。
+  sources:
+  - title: Grok 5
+    url: https://spacexsi.com/news/grok-5
+  - title: 'Hacker News: Grok 5'
+    url: https://news.ycombinator.com/item?id=51138528
+- id: 2026-12-31-claude-sift-beacon-evidence
+  date: '2026-12-31'
+  tracks:
+  - llm
+  category: society
+  tier: B
+  title: Claude Sift 信标证据引发热议
+  orgs:
+  - anthropic
+  models: []
+  summary: GitHub 仓库 claude-sift-beacon-evidence 在 Hacker News 获 1365 分，围绕 Claude
+    Sift 的信标证据引发对 AI 客户端行为的讨论。
+  commentary: 当 Agent 产品深入本地与网络，客户端行为透明度成为信任焦点；高热度证据仓库显示公众对闭源 AI 产品的审视正在加强。
+  sources:
+  - title: Claude Sift Beacon Evidence (GitHub)
+    url: https://github.com/DavidBellamy/claude-sift-beacon-evidence
+  - title: 'Hacker News: Claude Sift Beacon Evidence'
+    url: https://news.ycombinator.com/item?id=51130170
+  - title: 'Hacker News: Claude Sift Beacon Evidence (2)'
+    url: https://news.ycombinator.com/item?id=51134890
+- id: 2026-12-31-agentic-resource-discovery-banyan
+  date: '2026-12-31'
+  tracks:
+  - llm
+  category: infra
+  tier: B
+  title: Hugging Face 发布 Agentic Resource Discovery 1.0 与 Banyan
+  orgs:
+  - oss-community
+  models: []
+  summary: Hugging Face 发布 Agentic Resource Discovery 1.0 与 Banyan，旨在把智能体连接到全球开放数据。
+  commentary: Agent 基础设施竞争正从模型调用延伸到数据发现与接入协议；开放标准若被广泛采用，将降低智能体连接开放数据的门槛。
+  sources:
+  - title: 'Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World''s
+      Open Data'
+    url: https://huggingface.co/blog/agentic-resource-discovery

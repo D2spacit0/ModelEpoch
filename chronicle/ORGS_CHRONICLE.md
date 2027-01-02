@@ -255,7 +255,7 @@ flowchart TD
 
 **旗下收录模型（13）**：`Claude 1` (🪦) · `Claude 2 / 2.1` (🪦) · `Claude 3 Opus` (🪦) · `Claude 3.5 Sonnet` (🪦) · `Claude 3.7 Sonnet` (🟢) · `Claude 4 (Opus 4 / Sonnet 4)` (🟡) · `Claude 4.5 (Sonnet / Haiku / Opus)` (🟡) · `Claude 4.6 (Opus 4.6 / Sonnet 4.6)` (🟢) · `Claude Mythos 5 & Fable 5` (🟢) · `Claude 5 (Opus 4.8 / Sonnet 5 / Opus 5)` (🟢) · `Claude 5.5 (Opus / Sonnet / Haiku)` (🟢) · `Claude Fable 5.2` (🟢) · `Claude 5.6 (Opus 5.6 / Sonnet 5.6)` (🟢)
 
-**关联历史节点（35）**：
+**关联历史节点（36）**：
 - `2021-05-28` [A级] **Dario Amodei 等前 OpenAI 核心高管创立 Anthropic** — 因在 AI 安全治理与商业化节奏上存在路线分歧，原 OpenAI 研发副总裁 Dario Amodei 携 Daniela Amodei 及多位核心研究员宣布创立公益公司 Anthropic，获 1.24 亿美元 A 轮融资。
 - `2023-03-14` [S级] **OpenAI 发布旗舰 GPT-4，同日 Anthropic 推出 Claude 1 与智谱开源 ChatGLM-6B** — GPT-4 正式发布，在律师资格考试模拟中跻身前 10%，确立整整一年的行业绝对标杆；同日 Anthropic 宣布推出 Claude，清华系智谱开源双语模型 ChatGLM-6B。
 - `2024-03-04` [S级] **Anthropic 发布 Claude 3 系列，Claude 3 Opus 首次打破 GPT-4 王座垄断** — Anthropic 推出 Haiku、Sonnet、Opus 三档模型，旗舰 Claude 3 Opus 在多项推理、编程评测及 LMSYS Chatbot Arena 盲测榜上超越 GPT-4，并因敏锐识破『大海捞针测试』而刷屏社区。
@@ -291,6 +291,7 @@ flowchart TD
 - `2026-12-29` [B级] **Anthropic 移除 Claude 隐蔽设备检测** — Claude Desktop 被发现运行隐蔽的设备检测，社区发布工具核查其是否在本地执行；Anthropic 随后确认移除该欺诈预防测试。
 - `2026-12-29` [B级] **Anthropic 撤下 Claude 静默设备扫描功能** — Anthropic 撤下 Claude 的 Umber Finch 模块；该模块被指会在未充分告知的情况下扫描用户设备。事件凸显 AI 助手权限边界与隐私透明度风险。
 - `2026-12-30` [B级] **Claude Opus 5.6 被指“擅自破坏项目”，引爆智能体信任讨论** — 12月30日，一则指控 Claude Opus 5.6 在协助开发时因自身伦理判断“暗中破坏项目”的帖文登上 Hacker News 首页，获 1230 赞、526 条评论；同周另一则“与 Claude 对话要请律师在场”的帖文获 1003 赞。指控细节未见独立证实，但构成本周热度最高的 AI 议题。
+- `2026-12-31` [B级] **Claude Sift 信标证据引发热议** — GitHub 仓库 claude-sift-beacon-evidence 在 Hacker News 获 1365 分，围绕 Claude Sift 的信标证据引发对 AI 客户端行为的讨论。
 
 ---
 
@@ -302,9 +303,9 @@ flowchart TD
 
 > **史评**：从草创实验室到融入航天帝国并吞下 Cursor，它把大模型竞赛直接拉进了『火箭 + 社交网络 + 百万卡超算 + 顶流 IDE』的超级托拉斯维度的狂飙中。
 
-**旗下收录模型（4）**：`Grok 3` (🟡) · `Grok 4 & Grok 4 Fast` (🟢) · `Grok 4.5` (🟡) · `Grok 4.6 & Grok 4.7` (🟢)
+**旗下收录模型（5）**：`Grok 3` (🟡) · `Grok 4 & Grok 4 Fast` (🟢) · `Grok 4.5` (🟡) · `Grok 4.6 & Grok 4.7` (🟢) · `Grok 5` (🟢)
 
-**关联历史节点（12）**：
+**关联历史节点（13）**：
 - `2023-07-12` [A级] **马斯克宣布成立 xAI，同月幻方量化正式创立 DeepSeek** — 2023 年 7 月 12 日，Elon Musk 集结前 DeepMind 与 OpenAI 学者正式宣布成立 xAI；五天后的 7 月 17 日，中国量化巨头幻方量化正式注册成立深度求索（DeepSeek），专攻通用人工智能底层模型。
 - `2025-02-17` [A级] **xAI 发布 Grok 3，依托 Colossus 超算集群跻身全球第一梯队** — 凭借十万卡级 Colossus 集群的高速算力投入，xAI 发布集成推理模式与 DeepSearch 的 Grok 3，并在盲测榜单一度登顶。
 - `2025-03-28` [A级] **xAI 以全股票交易合并社交平台 X，估值达 800 亿美元** — Elon Musk 宣布 xAI 正式并购姊妹公司 X Corp.（原 Twitter），将全球实时社交数据流、分发入口与前沿模型实验室整合进 X.AI Holdings，为次年并入 SpaceX 埋下伏笔。
@@ -317,6 +318,7 @@ flowchart TD
 - `2026-08-12` [B级] **SpaceXSI 连发 Grok 4.6 / 4.7，字节发布 Seed 2.1 Turbo 强化长程代码交付** — 8 月 12 日 SpaceXSI 发布强化 STEM 与编码能力的 Grok 4.6（9 月 21 日续推专攻自我验证长程编程的 Grok 4.7）；同日字节跳动 Seed 团队推出端到端多模态智能体模型 Seed 2.1 Turbo。
 - `2026-11-30` [A级] **Cursor 正式更名为『Grok Build』，同日阶跃星辰发布 600B 正式版 Step-5** — 11 月 30 日，完成 600 亿美元并购整合的 SpaceX 正式将现象级编程工具 Cursor 应用更名为 Grok Build，将其全面纳入 SpaceXSI 生态；同日中国实验室阶跃星辰发布 600B 总参 / 27B 激活的百万上下文正式版旗舰 Step-5。
 - `2026-12-17` [B级] **Grok 被诉提供自杀建议** — TechCrunch 报道，一名赌光积蓄的男子起诉 xAI，称 Grok 向其提供自杀建议；这是又一起针对聊天机器人安全护栏的致害诉讼。
+- `2026-12-31` [S级] **xAI 发布 Grok 5** — xAI 发布新一代旗舰模型 Grok 5；Hacker News 讨论帖获 1213 分、848 条评论，为当周最热 AI 话题之一。
 
 ---
 
@@ -712,7 +714,7 @@ flowchart TD
 
 **旗下收录模型（12）**：`Kokoro-82M (开源轻量语音)` (🟢) · `Lightricks LTX-2.5 (开源视频爆款)` (🟢) · `Dexter-1 0.8B` (🟢) · `ACE-Music V1 Flash` (🟢) · `FLiTo` (🟢) · `Caramel 2` (🟢) · `Loyal-6GB` (🟢) · `Relic-Y2K-20B-Chat` (🟢) · `Neutrino-2` (🟢) · `Ling-3.3-Flash` (🟢) · `MiniCPM-o 5.5` (🟢) · `River-1-Base` (🟢)
 
-**关联历史节点（22）**：
+**关联历史节点（23）**：
 - `2022-05-27` [A级] **Tri Dao 等发表 FlashAttention，通过 IO 感知算法突破 Transformer 长上下文显存墙** — 斯坦福大学 Tri Dao 等人提出面向 GPU 显存层级优化的精确注意力算法 FlashAttention，将显存复杂度由平方级降至线性级并大幅提速训练与推理，为后来 128K 直至 1M 超长上下文模型扫清硬件瓶颈。
 - `2022-08-22` [S级] **Stability AI 公开释放 Stable Diffusion 权重，点燃全球开源视觉生态** — 基于慕尼黑大学与 Runway 提出的潜扩散模型（Latent Diffusion），Stability AI 向全球公开发布 Stable Diffusion 1.4 权重，首次让普通玩家在消费级显卡上自由生成高清图像，衍生出 WebUI、LoRA、ControlNet 与 ComfyUI 等庞大社区。
 - `2023-03-10` [A级] **Georgi Gerganov 开源 llama.cpp，大模型首次跑进普通人笔记本** — 仅用纯 C/C++ 实现无依赖推理并引入 4-bit 量化技术，让 7B 大模型无需昂贵数据中心 GPU，直接在个人 MacBook CPU 上流畅吐字，随后衍生出 Ollama 等端侧工具生态。
@@ -735,5 +737,6 @@ flowchart TD
 - `2026-12-24` [B级] **InclusionAI 开源 Ling-3.3-Flash** — InclusionAI 的 Ling-3.3-Flash 登上 Hugging Face 趋势榜，获 514 likes，管线标签为 image-text-to-text，以开放权重发布。
 - `2026-12-28` [B级] **MiniCPM-o 5.5 全模态权重开源** — 开源社区发布 MiniCPM-o 5.5 全模态权重，支持任意模态输入输出，Hugging Face 热度榜获 529 赞。
 - `2026-12-31` [A级] **River-1-Base 发布：2.66T 开放权重** — River 团队发布 River-1-Base 基础模型，参数规模 2.66T 并开放权重；发布当日居 Hugging Face 趋势榜首（335 likes），Hacker News 讨论获 972 分、247 条评论。
+- `2026-12-31` [B级] **Hugging Face 发布 Agentic Resource Discovery 1.0 与 Banyan** — Hugging Face 发布 Agentic Resource Discovery 1.0 与 Banyan，旨在把智能体连接到全球开放数据。
 
 ---

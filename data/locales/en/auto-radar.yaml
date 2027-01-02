@@ -675,3 +675,35 @@ oss-community/river-1-base:
   commentary: After Kimi K3 (2.8T), another trillion-scale open-weight model arrives;
     frontier-scale open supply keeps spreading, shifting competition toward inference
     cost and ecosystem.
+xai/grok-5:
+  name: Grok 5
+  highlights: xAI's next-generation flagship released at year-end, succeeding Grok
+    4.7; its Hacker News thread drew 1,213 points and 848 comments.
+  commentary: Grok 5 completes xAI's year-end generational upgrade and keeps it in
+    frontier competition alongside GPT-6.3, Gemini 4, and Claude 5.6; real capabilities
+    await independent evaluation.
+xai/grok-4-7:
+  commentary: With the release of Grok 5, Grok 4.6/4.7 becomes the previous generation;
+    its lifecycle remains to be observed.
+2026-12-31-xai-grok-5:
+  title: xAI Releases Grok 5
+  summary: xAI released its next-generation flagship model Grok 5; the Hacker News
+    thread drew 1,213 points and 848 comments, making it one of the week's hottest
+    AI topics.
+  commentary: In the year-end launch window, xAI pits Grok 5 directly against GPT-6.3
+    and Gemini 4, extending frontier competition into 2027.
+2026-12-31-claude-sift-beacon-evidence:
+  title: Claude Sift Beacon Evidence Sparks Debate
+  summary: The GitHub repository claude-sift-beacon-evidence drew 1,365 points on
+    Hacker News, sparking discussion of AI client behavior around Claude Sift beacon
+    evidence.
+  commentary: As agent products reach deeper into local systems and networks, client
+    behavior transparency has become a trust flashpoint; the high heat of an evidence
+    repository shows growing public scrutiny of closed AI products.
+2026-12-31-agentic-resource-discovery-banyan:
+  title: Hugging Face Releases Agentic Resource Discovery 1.0 and Banyan
+  summary: Hugging Face released Agentic Resource Discovery 1.0 and Banyan, aiming
+    to connect agents to the world's open data.
+  commentary: Agent infrastructure competition is expanding from model calls to data
+    discovery and access protocols; if widely adopted, open standards would lower
+    the barrier for agents to connect to open data.
